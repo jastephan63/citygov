@@ -7,15 +7,15 @@
  },
  "exporte": {
   "citygov_datafields.jsonl": {
-   "version": "1.0.6",
+   "version": "1.0.7",
    "schema": "schema/citygov_datafields.schema.json",
-   "schema_sha256": "31d141a714cc9fb4c9424d6d3807de4000df38c121a1b6e305f2c52c8e55dd2c",
+   "schema_sha256": "53c3407b48d93d03ba9613c801c0e87bfe496640f7a302662cb5ab4dd9a54bf2",
    "version_steht": "nur hier: eine JSON-Zeilen-Datei hat keine Kopfzeile",
-   "seit": "2026-11-26T18:14:14",
+   "seit": "2026-11-26T19:37:01",
    "zaehlungen": {
-    "$": 7031,
+    "$": 7037,
     "$.allowed_values[]": 5214,
-    "$.legal_basis[]": 8213,
+    "$.legal_basis[]": 8226,
     "$.subfields[]": 9095
    }
   },
@@ -30,24 +30,24 @@
    }
   },
   "citygov_ech_schemas.json": {
-   "version": "1.0.5",
+   "version": "1.0.6",
    "schema": "schema/citygov_ech_schemas.schema.json",
-   "schema_sha256": "0a011255f591d3e5d320a6ef28aca346c5e0e1e43f6372ee4c13c257f12d746c",
+   "schema_sha256": "b732800277af0b288d406cf129262678c0205cb6a5f8d12b8102c5634c08b3af",
    "version_steht": "meta.vertrag.version",
-   "seit": "2026-11-26T18:14:14",
+   "seit": "2026-11-26T19:37:01",
    "zaehlungen": {
-    "$.formulare[]": 532,
-    "$.formulare[].ech.*": 2637,
-    "$.formulare[].ohne_standard[]": 4704,
+    "$.formulare[]": 533,
+    "$.formulare[].ech.*": 2638,
+    "$.formulare[].ohne_standard[]": 4709,
     "$.meta.xsd_versionen.*": 82
    }
   },
   "citygov_llm.json": {
-   "version": "1.5.0",
+   "version": "1.5.1",
    "schema": "schema/citygov_llm.schema.json",
-   "schema_sha256": "d54ddeb43b83b95626d1c40cfa153e7422d51efdc1a89eaf2c8f4b486c50d257",
+   "schema_sha256": "ec13989db96ff407d4deef761037144b6c3896237841410890041542941e3749",
    "version_steht": "meta.vertrag.version",
-   "seit": "2026-11-26T18:14:14",
+   "seit": "2026-11-26T19:37:01",
    "zaehlungen": {
     "$.begriffe[]": 470,
     "$.begriffe[].labels[]": 3037,
@@ -83,46 +83,46 @@
     "$.services[].dvsh_verfahren.unterlagen[]": 965,
     "$.services[].dvsh_verfahren.voraussetzungen[]": 1418,
     "$.services[].findings[]": 388,
-    "$.services[].forms[]": 532,
+    "$.services[].forms[]": 533,
     "$.services[].lebenslagen_ech0049[]": 915,
     "$.services[].process_steps[]": 1458
    }
   },
   "citygov_prefill.json": {
-   "version": "1.1.4",
+   "version": "1.1.5",
    "schema": "schema/citygov_prefill.schema.json",
-   "schema_sha256": "81d2c161cd25292fd5b9725b17ba7049d25e18ec831521a90bf3e72bd6722fbb",
+   "schema_sha256": "4218a289492e155bde7f22d3e0c4859120ca0e1cd62374ed4f65cb757e01d651",
    "version_steht": "meta.vertrag.version",
-   "seit": "2026-11-26T18:14:14",
+   "seit": "2026-11-26T19:37:01",
    "zaehlungen": {
-    "$.formulare.*": 526,
-    "$.formulare.*[]": 9221,
-    "$.meta.formular_kennung.*": 526,
+    "$.formulare.*": 527,
+    "$.formulare.*[]": 9222,
+    "$.meta.formular_kennung.*": 527,
     "$.meta.zaehlung.formulare_ohne_ech_punkt[]": 6,
     "$.meta.zaehlung.partei.*": 3
    }
   },
   "citygov_verzeichnis.json": {
-   "version": "1.0.4",
+   "version": "1.0.5",
    "schema": "schema/citygov_verzeichnis.schema.json",
-   "schema_sha256": "e035ca9a1d50f94d4ac611d6c466f2c974c4c6d0404860752253cddd6d43252e",
+   "schema_sha256": "f4d2a0e3267953f5be38757c385a96c768b6dc98875d5d4aaf2760fb47c17dc5",
    "version_steht": "meta.vertrag.version",
-   "seit": "2026-11-26T18:14:14",
+   "seit": "2026-11-26T19:37:01",
    "zaehlungen": {
     "$.meta.felder.*": 5,
-    "$.verzeichnis[]": 532,
+    "$.verzeichnis[]": 533,
     "$.verzeichnis[].aufbewahrung.fristen[]": 109,
-    "$.verzeichnis[].aufbewahrung.standardregime.refs[]": 1908,
+    "$.verzeichnis[].aufbewahrung.standardregime.refs[]": 1912,
     "$.verzeichnis[].datenkategorien.besonders_schuetzenswert[]": 87,
     "$.verzeichnis[].empfaenger[]": 397
    }
   },
   "data_export.json": {
-   "version": "2.0.0",
+   "version": "2.1.0",
    "schema": "schema/data_export.schema.json",
-   "schema_sha256": "f82a9dfa28d180b801167608a485bc922b6679f8fb3befbe2b2dc77198b7bd24",
+   "schema_sha256": "04fbe9f252ee405f4a52a9eee72c6badb78bc3383579a45479468a94cc1c72ba",
    "version_steht": "vertrag.version",
-   "seit": "2026-11-26T18:14:14",
+   "seit": "2026-11-26T19:37:01",
    "zaehlungen": {
     "$.attribut_katalog[]": 2892,
     "$.begriffe[]": 470,
@@ -159,7 +159,7 @@
     "$.datenmodell.zugriff.*": 2,
     "$.dienststellen_uebersicht[]": 56,
     "$.dienststellen_uebersicht[].entscheide[]": 134,
-    "$.dienststellen_uebersicht[].formulare[]": 532,
+    "$.dienststellen_uebersicht[].formulare[]": 533,
     "$.dienststellen_uebersicht[].kontakt[]": 141,
     "$.dienststellen_uebersicht[].massnahmen[]": 113,
     "$.dienststellen_uebersicht[].services[]": 524,
@@ -168,13 +168,13 @@
     "$.ech_codelists.*": 53,
     "$.ech_codelists.*[]": 2169,
     "$.esh_katalog[]": 25,
-    "$.forms[]": 532,
+    "$.forms[]": 533,
     "$.forms[].beilagen[]": 1429,
-    "$.forms[].blockers[]": 1095,
-    "$.forms[].data_fields[]": 7031,
+    "$.forms[].blockers[]": 1097,
+    "$.forms[].data_fields[]": 7037,
     "$.forms[].disclosures[]": 397,
-    "$.forms[].gestaltung.merkmale[]": 6455,
-    "$.forms[].handlungsbedarf[]": 2985,
+    "$.forms[].gestaltung.merkmale[]": 6471,
+    "$.forms[].handlungsbedarf[]": 2989,
     "$.forms[].konzepte.abweichungen[]": 228,
     "$.forms[].live.angebot[]": 172,
     "$.forms[].outcome.gesetzesebenen[]": 41,
@@ -184,10 +184,10 @@
     "$.forms[].retention[]": 109,
     "$.forms[].retention_decisions[]": 0,
     "$.forms[].similar[]": 102,
-    "$.forms[].standard.ech.*": 1354,
-    "$.forms[].standard_divergenzen.angleichen[]": 1752,
+    "$.forms[].standard.ech.*": 1356,
+    "$.forms[].standard_divergenzen.angleichen[]": 1753,
     "$.forms[].standard_divergenzen.bezeichnungen[]": 4330,
-    "$.forms[].standard_divergenzen.fehlend[]": 999,
+    "$.forms[].standard_divergenzen.fehlend[]": 1000,
     "$.gestaltung.dienststellen[]": 56,
     "$.gestaltung.dienststellen[].top[]": 137,
     "$.gestaltung.entscheide[]": 5,
@@ -196,13 +196,13 @@
     "$.gestaltung.gruppen[]": 5,
     "$.gestaltung.merkmale[]": 21,
     "$.gestaltung.merkmale[].formulare.betroffen[]": 118,
-    "$.gestaltung.merkmale[].formulare.hinweis[]": 176,
-    "$.gestaltung.merkmale[].formulare.luecke[]": 1155,
+    "$.gestaltung.merkmale[].formulare.hinweis[]": 178,
+    "$.gestaltung.merkmale[].formulare.luecke[]": 1157,
     "$.gestaltung.merkmale[].formulare.nicht_messbar[]": 131,
     "$.gestaltung.merkmale[].formulare.weicht_ab[]": 262,
     "$.gestaltung.merkmale[].urteile.*": 81,
     "$.gestaltung.merkmale[].verteilung[]": 96,
-    "$.gestaltung.merkmale[].zusatz.dienststellen[]": 3,
+    "$.gestaltung.merkmale[].zusatz.dienststellen[]": 4,
     "$.gestaltung.merkmale[].zusatz.muster[]": 10,
     "$.gestaltung.merkmale[].zusatz.nummern[]": 9,
     "$.gestaltung.merkmale[].zusatz.schreibweisen[]": 12,
@@ -238,8 +238,8 @@
     "$.labels.stufen[][]": 12,
     "$.labels.todo_cats[]": 21,
     "$.labels.todo_cats[][]": 105,
-    "$.laws[]": 171,
-    "$.laws[].articles[]": 10417,
+    "$.laws[]": 172,
+    "$.laws[].articles[]": 10456,
     "$.parteien.gruende.*": 15,
     "$.parteien.regeln.*": 5,
     "$.parteien.rollen[]": 26,
@@ -300,12 +300,12 @@
     "$.themenkatalog[].services_modelliert[]": 779,
     "$.themenkatalog[].services_ohne_daten[]": 136,
     "$.themenkatalog[].wiederholt[]": 1363,
-    "$.wirkung.gesetze[]": 103,
-    "$.wirkung.gesetze[].artikel[]": 1171,
-    "$.wirkung.gesetze[].dienststellen[]": 142,
-    "$.wirkung.gesetze[].formulare[]": 662,
+    "$.wirkung.gesetze[]": 105,
+    "$.wirkung.gesetze[].artikel[]": 1176,
+    "$.wirkung.gesetze[].dienststellen[]": 144,
+    "$.wirkung.gesetze[].formulare[]": 664,
     "$.wirkung.gesetze[].pruefung.kuenftig[]": 20,
-    "$.wirkung.gesetze[].services[]": 541,
+    "$.wirkung.gesetze[].services[]": 543,
     "$.wirkung.gesetze[].weitere.bekanntgabe_formulare[]": 206,
     "$.wirkung.gesetze[].weitere.entscheid_formulare[]": 151,
     "$.wirkung.gesetze[].weitere.rechtsmittel_formulare[]": 151,
@@ -5046,6 +5046,222 @@
      "pfad": "$.formulare[].ohne_standard[]",
      "vorher": 4676,
      "nachher": 4704
+    }
+   ]
+  },
+  {
+   "export": "data_export.json",
+   "version": "2.1.0",
+   "vorher": "2.0.0",
+   "stufe": "minor",
+   "stand": "2026-11-26T19:37:01",
+   "null_geaendert": [
+    {
+     "pfad": "$.services[].dokumente[].art",
+     "vorher": [
+      "string",
+      "null"
+     ],
+     "nachher": [
+      "string"
+     ]
+    }
+   ],
+   "zaehlungen": [
+    {
+     "pfad": "$.dienststellen_uebersicht[].formulare[]",
+     "vorher": 532,
+     "nachher": 533
+    },
+    {
+     "pfad": "$.forms[]",
+     "vorher": 532,
+     "nachher": 533
+    },
+    {
+     "pfad": "$.forms[].blockers[]",
+     "vorher": 1095,
+     "nachher": 1097
+    },
+    {
+     "pfad": "$.forms[].data_fields[]",
+     "vorher": 7031,
+     "nachher": 7037
+    },
+    {
+     "pfad": "$.forms[].gestaltung.merkmale[]",
+     "vorher": 6455,
+     "nachher": 6471
+    },
+    {
+     "pfad": "$.forms[].handlungsbedarf[]",
+     "vorher": 2985,
+     "nachher": 2989
+    },
+    {
+     "pfad": "$.forms[].standard.ech.*",
+     "vorher": 1354,
+     "nachher": 1356
+    },
+    {
+     "pfad": "$.forms[].standard_divergenzen.angleichen[]",
+     "vorher": 1752,
+     "nachher": 1753
+    },
+    {
+     "pfad": "$.forms[].standard_divergenzen.fehlend[]",
+     "vorher": 999,
+     "nachher": 1000
+    },
+    {
+     "pfad": "$.gestaltung.merkmale[].formulare.hinweis[]",
+     "vorher": 176,
+     "nachher": 178
+    },
+    {
+     "pfad": "$.gestaltung.merkmale[].formulare.luecke[]",
+     "vorher": 1155,
+     "nachher": 1157
+    },
+    {
+     "pfad": "$.gestaltung.merkmale[].zusatz.dienststellen[]",
+     "vorher": 3,
+     "nachher": 4
+    },
+    {
+     "pfad": "$.laws[]",
+     "vorher": 171,
+     "nachher": 172
+    },
+    {
+     "pfad": "$.laws[].articles[]",
+     "vorher": 10417,
+     "nachher": 10456
+    },
+    {
+     "pfad": "$.wirkung.gesetze[]",
+     "vorher": 103,
+     "nachher": 105
+    },
+    {
+     "pfad": "$.wirkung.gesetze[].artikel[]",
+     "vorher": 1171,
+     "nachher": 1176
+    },
+    {
+     "pfad": "$.wirkung.gesetze[].dienststellen[]",
+     "vorher": 142,
+     "nachher": 144
+    },
+    {
+     "pfad": "$.wirkung.gesetze[].formulare[]",
+     "vorher": 662,
+     "nachher": 664
+    },
+    {
+     "pfad": "$.wirkung.gesetze[].services[]",
+     "vorher": 541,
+     "nachher": 543
+    }
+   ]
+  },
+  {
+   "export": "citygov_datafields.jsonl",
+   "version": "1.0.7",
+   "vorher": "1.0.6",
+   "stufe": "patch",
+   "stand": "2026-11-26T19:37:01",
+   "zaehlungen": [
+    {
+     "pfad": "$",
+     "vorher": 7031,
+     "nachher": 7037
+    },
+    {
+     "pfad": "$.legal_basis[]",
+     "vorher": 8213,
+     "nachher": 8226
+    }
+   ]
+  },
+  {
+   "export": "citygov_llm.json",
+   "version": "1.5.1",
+   "vorher": "1.5.0",
+   "stufe": "patch",
+   "stand": "2026-11-26T19:37:01",
+   "zaehlungen": [
+    {
+     "pfad": "$.services[].forms[]",
+     "vorher": 532,
+     "nachher": 533
+    }
+   ]
+  },
+  {
+   "export": "citygov_prefill.json",
+   "version": "1.1.5",
+   "vorher": "1.1.4",
+   "stufe": "patch",
+   "stand": "2026-11-26T19:37:01",
+   "zaehlungen": [
+    {
+     "pfad": "$.formulare.*",
+     "vorher": 526,
+     "nachher": 527
+    },
+    {
+     "pfad": "$.formulare.*[]",
+     "vorher": 9221,
+     "nachher": 9222
+    },
+    {
+     "pfad": "$.meta.formular_kennung.*",
+     "vorher": 526,
+     "nachher": 527
+    }
+   ]
+  },
+  {
+   "export": "citygov_verzeichnis.json",
+   "version": "1.0.5",
+   "vorher": "1.0.4",
+   "stufe": "patch",
+   "stand": "2026-11-26T19:37:01",
+   "zaehlungen": [
+    {
+     "pfad": "$.verzeichnis[]",
+     "vorher": 532,
+     "nachher": 533
+    },
+    {
+     "pfad": "$.verzeichnis[].aufbewahrung.standardregime.refs[]",
+     "vorher": 1908,
+     "nachher": 1912
+    }
+   ]
+  },
+  {
+   "export": "citygov_ech_schemas.json",
+   "version": "1.0.6",
+   "vorher": "1.0.5",
+   "stufe": "patch",
+   "stand": "2026-11-26T19:37:01",
+   "zaehlungen": [
+    {
+     "pfad": "$.formulare[]",
+     "vorher": 532,
+     "nachher": 533
+    },
+    {
+     "pfad": "$.formulare[].ech.*",
+     "vorher": 2637,
+     "nachher": 2638
+    },
+    {
+     "pfad": "$.formulare[].ohne_standard[]",
+     "vorher": 4704,
+     "nachher": 4709
     }
    ]
   }

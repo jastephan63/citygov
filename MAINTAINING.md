@@ -126,9 +126,13 @@ re-enabled (`gh repo edit … --visibility public --accept-visibility-change-con
   is the proxy — it answers every property with a function, so test with try/catch). Then
   `await client.admin.services.get.query({id})` for every id of the cached `admin.services.list`
   (concurrency 4), add `organisations.list` from the cache, and save one JSON file via a Blob
-  download as `../DVSH/dvsh_harvest_<date>.json` (about 5 MB). Assets: the same session's GET
-  `/api/service-asset/<id>/<sha256>`. Load with `scripts/load_dvsh_harvest.py <file> [--vorher <date>]`.
-  Only GET queries — never a mutation.
+  download as `../DVSH/dvsh_harvest_<date>.json` (about 5 MB); the trash comes from the cache key
+  `["admin","services","trash"]`. Assets: the same session's GET `/api/service-asset/<id>/<sha256>`
+  (a file a model offers), and `/api/source/<source-id>/file` for a model's source material (the
+  get-result's `sources[]`, no sha256 there — compute it); hash each file in the page and save them as
+  one bundle `../DVSH/dvsh_assets_<date>.json`, unpacked to `../DVSH/assets_<date>/<sha256>`. Load with
+  `scripts/load_dvsh_harvest.py <file> [--vorher <date>] [--zuordnung <file>]`. Only GET queries —
+  never a mutation.
 * **SHEP** (shep.meetfrida.agency): public pages, plain GETs of `/de/services` and each slug into
   `../SHEP/<date>/`; `scripts/load_shep.py <pages-dir> [--vorher <date>]`.
 * **Live portal** (services.sh.ch): `scripts/harvest_portal.py seiten ../SHEP/live-<date>` (the
@@ -247,8 +251,9 @@ Nichtkommerzielle Tierhalter» (Veterinäramt, not online) and DVSH 425 «Nichtk
 Tierhaltung / Hobbytierhaltung melden» (Landwirtschaftsamt, online — the live page); both are
 linked to service 447. Services 339/340 hold their Formulare crosswise («NICHT-DZ» holds the
 Direktzahlungen form, as DVSH 125 links it). The DVSH harvest of 2026-11-26 names the federal LBV
-(SR 910.91, not ingested) as a legal basis of the BZG service (DVSH 418, Formular 599): the legal
-basis layer of 599 waits until the LBV is ingested (its panel result is kept, not loaded).
+(SR 910.91) as a legal basis of the BZG service (DVSH 418, Formular 599); with the owner's yes it
+was fetched from Fedlex (Stand 1. Juli 2026) and ingested the same day, and the legal bases of 599
+were judged again with it (the earlier, never loaded panel stays as `recht/gehalten_599.json`).
 
 ## 9. Moving the repository
 

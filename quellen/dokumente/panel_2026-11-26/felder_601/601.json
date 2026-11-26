@@ -1,0 +1,60 @@
+{
+ "form_id": 601,
+ "data_fields": [
+  {
+   "name": "vorgeschlagene Fokus- / Beobachtungsbranche",
+   "definition": "Die Branche, die der Antrag der kantonalen tripartiten Kommission (TPK) zur Bezeichnung als Fokus- oder Beobachtungsbranche vorschlägt; einzeilig auf der Linie unter der Beschriftung einzutragen.",
+   "data_type": "text",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Problemstellung",
+   "definition": "Freie Beschreibung des konkreten Problems in der vorgeschlagenen Branche, namentlich welche «missbräuchlichen» Arbeitsverhältnisse dort auffallen (Fragen «Was ist das konkrete Problem?» und «Welche «missbräuchlichen» Arbeitsverhältnisse sind in der betreffenden Branche auffallend?»).",
+   "data_type": "text",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Problemanalyse",
+   "definition": "Freie Angabe zum Auslöser des beschriebenen Problems, z.B. zunehmende Anzahl Praktikanten, Asylbewerber oder Entsendebetriebe (Frage «Was ist der Auslöser dieses Problemes»).",
+   "data_type": "text",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Informationsquellen",
+   "definition": "Freie Angabe der Informationsquellen, auf die sich der Antrag stützt, z.B. Erkenntnisse aus Beobachtungsbranchen, Branchenerhebungen, Studien oder Erfahrungen anderer Kantone.",
+   "data_type": "text",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Systemgrenzen",
+   "definition": "Freie Abgrenzung, wer und was konkret überprüft werden soll und was nicht, z.B. Definition der Betriebsgrössen, Ausbildungsstand, Löhne, Arbeits- und Ruhezeiten.",
+   "data_type": "text",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Ziel",
+   "definition": "Freie Angabe, was mit der vertieften Kontrolltätigkeit konkret erreicht werden soll, welche Mindestlöhne als Basis genommen werden und was als «missbräuchlich» angesehen wird.",
+   "data_type": "text",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  }
+ ],
+ "hinweis": "Formular 601 ist ein ausfüllbares PDF mit 3 Seiten und 6 AcroForm-Textfeldern (alle /FT /Tx). Ich habe die Objekte der PDF-Datei direkt geprüft. Das Feld «vorgeschlagene Fokus- / Beobachtungsbranche» ist einzeilig. Es steht auf einer unterstrichenen Linie unter der Beschriftung, und diese Beschriftung ist nicht fett gedruckt. Die fünf umrahmten Freitextfelder sind mehrzeilig: Bei ihnen ist das Feld-Flag Ff 4096 gesetzt, also das Bit Multiline. Kein Feld hat einen /MaxLen-Eintrag, eine Zeichengrenze gibt es also nicht, und das Formular druckt auch kein Format. Darum ist kein format gesetzt. Die Feldnamen folgen den gedruckten fetten Überschriften (Problemstellung, Problemanalyse, Informationsquellen, Systemgrenzen, Ziel). Die internen Widget-Namen und Tooltips tragen dagegen jeweils nur eine der Fragezeilen: Problemstellung = «Welche missbräuchlichen Arbeitsverhältnisse …», Problemanalyse = «zB zunehmende Anzahl Praktikanten …», Informationsquellen = «Branchenerhebungen Studien …», Systemgrenzen = «zB Definition Betriebsgrössen …», Ziel = «Was wird als missbräuchlich angesehen». Keine Felder der antragstellenden Person sind: der Briefkopf (Kanton Schaffhausen, Tripartite Kommission, Postadresse, Telefon, E-Mail-Adresse einer Ansprechperson) sowie die beiden Einleitungsabsätze (Zuständigkeit der TPK für die arbeitsmarktliche Beobachtung gemäss Art. 360b OR; Zweck der Bezeichnung einer Fokusbranche). Es gibt kein Feld für Amtsvermerke. Das Formular fragt nicht nach der antragstellenden Person oder Organisation (weder Name noch Adresse noch Kontakt) und enthält weder Ort und Datum noch eine Unterschriftszeile. Es gibt auch keine Beilagenliste und keine Ankreuzfelder. Die Seiteninhalte zeigen nur die Unterstreichung des Branchenfelds und die fünf Rahmen. Wer den Antrag stellt, geht aus dem Formular also nicht hervor. Keine Angabe ist als freiwillig markiert, daher gilt bei allen Feldern required = true. Korrekturen: (1) Im ersten Hinweis hiess es «MaxLen 4096 Zeichen je Feld». Das war falsch: Der Wert 4096 ist das Feld-Flag Ff (Bit 13 = Multiline) und keine Zeichengrenze, und /MaxLen fehlt bei allen Feldern. Der Hinweis ist jetzt richtiggestellt. (2) Im Hinweis ergänzt: Die Beschriftung des Branchenfelds ist nicht fett, nur die fünf Überschriften sind fett. Ausserdem gibt es weder Beilagenliste noch Ankreuzfelder. Die Felder selbst habe ich unverändert übernommen: Namen, Reihenfolge, Typen und required sind richtig. Es fehlt keine Angabe, und keine ist erfunden."
+}

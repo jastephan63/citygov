@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-11-26T18:14:14",
+  "generated_at": "2026-11-26T19:37:01",
   "hinweis": "Datenpunkt→eCH-Element-Map je Formular (Schlüssel = Formular-id) für Once-Only-Prefill: ein nach eCH-Element gekeytes Profil der einreichenden Person füllt damit die Punkte vor, die vorbefuellbar = true tragen — nur diese, nie alle Punkte, nie die Angaben einer anderen Person (Ehepartner/in, Kind, Arbeitnehmer/in …).",
   "felder": {
    "kennung": "dauerhafte Kennung des Punkts (Datenfeld oder Teilfeld, scripts/kennungen.py): ändert nie ihre Bedeutung und wird nie neu vergeben — ein Profil oder ein Abgleich speichert sie, nie die laufende Formular-id oder den Pfad «feld». meta.formular_kennung nennt die Kennung jedes Formulars (Schlüssel = Formular-id).",
@@ -16,8 +16,8 @@
    "vorbefuellbar": "true = einwohnerregister UND partei_status gesuchsteller UND nicht mehrdeutig UND nicht zeitbezug: nur diese Punkte füllt ein Profil der einreichenden Person vor (dieselbe Regel in flows.html; Zählung des Dashboards = Pflichtpunkte davon). Angaben anderer Personen erst, wenn der Kanton bestätigt, dass Beziehungen geliefert werden dürfen."
   },
   "zaehlung": {
-   "n_formulare": 526,
-   "n_formulare_gesamt": 532,
+   "n_formulare": 527,
+   "n_formulare_gesamt": 533,
    "formulare_ohne_ech_punkt": [
     154,
     208,
@@ -26,7 +26,7 @@
     522,
     530
    ],
-   "n_punkte": 9221,
+   "n_punkte": 9222,
    "n_einwohnerregister": 2538,
    "n_mehrdeutig": 271,
    "n_zeitbezug": 567,
@@ -564,10 +564,11 @@
    "597": "sh:formular:angaben-uber-beteiligungen-fur-juristische-personen-formular",
    "598": "sh:formular:kapitalgewinn-aus-beteiligungen-fur-juristische-personen-for",
    "599": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg",
-   "600": "sh:formular:vereinbarung-uber-den-einsatz-von-nahrstoffreduziertem-futte"
+   "600": "sh:formular:vereinbarung-uber-den-einsatz-von-nahrstoffreduziertem-futte",
+   "601": "sh:formular:antrag-an-die-kantonale-tpk-zur-festlegung-der-fokus-beobach"
   },
   "vertrag": {
-   "version": "1.1.4",
+   "version": "1.1.5",
    "schema": "schema/citygov_prefill.schema.json",
    "aenderungen": "exportvertrag.json"
   }
@@ -177327,6 +177328,24 @@
     "feld_parent": null,
     "standard": "eCH-0263",
     "element": "nprCode",
+    "pflicht": true,
+    "subjekt": null,
+    "einwohnerregister": false,
+    "partei": null,
+    "partei_status": "partei_offen",
+    "zeitbezug": false,
+    "mehrdeutig": false,
+    "vorbefuellbar": false
+   }
+  ],
+  "601": [
+   {
+    "kennung": "sh:formular:antrag-an-die-kantonale-tpk-zur-festlegung-der-fokus-beobach:feld:1",
+    "angabe_kennung": "sh:angabe:eCH-0115:nogaCodeFull",
+    "feld": "vorgeschlagene Fokus- / Beobachtungsbranche",
+    "feld_parent": null,
+    "standard": "eCH-0115",
+    "element": "nogaCodeFull",
     "pflicht": true,
     "subjekt": null,
     "einwohnerregister": false,

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-11-26T18:14:14",
+  "generated_at": "2026-11-26T19:37:01",
   "datenstand": {
    "build": "2026-11-26",
    "xsd_sweep": {
@@ -96,7 +96,7 @@
   },
   "quelle": "citygov.db (generated_at = Stempel von data_export.json)",
   "vertrag": {
-   "version": "1.0.5",
+   "version": "1.0.6",
    "schema": "schema/citygov_ech_schemas.schema.json",
    "aenderungen": "exportvertrag.json"
   }
@@ -108651,6 +108651,54 @@
     {
      "feld": "Unterschrift (Bestätigung Tierhaltungsbetrieb)",
      "kennung": "sh:formular:vereinbarung-uber-den-einsatz-von-nahrstoffreduziertem-futte:feld:10",
+     "format": ""
+    }
+   ]
+  },
+  {
+   "form_id": 601,
+   "formular_kennung": "sh:formular:antrag-an-die-kantonale-tpk-zur-festlegung-der-fokus-beobach",
+   "titel": "Antrag an die kantonale TPK zur Festlegung der Fokus- / Beobachtungsbranchen",
+   "dienststelle": "Arbeitsamt",
+   "exchange_ready": "teilweise",
+   "abdeckung_pct": 17,
+   "ech": {
+    "eCH-0115": {
+     "(root)": [
+      {
+       "element": "nogaCodeFull",
+       "datatype": "nogaCodeFullType",
+       "feld": "vorgeschlagene Fokus- / Beobachtungsbranche",
+       "kennung": "sh:formular:antrag-an-die-kantonale-tpk-zur-festlegung-der-fokus-beobach:feld:1",
+       "angabe_kennung": "sh:angabe:eCH-0115:nogaCodeFull"
+      }
+     ]
+    }
+   },
+   "ohne_standard": [
+    {
+     "feld": "Problemstellung",
+     "kennung": "sh:formular:antrag-an-die-kantonale-tpk-zur-festlegung-der-fokus-beobach:feld:2",
+     "format": ""
+    },
+    {
+     "feld": "Problemanalyse",
+     "kennung": "sh:formular:antrag-an-die-kantonale-tpk-zur-festlegung-der-fokus-beobach:feld:3",
+     "format": ""
+    },
+    {
+     "feld": "Informationsquellen",
+     "kennung": "sh:formular:antrag-an-die-kantonale-tpk-zur-festlegung-der-fokus-beobach:feld:4",
+     "format": ""
+    },
+    {
+     "feld": "Systemgrenzen",
+     "kennung": "sh:formular:antrag-an-die-kantonale-tpk-zur-festlegung-der-fokus-beobach:feld:5",
+     "format": ""
+    },
+    {
+     "feld": "Ziel",
+     "kennung": "sh:formular:antrag-an-die-kantonale-tpk-zur-festlegung-der-fokus-beobach:feld:6",
      "format": ""
     }
    ]

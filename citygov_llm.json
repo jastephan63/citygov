@@ -31,7 +31,7 @@
    "datenhandhabung.scope": "allgemein=applies to every personal-data field; besonders_schuetzenswert=additionally applies to fields with a sensitive category (matching sensitive_category, or all when null); sektoral=applies only to fields whose legal basis cites the same law (match on law). The addressee is part of the claim: rules from DSG/DSV/BGA/EMBAG bind Bundesorgane, not the canton (see each rule's law and quote).",
    "process_steps / findings": "legacy service-level rows of the 2026-06 era, kept as text (process_steps mode is a code; findings are the auto-draft's notes, status as drafted, never reviewed — see retired_layer); the Verfahren facts a reader should rely on are dvsh_verfahren and forms[].verfahren."
   },
-  "generated_at": "2026-11-26T18:14:14",
+  "generated_at": "2026-11-26T19:37:01",
   "datenstand": {
    "build": "2026-11-26",
    "shep_harvest": "2026-10-28",
@@ -43,9 +43,9 @@
     "full_date": "2026-07-31",
     "n_checked": 393,
     "n_recent": 92,
-    "n_forms": 532,
+    "n_forms": 533,
     "n_overdue": 393,
-    "n_never": 139
+    "n_never": 140
    },
    "xsd_sweep": {
     "date": "2026-09-26",
@@ -55,17 +55,17 @@
    "gesetzesstand_geprueft": "2026-10-05"
   },
   "zitate": {
-   "verifiziert": 4073,
-   "quelle_pdf": 4140,
+   "verifiziert": 4085,
+   "quelle_pdf": 4141,
    "unverifiziert": 0,
-   "total": 8213
+   "total": 8226
   },
   "umfang": {
    "services": 524,
-   "formulare": 532,
-   "formulare_mit_datenfeldern": 532,
-   "formulare_mit_verfahren": 238,
-   "datenfelder": 7031,
+   "formulare": 533,
+   "formulare_mit_datenfeldern": 533,
+   "formulare_mit_verfahren": 239,
+   "datenfelder": 7037,
    "datenfelder_art5_offen": 24,
    "services_mit_dvsh": 362
   },
@@ -3721,7 +3721,7 @@
    ]
   },
   "vertrag": {
-   "version": "1.5.0",
+   "version": "1.5.1",
    "schema": "schema/citygov_llm.schema.json",
    "aenderungen": "exportvertrag.json"
   }
@@ -466588,6 +466588,17 @@
         "aktion": "Angleichen oder begründen: dieselbe Angabe ist anderswo Pflicht. Eine abweichende Rechtsgrundlage rechtfertigt die Abweichung — dann gehört sie dokumentiert."
        },
        {
+        "art": "format",
+        "feld": "Betriebstätigkeit",
+        "teilfeld": null,
+        "standard": "eCH-0115",
+        "element": "nogaCodeFull",
+        "hier": "multiselect",
+        "andere": "text auf 2 Feldern",
+        "basis": "Art. 11 LMG",
+        "aktion": "Auf die gebräuchliche Form bringen — beim Austausch gilt ohnehin der XSD-Typ ⟨nogaCodeFullType⟩."
+       },
+       {
         "art": "codeliste",
         "feld": "Betriebstätigkeit",
         "teilfeld": null,
@@ -466645,7 +466656,7 @@
         "aktion": "Kein eCH-Standard deckt diese Angabe ab — hier braucht es den kantonalen Entwurf eSH (oder einen neuen, wo auch eSH fehlt). Entwurf vorhanden: eSH-0001"
        }
       ],
-      "n_angleichen": 20,
+      "n_angleichen": 21,
       "n_pflicht_ungeklaert": 0,
       "n_fehlend": 2,
       "bezeichnungen": [
@@ -755715,7 +755726,7 @@
      {
       "url": null,
       "label": "Verordnung vom 7. Dezember 1998 über landwirtschaftliche Begriffe und die Anerkennung von Betriebsformen (LBV)",
-      "ebene": null
+      "ebene": "federal"
      },
      {
       "url": null,
@@ -755794,7 +755805,7 @@
         "cantonal_ref": "SHR 172.200",
         "jurisdiction_level": "cantonal"
        },
-       "rechtsmittel_status": "default_allgemein"
+       "rechtsmittel_verdikt": "allgemein: Die Anerkennung der BZG (LBV Art. 12; Verfahren Art. 30, Zuständigkeit Art. 32) ist eine erstinstanzliche Verfügung der kantonalen Behörde. Die LBV enthält keine eigene Rechtsmittelbestimmung; LwG Art. 166 erfasst nur Verfügungen letzter kantonaler Instanzen. Es gilt der Rekurs an den Regierungsrat nach VRG Art. 16 und 20 (20 Tage), wie beim Gesuch Betriebsanerkennung."
       },
       "beilagen": [
        {
@@ -755827,7 +755838,7 @@
         "element": "fieldName",
         "hier": "Pflicht",
         "andere": "1× Pflicht, 5× optional (6 Datenpunkte) auf 4 anderen Formularen",
-        "basis": "Rechtsgrundlage zu ermitteln",
+        "basis": "Art. 12 LBV",
         "aktion": "Angleichen oder begründen: dieselbe Angabe ist anderswo optional. Eine abweichende Rechtsgrundlage rechtfertigt die Abweichung — dann gehört sie dokumentiert."
        },
        {
@@ -755838,7 +755849,7 @@
         "element": "agriculturalZone",
         "hier": "Pflicht",
         "andere": "0× Pflicht, 2× optional (2 Datenpunkte) auf 2 anderen Formularen",
-        "basis": "Rechtsgrundlage zu ermitteln",
+        "basis": "Art. 12 LBV",
         "aktion": "Angleichen oder begründen: dieselbe Angabe ist anderswo optional. Eine abweichende Rechtsgrundlage rechtfertigt die Abweichung — dann gehört sie dokumentiert."
        },
        {
@@ -755849,7 +755860,7 @@
         "element": "areaSize",
         "hier": "Pflicht",
         "andere": "2× Pflicht, 4× optional (6 Datenpunkte) auf 4 anderen Formularen",
-        "basis": "Rechtsgrundlage zu ermitteln",
+        "basis": "Art. 12 LBV",
         "aktion": "Angleichen oder begründen: dieselbe Angabe ist anderswo optional. Eine abweichende Rechtsgrundlage rechtfertigt die Abweichung — dann gehört sie dokumentiert."
        },
        {
@@ -755860,7 +755871,7 @@
         "element": "agriculturalZone",
         "hier": "Pflicht",
         "andere": "0× Pflicht, 2× optional (2 Datenpunkte) auf 2 anderen Formularen",
-        "basis": "Rechtsgrundlage zu ermitteln",
+        "basis": "Art. 12 LBV",
         "aktion": "Angleichen oder begründen: dieselbe Angabe ist anderswo optional. Eine abweichende Rechtsgrundlage rechtfertigt die Abweichung — dann gehört sie dokumentiert."
        },
        {
@@ -755871,7 +755882,7 @@
         "element": "areaSize",
         "hier": "Pflicht",
         "andere": "2× Pflicht, 4× optional (6 Datenpunkte) auf 4 anderen Formularen",
-        "basis": "Rechtsgrundlage zu ermitteln",
+        "basis": "Art. 12 LBV",
         "aktion": "Angleichen oder begründen: dieselbe Angabe ist anderswo optional. Eine abweichende Rechtsgrundlage rechtfertigt die Abweichung — dann gehört sie dokumentiert."
        }
       ],
@@ -755962,7 +755973,30 @@
         "url": "https://www.ech.ch/de/ech/ech-0261",
         "standard_status": "Genehmigt"
        },
-       "legal_basis": [],
+       "legal_basis": [
+        {
+         "jurisdiction": "federal",
+         "law_title": "Verordnung über landwirtschaftliche Begriffe und die Anerkennung von Betriebsformen",
+         "law_short": "LBV",
+         "sr_number": "910.91",
+         "cantonal_ref": null,
+         "article_no": "Art. 12",
+         "artikel_kennung": "sh:gesetz:sr-910.91:art-12",
+         "citation_detail": null,
+         "verification": "verified"
+        },
+        {
+         "jurisdiction": "federal",
+         "law_title": "Verordnung über landwirtschaftliche Begriffe und die Anerkennung von Betriebsformen",
+         "law_short": "LBV",
+         "sr_number": "910.91",
+         "cantonal_ref": null,
+         "article_no": "Art. 32",
+         "artikel_kennung": "sh:gesetz:sr-910.91:art-32",
+         "citation_detail": null,
+         "verification": "verified"
+        }
+       ],
        "over_collection": false,
        "basis_typ": null,
        "basis_begruendung": null,
@@ -756056,9 +756090,9 @@
         "status": "kein_standard"
        },
        "legal_basis": [],
-       "over_collection": false,
-       "basis_typ": null,
-       "basis_begruendung": null,
+       "over_collection": true,
+       "basis_typ": "ohne",
+       "basis_begruendung": "Der geltende Art. 12 LBV (Fassung 2016) verlangt keine Mindestdauer selbständiger Führung; Art. 6 Abs. 1 Bst. c LBV verlangt nur, dass jeder beteiligte Betrieb selbständig ist.",
        "art5_offen": false,
        "subjekt": null,
        "partei": {
@@ -756084,7 +756118,19 @@
        "ech": {
         "status": "kein_standard"
        },
-       "legal_basis": [],
+       "legal_basis": [
+        {
+         "jurisdiction": "federal",
+         "law_title": "Verordnung über landwirtschaftliche Begriffe und die Anerkennung von Betriebsformen",
+         "law_short": "LBV",
+         "sr_number": "910.91",
+         "cantonal_ref": null,
+         "article_no": "Art. 12",
+         "artikel_kennung": "sh:gesetz:sr-910.91:art-12",
+         "citation_detail": null,
+         "verification": "verified"
+        }
+       ],
        "over_collection": false,
        "basis_typ": null,
        "basis_begruendung": null,
@@ -756114,9 +756160,9 @@
         "status": "kein_standard"
        },
        "legal_basis": [],
-       "over_collection": false,
-       "basis_typ": null,
-       "basis_begruendung": null,
+       "over_collection": true,
+       "basis_typ": "ohne",
+       "basis_begruendung": "Art. 12 Bst. c LBV verlangt nur, dass die Bewirtschafter für die BZG tätig sind, und setzt anders als Art. 10 Bst. c für die Betriebsgemeinschaft keine Grenze für Arbeit ausserhalb.",
        "art5_offen": false,
        "subjekt": null,
        "partei": {
@@ -756143,9 +756189,9 @@
         "status": "kein_standard"
        },
        "legal_basis": [],
-       "over_collection": false,
-       "basis_typ": null,
-       "basis_begruendung": null,
+       "over_collection": true,
+       "basis_typ": "ohne",
+       "basis_begruendung": "Stunden und Tage ausserbetrieblicher Arbeit sind kein Kriterium nach Art. 12 LBV, der anders als Art. 10 Bst. c (höchstens 75 Prozent ausserhalb) keinen Höchstanteil kennt.",
        "art5_offen": false,
        "subjekt": null,
        "partei": null,
@@ -756201,7 +756247,19 @@
        "ech": {
         "status": "kein_standard"
        },
-       "legal_basis": [],
+       "legal_basis": [
+        {
+         "jurisdiction": "federal",
+         "law_title": "Verordnung über landwirtschaftliche Begriffe und die Anerkennung von Betriebsformen",
+         "law_short": "LBV",
+         "sr_number": "910.91",
+         "cantonal_ref": null,
+         "article_no": "Art. 12",
+         "artikel_kennung": "sh:gesetz:sr-910.91:art-12",
+         "citation_detail": null,
+         "verification": "verified"
+        }
+       ],
        "over_collection": false,
        "basis_typ": null,
        "basis_begruendung": null,
@@ -756232,8 +756290,8 @@
        },
        "legal_basis": [],
        "over_collection": false,
-       "basis_typ": null,
-       "basis_begruendung": null,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Das freiwillige Bemerkungsfeld erlaubt Ergänzungen zu den Betriebszweigen, welche die BZG nach Art. 12 Bst. a LBV gemeinsam führen soll.",
        "art5_offen": false,
        "subjekt": null,
        "partei": {
@@ -756265,7 +756323,19 @@
         "url": "https://www.ech.ch/de/ech/ech-0262",
         "standard_status": "Genehmigt"
        },
-       "legal_basis": [],
+       "legal_basis": [
+        {
+         "jurisdiction": "federal",
+         "law_title": "Verordnung über landwirtschaftliche Begriffe und die Anerkennung von Betriebsformen",
+         "law_short": "LBV",
+         "sr_number": "910.91",
+         "cantonal_ref": null,
+         "article_no": "Art. 12",
+         "artikel_kennung": "sh:gesetz:sr-910.91:art-12",
+         "citation_detail": null,
+         "verification": "verified"
+        }
+       ],
        "over_collection": false,
        "basis_typ": null,
        "basis_begruendung": null,
@@ -756361,7 +756431,19 @@
         "url": "https://www.ech.ch/de/ech/ech-0262",
         "standard_status": "Genehmigt"
        },
-       "legal_basis": [],
+       "legal_basis": [
+        {
+         "jurisdiction": "federal",
+         "law_title": "Verordnung über landwirtschaftliche Begriffe und die Anerkennung von Betriebsformen",
+         "law_short": "LBV",
+         "sr_number": "910.91",
+         "cantonal_ref": null,
+         "article_no": "Art. 12",
+         "artikel_kennung": "sh:gesetz:sr-910.91:art-12",
+         "citation_detail": null,
+         "verification": "verified"
+        }
+       ],
        "over_collection": false,
        "basis_typ": null,
        "basis_begruendung": null,
@@ -756452,9 +756534,9 @@
         "status": "kein_standard"
        },
        "legal_basis": [],
-       "over_collection": false,
-       "basis_typ": null,
-       "basis_begruendung": null,
+       "over_collection": true,
+       "basis_typ": "ohne",
+       "basis_begruendung": "Die LBV nennt kein Milchkontingent, und die Milchkontingentierung ist abgeschafft (Art. 30–36b LwG seit 2014 aufgehoben); bei der Anerkennung einer BZG gibt es keines mehr zu prüfen.",
        "art5_offen": false,
        "subjekt": null,
        "partei": null,
@@ -756510,7 +756592,30 @@
         "url": "https://www.ech.ch/de/ech/ech-0265",
         "standard_status": "Genehmigt"
        },
-       "legal_basis": [],
+       "legal_basis": [
+        {
+         "jurisdiction": "federal",
+         "law_title": "Verordnung über landwirtschaftliche Begriffe und die Anerkennung von Betriebsformen",
+         "law_short": "LBV",
+         "sr_number": "910.91",
+         "cantonal_ref": null,
+         "article_no": "Art. 12",
+         "artikel_kennung": "sh:gesetz:sr-910.91:art-12",
+         "citation_detail": null,
+         "verification": "verified"
+        },
+        {
+         "jurisdiction": "federal",
+         "law_title": "Verordnung über landwirtschaftliche Begriffe und die Anerkennung von Betriebsformen",
+         "law_short": "LBV",
+         "sr_number": "910.91",
+         "cantonal_ref": null,
+         "article_no": "Art. 31",
+         "artikel_kennung": "sh:gesetz:sr-910.91:art-31",
+         "citation_detail": null,
+         "verification": "verified"
+        }
+       ],
        "over_collection": false,
        "basis_typ": null,
        "basis_begruendung": null,
@@ -756609,7 +756714,30 @@
         "url": "https://www.ech.ch/de/ech/ech-0265",
         "standard_status": "Genehmigt"
        },
-       "legal_basis": [],
+       "legal_basis": [
+        {
+         "jurisdiction": "federal",
+         "law_title": "Verordnung über landwirtschaftliche Begriffe und die Anerkennung von Betriebsformen",
+         "law_short": "LBV",
+         "sr_number": "910.91",
+         "cantonal_ref": null,
+         "article_no": "Art. 12",
+         "artikel_kennung": "sh:gesetz:sr-910.91:art-12",
+         "citation_detail": null,
+         "verification": "verified"
+        },
+        {
+         "jurisdiction": "federal",
+         "law_title": "Verordnung über landwirtschaftliche Begriffe und die Anerkennung von Betriebsformen",
+         "law_short": "LBV",
+         "sr_number": "910.91",
+         "cantonal_ref": null,
+         "article_no": "Art. 31",
+         "artikel_kennung": "sh:gesetz:sr-910.91:art-31",
+         "citation_detail": null,
+         "verification": "verified"
+        }
+       ],
        "over_collection": false,
        "basis_typ": null,
        "basis_begruendung": null,
@@ -756721,8 +756849,8 @@
        },
        "legal_basis": [],
        "over_collection": false,
-       "basis_typ": null,
-       "basis_begruendung": null,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Bisherige Direktzahlungen setzen nach Art. 5 DZV mindestens 0,20 SAK voraus und zeigen so, ob jeder Betrieb vor dem Zusammenschluss die 0,20 SAK nach Art. 12 Bst. e LBV erreichte.",
        "art5_offen": false,
        "subjekt": null,
        "partei": {
@@ -756750,8 +756878,8 @@
        },
        "legal_basis": [],
        "over_collection": false,
-       "basis_typ": null,
-       "basis_begruendung": null,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Der Grund zeigt, ob ein Mitglied ohne Direktzahlungen die 0,20 SAK nach Art. 12 Bst. e LBV verfehlte oder aus anderem Grund, etwa wegen der Altersgrenze nach Art. 3 DZV, keine erhielt.",
        "art5_offen": false,
        "subjekt": null,
        "partei": {
@@ -756779,8 +756907,8 @@
        },
        "legal_basis": [],
        "over_collection": false,
-       "basis_typ": null,
-       "basis_begruendung": null,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Das freiwillige Bemerkungsfeld erlaubt fallbezogene Ergänzungen der Gesuchsteller zum Anerkennungsgesuch der BZG.",
        "art5_offen": false,
        "subjekt": null,
        "partei": {
@@ -756808,8 +756936,8 @@
        },
        "legal_basis": [],
        "over_collection": false,
-       "basis_typ": null,
-       "basis_begruendung": null,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Keine Norm nennt Ort und Datum der Unterzeichnung; sie halten fest, wann die Mitglieder das Gesuch gestellt haben, was für die Wirkung ab Gesuchseinreichung nach Art. 30 LBV zählt.",
        "art5_offen": false,
        "subjekt": null,
        "partei": null,
@@ -756861,8 +756989,8 @@
        },
        "legal_basis": [],
        "over_collection": false,
-       "basis_typ": null,
-       "basis_begruendung": null,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Die Unterschrift macht das gemeinsame Anerkennungsgesuch nach Art. 30 LBV für ein Mitglied der BZG verbindlich und bestätigt die Angaben als wahrheitsgetreu.",
        "art5_offen": false,
        "subjekt": null,
        "partei": {
@@ -756890,8 +757018,8 @@
        },
        "legal_basis": [],
        "over_collection": false,
-       "basis_typ": null,
-       "basis_begruendung": null,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Die Unterschrift eines weiteren Mitglieds macht das gemeinsame Anerkennungsgesuch auch für dieses verbindlich; eine BZG umfasst nach Art. 12 Bst. a LBV mehrere Betriebe.",
        "art5_offen": false,
        "subjekt": null,
        "partei": {
@@ -756919,8 +757047,8 @@
        },
        "legal_basis": [],
        "over_collection": false,
-       "basis_typ": null,
-       "basis_begruendung": null,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Unterzeichnet ein weiteres Mitglied, macht seine Unterschrift das gemeinsame Anerkennungsgesuch auch für dieses Mitglied der BZG verbindlich.",
        "art5_offen": false,
        "subjekt": null,
        "partei": {
@@ -756948,8 +757076,8 @@
        },
        "legal_basis": [],
        "over_collection": false,
-       "basis_typ": null,
-       "basis_begruendung": null,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Unterzeichnet ein weiteres Mitglied, macht seine Unterschrift das gemeinsame Anerkennungsgesuch auch für dieses Mitglied der BZG verbindlich.",
        "art5_offen": false,
        "subjekt": null,
        "partei": {
@@ -756977,8 +757105,8 @@
        },
        "legal_basis": [],
        "over_collection": false,
-       "basis_typ": null,
-       "basis_begruendung": null,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Unterzeichnet ein weiteres Mitglied, macht seine Unterschrift das gemeinsame Anerkennungsgesuch auch für dieses Mitglied der BZG verbindlich.",
        "art5_offen": false,
        "subjekt": null,
        "partei": {
@@ -757010,7 +757138,30 @@
         "url": "https://www.ech.ch/de/ech/ech-0039",
         "standard_status": "Genehmigt"
        },
-       "legal_basis": [],
+       "legal_basis": [
+        {
+         "jurisdiction": "federal",
+         "law_title": "Verordnung über landwirtschaftliche Begriffe und die Anerkennung von Betriebsformen",
+         "law_short": "LBV",
+         "sr_number": "910.91",
+         "cantonal_ref": null,
+         "article_no": "Art. 12",
+         "artikel_kennung": "sh:gesetz:sr-910.91:art-12",
+         "citation_detail": null,
+         "verification": "verified"
+        },
+        {
+         "jurisdiction": "federal",
+         "law_title": "Verordnung über landwirtschaftliche Begriffe und die Anerkennung von Betriebsformen",
+         "law_short": "LBV",
+         "sr_number": "910.91",
+         "cantonal_ref": null,
+         "article_no": "Art. 30",
+         "artikel_kennung": "sh:gesetz:sr-910.91:art-30",
+         "citation_detail": null,
+         "verification": "verified"
+        }
+       ],
        "over_collection": false,
        "basis_typ": null,
        "basis_begruendung": null,
@@ -757691,7 +757842,320 @@
     ]
    },
    "shep_publikation": null,
-   "forms": [],
+   "forms": [
+    {
+     "id": 601,
+     "kennung": "sh:formular:antrag-an-die-kantonale-tpk-zur-festlegung-der-fokus-beobach",
+     "title": "Antrag an die kantonale TPK zur Festlegung der Fokus- / Beobachtungsbranchen",
+     "source_file": "formulare/408__1712_P Formular Fokusbranche (TPK SH).pdf",
+     "file_type": "pdf",
+     "title_content_mismatch": false,
+     "zweck": "Prüfung, ob die vorgeschlagene Branche nach Art. 360b OR vertieft kontrolliert wird, anhand der auffallenden missbräuchlichen Arbeitsverhältnisse, ihres Auslösers, der Informationsquellen, des Kontrollumfangs und der Mindestlöhne als Basis.",
+     "empfaenger": [],
+     "aufbewahrung": {
+      "fristen": [],
+      "standardregime": {
+       "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
+       "refs": [
+        [
+         "174.100",
+         "Art. 4",
+         "aufbewahrung"
+        ],
+        [
+         "172.301",
+         "§ 6",
+         "aufbewahrung"
+        ],
+        [
+         "172.301",
+         "§ 5",
+         "aufbewahrung"
+        ],
+        [
+         "172.301",
+         "§ 7",
+         "archivierung"
+        ]
+       ]
+      }
+     },
+     "verfahren": {
+      "outcome": {
+       "entscheid_art": "unbekannt",
+       "ergebnis_dokument": null,
+       "rechtsmittel_art": null,
+       "rechtsmittel_frist_tage": null,
+       "rechtsmittel_instanz": null,
+       "article_id": null,
+       "last_checked": "agent (geprüft: DVSH-Text)",
+       "rechtsmittel_regel_id": null,
+       "rechtsmittel_quelle": "offen",
+       "beleg_quelle": "dvsh",
+       "rechtsmittel_status": "entscheidart_offen",
+       "rechtsmittel_verdikt": "offen: Für SHR 823.201 ist keine sektorale Rechtsmittelnorm erfasst. Die Festlegung einer Fokusbranche ist Kontrollplanung der TPK (§ 4 Abs. 3: nur beratend); ein Entscheid an die antragstellende Person ist nicht belegt (Entscheidart unbekannt). § 5 betrifft nur Entscheide des Arbeitsamts, § 2 nur Streitigkeiten nach Art. 360b Abs. 5 OR. Es fehlen OR Art. 360b und der Beleg einer anfechtbaren Verfügung."
+      },
+      "beilagen": [],
+      "submission_channel": "pdf",
+      "signature_requirement": "keine",
+      "exchange_pct": 17,
+      "blockers": [
+       "kein Online-Kanal",
+       "eCH-Abdeckung < 50%"
+      ],
+      "dsfa_status": null
+     },
+     "standard_divergenzen": {
+      "angleichen": [],
+      "fehlend": [
+       {
+        "art": "standard_entwurf",
+        "sammel": true,
+        "n": 5,
+        "standard": "eCH-0256",
+        "status": "In Arbeit",
+        "felder": [
+         "Informationsquellen",
+         "Problemanalyse",
+         "Problemstellung",
+         "Systemgrenzen",
+         "Ziel"
+        ],
+        "aktion": "Bei eCH noch in Arbeit — bis der Standard verabschiedet ist, entscheidet der Kanton, was gilt; eine element-genaue Zuordnung ist erst danach möglich."
+       }
+      ],
+      "n_angleichen": 0,
+      "n_pflicht_ungeklaert": 0,
+      "n_fehlend": 5,
+      "bezeichnungen": [],
+      "n_bezeichnungen": 0
+     },
+     "data_fields": [
+      {
+       "id": 7649,
+       "kennung": "sh:formular:antrag-an-die-kantonale-tpk-zur-festlegung-der-fokus-beobach:feld:1",
+       "angabe_kennung": "sh:angabe:eCH-0115:nogaCodeFull",
+       "name": "vorgeschlagene Fokus- / Beobachtungsbranche",
+       "definition": "Die Branche, die der Antrag der kantonalen tripartiten Kommission (TPK) zur Bezeichnung als Fokus- oder Beobachtungsbranche vorschlägt; einzeilig auf der Linie unter der Beschriftung einzutragen.",
+       "data_type": "text",
+       "required": true,
+       "allowed_values": [],
+       "sensitive": false,
+       "sensitive_category": null,
+       "ech": {
+        "status": "assigned",
+        "standard": "eCH-0115",
+        "element": "nogaCodeFull",
+        "datatype": "nogaCodeFullType",
+        "standard_titel": "Datenstandard NOGA Allgemeine Systematik der Wirtschaftszweige V1.0",
+        "url": "https://www.ech.ch/de/ech/ech-0115",
+        "standard_status": "Genehmigt"
+       },
+       "legal_basis": [
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Vollziehungsverordnung zu den Bundesgesetzen über die minimalen Arbeits- und Lohnbedingungen für in die Schweiz entsandte Arbeitnehmerinnen und Arbeitnehmer und flankierende Massnahmen sowie über Massnahmen zur Bekämpfung der Schwarzarbeit",
+         "law_short": "Vollziehungsverordnung zu den Bundesgesetzen über die minimalen Arbeits- und Lohnbedingungen für in die Schweiz entsandte Arbeitnehmerinnen und Arbeitnehmer und flankierende Massnahmen sowie über Massnahmen zur Bekämpfung der Schwarzarbeit",
+         "sr_number": null,
+         "cantonal_ref": "SHR 823.201",
+         "article_no": "§ 4",
+         "artikel_kennung": "sh:gesetz:shr-823.201:par-4",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        }
+       ],
+       "over_collection": false,
+       "basis_typ": null,
+       "basis_begruendung": null,
+       "art5_offen": false,
+       "subjekt": null,
+       "partei": {
+        "nr": null,
+        "rolle": null,
+        "entitaet": null,
+        "status": "partei_offen"
+       },
+       "esh_entwurf": null,
+       "subfields": []
+      },
+      {
+       "id": 7650,
+       "kennung": "sh:formular:antrag-an-die-kantonale-tpk-zur-festlegung-der-fokus-beobach:feld:2",
+       "angabe_kennung": null,
+       "name": "Problemstellung",
+       "definition": "Freie Beschreibung des konkreten Problems in der vorgeschlagenen Branche, namentlich welche «missbräuchlichen» Arbeitsverhältnisse dort auffallen (Fragen «Was ist das konkrete Problem?» und «Welche «missbräuchlichen» Arbeitsverhältnisse sind in der betreffenden Branche auffallend?»).",
+       "data_type": "text",
+       "required": true,
+       "allowed_values": [],
+       "sensitive": false,
+       "sensitive_category": null,
+       "ech": {
+        "status": "standard_only",
+        "standard": "eCH-0256",
+        "element": null,
+        "datatype": null,
+        "standard_titel": "Plattform für die elektronische Kommunikation im Vollzug der Flankierenden Massnahmen V1.0.0",
+        "url": "https://www.ech.ch/de/ech/ech-0256",
+        "standard_status": "In Arbeit"
+       },
+       "legal_basis": [],
+       "over_collection": false,
+       "basis_typ": null,
+       "basis_begruendung": null,
+       "art5_offen": false,
+       "subjekt": null,
+       "partei": {
+        "nr": null,
+        "rolle": null,
+        "entitaet": null,
+        "status": "partei_offen"
+       },
+       "esh_entwurf": null,
+       "subfields": []
+      },
+      {
+       "id": 7651,
+       "kennung": "sh:formular:antrag-an-die-kantonale-tpk-zur-festlegung-der-fokus-beobach:feld:3",
+       "angabe_kennung": null,
+       "name": "Problemanalyse",
+       "definition": "Freie Angabe zum Auslöser des beschriebenen Problems, z.B. zunehmende Anzahl Praktikanten, Asylbewerber oder Entsendebetriebe (Frage «Was ist der Auslöser dieses Problemes»).",
+       "data_type": "text",
+       "required": true,
+       "allowed_values": [],
+       "sensitive": false,
+       "sensitive_category": null,
+       "ech": {
+        "status": "standard_only",
+        "standard": "eCH-0256",
+        "element": null,
+        "datatype": null,
+        "standard_titel": "Plattform für die elektronische Kommunikation im Vollzug der Flankierenden Massnahmen V1.0.0",
+        "url": "https://www.ech.ch/de/ech/ech-0256",
+        "standard_status": "In Arbeit"
+       },
+       "legal_basis": [],
+       "over_collection": false,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Der Auslöser des Problems wird von keiner Norm genannt, die TPK braucht ihn aber für ihre Arbeitsmarktbeobachtung (Art. 360b Abs. 3 OR) und die beratende Definition der zu kontrollierenden Branchen (§ 4 Abs. 3 SHR 823.201).",
+       "art5_offen": false,
+       "subjekt": null,
+       "partei": {
+        "nr": null,
+        "rolle": null,
+        "entitaet": null,
+        "status": "partei_offen"
+       },
+       "esh_entwurf": null,
+       "subfields": []
+      },
+      {
+       "id": 7652,
+       "kennung": "sh:formular:antrag-an-die-kantonale-tpk-zur-festlegung-der-fokus-beobach:feld:4",
+       "angabe_kennung": null,
+       "name": "Informationsquellen",
+       "definition": "Freie Angabe der Informationsquellen, auf die sich der Antrag stützt, z.B. Erkenntnisse aus Beobachtungsbranchen, Branchenerhebungen, Studien oder Erfahrungen anderer Kantone.",
+       "data_type": "text",
+       "required": true,
+       "allowed_values": [],
+       "sensitive": false,
+       "sensitive_category": null,
+       "ech": {
+        "status": "standard_only",
+        "standard": "eCH-0256",
+        "element": null,
+        "datatype": null,
+        "standard_titel": "Plattform für die elektronische Kommunikation im Vollzug der Flankierenden Massnahmen V1.0.0",
+        "url": "https://www.ech.ch/de/ech/ech-0256",
+        "standard_status": "In Arbeit"
+       },
+       "legal_basis": [],
+       "over_collection": false,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Keine Norm nennt die Informationsquellen des Antrags; die TPK braucht sie, um die Feststellungen zur vorgeschlagenen Branche bei der beratenden Definition der zu kontrollierenden Branchen (§ 4 Abs. 3 SHR 823.201) zu gewichten.",
+       "art5_offen": false,
+       "subjekt": null,
+       "partei": {
+        "nr": null,
+        "rolle": null,
+        "entitaet": null,
+        "status": "partei_offen"
+       },
+       "esh_entwurf": null,
+       "subfields": []
+      },
+      {
+       "id": 7653,
+       "kennung": "sh:formular:antrag-an-die-kantonale-tpk-zur-festlegung-der-fokus-beobach:feld:5",
+       "angabe_kennung": null,
+       "name": "Systemgrenzen",
+       "definition": "Freie Abgrenzung, wer und was konkret überprüft werden soll und was nicht, z.B. Definition der Betriebsgrössen, Ausbildungsstand, Löhne, Arbeits- und Ruhezeiten.",
+       "data_type": "text",
+       "required": true,
+       "allowed_values": [],
+       "sensitive": false,
+       "sensitive_category": null,
+       "ech": {
+        "status": "standard_only",
+        "standard": "eCH-0256",
+        "element": null,
+        "datatype": null,
+        "standard_titel": "Plattform für die elektronische Kommunikation im Vollzug der Flankierenden Massnahmen V1.0.0",
+        "url": "https://www.ech.ch/de/ech/ech-0256",
+        "standard_status": "In Arbeit"
+       },
+       "legal_basis": [],
+       "over_collection": false,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Keine Norm nennt die Abgrenzung der zu prüfenden Betriebe und Arbeitsbedingungen; sie ist aber nötig, damit die TPK die Branche für die verstärkte Kontrolltätigkeit beratend festlegen kann (§ 4 Abs. 3 SHR 823.201).",
+       "art5_offen": false,
+       "subjekt": null,
+       "partei": {
+        "nr": null,
+        "rolle": null,
+        "entitaet": null,
+        "status": "partei_offen"
+       },
+       "esh_entwurf": null,
+       "subfields": []
+      },
+      {
+       "id": 7654,
+       "kennung": "sh:formular:antrag-an-die-kantonale-tpk-zur-festlegung-der-fokus-beobach:feld:6",
+       "angabe_kennung": null,
+       "name": "Ziel",
+       "definition": "Freie Angabe, was mit der vertieften Kontrolltätigkeit konkret erreicht werden soll, welche Mindestlöhne als Basis genommen werden und was als «missbräuchlich» angesehen wird.",
+       "data_type": "text",
+       "required": true,
+       "allowed_values": [],
+       "sensitive": false,
+       "sensitive_category": null,
+       "ech": {
+        "status": "standard_only",
+        "standard": "eCH-0256",
+        "element": null,
+        "datatype": null,
+        "standard_titel": "Plattform für die elektronische Kommunikation im Vollzug der Flankierenden Massnahmen V1.0.0",
+        "url": "https://www.ech.ch/de/ech/ech-0256",
+        "standard_status": "In Arbeit"
+       },
+       "legal_basis": [],
+       "over_collection": false,
+       "basis_typ": null,
+       "basis_begruendung": null,
+       "art5_offen": false,
+       "subjekt": null,
+       "partei": {
+        "nr": null,
+        "rolle": null,
+        "entitaet": null,
+        "status": "partei_offen"
+       },
+       "esh_entwurf": null,
+       "subfields": []
+      }
+     ]
+    }
+   ],
    "process_steps": [],
    "findings": []
   }
