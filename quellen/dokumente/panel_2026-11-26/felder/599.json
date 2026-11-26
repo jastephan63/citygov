@@ -1,0 +1,245 @@
+{
+ "form_id": 599,
+ "data_fields": [
+  {
+   "name": "Mitglieder der BZG",
+   "definition": "Personalien der Gesuchsteller als Mitglieder der Betriebszweiggemeinschaft, je Mitglied ein Block, wobei das 1. Mitglied die Gemeinschaft vertritt.",
+   "data_type": "composite",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [
+    "Name",
+    "Adresse",
+    "Telefonnummer",
+    "Jahrgang"
+   ],
+   "format": "je Mitglied 2 Zeilen (1. Mitglied* bis 4. Mitglied); *) vertritt die Gemeinschaft"
+  },
+  {
+   "name": "Wurden die Betriebe vor der Gründung der BZG während mindestens 3 Jahren selbständig geführt?",
+   "definition": "Angabe je Mitglied, ob sein Betrieb vor der Gründung der BZG während mindestens drei Jahren selbständig geführt wurde.",
+   "data_type": "boolean",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": "ja / nein; je Mitglied (1. bis 4. Mitglied)"
+  },
+  {
+   "name": "Liegen alle Betriebszentren der an der BZG beteiligten Betriebe innerhalb einer Fahrdistanz von höchsten 15 km?",
+   "definition": "Angabe für die ganze Gemeinschaft, ob alle Betriebszentren der beteiligten Betriebe innerhalb einer Fahrdistanz von höchstens 15 km liegen.",
+   "data_type": "boolean",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": "ja / nein"
+  },
+  {
+   "name": "Sind Sie ausserbetrieblich tätig?",
+   "definition": "Angabe je Mitglied, ob es neben dem eigenen Betrieb eine ausserbetriebliche Tätigkeit ausübt.",
+   "data_type": "boolean",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": "ja / nein; je Mitglied (1. bis 4. Mitglied)"
+  },
+  {
+   "name": "Wenn ja, wieviel?",
+   "definition": "Umfang der ausserbetrieblichen Tätigkeit je Mitglied in Stunden und Tagen pro Jahr, auszufüllen bei der Antwort «ja».",
+   "data_type": "composite",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [
+    "Anzahl Stunden pro Jahr",
+    "Anzahl Tage pro Jahr"
+   ],
+   "format": "je Mitglied (1. bis 4. Mitglied)"
+  },
+  {
+   "name": "Die vorgesehene BZG betrifft folgende Betriebszweige",
+   "definition": "Auswahl der Betriebszweige, auf die sich die Zusammenarbeit in der vorgesehenen BZG erstreckt (Zusammenarbeitsbereich).",
+   "data_type": "multiselect",
+   "required": true,
+   "allowed_values": [
+    "Tierhaltung",
+    "Milchproduktion",
+    "Futterbau",
+    "Ackerbau",
+    "Spezialkulturen"
+   ],
+   "subfields": [],
+   "format": "ja / nein je Betriebszweig"
+  },
+  {
+   "name": "Bemerkungen (Zusammenarbeitsbereich)",
+   "definition": "Freiwillige Bemerkungen zu den einzelnen Betriebszweigen des Zusammenarbeitsbereichs.",
+   "data_type": "text",
+   "required": false,
+   "allowed_values": [],
+   "subfields": [],
+   "format": "je Betriebszweig eine Zeile"
+  },
+  {
+   "name": "In die BZG eingebrachter Tierbestand",
+   "definition": "Tabelle der Tiere, die die einzelnen Mitglieder in die BZG einbringen, mit Tierkategorie, Code und Stückzahl; nur auszufüllen, wenn die BZG die Tierhaltung betrifft.",
+   "data_type": "composite",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [
+    "von Mitglied",
+    "Bezeichnung der Tiere (Tierkategorien)",
+    "Code",
+    "Stück"
+   ],
+   "format": "Tabelle mit 19 Zeilen"
+  },
+  {
+   "name": "Aufteilung des Tierbestandes der BZG auf die einzelnen Mitglieder",
+   "definition": "Tabelle, wie der Tierbestand der BZG den einzelnen Mitgliedern zugeordnet wird (vertraglich festgehalten, auch über einen Verteilschlüssel möglich); nur auszufüllen, wenn die BZG die Tierhaltung betrifft.",
+   "data_type": "composite",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [
+    "Mitglied",
+    "Bezeichnung der Tiere (Tierkategorien)",
+    "Code",
+    "Stück"
+   ],
+   "format": "Tabelle mit 19 Zeilen"
+  },
+  {
+   "name": "Milchkontingent der einzelnen Mitgliedsbetriebe",
+   "definition": "Milchkontingent jedes Mitgliedsbetriebs in Kilogramm vor und nach der Gründung der BZG; nur auszufüllen, wenn die BZG die Milchproduktion betrifft.",
+   "data_type": "composite",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [
+    "Vor der Gründung der BZG – Milchkontingent (kg)",
+    "Nach der Gründung der BZG – Milchkontingent (kg)"
+   ],
+   "format": "kg; je Mitglied (1. bis 4. Mitglied)"
+  },
+  {
+   "name": "In die BZG eingebrachte Kulturflächen",
+   "definition": "Tabelle der Flächen, die die einzelnen Mitglieder in die BZG einbringen, mit Flächenbeschreibung (Name, Lage), Zone und Fläche in Aren; nur auszufüllen, wenn die BZG die Bewirtschaftung von Kulturland betrifft.",
+   "data_type": "composite",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [
+    "von Mitglied",
+    "Flächenbeschreibung (Name, Lage)",
+    "Zone",
+    "Fläche (a)"
+   ],
+   "format": "Tabelle mit 26 Zeilen; Fläche in a"
+  },
+  {
+   "name": "Aufteilung der Kulturflächen der BZG auf die einzelnen Mitglieder",
+   "definition": "Tabelle, wie die Kulturflächen der BZG nach Kultur gemäss Flächenkatalog, Code, Zone und Fläche den einzelnen Mitgliedern zugeordnet werden (vertraglich festgehalten, auch über einen Verteilschlüssel möglich); nur auszufüllen, wenn die BZG die Bewirtschaftung von Kulturland betrifft.",
+   "data_type": "composite",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [
+    "Mitglied",
+    "Kultur (s. Flächenkatalog)",
+    "Code",
+    "Zone",
+    "Fläche (a)"
+   ],
+   "format": "Tabelle mit 26 Zeilen; Fläche in a"
+  },
+  {
+   "name": "Haben Sie bisher Direktzahlungen bezogen?",
+   "definition": "Angabe je Mitglied, ob es bisher Direktzahlungen bezogen hat.",
+   "data_type": "boolean",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": "ja / nein; je Mitglied (1. bis 4. Mitglied)"
+  },
+  {
+   "name": "Wenn nein, warum nicht?",
+   "definition": "Begründung je Mitglied, weshalb es bisher keine Direktzahlungen bezogen hat, auszufüllen bei der Antwort «nein».",
+   "data_type": "text",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": "je Mitglied (1. bis 4. Mitglied)"
+  },
+  {
+   "name": "Bemerkungen",
+   "definition": "Freiwillige allgemeine Bemerkungen der Gesuchsteller zum Gesuch.",
+   "data_type": "text",
+   "required": false,
+   "allowed_values": [],
+   "subfields": [],
+   "format": "10 Zeilen"
+  },
+  {
+   "name": "Ort und Datum",
+   "definition": "Ort und Datum der Unterzeichnung durch die Gesuchsteller, je Unterschriftszeile eine Zeile.",
+   "data_type": "composite",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [
+    "Ort",
+    "Datum"
+   ],
+   "format": "5 Zeilen"
+  },
+  {
+   "name": "Die Gesuchsteller (1)",
+   "definition": "Unterschrift eines Gesuchstellers auf der ersten Unterschriftszeile, mit der die Unterzeichnenden bestätigen, die Angaben wahrheitsgetreu gemacht zu haben.",
+   "data_type": "signature",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Die Gesuchsteller (2)",
+   "definition": "Unterschrift eines weiteren Gesuchstellers auf der zweiten Unterschriftszeile, mit der die Unterzeichnenden bestätigen, die Angaben wahrheitsgetreu gemacht zu haben.",
+   "data_type": "signature",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Die Gesuchsteller (3)",
+   "definition": "Unterschrift eines weiteren Gesuchstellers auf der dritten Unterschriftszeile, sofern ein weiterer Gesuchsteller unterzeichnet.",
+   "data_type": "signature",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Die Gesuchsteller (4)",
+   "definition": "Unterschrift eines weiteren Gesuchstellers auf der vierten Unterschriftszeile, sofern ein weiterer Gesuchsteller unterzeichnet.",
+   "data_type": "signature",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Die Gesuchsteller (5)",
+   "definition": "Unterschrift eines weiteren Gesuchstellers auf der fünften Unterschriftszeile, sofern ein weiterer Gesuchsteller unterzeichnet.",
+   "data_type": "signature",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Vertrag über die Errichtung der Betriebszweiggemeinschaft",
+   "definition": "Vertrag über die Errichtung der BZG, der dem Gesuch an den zuständigen Kanton beizulegen ist.",
+   "data_type": "attachment",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  }
+ ],
+ "hinweis": "Korrekturen (geprüft an allen 6 gerenderten PDF-Seiten): (1) Unterschriften: Die Seite 6 druckt unter «Die Gesuchsteller:» FÜNF Unterschriftszeilen ohne jede Zuordnung zu Mitgliedern, neben fünf Zeilen «Ort und Datum». Die erste Fassung hatte nur vier Unterschriften und hat die Zuordnungen «(1. Mitglied)» bis «(4. Mitglied)» sowie den Zusatz «vertritt die Gemeinschaft» bei der ersten Unterschrift erfunden. Neu sind es fünf Felder «Die Gesuchsteller (1)» bis «(5)», benannt nach der Hauspraxis (vgl. Formular 551 «… (1)», «(2)»). Die Definitionen nennen nur die Zeile; auf den Zeilen 3 bis 5 unterschreibt nur, wer als weiterer Gesuchsteller tatsächlich unterzeichnet. required bleibt nach der Regel true, weil nichts als freiwillig markiert ist. (2) «Mitglieder der BZG»: Das format «4 Zeilen» war falsch. Gedruckt sind je Mitglied zwei punktierte Zeilen, neu «je Mitglied 2 Zeilen (1. Mitglied* bis 4. Mitglied)». (3) «Ort und Datum»: In der Definition steht neu «je Unterschriftszeile» statt «je Unterschrift». Sonst unverändert und bestätigt: Die Zahl der Tabellenzeilen stimmt (Abschnitte 5 und 6 je 19, Abschnitte 8 und 9 je 26), ebenso die Zeilen von Bemerkungen (10) und Zusammenarbeitsbereich (5). Die Spalten sind wörtlich übernommen, «Flächenbeschreibung (Name, Lage)» ist eine einzige gedruckte Spalte und wird darum nicht aufgeteilt. «höchsten» ist wörtlich wie gedruckt übernommen. Keine Felder der Person sind: die graue Spalte «leer lassen» mit KTIDB (BZG) und KTIDP (je Mitglied), also Kennungen, die das Amt einträgt; der Ingress «im Sinne von Artikel 12 LBV (SR 910.91)»; die Fussnoten zur vertraglichen Aufteilung bzw. zum Verteilschlüssel (Abschnitte 6 und 9); der Hinweis auf Art. 30/31 DZV (SR 910.13) zur Umgehung von Beitragsbegrenzung und Milchabzug; die Bestätigungsformel «Die Unterzeichnenden bestätigen, die Angaben wahrheitsgetreu gemacht zu haben.» (sie gehört zu den Unterschriften) und der Kasten zur Einreichung beim zuständigen Kanton (er ist als Beilage «Vertrag über die Errichtung der Betriebszweiggemeinschaft» erfasst). Die Abschnitte 5 bis 9 und die Antworten «Wenn ja»/«Wenn nein» sind bedingt («Nur ausfüllen, wenn …»), aber nicht als freiwillig markiert und bleiben darum required true. Ausgabe BLW snr 03/2004 und keine AcroForm-Felder."
+}

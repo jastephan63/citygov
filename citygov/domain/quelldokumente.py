@@ -417,3 +417,84 @@ def pruefen_live(forms, portal):
               or sum(o["ziel_art"].values()) != o["ziele"]):
         err.append("quelldokumente: die Online-Formulare und -Ziele ergeben nicht ihre Zahl")
     return err
+
+
+# the Formular itself is live when the portal offers this file, its content, another edition or
+# its online form — «nur der Service live» is not the Formular
+_LIVE_FORMULAR = ("datei_live", "inhalt_live", "aeltere_live", "neuere_live", "online_live")
+
+
+def marken(conn, services, forms):
+    """The two marks every service and Formular carries (owner decision 2026-11-26), independent of
+    each other: «DVSH» — the current DVSH harvest holds it (a service with a DVSH model row; a
+    Formular whose file, in any edition, a DVSH model offers, or whose fields were built from a DVSH
+    form definition) — and «Live» — services.sh.ch offers it (a service with a live page; a
+    Formular whose file, content, edition or online form the portal offers). Sets s["marken"] /
+    fm["marken"] = {"dvsh": bool, "live": bool}; a service without the DVSH mark also carries
+    "dvsh_weg": the date of the harvest that removed its DVSH model, or "unbelegt" when the
+    databank links it to DVSH (in_dvsh) but no harvest on file holds it. Returns the counts per
+    combination and the number of services without the mark although the databank linked them.
+    Call after live() and after services[].dvsh is set."""
+    have = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    form_dvsh = {d["form_id"] for s in services for d in (s.get("dokumente") or [])
+                 if d.get("form_id") is not None and "DVSH" in (d.get("quellen") or [])}
+    if "data_field" in have:
+        form_dvsh |= {r[0] for r in conn.execute(
+            "SELECT DISTINCT form_id FROM data_field WHERE derived_by='dvsh-formdefinition'")}
+    for fm in forms:
+        fm["marken"] = {"dvsh": fm["id"] in form_dvsh,
+                        "live": ((fm.get("live") or {}).get("stand") in _LIVE_FORMULAR)}
+    weg = {}
+    if "quellen_aenderung" in have:
+        for sid, abzug in conn.execute("SELECT service_id, MAX(abzug) FROM quellen_aenderung "
+                                       "WHERE quelle='DVSH' AND art='entfernt' AND service_id IS NOT NULL GROUP BY 1"):
+            weg[sid] = abzug
+    for s in services:
+        s["marken"] = {"dvsh": bool(s.get("dvsh")), "live": bool(s.get("portal"))}
+        if not s["marken"]["dvsh"] and (s["id"] in weg or s.get("in_dvsh")):
+            s["marken"]["dvsh_weg"] = weg.get(s["id"]) or "unbelegt"
+
+    def zaehlen(rows):
+        z = {"dvsh_live": 0, "nur_dvsh": 0, "nur_live": 0, "keins": 0}
+        for r in rows:
+            m = r["marken"]
+            z["dvsh_live" if m["dvsh"] and m["live"] else "nur_dvsh" if m["dvsh"] else "nur_live" if m["live"] else "keins"] += 1
+        return z
+    # the number of DVSH models is quellenabgleich.dvsh_services (berechne) — not counted twice
+    erster = (conn.execute("SELECT MIN(datum) FROM quellen_abzug WHERE quelle='DVSH'").fetchone()[0]
+              if "quellen_abzug" in have else None)
+    return {"services": zaehlen(services), "formulare": zaehlen(forms),
+            "dvsh_weg": sum(1 for s in services if s["marken"].get("dvsh_weg")),
+            "dvsh_erster_abzug": erster}
+
+
+def dvsh_abgleich(conn, services, forms):
+    """Why the DVSH model lacks a service / Formular the databank holds, and whether holding it so
+    is right (dvsh_abgleich, load_dvsh_abgleich.py): sets s["dvsh_abgleich"] / fm["dvsh_abgleich"]
+    on the items WITHOUT the DVSH mark and returns the summary for #abgleich — counts per reason and
+    per verdict, the items the review found wrong, and how many verdicts point at an item that has
+    the DVSH mark by now (judged against an older harvest; not shown). Raises «no such table» when
+    the table is missing (the export skips the layer loudly). Call after marken()."""
+    rows = {(r[0], r[1]): {"grund": r[2], "korrekt": r[3], "befund": r[4], "beleg": r[5], "vorschlag": r[6],
+                           "dvsh_id": r[7], "ziel_service_id": r[8], "abzug": r[9]}
+            for r in conn.execute("SELECT art, ref_id, grund, korrekt, befund, beleg, vorschlag, dvsh_id, "
+                                  "ziel_service_id, abzug FROM dvsh_abgleich")}
+    out = {"abzug": max((v["abzug"] for v in rows.values()), default=None), "veraltet": 0, "ohne_urteil": {}}
+    for art, liste in (("service", services), ("formular", forms)):
+        grund, korrekt, fehler, ohne = {}, {}, [], 0
+        for x in liste:
+            u = rows.get((art, x["id"]))
+            if (x.get("marken") or {}).get("dvsh"):
+                out["veraltet"] += 1 if u else 0
+                continue
+            if not u:
+                ohne += 1
+                continue
+            x["dvsh_abgleich"] = u
+            grund[u["grund"]] = grund.get(u["grund"], 0) + 1
+            korrekt[u["korrekt"]] = korrekt.get(u["korrekt"], 0) + 1
+            if u["korrekt"] in ("nein", "teilweise"):
+                fehler.append({"id": x["id"], "titel": x.get("name") or x.get("title"), **u})
+        out[art] = {"grund": grund, "korrekt": korrekt, "fehler": fehler}
+        out["ohne_urteil"][art] = ohne
+    return out

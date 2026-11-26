@@ -7,9 +7,12 @@ Gates:
                form's Beilagen-checklist fields, or an entry in the DVSH
                unterlagen of the form's service. A document no source names
                is rejected; halter/obligatorium must use the CHECK vocabulary.
-  * outcome  — only forms whose service has DVSH data; the proposed beleg
-               substring must literally occur in the DVSH titel/kurz-
-               beschreibung/ablauf text, or the row falls back to 'unbekannt'.
+  * outcome  — only forms whose service has DVSH data or a services.sh.ch page (owner
+               decision 2026-11-26: the live portal is a source of services in its own
+               right); the proposed beleg substring must literally occur in the titel/kurz-
+               beschreibung/ablauf text of the DVSH model (every model of the service) or of the
+               live page (then last_checked says «Beleg auf services.sh.ch»), or the row falls
+               back to 'unbekannt'. Beilagen trace to the Formular or the DVSH unterlagen only.
 
 Idempotent (rows whose last_checked starts with 'agent' are replaced wholesale).
 --nur <id,id,…> scopes a run to these Formulare: only their agent rows are replaced and
@@ -56,19 +59,38 @@ def main():
                 base.extend(norm(v) for v in json.loads(r["allowed_values"] or "[]"))
             except Exception:
                 pass
-    dvsh_txt, dvsh_raw = {}, {}
+    # every DVSH model of the service counts (a service can carry several): the unterlagen one
+    # list per model (a Beilage must trace to ONE model), the Entscheid texts kept apart by « | »
+    dvsh_txt, dvsh_raw, portal_raw = {}, {}, {}
     for r in c.execute("SELECT f.id fid, dv.unterlagen, dv.title titel, dv.kurzbeschreibung, dv.ablauf "
-                       "FROM form f JOIN dvsh_service dv ON dv.service_id=f.service_id"):
+                       "FROM form f JOIN dvsh_service dv ON dv.service_id=f.service_id ORDER BY f.id, dv.dvsh_id"):
+        fid = r["fid"]
         try:
             u = json.loads(r["unterlagen"] or "[]")
         except Exception:
             u = []
-        dvsh_txt[r["fid"]] = norm(" ".join(str(x) for x in u))
+        dvsh_txt.setdefault(fid, []).append(norm(" ".join(str(x) for x in u)))   # one text per model
         try:
             ab = " ".join(str(x) for x in json.loads(r["ablauf"] or "[]"))
         except Exception:
             ab = r["ablauf"] or ""
-        dvsh_raw[r["fid"]] = norm(f"{r['titel']} {r['kurzbeschreibung']} {ab}")
+        dvsh_raw[fid] = (dvsh_raw.get(fid, "") + " | " + norm(f"{r['titel']} {r['kurzbeschreibung']} {ab}")).strip(" |")
+    # the live page of the service (owner decision 2026-11-26: services.sh.ch is a source of services
+    # in its own right) — the published text, sometimes fuller than the DVSH row itself. Kept apart:
+    # an Entscheid evidenced only there says so; a Beilage needs the Formular or the DVSH unterlagen
+    # (beilage.source knows no portal)
+    if c.execute("SELECT 1 FROM sqlite_master WHERE name='portal_service'").fetchone():
+        def _text(v, keys):
+            try:
+                return " ".join(" ".join(str(x.get(k) or "") for k in keys) if isinstance(x, dict) else str(x)
+                                for x in json.loads(v or "[]"))
+            except Exception:
+                return v or ""
+        for r in c.execute("SELECT f.id fid, p.unterlagen, p.title titel, p.kurzbeschreibung, p.ablauf "
+                           "FROM form f JOIN portal_service p ON p.service_id=f.service_id"):
+            fid = r["fid"]
+            portal_raw[fid] = (portal_raw.get(fid, "") + " | " +
+                               norm(f"{r['titel']} {r['kurzbeschreibung'] or ''} {_text(r['ablauf'], ('titel', 'text'))}")).strip(" |")
 
     def traceable(fid, bez, source):
         k = norm(bez)
@@ -77,7 +99,7 @@ def main():
             return hay and (k[:60] in hay or (toks and all(t in hay for t in toks)))
         if source in ("formular", "beide") and hit(" ".join(txt.get(fid, []))):
             return True
-        if source in ("dvsh", "beide") and hit(dvsh_txt.get(fid, "")):
+        if source in ("dvsh", "beide") and any(hit(t) for t in dvsh_txt.get(fid, [])):
             return True
         return False
 
@@ -110,16 +132,22 @@ def main():
             fid, art = o.get("form_id"), o.get("entscheid_art")
             if nur is not None and fid not in nur:
                 rejected.append(f"ausserhalb --nur: #{fid}"); continue
-            if fid not in dvsh_raw or art not in ARTEN:
+            if (fid not in dvsh_raw and fid not in portal_raw) or art not in ARTEN:
                 rejected.append(f"Outcome: #{fid} {art}"); continue
             beleg = norm(o.get("beleg") or "")
-            if art != "unbekannt" and (not beleg or beleg not in dvsh_raw[fid]):
-                art, doc = "unbekannt", None   # unverifiable claim degrades honestly
+            # the provenance names what carried the phrase — or, for «unbekannt», what was checked
+            geprueft = " und ".join(q for q, d in (("DVSH-Text", dvsh_raw), ("services.sh.ch", portal_raw)) if fid in d)
+            if art != "unbekannt" and beleg and beleg in dvsh_raw.get(fid, ""):
+                doc, wo = (o.get("ergebnis_dokument") or None), "agent (Beleg im DVSH-Text)"
+            elif art != "unbekannt" and beleg and beleg in portal_raw.get(fid, ""):
+                doc, wo = (o.get("ergebnis_dokument") or None), "agent (Beleg auf services.sh.ch)"
+            elif art != "unbekannt":
+                art, doc, wo = "unbekannt", None, f"agent (geprüft: {geprueft})"   # degrades honestly
                 nu += 1
             else:
-                doc = (o.get("ergebnis_dokument") or None)
+                doc, wo = (o.get("ergebnis_dokument") or None), f"agent (geprüft: {geprueft})"
             c.execute("INSERT OR REPLACE INTO form_outcome(form_id,entscheid_art,ergebnis_dokument,"
-                      "last_checked) VALUES(?,?,?,'agent (Beleg im DVSH-Text)')", [fid, art, doc])
+                      "last_checked) VALUES(?,?,?,?)", [fid, art, doc, wo])
             no += 1
 
     c.commit()

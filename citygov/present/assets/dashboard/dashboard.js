@@ -301,7 +301,8 @@ const closeNav=()=>{const l=document.querySelector('.layout'); if(l) l.classList
 function datenstandText(){
   const ds=DATA.datenstand||{}, oc=ds.online_check||{}, xs=ds.xsd_sweep||{};
   const p=[];
-  if(ds.dvsh_stand) p.push('DVSH-Modell '+fmtDate(ds.dvsh_stand));
+  if(ds.dvsh_harvest) p.push('DVSH-Abzug '+fmtDate(ds.dvsh_harvest)+(ds.dvsh_stand?' (letzte Änderung im Modell '+fmtDate(ds.dvsh_stand)+')':''));
+  else if(ds.dvsh_stand) p.push('DVSH-Modell '+fmtDate(ds.dvsh_stand));
   if(ds.shep_harvest) p.push('SHEP-Abzug '+fmtDate(ds.shep_harvest));
   if(ds.portal_harvest) p.push('Live-Portal services.sh.ch '+fmtDate(ds.portal_harvest));
   if(oc.date) p.push(`Online-Prüfung: vollständig ${fmtDate(oc.full_date||oc.date)}${oc.full_date&&oc.date!==oc.full_date?', Nachprüfung '+fmtDate(oc.date)+' ('+pl(oc.n_recent||0,'Formular','Formulare')+')':''} — ${nf(oc.n_checked)}/${nf(oc.n_forms)} Formulare geprüft${oc.n_overdue?', '+pl(oc.n_overdue,'Wiedervorlage überfällig','Wiedervorlagen überfällig'):''}${oc.n_never?', '+nf(oc.n_never)+' nie geprüft':''}`);
@@ -408,10 +409,10 @@ function renderLegend(){
       open:['unverifiziert','Rechtsgrundlage zu ermitteln'].join(' · ')},
     fields: svcAll?{ok:'Datenfeld mit belegter Norm oder für die Aufgabe nötig',act:'Datenfeld ohne Grundlage',
         dec:'Aufgabenbedarf offen',open:'Rechtsgrundlage noch zu ermitteln · ⛨ Grundlage nach KDSG Art. 5 offen'}
-      :{ok:'eCH-Element · Standard ohne Elementkatalog · keine Standard-Divergenz · Zitat verifiziert oder aus dem SHR-PDF · aufgabennotwendig · Formular aktuell · Rechtsmittel geklärt · Duplikat entschieden · Gesetz in der gelesenen Fassung in Kraft',
-      act:'⇄ Standard-Divergenz anzugleichen · ✎ Bezeichnung angleichen oder Feld aufteilen · Feld ohne Grundlage · neuere Fassung online',
+      :{ok:'eCH-Element · Standard ohne Elementkatalog · keine Standard-Divergenz · Zitat verifiziert oder aus dem SHR-PDF · aufgabennotwendig · Formular aktuell · Rechtsmittel geklärt · Duplikat entschieden · Gesetz in der gelesenen Fassung in Kraft · live auf services.sh.ch, live mit gleichem Inhalt oder als Online-Formular · DVSH-Abgleich «richtig so»',
+      act:'⇄ Standard-Divergenz anzugleichen · ✎ Bezeichnung angleichen oder Feld aufteilen · Feld ohne Grundlage · neuere Fassung online · Portal bietet eine ältere Ausgabe an · auf services.sh.ch zu korrigieren',
       dec:'kein eCH-Standard (eSH) · eCH-Standard erst im Entwurf · ⇄ Pflicht uneinheitlich · Begriff unter Vorbehalt · Aufgabenbedarf offen · Duplikat unentschieden',
-      open:['eCH-Element offen','eCH noch nicht geprüft','eCH-Standard nicht mehr in Kraft','eCH-Zuordnung wird korrigiert (✎? Zuordnung prüfen)','Rechtsgrundlage zu ermitteln','⛨ Grundlage nach KDSG Art. 5 offen','Rechtsmittel noch ohne Prüfvermerk','Online-Prüfung fällig','neuere Fassung eines zitierten Gesetzes (die Databank liest nach)',unvEx].filter(Boolean).join(' · ')},
+      open:['eCH-Element offen','eCH noch nicht geprüft','eCH-Standard nicht mehr in Kraft','eCH-Zuordnung wird korrigiert (✎? Zuordnung prüfen)','Rechtsgrundlage zu ermitteln','⛨ Grundlage nach KDSG Art. 5 offen','Rechtsmittel noch ohne Prüfvermerk','Online-Prüfung fällig','neuere Fassung eines zitierten Gesetzes (die Databank liest nach)','Portal: neuere Ausgabe (die Databank übernimmt sie)','DVSH-Abgleich «Fehler der Databank», «teilweise richtig» oder «Entscheid nötig»',unvEx].filter(Boolean).join(' · ')},
     register: {ok:'Zweck erfasst',act:'Felder ohne Grundlage',dec:'DSFA indiziert — Entscheid des Kantons offen',
       open:'fehlt (Zweck, Empfänger) · ⛨ Grundlage nach KDSG Art. 5 offen · noch nicht recherchiert'},
     todo: {act:'Punkte, die eine Dienststelle an ihrem Formular ändert',dec:'Punkte, die auf einen Entscheid des Kantons warten',
@@ -429,9 +430,9 @@ function renderLegend(){
     datenmodell: {ok:'Gesetz in der gelesenen Fassung in Kraft',dec:'Rollenliste und Vorschlag eines Elements: der Kanton bestätigt · ohne klare Praxis legt der Kanton das Element fest',
       open:'neuere Fassung des Gesetzes — die Databank liest die zitierten Artikel nach'},
     onceonly: {dec:'Zugriff je Register und Angaben von Familienangehörigen: der Kanton entscheidet · Rollenliste: der Kanton bestätigt'},
-    abgleich: {ok:'Datei als Formular erfasst · gleicher Inhalt wie ein Formular · Begleitdokument (kein Formular)',
-      act:'die Quelle bietet eine ältere Ausgabe an als das Formular der Databank',
-      open:'Datei noch nicht geprüft oder nicht lesbar · Formular noch nicht übernommen'},
+    abgleich: {ok:'Datei als Formular erfasst · gleicher Inhalt wie ein Formular · Begleitdokument (kein Formular) · live auf services.sh.ch, live mit gleichem Inhalt oder als Online-Formular · Online-Formular als Formular oder eFormular erfasst · DVSH-Abgleich «richtig so»',
+      act:'die Quelle bietet eine ältere Ausgabe an als das Formular der Databank · auf services.sh.ch zu korrigieren (Schaltfläche ohne Ziel, falsches Ziel, Sitzungslink, andere Datei)',
+      open:'Datei noch nicht geprüft oder nicht lesbar · Formular noch nicht übernommen · Online-Formular ohne Papierfassung · Portal bietet eine neuere Ausgabe an (die Databank übernimmt sie) · DVSH-Abgleich «Fehler der Databank», «teilweise richtig» oder «Entscheid nötig» — die Databank korrigiert oder entscheidet'},
   };
   const tx=TONEX[state.tab]||{};
   // on #gestaltung the tones speak the layer's words (DATA.gestaltung.labels: the findings of a tone
@@ -457,7 +458,8 @@ function renderLegend(){
     [()=>hasTxt('.b-sens,.pfc,.badge,th,.rstat','⛨'),'<span class="badge b-sens">⛨</span>','besonders schützenswert (KDSG Art. 2 Abs. 1 lit. d)'],
     [()=>hasTxt('.b-sens','verschlüsselt'),'<span class="badge b-sens">verschlüsselt</span>','im Tresor verschlüsselt gespeichert'],
     [()=>has('.mk-federal,.mk-cantonal,.mk-communal,.mk-interkantonal,.lawchip .mk-open'),`${jur('federal')} ${jur('cantonal')} ${jur('communal')}`,'Rechtsebene des Erlasses; «Ebene offen» (gestrichelt), wo sie nicht belegbar ist'],
-    [()=>has('.b-dvsh,.b-nodv'),'<span class="badge b-dvsh">DVSH</span>','DVSH — amtliches Dienstleistungsmodell (massgeblich für Verfahren und Rechtsgrundlage, nur lesend übernommen) · SHEP — das publizierte Service-Portal · ◇ keine DVSH-Modellierung'],
+    [()=>has('.b-dvsh'),'<span class="badge b-dvsh">DVSH</span>','DVSH — amtliches Dienstleistungsmodell (massgeblich für Verfahren und Rechtsgrundlage, nur lesend übernommen) · SHEP — das publizierte Service-Portal'],
+    [()=>has('.b-marke')||!!document.querySelector('#nav .nodv'),'<span class="badge b-marke">✓ DVSH</span> <span class="badge b-marke">✓ Live</span>','Zwei unabhängige Marken je Service und Formular; in den Listen ◆/◇ DVSH ja/nein, ●/○ Live ja/nein. '+lab(MARKE_ERKL,'dvsh')+' '+lab(MARKE_ERKL,'dvsh_formular')+' '+lab(MARKE_ERKL,'live')+' '+lab(MARKE_ERKL,'live_formular')],
     [()=>has('.hubchan'),'<span class="hubchan">PDF-Einreichung</span>','Kanal, über den das Formular eingereicht wird'],
     [()=>has('.hubsig'),'<span class="hubsig">✍</span>','Unterschrift nötig (✍) oder digitale Signatur möglich (✓)'],
     [()=>hasTxt('.badge.mk','Digitalisierung'),'<span class="badge mk">Digitalisierung</span>','Digitalisierungs-Hürden des Formulars (Unterschrift, kein Online-Kanal …) — ein Befund zum Formular, keine Farbe'],
@@ -487,7 +489,7 @@ function renderLegend(){
 const formNavIdx=DATA.forms.map(f=>{
   const svc=svcById[f.service_id]||{};
   // whose Formular it is: form.dienststelle, answered once in export_json (dstOf below reads the same key)
-  return {fid:f.id, sid:f.service_id, t:f.title, o:f.dienststelle||'',
+  return {fid:f.id, sid:f.service_id, t:f.title, o:f.dienststelle||'', mk:f.marken,
           k:(f.title+' '+(svc.name||'')+' '+(svc.name_alt||'')+' '+(f.dienststelle||'')).toLowerCase()};
 }).sort((a,b)=>a.t.localeCompare(b.t,'de'));
 function renderFormNav(){
@@ -496,7 +498,7 @@ function renderFormNav(){
   nav.innerHTML=`<div class="muted small" style="margin:2px 0 6px">${pl(hits.length,'Formular','Formulare')} A–Z — Klick öffnet die Formular-Ansicht</div>`+
     (hits.map(x=>{const on=state.tab==='fields'&&(String(state.sub).split('~')[0]==='form-'+x.fid||(state.sub==='felder'&&String(x.sid)===String(state.service)));
       return `<div class="svc fnav ${on?'active':''}"${on?' aria-current="page"':''} data-fid="${x.fid}" data-sid="${x.sid}">
-      <a class="svname" href="#fields/${encodeURIComponent(x.sid)}/form-${encodeURIComponent(x.fid)}" data-rowlink title="${esc(x.t)} — ${esc(x.o)}">${esc(x.t)}</a>
+      ${markenMark({marken:x.mk},true)}<a class="svname" href="#fields/${encodeURIComponent(x.sid)}/form-${encodeURIComponent(x.fid)}" data-rowlink title="${esc(x.t)} — ${esc(x.o)}">${esc(x.t)}<span class="vh"> (${esc(markenText({marken:x.mk},true))})</span></a>
       <span class="meta">${esc(x.o)}</span></div>`;}).join('')||'<div class="nores small">keine Treffer</div>');
   nav.querySelectorAll('.fnav').forEach(e=>e.onclick=()=>{
     state.service=e.dataset.sid;state.tab='fields';state.sub='form-'+e.dataset.fid;closeNav();render();});
@@ -536,7 +538,7 @@ function renderNav(){
         (du?`<a class="offlink" href="#dienststellen/all/${esc(du.slug)}" data-slug="${esc(du.slug)}" title="Seite der Dienststelle «${esc(o)}»: ihre Massnahmen, ihr Datenstandard, die Entscheide des Kantons, die offenen Punkte">Seite ›</a>`:'')+
         `<span class="ct">${svcs.length}</span></div>`+
         svcs.map(s=>{const on=String(s.id)===String(state.service)&&state.tab==='fields'; return `<div class="svc ${on?'active':''}"${on?' aria-current="page"':''} data-sid="${s.id}">`+
-          `${s.dvsh?'':'<span class="nodv" title="keine DVSH-Modellierung in der Databank">◇</span>'}<a class="svname" href="#fields/${encodeURIComponent(s.id)}" data-rowlink title="${esc(s.name)}${s.dienststelle?' — '+esc(s.dienststelle):''}">${esc(s.name)}</a>`+
+          `${markenMark(s)}<a class="svname" href="#fields/${encodeURIComponent(s.id)}" data-rowlink title="${esc(s.name)}${s.dienststelle?' — '+esc(s.dienststelle):''}">${esc(s.name)}<span class="vh"> (${esc(markenText(s))})</span></a>`+
           `${(formsByService[s.id]||[]).length?'':noFormBadge(s)}</div>`;}).join('')+`</div>`;
     });
     if(!svcMatch) return;
@@ -1207,10 +1209,11 @@ function viewMethode(){
           REG?`<div id="m-register">• <b>Register und Once-Only</b> — ${pl(Object.keys(REG_BY).length,'Register','Register')} mit Inhaber, Inhalt, Schlüssel und amtlicher Quelle. Eine Angabe zählt als vom Register gehalten, wenn eine zitierte Quelle das sagt und die Art der Partei passt (natürliche Person bzw. Organisation) — gezählt wird das Element, auch bei Angaben anderer Personen des Formulars und bei einer Frage nach einem früheren Wert; die obere Grenze nimmt jede Angabe eines Standards, mit dem das Register austauscht. Vorbefüllbar${VF?` (${pl(VF.pflicht,'Pflichtangabe','Pflichtangaben')})`:''} ist nur eine Angabe der einreichenden Person, nach ihrem heutigen Wert gefragt und nicht mehrdeutig; die gesparte Zeit ist eine Modellschätzung ohne Fallzahlen. Ob eine Dienststelle beziehen darf, was ein Register hält, ist rechtlich offen. ${goLink('onceonly','','Zu den Registern ›','inl')}</div>`:''].join('');})()}
       <div>• <b>Quellen:</b> <b>DVSH</b> — das Dienstleistungsmodell des Kantons (amtliches Modellierungswerkzeug; massgebliche Quelle für Verfahren
       und Rechtsgrundlage, nur lesend übernommen) · <b>SHEP</b> — das publizierte Service-Portal des Kantons (Bürgersicht,
-      shep.meetfrida.agency) · die amtlichen Formulare selbst ·
+      shep.meetfrida.agency) · <b>Live-Portal services.sh.ch</b> — die veröffentlichte Fassung des DVSH-Modells, mit den Online-Formularen hinter «Online erledigen» (nur gelesen, nichts ausgefüllt oder abgeschickt) · die amtlichen Formulare selbst (von den Seiten des Kantons sh.ch, der SVA svash.ch und der Schaffhauser Polizei shpol.ch, aus dem DVSH-Modell und vom Live-Portal) ·
       Gesetzestexte (Schaffhauser Rechtsbuch SHR, Fedlex) · die eCH-Standards von ech.ch.
       <b>eSH</b> ist der Entwurf des Kantons für Daten ohne eCH-Standard — überall als «Entwurf» markiert, nie mit
       offiziellem eCH verwechselbar.</div>
+      ${DEFINITION.service?`<div>• <b>Was ein Service und ein Formular ist.</b> ${esc(DEFINITION.service)} ${esc(DEFINITION.formular)} Darum führt die Databank mehr als das DVSH-Modell. ${goLink('abgleich','','Warum, je Service und Formular ›','inl')}</div>`:''}
       <div class="datenstand"><b>Datenstand</b> — wann die zugrunde liegenden Fakten galten (nicht nur, wann die Datei gebaut wurde): ${esc(datenstandText())}</div>
     </div>
   </div>
@@ -1225,7 +1228,7 @@ function viewMethode(){
     ${tile(nf(BEN.begriff_felder),`${catUnitOf('begriff')[1]} umzubenennen oder aufzuteilen`,'todo','begriff')}
     ${tile(nf(K.length),'verschiedene Attribute','katalog')}
     ${tile((DATA.esh_katalog||[]).length,'eSH-Entwürfe','esh')}
-    ${tile(DATA.services.filter(s=>s.dvsh).length,'Services im DVSH modelliert','fields')}
+    ${QA.marken?tile(nf(QA.marken.services.dvsh_live+QA.marken.services.nur_dvsh),`Services im DVSH (${nf(QA.dvsh_services||0)} DVSH-Modellierungen)`,'abgleich'):''}
     ${(()=>{const noF=DATA.services.filter(x=>!(formsByService[x.id]||[]).length), dv=noF.filter(x=>x.dvsh).length;
       return tile(nf(noF.length),`Services ohne Formular (${nf(dv)} mit DVSH-Modellierung, ${nf(noF.length-dv)} ohne)`,'fields');})()}
     ${tile(DATA.services.filter(s=>s.shep).length,'auf SHEP publiziert','fields')}
@@ -2553,7 +2556,8 @@ function serviceHead(s, forms){
   const outMulti=forms.filter(f=>f.outcome&&f.outcome.entscheid_art&&f.outcome.entscheid_art!=='unbekannt').length>1;
   return `<div class="card hubhead">
     <div class="hubrow" style="margin-bottom:6px">
-      ${dv?`<span class="badge b-dvsh" title="DVSH — amtliches Dienstleistungsmodell des Kantons (nur lesend übernommen) · Status im DVSH-Modellierungswerkzeug${dv.version?' · Version '+esc(String(dv.version)):''}${s.dvsh_n>1?' · dieser Service ist mit '+s.dvsh_n+' DVSH-Modellierungen verknüpft; gezeigt wird eine davon':''}">DVSH: ${esc(dv.status?lab(DVSH_STATUS,dv.status):'modelliert')}${dv.online?' · online':''}${s.dvsh_n>1?' · eine von '+s.dvsh_n+' DVSH-Modellierungen':''}</span>`:'<span class="badge b-nodv">◇ nicht im DVSH modelliert</span>'}
+      ${markenBadges(s)}
+      ${dv?`<span class="badge b-dvsh" title="DVSH — amtliches Dienstleistungsmodell des Kantons (nur lesend übernommen) · Status im DVSH-Modellierungswerkzeug${dv.version?' · Version '+esc(String(dv.version)):''}${s.dvsh_n>1?' · dieser Service ist mit '+s.dvsh_n+' DVSH-Modellierungen verknüpft; gezeigt wird eine davon':''}">DVSH: ${esc(dv.status?lab(DVSH_STATUS,dv.status):'modelliert')}${dv.online?' · online':''}${s.dvsh_n>1?' · eine von '+s.dvsh_n+' DVSH-Modellierungen':''}</span>`:''}
       ${sp?`<a class="badge b-dvsh" style="text-decoration:none" href="https://shep.meetfrida.agency/de/services/${esc(sp.slug)}" target="_blank" rel="noreferrer" title="SHEP — publiziertes Service-Portal des Kantons (Bürgersicht) · auf SHEP publiziert · Stand ${esc(sp.updated||'')}">SHEP publiziert ↗</a>`:(dv?'<span class="hubmeta">noch nicht auf SHEP publiziert</span>':'')}
       ${dv&&dv.vollzugsbehoerde?`<span class="hubmeta">Vollzug: ${esc(dv.vollzugsbehoerde)}</span>`:''}
       ${dv?(()=>{const g=dv.gebuehren==null?'':String(dv.gebuehren).trim(), has=/[0-9A-Za-zÄÖÜäöü]/.test(g);
@@ -2563,7 +2567,7 @@ function serviceHead(s, forms){
     ${du?`<div class="hubout hubk">${kontaktHtml(du.kontakt,{wer:dstLink(dn,'dlink lt')})}</div>`:''}
     ${out&&out.entscheid_art?`<div class="hubout">Ergebnis des Verfahrens:
       <b>${esc(lab(OUTCOME_DE,out.entscheid_art))}</b>${out.ergebnis_dokument?` — «${esc(out.ergebnis_dokument)}»`:''}
-      <span class="muted small">(${out.entscheid_art==='unbekannt'?'DVSH-Ablauftext geprüft, kein belegbares Ergebnis':'aus dem DVSH-Ablauftext abgeleitet'}${forms.length>1?', Formular «'+esc(outForm.title)+'»':''})</span>
+      <span class="muted small">(${out.entscheid_art==='unbekannt'?esc(lab(LAB.entscheid_geprueft||{},out.beleg_quelle||'dvsh'))+', kein belegbares Ergebnis':esc(lab(LAB.entscheid_beleg||{},out.beleg_quelle||'dvsh'))}${forms.length>1?', Formular «'+esc(outForm.title)+'»':''})</span>
       ${outMulti?mkBadge('mehrere Entscheide im Service','Dieser Service hat mehrere Formulare mit je eigenem Entscheid — hier steht der des genannten Formulars; die übrigen stehen in ihrer Formular-Ansicht'):''}</div>`:''}
     ${out?rechtsmittelLine(out):''}
     ${(s.themen||[]).length?`<div class="svthemen"><span class="muted small">Themengruppe (eCH-0049):</span>${s.themen.map(x=>`<a class="lawchip thlink" href="#lebenslagen/all/g-${encodeURIComponent(x.id)}" data-g="${x.id}" title="${esc(lab(KAT_DE,x.katalog))} · ${esc(x.bereich)}">${esc(x.gruppe)}</a>`).join('')}</div>`:''}
@@ -2657,7 +2661,7 @@ function formFacts(fm){
       ${fm.signature_requirement==='handschriftlich'?`<span class="hubsig" title="${esc(fm.signature_evidence||'')}">✍ Unterschrift nötig</span>`:''}
       ${fm.signature_requirement==='sig_widget'?`<span class="hubsig">✓ digitale Signatur möglich</span>`:''}
       ${fm.has_flow?`<a class="hubmeta" href="flows.html" target="_blank" rel="noopener" title="Prototyp: geführter Flow zu diesem Formular — flows.html öffnet mit eigener Formularsuche">geführter Flow (Prototyp) ↗</a>`:''}
-      ${liveBadge(fm)}${checked}
+      ${markenBadges(fm,true)}${dvshGrund(fm,true)}${liveBadge(fm)}${checked}
     </div>
     ${fm.burden?`<div class="hubburden">Bürgerlast: <b>${fm.burden.inputs}</b> ${plw(fm.burden.inputs,'Pflichtangabe','Pflichtangaben')}
       ${fm.burden.attachments?` · <b>${fm.burden.attachments}</b> ${plw(fm.burden.attachments,'Beilage','Beilagen')}`:''} · ~<b>${fm.burden.minutes}</b> Min.
@@ -2785,6 +2789,49 @@ function korrekturZeile(k,mitService){
 const qBadge=q=>mkBadge(esc((QUELLE_DE[q]||[q])[0]),(QUELLE_DE[q]||[])[1]);
 // ---- the live portal services.sh.ch: is the Formular offered there? (forms[].live, services[].portal)
 const LIVE_STAND=LAB.live_stand||{}, LIVE_ERKL=LAB.live_erkl||{}, LIVE_AUFF=LAB.live_auff||{}, QP=QA.portal||null;
+// the two marks of every service and Formular (owner decision 2026-11-26), independent of each
+// other: DVSH (the DVSH model holds it) and Live (services.sh.ch offers it) — quelldokumente.marken()
+const MARKE=LAB.marke||{}, MARKE_ERKL=LAB.marke_erkl||{}, MARKE_KOMBI=LAB.marke_kombi||{},
+  MARKE_NEIN=LAB.marke_nein||{}, MARKE_DVSH_WEG=LAB.marke_dvsh_weg||{},
+  DVSH_GRUND=LAB.dvsh_grund||{}, DVSH_KORREKT=LAB.dvsh_korrekt||{}, DVSH_VORSCHLAG=LAB.dvsh_vorschlag||{}, DEFINITION=LAB.definition||{},
+  MARKE_DVSH_WEG_KURZ=LAB.marke_dvsh_weg_kurz||{}, DVSH_GRUND_FORMULAR=LAB.dvsh_grund_formular||{};
+// the reason in the wording of a service or of a Formular (a Formular can sit under a DVSH service)
+const grundLab=(g,formular)=>formular&&DVSH_GRUND_FORMULAR[g]?DVSH_GRUND_FORMULAR[g]:lab(DVSH_GRUND,g);
+// why the DVSH model lacks this service / Formular and whether the databank is right (dvsh_abgleich):
+// the reason as a neutral mark, the verdict in the colour of who acts next
+function dvshGrund(x, formular){
+  const u=x.dvsh_abgleich; if(!u) return '';
+  const tip=u.befund+(u.vorschlag&&u.vorschlag!=='behalten'?'\nVorschlag: '+lab(DVSH_VORSCHLAG,u.vorschlag):'')+'\nBeleg: '+u.beleg+'\nGeprüft gegen den DVSH-Abzug vom '+fmtDate(u.abzug)+' (Urteil und skeptische Zweitprüfung)';
+  return mkBadge('Warum nicht im DVSH: '+esc(grundLab(u.grund,formular)),tip)+stBadge(tonOf('dvsh_korrekt',u.korrekt),esc(lab(DVSH_KORREKT,u.korrekt)),tip);
+}
+// why a service lacks the DVSH mark although the databank once linked it (marken.dvsh_weg)
+function dvshWegText(m){
+  if(!m||!m.dvsh_weg) return '';
+  return m.dvsh_weg==='unbelegt'?lab(MARKE_DVSH_WEG,'unbelegt').replace('{erster}',QA.marken&&QA.marken.dvsh_erster_abzug?fmtDate(QA.marken.dvsh_erster_abzug):'—')
+    :lab(MARKE_DVSH_WEG,'geloescht').replace('{datum}',fmtDate(m.dvsh_weg));
+}
+// the tooltip of one mark: what the item has — or that the mark is missing, and what it means
+const markeTip=(k,ja,key,weg)=>(ja?lab(MARKE,k)+' — '+lab(MARKE_ERKL,key)
+  :lab(MARKE_NEIN,key)+' — diese Marke fehlt. Sie bedeutet: '+lab(MARKE_ERKL,key))+(weg?'\n'+weg:'');
+// the marks of a list row in words (inside the row's link: one tab stop per row)
+function markenText(x, formular){
+  const m=x.marken||{};
+  return (m.dvsh?lab(MARKE,'dvsh'):lab(MARKE_NEIN,formular?'dvsh_formular':'dvsh'))+', '+
+    (m.live?lab(MARKE,'live'):lab(MARKE_NEIN,formular?'live_formular':'live'));
+}
+// both marks, always both, in every list (service and Formular): ◆/◇ DVSH, ●/○ Live — the glyphs are
+// no tab stop of their own (data-notip, aria-hidden); the link of the row carries markenText
+function markenMark(x, formular){
+  const m=x.marken||{}, kd=formular?'dvsh_formular':'dvsh', kl=formular?'live_formular':'live';
+  return `<span class="nodv" aria-hidden="true" data-notip title="${esc(markeTip('dvsh',m.dvsh,kd,m.dvsh?'':dvshWegText(m)))}">${m.dvsh?'◆':'◇'}</span>`+
+    `<span class="nodv" aria-hidden="true" data-notip title="${esc(markeTip('live',m.live,kl,''))}">${m.live?'●':'○'}</span>`;
+}
+function markenBadges(x, formular){
+  const m=x.marken; if(!m) return '';
+  const b=(k,ja)=>{const key=formular?k+'_formular':k, weg=k==='dvsh'&&!ja?dvshWegText(m):'';
+    return `<span class="badge b-marke${ja?'':' muted'}" title="${esc(markeTip(k,ja,key,weg))}">${ja?'✓':'✗'} ${esc(ja?lab(MARKE,k):lab(MARKE_NEIN,key))}${weg?' · '+esc(lab(MARKE_DVSH_WEG_KURZ,m.dvsh_weg==='unbelegt'?'unbelegt':'geloescht')):''}</span>`;};
+  return b('dvsh',m.dvsh)+(formular?'':b('live',m.live));
+}
 const LIVE_ORDER=['datei_live','inhalt_live','aeltere_live','neuere_live','online_live','service_live','nicht_live'];
 // ---- the online forms behind «Online erledigen» (services[].online, quellenabgleich.portal.online)
 const ONLINE_ZIEL=LAB.online_ziel||{}, ONLINE_ZUGANG=LAB.online_zugang||{}, ONLINE_GEGEN=LAB.online_gegen||{},
@@ -2875,7 +2922,7 @@ function viewAbgleich(){
     if(!x.vorher) return `<div class="card"><h4 style="margin-top:0">${qBadge(q)} Abzug vom ${esc(fmtDate(x.abzug))}</h4>
       <div class="hint">Der erste Abzug dieser Quelle — es gibt noch keinen früheren, mit dem er verglichen werden könnte.${q==='Portal'?' Wie die Live-Seiten von den SHEP-Seiten abweichen, steht oben.':''}</div></div>`;
     return `<div class="card"><h4 style="margin-top:0">${qBadge(q)} Abzug vom ${esc(fmtDate(x.abzug))}${x.vorher?` — verglichen mit dem Abzug vom ${esc(fmtDate(x.vorher))}`:''}</h4>
-      <div class="regstats"><span class="rstat">${q==='DVSH'?'Services':'publizierte Seiten'} <b>${nf(x.anzahl)}</b>${x.vorher_anzahl!=null?` <span class="muted">(vorher ${nf(x.vorher_anzahl)})</span>`:''}</span>
+      <div class="regstats"><span class="rstat">${q==='DVSH'?'DVSH-Modellierungen':'publizierte Seiten'} <b>${nf(x.anzahl)}</b>${x.vorher_anzahl!=null?` <span class="muted">(vorher ${nf(x.vorher_anzahl)})</span>`:''}</span>
         <span class="rstat">neu <b>${nf(x.n.neu)}</b></span><span class="rstat">entfernt <b>${nf(x.n.entfernt)}</b></span><span class="rstat">geändert <b>${nf(x.n.geaendert)}</b></span></div>
       ${by('neu').length?`<details><summary><b>Neu (${nf(by('neu').length)})</b></summary><ul class="small">${by('neu').map(e=>`<li>${sv(e)}</li>`).join('')}</ul></details>`:''}
       ${by('entfernt').length?`<details open><summary><b>Nicht mehr enthalten (${nf(by('entfernt').length)})</b></summary><ul class="small">${by('entfernt').map(e=>`<li>${sv(e)}</li>`).join('')}</ul></details>`:''}
@@ -2883,6 +2930,23 @@ function viewAbgleich(){
         <div class="tscroll"><table class="ft fit"><thead><tr><th>Service</th><th>Geändert</th></tr></thead><tbody>${by('geaendert').map(e=>`<tr><td>${sv(e)}</td><td class="small">${esc(e.felder.map(f=>lab(FELD_QUELLE,f)).join(', '))}</td></tr>`).join('')}</tbody></table></div></details>`:''}
     </div>`;};
   const dv=QA.dvsh_services||0, sh=QA.shep_seiten||0;
+  // what the databank counts as a service / Formular, and per item why the DVSH model lacks it
+  const defBlock=()=>{const A=QA.dvsh_abgleich;
+    const tab=(art,name,namePl)=>{const X=(A||{})[art]; if(!X) return '';
+      const G=Object.entries(X.grund||{}).sort((a,b)=>b[1]-a[1]), K=X.korrekt||{}, tot=G.reduce((n,g)=>n+g[1],0);
+      const ohne=((A.ohne_urteil||{})[art])||0;
+      return `<div class="card"><h4 style="margin-top:0">${esc(namePl)} ohne DVSH-Marke: <b>${nf(tot+ohne)}</b></h4>
+        <div class="regstats">${['ja','teilweise','nein','unklar'].filter(k=>K[k]).map(k=>`<span class="rstat">${stBadge(tonOf('dvsh_korrekt',k),esc(lab(DVSH_KORREKT,k)),'')} <b>${nf(K[k])}</b></span>`).join('')}${ohne?`<span class="rstat">noch nicht beurteilt <b>${nf(ohne)}</b></span>`:''}</div>
+        <div class="tscroll"><table class="ft fit"><thead><tr><th>Warum das DVSH ${art==='service'?'ihn':'es'} nicht hat</th><th>${esc(namePl)}</th></tr></thead><tbody>${
+          G.map(([g,n])=>`<tr><td>${esc(grundLab(g,art==='formular'))}</td><td><b>${nf(n)}</b></td></tr>`).join('')}${ohne?`<tr><td>noch nicht beurteilt</td><td><b>${nf(ohne)}</b></td></tr>`:''}</tbody></table></div>
+        ${(X.fehler||[]).length?`<details><summary><b>Von der Prüfung als Fehler oder teilweise falsch befunden (${nf(X.fehler.length)})</b> — die Databank korrigiert sie</summary><ul class="small">${X.fehler.map(e=>`<li>${art==='service'?(svcById[e.id]?svcLink(e.id,esc(e.titel||'')):esc(e.titel||'')):(()=>{const fm=DATA.forms.find(f=>f.id===e.id); return fm?formLink(fm.service_id,fm.id,esc(fm.title)):esc(e.titel||'');})()} — ${esc(grundLab(e.grund,art==='formular'))}: ${esc(e.befund)}${e.vorschlag&&e.vorschlag!=='behalten'?` <span class="muted">(${esc(lab(DVSH_VORSCHLAG,e.vorschlag))})</span>`:''}</li>`).join('')}</ul></details>`:''}</div>`;};
+    return `<h4 class="hscope" id="definition">Warum die Databank mehr führt als das DVSH</h4>
+    <div class="card"><p><b>Service.</b> ${esc(DEFINITION.service||'')}</p><p><b>Formular.</b> ${esc(DEFINITION.formular||'')}</p><p><b>DVSH.</b> ${esc(DEFINITION.dvsh||'')}</p>
+    ${A&&A.abzug?(()=>{const ohneN=Object.values(A.ohne_urteil||{}).reduce((n,v)=>n+v,0), dsH=(DATA.datenstand||{}).dvsh_harvest;
+      return `<p class="hint">${ohneN?`Die Services und Formulare ohne DVSH-Marke sind gegen den DVSH-Abzug vom ${esc(fmtDate(A.abzug))} geprüft — ${nf(ohneN)} davon noch nicht beurteilt${dsH&&dsH!==A.abzug?` (die Marken stammen aus dem neueren Abzug vom ${esc(fmtDate(dsH))})`:''}`
+        :`Jeder Service und jedes Formular ohne DVSH-Marke ist gegen den ganzen DVSH-Abzug vom ${esc(fmtDate(A.abzug))} geprüft`} (alle Modelle, auch Entwürfe und Papierkorb, die früheren Abzüge, die Dateien und ihre Fingerabdrücke): warum das DVSH es nicht hat und ob die Databank es zu Recht so führt — Urteil und skeptische Zweitprüfung, die vor allem nach verpassten DVSH-Treffern sucht. Den Grund zeigt jede Service- und Formular-Seite.</p>`;})()
+      :'<p class="hint">Der Abgleich je Service und Formular ist noch nicht geladen.</p>'}</div>
+    ${A?tab('service','Service','Services')+tab('formular','Formular','Formulare'):''}`;};
   // the online forms behind «Online erledigen», by what the databank holds of them
   const onlineBlock=()=>{const O=QP&&QP.online; if(!O) return '';
     const all=[]; const seen={};
@@ -2918,7 +2982,7 @@ function viewAbgleich(){
         <div class="tscroll"><table class="ft fit"><thead><tr><th>Formular</th><th>Service</th><th>${k==='nicht_live'?'':'Auf services.sh.ch'}</th></tr></thead><tbody>${formRows(L)}</tbody></table></div></details>`;};
     const A=QP.auffaelligkeiten||[];
     return `<h4 class="hscope" id="live">Formulare auf dem Live-Portal services.sh.ch</h4>
-    <p class="hint">Abzug vom ${esc(fmtDate(QP.abzug))}: ${nf(QP.seiten)} Live-Seiten, ${nf(QP.zugeordnet)} davon einem Service zugeordnet; ${nf(QP.dateien)} Dateien, ${nf(QP.dateien_formular)} davon dieselbe Datei wie ein Formular der Databank. Live heisst: das Portal bietet genau diese Datei an (gleicher Fingerabdruck), als Schaltfläche «Formular», in der Dokumentliste oder als Link auf sh.ch. Ein Formular, dessen Datei das Portal nicht anbietet, steht unter «nur der Service live», wenn sein Service eine Live-Seite hat — dort mit den Schaltflächen der Seite («Online erledigen» und so weiter).</p>
+    <p class="hint">Abzug vom ${esc(fmtDate(QP.abzug))}: ${nf(QP.seiten)} Live-Seiten, ${nf(QP.zugeordnet)} davon einem Service zugeordnet; ${nf(QP.dateien)} Dateien, ${nf(QP.dateien_formular)} davon dieselbe Datei wie ein Formular der Databank. Ein Formular ist live, wenn das Portal es anbietet: genau diese Datei (gleicher Fingerabdruck) als Schaltfläche «Formular», in der Dokumentliste oder als Link auf sh.ch, eine Datei mit demselben Inhalt, eine andere Ausgabe (rot, wenn eine ältere) oder sein Online-Formular hinter «Online erledigen». Bietet das Portal nichts davon an, steht das Formular unter «nur der Service live», wenn sein Service eine Live-Seite hat — dort mit den Schaltflächen der Seite.</p>
     <div class="sumbox card"><div class="gcap">Formulare der Databank: <b class="sumtot">${nf(QP.n_formulare)}</b></div>
       <ul class="gdist">${LIVE_ORDER.filter(k=>F[k]).map(k=>`<li>${liveBadgeOf(k)} <a class="dlink" href="#live-${k}"><b class="sumn">${nf(F[k])}</b></a></li>`).join('')}</ul></div>
     ${LIVE_ORDER.map(lBlock).join('')}
@@ -2939,12 +3003,15 @@ function viewAbgleich(){
         (<a class="dlink" href="${esc(a.seite)}" target="_blank" rel="noreferrer">Live-Seite ↗</a>): ${esc(lab(LIVE_AUFF,a.art))}${a.label?` — Link «${a.url?`<a class="dlink" href="${esc(a.url)}" target="_blank" rel="noreferrer">${esc(a.label)}</a>`:esc(a.label)}»${a.dateiname?' liefert die Datei «'+esc(a.dateiname)+'»':''}`:''}</li>`).join('')}</ul></div>`:''}`;};
   m.innerHTML=pageHead('Abgleich DVSH, SHEP & Live',
     `Ob jeder Service und jede Datei aus dem DVSH-Modell, dem SHEP-Portal und dem Live-Portal services.sh.ch in der Databank ist, welche Formulare live sind — und was sich seit dem letzten Abzug geändert hat.`,
-    'Oben die Abdeckung: jeder Service des DVSH-Modells und jede SHEP- und Live-Seite mit ihrer Service-Seite. Dann jedes Formular der Databank mit seinem Stand auf services.sh.ch, die Unterschiede zwischen Live- und SHEP-Seiten und was auf den Live-Seiten nicht passt. Darunter jede angebotene Datei mit ihrem Stand und je Quelle, was der letzte Abzug gegenüber dem vorherigen neu, nicht mehr oder geändert enthält.',
+    'Oben die Abdeckung: jeder Service des DVSH-Modells und jede SHEP- und Live-Seite mit ihrer Service-Seite. Dann, warum die Databank mehr führt als das DVSH: was sie als Service und als Formular zählt, und je Grund und Urteil die Services und Formulare ohne DVSH-Marke. Dann jedes Formular der Databank mit seinem Stand auf services.sh.ch, die Unterschiede zwischen Live- und SHEP-Seiten und was auf den Live-Seiten nicht passt. Darunter jede angebotene Datei mit ihrem Stand und je Quelle, was der letzte Abzug gegenüber dem vorherigen neu, nicht mehr oder geändert enthält.',
     'Das DVSH-Dienstleistungsmodell, das SHEP-Portal und das Live-Portal services.sh.ch, alle nur lesend abgezogen. Eine Datei wird an ihrem Fingerabdruck (SHA-256) erkannt: dieselbe Datei wie ein Formular der Databank ist «erfasst»; jede andere wurde aus ihrem Inhalt beurteilt und zweitgeprüft.',
-    'Grün: erfasst oder kein Formular (Merkblatt, Wegleitung …); live auf services.sh.ch. Rot: eine Quelle bietet eine ältere Ausgabe an als das Formular der Databank — die Dienststelle ersetzt sie dort. Grau: noch nicht geprüft oder noch nicht übernommen — eine Hausaufgabe der Databank. Ohne Farbe: Tatsachen über das Live-Portal (nur der Service live; nicht auf services.sh.ch).')
-    +`<div class="regstats"><span class="rstat">DVSH-Services <b>${nf(dv)}</b> <span class="muted">mit Service-Seite ${nf(dv-(QA.dvsh_ohne_service||0))}</span></span>
+    'Grün: erfasst oder kein Formular (Merkblatt, Wegleitung …); live auf services.sh.ch. Rot: eine Quelle bietet eine ältere Ausgabe an als das Formular der Databank — die Dienststelle ersetzt sie dort. Grau: noch nicht geprüft oder noch nicht übernommen; beim DVSH-Abgleich «Fehler der Databank», «teilweise richtig» oder «Entscheid nötig» — eine Hausaufgabe der Databank. Grün beim DVSH-Abgleich: «richtig so». Ohne Farbe: Tatsachen über das Live-Portal (nur der Service live; nicht auf services.sh.ch).')
+    +`<div class="regstats"><span class="rstat">DVSH-Modellierungen <b>${nf(dv)}</b> <span class="muted">mit Service-Seite ${nf(dv-(QA.dvsh_ohne_service||0))}</span></span>
       <span class="rstat">SHEP-Seiten <b>${nf(sh)}</b> <span class="muted">zugeordnet ${nf(sh-(QA.shep_ohne_service||0))}</span></span>
       ${QP?`<span class="rstat">Live-Seiten <b>${nf(QP.seiten)}</b> <span class="muted">zugeordnet ${nf(QP.zugeordnet)}</span></span>`:''}</div>
+      ${QA.marken?['services','formulare'].map(t=>`<div class="regstats" role="group" aria-label="${t==='services'?'Services':'Formulare'} nach DVSH und Live"><span class="rstat"><b>${t==='services'?'Services':'Formulare'} der Databank</b></span>${['dvsh_live','nur_dvsh','nur_live','keins'].map(k=>`<span class="rstat">${esc(lab(MARKE_KOMBI,k))} <b>${nf(QA.marken[t][k]||0)}</b></span>`).join('')}</div>`).join('')
+        +`<p class="hint">Eine DVSH-Modellierung ist ein Eintrag im DVSH-Modell; ein Service der Databank kann mehrere davon tragen, wenn sie dasselbe Verfahren abbilden — darum weichen die Zahlen voneinander ab. ${esc(lab(MARKE_ERKL,'dvsh_formular'))}${QA.marken.dvsh_weg?` ${pl(QA.marken.dvsh_weg,'Service war','Services waren')} mit dem DVSH verknüpft, ${plw(QA.marken.dvsh_weg,'ist','sind')} im aktuellen Abzug aber nicht mehr (oder nie belegt) enthalten — ${plw(QA.marken.dvsh_weg,'er bleibt','sie bleiben')} in der Databank und ${plw(QA.marken.dvsh_weg,'trägt','tragen')} keine DVSH-Marke.`:''}</p>`:''}
+    ${defBlock()}
     ${liveBlock()}
     <div class="sumbox card"><div class="gcap">Dateien aus DVSH, SHEP und dem Live-Portal: <b class="sumtot">${nf(QA.n_dokumente||0)}</b></div>
       <ul class="gdist">${DOK_ORDER.filter(k=>D[k]).map(k=>`<li>${dokBadge({stand:k})} <a class="dlink" href="#dok-${k}"><b class="sumn">${nf(D[k])}</b></a></li>`).join('')}</ul></div>
@@ -3169,10 +3236,11 @@ function viewFields(){
   ${serviceHead(s,forms)}${aenderungLine(s)}${portalLine(s)}`;
   if(dv&&dv.kurzbeschreibung) h+=`<div class="zweckline" style="margin:2px 2px 10px">${esc(dv.kurzbeschreibung)}</div>`;
   h+=laws.length?`<div class="svclaws"><span class="hsl">Rechtsgrundlage des Services (DVSH)</span>${laws.join('')}</div>`:'';
-  if(!s.dvsh) h+=`<div class="card nodvbox"><span class="badge b-nodv">◇ ${s.in_dvsh?'DVSH-Modellierung nicht in der Databank':'Nicht im DVSH-Modell'}</span>
-    <span class="muted small">${s.in_dvsh
-      ?'Dieser Service ist mit dem DVSH verknüpft, aber die Modellierung liegt in dieser Databank nicht vor (beim letzten Abzug aus dem DVSH nicht mitgeliefert). Die Rechtsgrundlagen unten stammen aus der eigenen, quellenbelegten Analyse der Databank.'
-      :'Dieser Service ist in der Databank erfasst, aber (noch) nicht in der amtlichen DVSH-Modellierung. Die Rechtsgrundlagen unten stammen aus der eigenen, quellenbelegten Analyse der Databank.'}</span></div>`;
+  if(!s.dvsh) h+=`<div class="card nodvbox"><span class="muted small">${(s.marken||{}).dvsh_weg
+      ?'Nicht im aktuellen DVSH-Abzug: '+esc(dvshWegText(s.marken))+'.'
+      :'Dieser Service ist in der Databank erfasst, aber nicht im DVSH-Modell.'} Die Rechtsgrundlagen unten stammen aus der eigenen, quellenbelegten Analyse der Databank.</span>
+    ${s.dvsh_abgleich?`<div style="margin-top:6px">${dvshGrund(s)} <span class="small">${esc(s.dvsh_abgleich.befund)}</span></div>`:''}
+    <div class="small" style="margin-top:4px">${goLink('abgleich','','Warum die Databank mehr Services und Formulare führt als das DVSH ›','inl')}</div></div>`;
   h+=`<div class="seg">
     <button data-sub="felder" class="${state.sub!=='gesetze'?'active':''}">▤ Verfahren, Formulare &amp; Daten</button>
     <button data-sub="gesetze" class="${state.sub==='gesetze'?'active':''}">⚖ Gesetze im Detail</button>

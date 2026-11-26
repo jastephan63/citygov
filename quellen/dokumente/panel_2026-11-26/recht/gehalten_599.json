@@ -1,0 +1,458 @@
+{
+ "hinweis": "Panel 2026-11-26, Rechtsgrundlagen von Formular 599 (BZG): erst und zweit, NICHT geladen. Der Panel lief vor dem DVSH-Abzug vom 26.11.2026; dieser nennt für den Service (DVSH 418) die LBV (SR 910.91), die nicht ingestiert ist. Mehrere «ohne»-Urteile stützen sich auf den Inhalt der LBV — erst nach dem Ingest der LBV neu beurteilen und laden (scripts/apply_panel.py recht …).",
+ "recht": [
+  {
+   "form_id": 599,
+   "erst": {
+    "felder": [
+     {
+      "id": 7617,
+      "name": "Mitglieder der BZG",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7618,
+      "name": "Wurden die Betriebe vor der Gründung der BZG während mindestens 3 Jahren selbständig geführt?",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "ohne",
+      "basis_begruendung": "Art. 12 LBV verlangt für die Anerkennung einer BZG keine Mindestdauer selbständiger Führung, nur Betriebe mit je 0,20 SAK vor dem Zusammenschluss; die drei Jahre stammen aus der Formularfassung 2004.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7619,
+      "name": "Liegen alle Betriebszentren der an der BZG beteiligten Betriebe innerhalb einer Fahrdistanz von höchsten 15 km?",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7620,
+      "name": "Sind Sie ausserbetrieblich tätig?",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "ohne",
+      "basis_begruendung": "Anders als Art. 10 Bst. c LBV für die Betriebsgemeinschaft (höchstens 75 Prozent ausserhalb) setzt Art. 12 LBV der BZG keine Grenze für ausserbetriebliche Tätigkeit; die Angabe ist für die Anerkennung nicht nötig.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7621,
+      "name": "Wenn ja, wieviel?",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "ohne",
+      "basis_begruendung": "Stunden und Tage ausserbetrieblicher Arbeit sind bei der BZG kein Prüfkriterium; Art. 12 Bst. c LBV verlangt nur, dass die Bewirtschafter für die BZG tätig sind, ohne Höchstanteil ausserhalb.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7622,
+      "name": "Die vorgesehene BZG betrifft folgende Betriebszweige",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7623,
+      "name": "Bemerkungen (Zusammenarbeitsbereich)",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das freiwillige Bemerkungsfeld erlaubt Ergänzungen zu den Betriebszweigen, welche die BZG gemeinsam führen soll.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7624,
+      "name": "In die BZG eingebrachter Tierbestand",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7625,
+      "name": "Aufteilung des Tierbestandes der BZG auf die einzelnen Mitglieder",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7626,
+      "name": "Milchkontingent der einzelnen Mitgliedsbetriebe",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "ohne",
+      "basis_begruendung": "Die Milchkontingentierung ist aufgehoben (Art. 30–36b LwG); bei der Anerkennung einer BZG gibt es kein Milchkontingent mehr zu prüfen.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7627,
+      "name": "In die BZG eingebrachte Kulturflächen",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7628,
+      "name": "Aufteilung der Kulturflächen der BZG auf die einzelnen Mitglieder",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7629,
+      "name": "Haben Sie bisher Direktzahlungen bezogen?",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "offen",
+      "basis_begruendung": "Bisherige Direktzahlungen sind kein Kriterium nach Art. 12 LBV; ob die Angabe zur Prüfung der 0,20 SAK je Betrieb vor dem Zusammenschluss nötig ist, lässt sich nicht entscheiden.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7630,
+      "name": "Wenn nein, warum nicht?",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "offen",
+      "basis_begruendung": "Der Grund für fehlende Direktzahlungen ist kein Kriterium nach Art. 12 LBV; ob er zur Prüfung der 0,20 SAK je beteiligtem Betrieb nötig ist, lässt sich nicht entscheiden.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7631,
+      "name": "Bemerkungen",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das freiwillige Bemerkungsfeld erlaubt fallbezogene Ergänzungen der Gesuchsteller zum Anerkennungsgesuch der BZG.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7632,
+      "name": "Ort und Datum",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Keine Norm nennt Ort und Datum der Unterzeichnung; sie halten fest, wann die Mitglieder das Anerkennungsgesuch gestellt haben (Eingabefrist 30. November vor dem Beitragsjahr).",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7633,
+      "name": "Die Gesuchsteller (1)",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Unterschrift macht das gemeinsame Anerkennungsgesuch für ein Mitglied der BZG verbindlich und bestätigt die Angaben als wahrheitsgetreu.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7634,
+      "name": "Die Gesuchsteller (2)",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Unterschrift eines weiteren Mitglieds macht das gemeinsame Anerkennungsgesuch auch für dieses verbindlich; eine BZG umfasst mindestens zwei Betriebe.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7635,
+      "name": "Die Gesuchsteller (3)",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Unterzeichnet ein weiteres Mitglied, macht seine Unterschrift das gemeinsame Anerkennungsgesuch auch für dieses Mitglied der BZG verbindlich.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7636,
+      "name": "Die Gesuchsteller (4)",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Unterzeichnet ein weiteres Mitglied, macht seine Unterschrift das gemeinsame Anerkennungsgesuch auch für dieses Mitglied der BZG verbindlich.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7637,
+      "name": "Die Gesuchsteller (5)",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Unterzeichnet ein weiteres Mitglied, macht seine Unterschrift das gemeinsame Anerkennungsgesuch auch für dieses Mitglied der BZG verbindlich.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7638,
+      "name": "Vertrag über die Errichtung der Betriebszweiggemeinschaft",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ],
+    "hinweis": "DVSH führt für Service 682 keine Rechtsgrundlagen (dvsh_service: kein Treffer, recht_kantonal/recht_bund leer). Das Formular nennt als Grundlage «Artikel 12 der Verordnung vom 7. Dezember 1998 über landwirtschaftliche Begriffe und die Anerkennung von Betriebsformen (LBV, SR 910.91)». Die LBV ist NICHT ingestiert (kein law-Eintrag, kein PDF in Gesetze/Bund), daher zu ermitteln: LBV SR 910.91 aufnehmen und dann zitieren. Ich habe den geltenden LBV-Text (Fedlex, Konsolidierung 1.7.2026) nur zur Beurteilung gelesen, nicht zum Zitieren: Art. 12 Bst. a–e (mehrere Betriebe halten Nutztiere gemeinsam oder führen Betriebszweige gemeinsam; schriftlicher Vertrag über Zusammenarbeit und Aufteilung der Flächen und Tiere; Bewirtschafter für die BZG tätig; Betriebszentren höchstens 15 km Fahrdistanz; je Betrieb 0,20 SAK vor dem Zusammenschluss), Art. 29a (Anerkennungspflicht), Art. 30 (Anerkennungsgesuch mit den nötigen Unterlagen beim Kanton; gilt ab Gesuchseinreichung), Art. 31 (Flächenüberprüfung), Art. 32 Abs. 3 (zuständig ist der Kanton des Mitglieds, das die Gemeinschaft vertritt). Vorgesehene Belege nach dem Ingest: 7617 Art. 12/30/32, 7619 Art. 12, 7622 Art. 12, 7624 und 7625 Art. 12, 7627 Art. 12/31, 7628 Art. 12, 7638 Art. 12/30. Zu 7617 auf Teilfeldebene: Name und Adresse stützen sich auf die LBV; Telefonnummer nennt keine Norm (Aufgabe: Rückfragen); Jahrgang nennt keine Norm und ist kein Kriterium von Art. 12 LBV (die Altersgrenze in DZV Art. 3 Abs. 1 Bst. b betrifft nur die Direktzahlungen), also eher ohne Grundlage. Veraltete Formularfassung (BLW 03/2004): Der Hinweis auf DZV Art. 30 und 31 (Umgehung der Beitragsbegrenzung, Milchabzug) passt nicht mehr, denn heute regeln diese Artikel die Düngung der Weideflächen und die Zufuhr von Futter. Die Milchkontingentierung ist aufgehoben (LwG Art. 30–36b aufgehoben). Weder eine Mindestdauer von 3 Jahren noch eine Grenze für ausserbetriebliche Arbeit steht in Art. 12 LBV; die 75 Prozent gelten nur für die Betriebsgemeinschaft nach Art. 10 Bst. c. Umgekehrt fragt das Formular die geltenden Kriterien Art. 12 Bst. c (Tätigkeit für die BZG) und Bst. e (0,20 SAK) nicht direkt ab. Bewusst nicht zitiert: DZV Art. 22 Abs. 3 Bst. a (15 km), weil er die überbetriebliche Erfüllung des ÖLN betrifft und nicht die BZG; DZV Art. 98 Abs. 5 (Bestätigung der Angaben durch Unterschrift), weil er nur für das Direktzahlungsgesuch gilt; LwG Art. 183 und kantonales LwG (SHR 910.100) Art. 7 Abs. 4, weil das allgemeine Auskunftspflichten sind, die keine Angabe nennen; LwV SHR 910.101 § 55a, weil er nur die Zuständigkeit für den DZV-Vollzug regelt. Keine besonders schützenswerten Personendaten."
+   },
+   "zweit": {
+    "felder": [
+     {
+      "id": 7617,
+      "name": "Mitglieder der BZG",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7618,
+      "name": "Wurden die Betriebe vor der Gründung der BZG während mindestens 3 Jahren selbständig geführt?",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "ohne",
+      "basis_begruendung": "Art. 12 Abs. 1 Bst. b LBV verlangte die drei Jahre selbständiger Führung nur bis Ende 2016; der geltende Art. 12 LBV kennt keine Mindestdauer mehr, nur 0,20 SAK je Betrieb vor dem Zusammenschluss.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7619,
+      "name": "Liegen alle Betriebszentren der an der BZG beteiligten Betriebe innerhalb einer Fahrdistanz von höchsten 15 km?",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7620,
+      "name": "Sind Sie ausserbetrieblich tätig?",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "ohne",
+      "basis_begruendung": "Anders als Art. 10 Bst. c LBV für die Betriebsgemeinschaft (höchstens 75 Prozent ausserhalb) setzt Art. 12 LBV der BZG keine Grenze für ausserbetriebliche Tätigkeit; die Angabe ist für die Anerkennung nicht nötig.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7621,
+      "name": "Wenn ja, wieviel?",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "ohne",
+      "basis_begruendung": "Stunden und Tage ausserbetrieblicher Arbeit sind bei der BZG kein Prüfkriterium; Art. 12 Bst. c LBV verlangt nur, dass die Bewirtschafter für die BZG tätig sind, ohne Höchstanteil ausserhalb.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7622,
+      "name": "Die vorgesehene BZG betrifft folgende Betriebszweige",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7623,
+      "name": "Bemerkungen (Zusammenarbeitsbereich)",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das freiwillige Bemerkungsfeld erlaubt Ergänzungen zu den Betriebszweigen, welche die BZG gemeinsam führen soll.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7624,
+      "name": "In die BZG eingebrachter Tierbestand",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7625,
+      "name": "Aufteilung des Tierbestandes der BZG auf die einzelnen Mitglieder",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7626,
+      "name": "Milchkontingent der einzelnen Mitgliedsbetriebe",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "ohne",
+      "basis_begruendung": "Die Milchkontingentierung ist abgeschafft, Art. 30–36b LwG sind seit 2014 aufgehoben; bei der Anerkennung einer BZG gibt es kein Milchkontingent mehr zu prüfen.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7627,
+      "name": "In die BZG eingebrachte Kulturflächen",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7628,
+      "name": "Aufteilung der Kulturflächen der BZG auf die einzelnen Mitglieder",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7629,
+      "name": "Haben Sie bisher Direktzahlungen bezogen?",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "offen",
+      "basis_begruendung": "Bisherige Direktzahlungen sind kein Kriterium nach Art. 12 LBV; ob die Angabe zur Prüfung der 0,20 SAK je Betrieb nötig ist, obwohl das Landwirtschaftsamt die Direktzahlungen selbst vollzieht (§ 55a LwV), lässt sich nicht entscheiden.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7630,
+      "name": "Wenn nein, warum nicht?",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "offen",
+      "basis_begruendung": "Der Grund für fehlende Direktzahlungen ist kein Kriterium nach Art. 12 LBV; ob er zur Prüfung der 0,20 SAK je beteiligtem Betrieb nötig ist, lässt sich nicht entscheiden.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7631,
+      "name": "Bemerkungen",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das freiwillige Bemerkungsfeld erlaubt fallbezogene Ergänzungen der Gesuchsteller zum Anerkennungsgesuch der BZG.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7632,
+      "name": "Ort und Datum",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Keine Norm nennt Ort und Datum der Unterzeichnung; sie halten fest, wann die Mitglieder das Gesuch gestellt haben, was für die Eingabefrist und die Wirkung ab Gesuchseinreichung (Art. 30 LBV) zählt.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7633,
+      "name": "Die Gesuchsteller (1)",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Unterschrift macht das gemeinsame Anerkennungsgesuch für ein Mitglied der BZG verbindlich und bestätigt die Angaben als wahrheitsgetreu.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7634,
+      "name": "Die Gesuchsteller (2)",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Unterschrift eines weiteren Mitglieds macht das gemeinsame Anerkennungsgesuch auch für dieses verbindlich; eine BZG umfasst mindestens zwei Betriebe.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7635,
+      "name": "Die Gesuchsteller (3)",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Unterzeichnet ein weiteres Mitglied, macht seine Unterschrift das gemeinsame Anerkennungsgesuch auch für dieses Mitglied der BZG verbindlich.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7636,
+      "name": "Die Gesuchsteller (4)",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Unterzeichnet ein weiteres Mitglied, macht seine Unterschrift das gemeinsame Anerkennungsgesuch auch für dieses Mitglied der BZG verbindlich.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7637,
+      "name": "Die Gesuchsteller (5)",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Unterzeichnet ein weiteres Mitglied, macht seine Unterschrift das gemeinsame Anerkennungsgesuch auch für dieses Mitglied der BZG verbindlich.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7638,
+      "name": "Vertrag über die Errichtung der Betriebszweiggemeinschaft",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ],
+    "hinweis": "Zweitprüfung Formular 599 (Service 682). Ergebnis: Die Einstufungen der ersten Beurteilung bleiben alle stehen (keine Zitate, keine sensiblen Kategorien). Geändert habe ich nur vier Begründungen (7618, 7626, 7629, 7632).\n\nGEPRÜFT:\n(1) DVSH: dvsh_service hat für Service 682 keine Zeile, auch keine nicht zugeordnete BZG-Zeile. Vergleichbare DVSH-Services wie BG (dvsh 126) und Betriebsanerkennung (dvsh 127) nennen das kantonale LwG (SHR 910.100) und die LwV (SHR 910.101), dvsh 127 auch LBV und DZV. In LwG SH und LwV habe ich nach Anerkennung, Gemeinschaft, Begriff und Gesuch gesucht. Nur LwG SH Art. 7 Abs. 4 (allgemeine Auskunftspflicht) und LwV § 55a (Zuständigkeit für den DZV-Vollzug) kommen in Frage, und keiner der beiden nennt eine Angabe. Kein Zitat.\n(2) Bund, ingestiert: In der DZV SR 910.13 kommt «Betriebszweiggemeinschaft» nicht vor. Die Art. 30 und 31 heissen heute «Düngung der Weideflächen» und «Zufuhr von Futter»; im Formular stehen sie noch als Beitragsbegrenzung und Milchabzug, dieser Hinweis ist überholt. Art. 22 regelt nur den ÖLN und gilt nicht für die BZG. Das LwG SR 910.1 enthält Art. 30–36 und Art. 36a–36b nicht mehr, laut Fussnoten 73 und 74 sind sie seit dem 1. Januar 2014 aufgehoben. LwG Art. 165c (Informationssystem des BLW) und Art. 183 (allgemeine Auskunftspflicht) nennen keine Angabe für die Anerkennung einer BZG und werden nicht zitiert.\n(3) LBV SR 910.91 selbst gelesen, in der Fedlex-Konsolidierung vom 1.7.2026; diese ist geltend, die nächste gilt ab 1.1.2027 und ändert Art. 12 und 29a–32 nicht. Die Wiedergabe der ersten Beurteilung zu Art. 6, 10 Bst. c, 12 Bst. a–e, 29a, 30, 31 und 32 Abs. 3 stimmt. Die LBV ist nicht ingestiert (kein law-Eintrag, kein PDF). Deshalb sind 7617, 7619, 7622, 7624, 7625, 7627, 7628 und 7638 richtig als «zu ermitteln» erfasst (over_collection false, basis_typ null).\n\nKORREKTUREN:\n- 7618: Die Begründung «die drei Jahre stammen aus der Formularfassung 2004» war ungenau. Die LBV-Fassungen von 2004 und 2016 verlangten in Art. 12 Abs. 1 Bst. b ausdrücklich drei Jahre selbständige Führung vor der Zusammenarbeit. Seit der Fassung vom 16.9.2016, in Kraft ab 1.1.2017, fehlt diese Bedingung. 'ohne' bleibt richtig. Die Selbständigkeit selbst verlangt weiterhin Art. 6 Abs. 1 Bst. c LBV, aber ohne Mindestdauer, und jeder Betrieb ist ohnehin nach Art. 29a anerkannt.\n- 7626: Die Begründung ist jetzt genauer: Art. 30–36b LwG sind seit 2014 aufgehoben, belegt mit den Fussnoten im PDF.\n- 7629: In der Begründung steht jetzt zusätzlich, dass das Landwirtschaftsamt die Direktzahlungen selbst vollzieht (§ 55a LwV). 'offen' bleibt. DZV Art. 5 knüpft die Direktzahlungen ebenfalls an 0,20 SAK, nennt aber diese Angabe für die BZG-Anerkennung nicht, deshalb kein Zitat.\n- 7632: Die Begründung verweist jetzt auf Art. 30 Abs. 2 LBV: Die Anerkennung gilt ab dem Datum der Gesuchseinreichung. Dieser Absatz nennt aber das Einreichungsdatum, nicht das Datum der Unterschrift, deshalb bleibt 'aufgabe'. Die Eingabefrist «30. November» stammt von der Portalseite, nicht aus einer Norm.\n\nBESTÄTIGT: 7620 und 7621 'ohne'. Die Grenze von 75 Prozent gilt nur für die Betriebsgemeinschaft (Art. 10 Bst. c). Art. 12 Bst. c verlangt nur, dass die Bewirtschafter für die BZG tätig sind. Die Frage im Formular stammt vom früheren Art. 12 Abs. 1 Bst. d («auf ihren Betrieben und für die Gemeinschaft tätig»). 7623 und 7631 'aufgabe' (Bemerkungsfelder). 7633–7637 'aufgabe' (Unterschriften). Sensibel ist keine Angabe. Bei 7630 kann ein Grund wie eine Kürzung der Direktzahlungen vorkommen, die Angabe selbst ist aber keine Sanktion, deshalb null.\n\nZU ERMITTELN: LBV SR 910.91 aufnehmen. Fedlex-ELI eli/cc/1999/13; der DVSH-Link bei dvsh 123 (eli/cc/1998/3033_3033_3033) führt fälschlich zum LwG, ihm nicht folgen. Danach zitieren: 7617 Art. 12/30/32 (Art. 32 Abs. 3: vertretendes Mitglied), 7619 Art. 12 (Bst. d), 7622 Art. 12 (Bst. a), 7624/7625 Art. 12 (Bst. a, b), 7627 Art. 12/31, 7628 Art. 12 (Bst. b), 7638 Art. 12 (Bst. b, schriftlicher Vertrag) und Art. 30 (nötige Unterlagen); Art. 29a (Anerkennungspflicht) kann ergänzend dazu.\nZu 7617 auf Teilfeldebene, wie in der ersten Beurteilung: Name und Adresse stützen sich auf die LBV. Telefonnummer: Aufgabe (Rückfragen). Jahrgang ist kein Kriterium der LBV; die Altersgrenze in DZV Art. 3 gilt nur für die Direktzahlungen, also eher ohne Grundlage.\nDas Formular ist veraltet (BLW 03/2004). Die geltenden Kriterien Art. 12 Bst. c (für die BZG tätig) und Bst. e (0,20 SAK je Betrieb) fragt es nicht direkt ab."
+   }
+  }
+ ]
+}

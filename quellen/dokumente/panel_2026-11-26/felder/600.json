@@ -1,0 +1,109 @@
+{
+ "form_id": 600,
+ "data_fields": [
+  {
+   "name": "Laufnr.",
+   "definition": "Laufnummer der Vereinbarung im Titelbalken des Formulars; das Formular sagt nicht, wer sie vergibt.",
+   "data_type": "text",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Futterlieferant",
+   "definition": "Angaben zum Futterlieferanten als Vertragspartei, auf drei unbeschrifteten Zeilen einzutragen.",
+   "data_type": "text",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": "3 Zeilen"
+  },
+  {
+   "name": "Betriebsnummer",
+   "definition": "Betriebsnummer des Tierhaltungsbetriebs, der die Vereinbarung abschliesst (in der Überschrift des Blocks «Tierhaltungsbetrieb»).",
+   "data_type": "text",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Tierhaltungsbetrieb",
+   "definition": "Angaben zum Tierhaltungsbetrieb als Vertragspartei, auf drei unbeschrifteten Zeilen einzutragen.",
+   "data_type": "text",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": "3 Zeilen"
+  },
+  {
+   "name": "Einsatz von nährstoffreduziertem Futter",
+   "definition": "Die zwischen Futterlieferant und Tierhaltungsbetrieb vereinbarte Variante des Einsatzes von nährstoffreduziertem Futter; das Formular verlangt, Zutreffendes unter sechs Kästchen anzukreuzen (Ziff. 1).",
+   "data_type": "multiselect",
+   "required": true,
+   "allowed_values": [
+    "Lineare Korrektur nach Futtergehalt für Schweine",
+    "Lineare Korrektur nach Futtergehalt für Legehennen",
+    "Import/Export Bilanz für Schweine",
+    "Import/Export Bilanz für Junghennen",
+    "Import/Export Bilanz für Mastpoulets",
+    "Import/Export Bilanz für Kaninchen"
+   ],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Weitere Abmachungen",
+   "definition": "Zusätzliche Abmachungen der Vertragsparteien in freiem Text (Ziff. 7).",
+   "data_type": "text",
+   "required": false,
+   "allowed_values": [],
+   "subfields": [],
+   "format": "2 Zeilen"
+  },
+  {
+   "name": "Ort/Datum (Bestätigung Futterlieferant)",
+   "definition": "Ort und Datum der Unterzeichnung der Vereinbarung durch den Futterlieferanten.",
+   "data_type": "composite",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [
+    "Ort",
+    "Datum"
+   ],
+   "format": ""
+  },
+  {
+   "name": "Unterschrift (Bestätigung Futterlieferant)",
+   "definition": "Unterschrift des Futterlieferanten zur Bestätigung der Vereinbarung.",
+   "data_type": "signature",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Ort/Datum (Bestätigung Tierhaltungsbetrieb)",
+   "definition": "Ort und Datum der Unterzeichnung der Vereinbarung durch den Tierhaltungsbetrieb.",
+   "data_type": "composite",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [
+    "Ort",
+    "Datum"
+   ],
+   "format": ""
+  },
+  {
+   "name": "Unterschrift (Bestätigung Tierhaltungsbetrieb)",
+   "definition": "Unterschrift des Tierhaltungsbetriebs zur Bestätigung der Vereinbarung.",
+   "data_type": "signature",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  }
+ ],
+ "hinweis": "Korrekturen: (1) «Einsatz von nährstoffreduziertem Futter»: In der Definition stand «je Tierkategorie anzukreuzen». Das steht nicht auf dem Formular, es druckt nur «(zutreffendes ankreuzen)». Die Definition folgt jetzt diesem Wortlaut. Typ multiselect, Werte und Pflicht bleiben. Sonst keine Korrekturen. Ich habe das Formular Zeile für Zeile mit der Originaldatei verglichen (1 Seite, keine AcroForm-Felder). Es fehlt keine Angabe: beide Vertragsparteien, die Betriebsnummer, die sechs Kästchen in Ziff. 1, Ziff. 7 und für jede der zwei Parteien Ort/Datum und Unterschrift sind erfasst. Es gibt keine Beilagen-Checkliste. Die Parteiblöcke «Futterlieferant» und «Tierhaltungsbetrieb» haben je drei unbeschriftete Zeilen. Sie bleiben deshalb Text mit «3 Zeilen» und werden nicht in Teile wie Name oder Adresse aufgeteilt, die das Formular nicht druckt. «Weitere Abmachungen» bleibt freiwillig, wie Bemerkungen und wie «Weitere Vereinbarungen» in den Pachtverträgen 342/343. «Laufnr.» bleibt ein Feld: Das Formular kennzeichnet sie nicht als Amtsfeld. Wer sie vergibt (vermutlich der KLS), bleibt offen. Keine Felder der Person sind die Ziffern 2–6 (Vertragstext: Pflichten, Dauer, weitere Bestimmungen, Gerichtsstand) und der Amtsblock «Genehmigung Kontrolldienst Landwirtschaftsamt Schaffhausen KLS» mit vorgedrucktem «Neuhausen,», Datumslinie und Unterschrift. Ungereimtheiten auf dem Formular (nur gemeldet, nichts geändert): (a) Im Genehmigungsblock ist «Neuhausen» vorgedruckt, im Briefkopf steht aber «Mühlentalstrasse 105, CH-8200 Schaffhausen». (b) Nach «Mastpoulets» und «Kaninchen» steht je ein loses «¨». In den Werten ist es weggelassen. (c) Ziff. 1 sagt «folgende Variante» (Einzahl), bietet aber sechs Kästchen für verschiedene Tierkategorien und sagt nicht, ob mehrere angekreuzt werden dürfen. Deshalb multiselect. (d) Tippfehler in Ziff. 6: «Tierhaltes» statt «Tierhalters». In Ziff. 3 fehlt ein Punkt vor «Er erklärt sich bereit»."
+}

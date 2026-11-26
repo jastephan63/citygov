@@ -4,6 +4,10 @@ Every layer an intake adds to `citygov.db` is judged twice: a **first judgement*
 Formular, then a **sceptical second review** that re-reads the sources and returns the corrected
 complete record. Only the second review is loaded. The remedy verdict is reviewed by **three
 independent lenses** (norm, entscheid, praxis); it is overturned only when two lenses refute it.
+The lenses (`${what[l]}` in the task `linse` below): **norm** — the text of the provision: does its
+quote and gilt_fuer really cover THIS decision? **entscheid** — the kind of decision and who
+decides: does the verdict fit what the Verfahren returns and the deciding authority? **praxis** —
+consistency: would comparable held Formulare (same law, same office) be judged the same way?
 Sibling Formulare judged one by one can diverge, so an intake ends with an **Angleichung** of
 same-labelled Angaben across its Formulare (same Angabe in the same procedure → same verdict).
 
@@ -380,7 +384,7 @@ eCH element per field and per atomic part; the Verfahren record (Beilagen, Entsc
     "string",
     "null"
    ],
-   "description": "verbatim phrase from the DVSH titel/kurzbeschreibung/ablauf of the service that shows what the Verfahren returns; null with unbekannt"
+   "description": "verbatim phrase from the titel/kurzbeschreibung/ablauf of the service in the DVSH model or on its services.sh.ch page that shows what the Verfahren returns; null with unbekannt"
   },
   "ergebnis_dokument": {
    "type": [
@@ -486,11 +490,11 @@ RULES (from real past failures):
 **Regeln `VRULES`**
 
 ```text
-The citygov databank (SQLite <citygov.db>, READ-ONLY for you) records per Formular its Verfahren: the documents (Beilagen) the person must enclose, what the procedure returns, and the purpose for the register of processing activities. Sources: the Formular (file and its data fields: sqlite3 "<citygov.db>" "SELECT id, name, data_type, allowed_values FROM data_field WHERE form_id=<id> ORDER BY ord") and the DVSH model of its service (sqlite3 "<citygov.db>" "SELECT d.title, d.kurzbeschreibung, d.ablauf, d.unterlagen FROM dvsh_service d JOIN form f ON f.service_id=d.service_id WHERE f.id=<id>").
+The citygov databank (SQLite <citygov.db>, READ-ONLY for you) records per Formular its Verfahren: the documents (Beilagen) the person must enclose, what the procedure returns, and the purpose for the register of processing activities. Sources: the Formular (file and its data fields: sqlite3 "<citygov.db>" "SELECT id, name, data_type, allowed_values FROM data_field WHERE form_id=<id> ORDER BY ord") and the DVSH model of its service (sqlite3 "<citygov.db>" "SELECT d.title, d.kurzbeschreibung, d.ablauf, d.unterlagen FROM dvsh_service d JOIN form f ON f.service_id=d.service_id WHERE f.id=<id>") and its live page on services.sh.ch (sqlite3 "<citygov.db>" "SELECT p.title, p.kurzbeschreibung, p.ablauf, p.unterlagen FROM portal_service p JOIN form f ON f.service_id=p.service_id WHERE f.id=<id>") — the live portal is a source of services in its own right (owner decision 2026-11-26).
 RULES:
 - zweck: what the authority does with these Angaben and why, from the Formular's CONTENT, one German nominal sentence of 30-250 characters (house style «Prüfung der Voraussetzungen …», «Feststellung …», «Eintragung …»), never a repeat of the title; name a law only if the Formular itself names it. «Datum» only for a calendar date («Angabe(n)»/«Daten» otherwise), Swiss «ss», no risk words.
-- entscheid_art from the 7 values with entscheid_beleg = a phrase copied VERBATIM from the DVSH title, kurzbeschreibung or ablauf of the service (the loader checks it and degrades to 'unbekannt' if it is not there). If DVSH does not say what comes back: 'unbekannt'. Never guess 'kein_entscheid' (it means no decision at all, e.g. a pure notification). A Handelsregister filing is 'registereintrag'.
-- beilagen: one per document the Formular or the DVSH unterlagen actually demand; bezeichnung VERBATIM from that source (≤120 chars); source = formular / dvsh / beide; data_field_id only when an attachment-type field of THIS Formular names exactly this document; obligatorium 'zwingend' only when the source says it is required, 'bedingt' with the condition in bedingung, 'fakultativ' when optional, else 'unbekannt'; halter = who already holds or issues the document (register holders, kanton_andere, bund, privat, unbekannt); fetchable true only for an authority holder. Not a Beilage: the Formular itself, Merkblätter, the applicant's own signature.
+- entscheid_art from the 7 values with entscheid_beleg = a phrase copied VERBATIM from the title, kurzbeschreibung or ablauf of the service in the DVSH model or on its services.sh.ch page (the loader checks both, records which, and degrades to 'unbekannt' if the phrase is in neither). If neither says what comes back: 'unbekannt'. Never guess 'kein_entscheid' (it means no decision at all, e.g. a pure notification). A Handelsregister filing is 'registereintrag'.
+- beilagen: one per document the Formular or the DVSH unterlagen actually demand (the live page's unterlagen alone do not count: beilage.source knows no portal); bezeichnung VERBATIM from that source (≤120 chars); source = formular / dvsh / beide; data_field_id only when an attachment-type field of THIS Formular names exactly this document; obligatorium 'zwingend' only when the source says it is required, 'bedingt' with the condition in bedingung, 'fakultativ' when optional, else 'unbekannt'; halter = who already holds or issues the document (register holders, kanton_andere, bund, privat, unbekannt); fetchable true only for an authority holder. Not a Beilage: the Formular itself, Merkblätter, the applicant's own signature.
 - Never write files or the DB.
 ```
 
@@ -515,7 +519,7 @@ ${VRULES}\nFormular ${f.form_id} «${f.title}» (file <repo>/formulare/${f.f}).
 **Auftrag `verfreview`**
 
 ```text
-${VRULES}\nYou are the SCEPTICAL second reviewer of this Verfahren record of Formular ${f.form_id} «${f.title}» (file <repo>/formulare/${f.f}):\n${JSON.stringify(v)}\nCheck: entscheid_beleg really verbatim in the DVSH text, the kind of decision right, every demanded Beilage present and none invented, bezeichnung verbatim, obligatorium/halter/fetchable honest, the purpose from the content and not the title. Return the CORRECTED complete record and list your corrections in hinweis.
+${VRULES}\nYou are the SCEPTICAL second reviewer of this Verfahren record of Formular ${f.form_id} «${f.title}» (file <repo>/formulare/${f.f}):\n${JSON.stringify(v)}\nCheck: entscheid_beleg really verbatim in the DVSH text or on the service's services.sh.ch page, the kind of decision right, every demanded Beilage present and none invented, bezeichnung verbatim, obligatorium/halter/fetchable honest, the purpose from the content and not the title. Return the CORRECTED complete record and list your corrections in hinweis.
 ```
 
 ## Rechtsgrundlage

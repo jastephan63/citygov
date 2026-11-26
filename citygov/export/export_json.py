@@ -1416,6 +1416,11 @@ def build(conn):
                             "fetchable, source FROM beilage ORDER BY obligatorium, bezeichnung"):
             beil_by_form.setdefault(r.pop("form_id"), []).append(r)
         for r in rows(conn, "SELECT * FROM form_outcome"):
+            # where the Entscheid was read (load_verfahren.py stamps it in last_checked), one code for
+            # the dashboard and the dossiers (labels.ENTSCHEID_BELEG / ENTSCHEID_GEPRUEFT)
+            lc = r.get("last_checked") or ""
+            r["beleg_quelle"] = ("dvsh_portal" if "DVSH-Text und services.sh.ch" in lc else
+                                 "portal" if "services.sh.ch" in lc else "dvsh" if lc.startswith("agent") else None)
             out_by_form[r.pop("form_id")] = r
         # the remedy behind each outcome, with the verified quote and its source
         try:
@@ -1648,6 +1653,12 @@ def build(conn):
     quellenabgleich = quelldokumente.berechne(conn, services, dvsh_by_service, shep_by_service)
     # whether each Formular is live on services.sh.ch (forms[].live, services[].portal)
     quellenabgleich["portal"] = quelldokumente.live(conn, services, forms)
+    quellenabgleich["marken"] = quelldokumente.marken(conn, services, forms)
+    try:
+        quellenabgleich["dvsh_abgleich"] = quelldokumente.dvsh_abgleich(conn, services, forms)
+    except Exception as _ex:       # skipped loudly only when the table is missing, else fatal
+        quellenabgleich["dvsh_abgleich"] = None
+        _layer_skipped("DVSH-Abgleich (dvsh_abgleich)", _ex)
 
     esh_katalog = []
     try:
@@ -2254,6 +2265,8 @@ def build(conn):
         datenstand["shep_harvest"] = (rows(conn, "SELECT MAX(harvested_at) m FROM shep_service")[0]["m"] or "")[:10] or None
         datenstand["portal_harvest"] = (quellenabgleich.get("portal") or {}).get("abzug")
         datenstand["dvsh_stand"] = (rows(conn, "SELECT MAX(dvsh_updated_at) m FROM dvsh_service")[0]["m"] or "")[:10] or None
+        # the harvest date itself (the model date above is the last change INSIDE the model)
+        datenstand["dvsh_harvest"] = ((quellenabgleich.get("quellen") or {}).get("DVSH") or {}).get("abzug")
         oc = rows(conn, "SELECT MAX(substr(checked_at,1,10)) d, COUNT(*) n, "
                         "SUM(next_check_due < date('now')) overdue, "
                         "SUM(substr(checked_at,1,10) = (SELECT MAX(substr(checked_at,1,10)) FROM form_check)) recent FROM form_check")[0]

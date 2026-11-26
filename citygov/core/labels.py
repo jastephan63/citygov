@@ -50,7 +50,7 @@ SIG = {"handschriftlich": "handschriftlich", "keine": "keine", "sig_widget": "di
 ENDPOINT = {"eformular": "eFormular (Online-Service)", "formular_pdf": "PDF-Formular", "email": "E-Mail",
             "telefon": "Telefon", "externer_link": "externer Link", "vor_ort": "vor Ort"}
 
-DVSH_STATUS = {"uebergeben": "übergeben"}
+DVSH_STATUS = {"uebergeben": "übergeben", "draft": "Entwurf"}
 
 MODE = {"systematisch": "systematisch", "auf_anfrage": "auf Anfrage"}
 
@@ -233,6 +233,10 @@ TON = {
 
 # per domain: code -> tone. A code missing here is shown grey (not yet settled).
 TON_MAP = {
+    # is the databank right to hold a service / Formular the DVSH model lacks (dvsh_abgleich):
+    # right = settled; wrong, partly or open = the databank corrects or decides about its own
+    # inventory (grey) — not a decision of the canton
+    "dvsh_korrekt": {"ja": "ok", "nein": "open", "teilweise": "open", "unklar": "open"},
     # the legal question of a data field
     "basis": {"artikel": "ok", "aufgabe": "ok", "art5_offen": "open", "ohne": "act",
               "offen": "dec", "zu_ermitteln": "open"},
@@ -347,6 +351,89 @@ STUFE_OF_CAT = {
     "zweck": 3, "empf": 3, "rechtsmittel": 3, "rechtsmittel_default": 3, "entscheid_art": 3, "dsfa": 3,
     "dup": 4, "keine-felder": 4, "veraltet": 4, "pruefung_faellig": 4,
 }
+# the two marks of every service and Formular (owner decision 2026-11-26), independent of each other —
+# quelldokumente.marken()
+MARKE = {"dvsh": "DVSH", "live": "Live"}
+# the negative wording differs: a Formular «not in DVSH» can sit under a DVSH service — it is its FILE
+# the DVSH model does not offer
+MARKE_NEIN = {"dvsh": "nicht im DVSH", "live": "nicht live",
+              "dvsh_formular": "Datei nicht im DVSH", "live_formular": "nicht live"}
+MARKE_ERKL = {"dvsh": "Service: im aktuellen DVSH-Abzug modelliert (amtliches Dienstleistungsmodell, nur lesend "
+                      "übernommen).",
+              "live": "Service: hat eine Seite auf dem Live-Portal services.sh.ch.",
+              "dvsh_formular": "Formular: ein DVSH-Service bietet seine Datei an (dieselben Bytes oder eine andere "
+                               "Ausgabe), oder seine Felder stammen aus einer DVSH-Formulardefinition. Ohne diese Marke "
+                               "kann das Formular trotzdem unter einem DVSH-Service stehen — dann führt das DVSH-Modell "
+                               "nur seine Datei nicht.",
+              "live_formular": "Formular: das Live-Portal services.sh.ch bietet seine Datei, ihren Inhalt, eine andere "
+                               "Ausgabe oder sein Online-Formular an."}
+# why a service lacks the DVSH mark although the databank once linked it (marken.dvsh_weg)
+MARKE_DVSH_WEG = {"unbelegt": "als DVSH-Service geführt, aber in keinem DVSH-Abzug seit dem ersten vom {erster} "
+                              "enthalten — die Verknüpfung stammt aus der Zeit davor und ist heute nicht mehr belegt",
+                  "geloescht": "im DVSH gelöscht (beim Abzug vom {datum} nicht mehr im Modell, im Papierkorb oder "
+                               "entfernt) — der Service bleibt in der Databank"}
+# the same in a few words, next to the ✗ of the mark
+MARKE_DVSH_WEG_KURZ = {"unbelegt": "DVSH-Verknüpfung nicht mehr belegt", "geloescht": "im DVSH gelöscht"}
+# where the Entscheid of a Verfahren was read (form_outcome.last_checked -> outcome.beleg_quelle in the export)
+ENTSCHEID_BELEG = {"dvsh": "aus dem DVSH-Text abgeleitet", "portal": "aus der Seite auf services.sh.ch abgeleitet"}
+ENTSCHEID_GEPRUEFT = {"dvsh": "DVSH-Text geprüft", "portal": "Seite auf services.sh.ch geprüft",
+                      "dvsh_portal": "DVSH-Text und Seite auf services.sh.ch geprüft"}
+MARKE_KOMBI = {"dvsh_live": "DVSH und Live", "nur_dvsh": "nur DVSH", "nur_live": "nur Live", "keins": "weder DVSH noch Live"}
+# why the DVSH model lacks a service / Formular the databank holds (dvsh_abgleich, load_dvsh_abgleich.py)
+DVSH_GRUND = {
+    "dvsh_dienststelle_nicht_modelliert": "Das DVSH hat die Dienststelle nicht modelliert",
+    "dvsh_dienststelle_teilweise": "Das DVSH hat die Dienststelle, aber diesen Service nicht modelliert",
+    "dvsh_anders_geschnitten": "Das DVSH führt das Verfahren in einem anderen Service",
+    "frueher_im_dvsh": "Früher im DVSH, dort gelöscht",
+    "kein_eigener_service": "Kein eigener Service (Teil eines anderen Service oder kein Verfahren bei der kantonalen Verwaltung)",
+    "intern": "Internes Verwaltungsverfahren, kein Angebot an die Öffentlichkeit",
+    "service_nicht_im_dvsh": "Sein Service ist nicht im DVSH",
+    "dvsh_andere_ausgabe": "Das DVSH verweist auf eine andere Ausgabe, die die Databank nicht als Ausgabe dieses Formulars erfasst hat",
+    "dvsh_nennt_ohne_datei": "Das DVSH nennt oder verlinkt es, führt die Datei aber nicht selbst (keine Bytes, kein Fingerabdruck)",
+    "dvsh_kanal_ohne_datei": "Das DVSH modelliert nur einen Kanal (Online, E-Mail, vor Ort), nicht die Papierfassung",
+    "zusatzformular": "Zusatzformular, das das DVSH-Modell nicht aufführt",
+    "falscher_service": "Steht unter dem falschen Service",
+    "kein_formular": "Nach dem Inhalt kein Formular",
+    "duplikat": "Doppelt geführt (dasselbe Formular oder Verfahren)",
+    "veraltet": "Nicht mehr die geltende Fassung",
+    "sonstiges": "Anderer Grund",
+}
+# what the databank counts as a service / a Formular, and why it holds more than the DVSH model —
+# shown on #abgleich («definition») and #methode; owner request 2026-11-26
+DEFINITION = {
+    "service": "Ein Service ist in der Databank ein Verfahren, das eine Person, eine Firma oder eine Institution bei "
+               "der kantonalen Verwaltung auslöst und das ein Ergebnis hat — eine Bewilligung, eine Verfügung, einen "
+               "Eintrag, eine Auszahlung, eine Bestätigung. Die Databank führt jeden Service, den eine dieser Quellen "
+               "belegt: das DVSH-Modell, eine Seite auf services.sh.ch oder ein Formular, das die Verwaltung "
+               "veröffentlicht. Wo das DVSH ein Verfahren nicht modelliert, ist der Service aus seinem Formular "
+               "abgeleitet; er bleibt in der Databank, auch wenn das DVSH ihn später löscht.",
+    "formular": "Ein Formular ist in der Databank jedes Dokument, das die Verwaltung veröffentlicht und das nach seinem "
+                "Inhalt Angaben für ein Verfahren erhebt — auf Papier, als ausfüllbares PDF oder Word-Dokument oder "
+                "online. Quellen: die "
+                "Seiten des Kantons sh.ch, der SVA Schaffhausen (svash.ch) und der Schaffhauser Polizei (shpol.ch), "
+                "gesammelt im Juni 2026, die Dateien des DVSH-Modells, services.sh.ch mit den Online-Formularen hinter "
+                "«Online erledigen». Merkblätter, Wegleitungen und Rechner sind kein Formular, ebenso wenig Arbeits- "
+                "und Kontrollblätter, die eine Stelle nur für sich selbst führt, und Umfragen ohne Verfahren; von einem "
+                "Formular gilt nur die neueste Ausgabe.",
+    "dvsh": "Das DVSH-Modell ist enger. Es modelliert die Dienstleistungen, die der Kanton über sein Portal "
+            "anbietet, und je Service meist die Datei, die eingereicht wird, und Begleitdokumente. Ganze Stellen "
+            "fehlen: die SVA Schaffhausen und die Schaffhauser Polizei sind im DVSH als Organisation angelegt, aber "
+            "ohne einen einzigen Service. Zusatzformulare, Vollmachten, Beilagen und die Papierfassung eines "
+            "Online-Formulars führt das Modell oft nicht. Die Databank führt sie, weil auch sie Angaben erheben, "
+            "die eine Rechtsgrundlage brauchen.",
+}
+# a Formular can sit under a DVSH service whose model does not cover its case — the Formular wording
+DVSH_GRUND_FORMULAR = {"dvsh_dienststelle_teilweise": "Das DVSH hat die Dienststelle, aber das Verfahren dieses "
+                                                      "Formulars nicht modelliert"}
+DVSH_KORREKT = {"ja": "richtig so", "nein": "Fehler der Databank", "teilweise": "teilweise richtig",
+                "unklar": "Entscheid nötig"}
+DVSH_VORSCHLAG = {"behalten": "so behalten", "mit_dvsh_verknuepfen": "mit dem DVSH-Service verknüpfen",
+                  "in_service_aufgehen": "in einem anderen Service aufgehen lassen",
+                  "service_wechseln": "unter einen anderen Service stellen",
+                  "kennzeichen_berichtigen": "DVSH-Kennzeichen berichtigen",
+                  "als_ausgabe_erfassen": "als andere Ausgabe erfassen",
+                  "kein_formular_erfassen": "als «kein Formular» erfassen",
+                  "entscheid_noetig": "die Databank entscheidet"}
 # order of the categories inside a tier (first = shown first)
 CAT_ORDER = ["divergenz", "begriff", "ech", "zuordnung", "echalt", "divergenz_offen", "kein_standard",
              "ohne", "offen", "sensibel_art5", "ermitteln",
@@ -420,4 +507,9 @@ def as_export():
             "aenderung": AENDERUNG, "live_stand": LIVE_STAND, "live_erkl": LIVE_ERKL, "live_auff": LIVE_AUFF,
             "online_ziel": ONLINE_ZIEL, "online_zugang": ONLINE_ZUGANG, "online_gegen": ONLINE_GEGEN,
             "online_gegen_erkl": ONLINE_GEGEN_ERKL, "korrektur_art": KORREKTUR_ART,
-            "korrektur_element": KORREKTUR_ELEMENT}
+            "korrektur_element": KORREKTUR_ELEMENT, "marke": MARKE, "marke_erkl": MARKE_ERKL, "marke_kombi": MARKE_KOMBI,
+            "marke_nein": MARKE_NEIN, "marke_dvsh_weg": MARKE_DVSH_WEG,
+            "dvsh_grund": DVSH_GRUND, "dvsh_korrekt": DVSH_KORREKT, "dvsh_vorschlag": DVSH_VORSCHLAG,
+            "definition": DEFINITION, "marke_dvsh_weg_kurz": MARKE_DVSH_WEG_KURZ,
+            "entscheid_beleg": ENTSCHEID_BELEG, "entscheid_geprueft": ENTSCHEID_GEPRUEFT,
+            "dvsh_grund_formular": DVSH_GRUND_FORMULAR}

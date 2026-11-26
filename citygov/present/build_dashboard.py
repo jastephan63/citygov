@@ -169,7 +169,9 @@ REQUIRED = {
          "zitate", "datenstand", "verlauf", "gestaltung", "parteien", "konzepte", "wirkung", "register",
          "vorbefuellung", "kennungen", "vertrag", "datenmodell", "quellenabgleich"),
     "labels": ("ton", "ton_map", "kontakt", "dok_stand", "feld_quelle", "live_stand", "live_erkl", "live_auff", "online_ziel", "online_zugang", "online_gegen", "online_gegen_erkl",
-               "korrektur_art", "korrektur_element"),
+               "korrektur_art", "korrektur_element", "marke", "marke_erkl", "marke_kombi", "marke_nein",
+               "marke_dvsh_weg", "dvsh_grund", "dvsh_korrekt", "dvsh_vorschlag", "definition",
+               "marke_dvsh_weg_kurz", "entscheid_beleg", "entscheid_geprueft", "dvsh_grund_formular"),
     # citygov/domain/quelldokumente.py (the hook in export_json.py)
     "quellenabgleich": ("dokumente", "n_dokumente", "quellen", "dvsh_services", "shep_seiten"),
     "kopfzahlen": ("standard_ech", "standard_einheitlich", "standard_benannt", "rechtsgrundlage",
@@ -204,10 +206,10 @@ def missing_keys(export):
     if any("ech_state" not in d or "basis_state" not in d for d in fields):
         out.append("forms[].data_fields[].ech_state / basis_state")
     if any("dokumente" not in s or "aenderungen" not in s or "portal" not in s or "online" not in s
-           or "portal_korrekturen" not in s for s in export.get("services") or []):
-        out.append("services[].dokumente / aenderungen / portal / online / portal_korrekturen")
-    if any("live" not in fm for fm in forms):
-        out.append("forms[].live")
+           or "portal_korrekturen" not in s or "marken" not in s for s in export.get("services") or []):
+        out.append("services[].dokumente / aenderungen / portal / online / portal_korrekturen / marken")
+    if any("live" not in fm or "marken" not in fm for fm in forms):
+        out.append("forms[].live / marken")
     if any("dienststelle" not in fm for fm in forms):
         out.append("forms[].dienststelle")
     if any("standard" not in fm for fm in forms if fm.get("data_fields")):

@@ -27,7 +27,13 @@ claim has its evidence, and nothing is typed from memory.
   `build.sh` uses `.venv/bin/python3` when it exists; run the loaders with the same interpreter
   (`.venv/bin/python3 scripts/<name>.py …`). The versions in `requirements.txt` are the ones the
   measurement of the Gestaltung was tested with (`scan_gestaltung.py` runs a self-test and stops
-  under another pypdf).
+  under another pypdf). A Python from python.org has no certificates for HTTPS until its «Install
+  Certificates.command» has run. `harvest_portal.py` then stops (`seiten`: «ABBRUCH: /de/services
+  antwortet None», `online`: «die meisten Abrufe scheiterten»); `capture_eforms.py abrufen` does
+  NOT stop — it writes the error into each `eforms/<id>/meta.json` and `capture_log.json` and exits
+  0, so check `capture_log.json` for `"ok": false` before judging.
+  For a single run, `SSL_CERT_FILE=<pem>` works (`security find-certificate -a -p
+  /System/Library/Keychains/SystemRootCertificates.keychain > roots.pem`).
 * **Page check.** Node 16+ and a local Chrome, Chromium or Edge; without them the last build step
   is skipped and the build still succeeds.
 * **Source folders next to the repository** (not in Git; the build needs none of them, the
@@ -49,7 +55,12 @@ python3 scripts/validate_db.py     # the integrity gate alone
 python3 -m citygov list            # every command by layer
 ```
 
-**Publishing** (the site is this repository on GitHub Pages):
+**Publishing** (the site is this repository on GitHub Pages — branch `main`, folder `/`). Pages
+runs only while the repository is **public** (on this account's plan GitHub does not serve Pages
+from a private repository): switching it to private takes the site down and every link to it
+answers 404. That happened on 2026-11-26; the repository was set public again and Pages
+re-enabled (`gh repo edit … --visibility public --accept-visibility-change-consequences`, then
+`gh api -X POST repos/<owner>/citygov/pages -f "source[branch]=main" -f "source[path]=/"`).
 1. Run the loaders, then `./build.sh` until it is green.
 2. Every build that moves a count bumps the export contract once. Before committing, restore it
    and build exactly once: `git checkout -- exportvertrag.json schema/ && ./build.sh`.
@@ -70,8 +81,19 @@ python3 -m citygov list            # every command by layer
    (`quellen/korrekturen/portal_korrekturen_<date>.json`); the office corrects it.
 2. **Formulare are read-only.** `formulare/` holds the files exactly as published; the databank
    identifies inconsistent points and never prescribes or edits.
-3. **DVSH is authoritative for legal bases and services.** A conflict between a derived citation
-   and the DVSH law set resolves towards DVSH.
+3. **DVSH is authoritative for legal bases; services come from DVSH and the live portal.** A
+   conflict between a derived citation and the DVSH law set resolves towards DVSH. Owner decision
+   of 2026-11-26: the live portal services.sh.ch is a source of services in its own right — a page
+   DVSH does not know becomes a service (reviewed record `quellen/korrekturen/portal_services_<date>.json`,
+   `load_portal.py --services`) — and every service stays in the databank. Every service and every
+   Formular carries two independent marks: «DVSH» (the CURRENT DVSH harvest models it; for a
+   Formular: a DVSH model offers its file in any edition, or its fields come from a DVSH form
+   definition — a Formular without the mark can still sit under a DVSH service, the page then says
+   «Datei nicht im DVSH») and «Live» (services.sh.ch offers it; for a Formular: its file, content,
+   edition or online form) — `services[].marken`, `forms[].marken`, counted in
+   `quellenabgleich.marken` (quelldokumente.marken()). A service the databank once linked to DVSH
+   but the current harvest lacks carries `marken.dvsh_weg` (harvest date of the removal, or
+   «unbelegt» when no harvest on file ever held it) and keeps its row.
 4. **Never type a citation from memory, never guess an SR/SHR number.** An article is cited only
    when its text was read in the official PDF/XML and it is a row of `article`; the loaders'
    proof gates reject everything else. Verification level in `article.last_checked`.
@@ -109,13 +131,21 @@ python3 -m citygov list            # every command by layer
   Only GET queries — never a mutation.
 * **SHEP** (shep.meetfrida.agency): public pages, plain GETs of `/de/services` and each slug into
   `../SHEP/<date>/`; `scripts/load_shep.py <pages-dir> [--vorher <date>]`.
-* **Live portal** (services.sh.ch): one GET per slug of `/de/services` into
-  `../SHEP/live-<date>/pages/`, the sh.ch files the pages link fetched once into `links/` with a
-  `manifest.json` (url, sha256); `scripts/load_portal.py ../SHEP/live-<date>`.
-* **«Online erledigen»**: the button targets (`online/ziele.json`), the migrationsamt.sh.ch pages and
-  the links inside their Hilfsblatt PDFs (link annotations) → `scripts/capture_eforms.py ziele|abrufen`
-  → judged in `quellen/dokumente/online_<date>.json` → `scripts/load_online.py … [--shch …]
-  [--korrekturen …]`.
+* **Live portal** (services.sh.ch): `scripts/harvest_portal.py seiten ../SHEP/live-<date>` (the
+  overview, every service page, the sh.ch files they link, with `links/manifest.json`; a rerun on
+  the same day fetches only what is missing) → judge the pages the databank does not know
+  (`quellen/korrekturen/portal_services_<date>.json`) → `scripts/load_portal.py ../SHEP/live-<date>
+  --services <file>`. Files the portal's asset store offers and nobody knows yet: fetch them by
+  their `/api/catalog/assets/<sha256>` address into `live-<date>/assets/` and judge them
+  (`quellen/dokumente/urteile_<date>.json`).
+* **«Online erledigen»**: `scripts/harvest_portal.py online ../SHEP/live-<date>` (the button targets
+  `online/ziele.json`, the migrationsamt.sh.ch pages, the documents they and the other target pages
+  link — on sh.ch also the files the page embeds — and the documents the link annotations inside
+  the Hilfsblatt PDFs point to; needs pypdf) → `scripts/capture_eforms.py ziele|abrufen
+  ../SHEP/live-<date>/online` → judge new targets in `quellen/dokumente/online_<date>.json` (an
+  unchanged target keeps its earlier verdict, marked as taken over) → `scripts/load_online.py …
+  [--shch …] [--korrekturen …]`. Re-check the recorded portal corrections against the new pages and
+  carry the open ones into `quellen/korrekturen/portal_korrekturen_<date>.json`.
 * **Laws.** Cantonal: `scripts/fetch_rechtsbuch.py <SHR>` then `scripts/ingest_laws.py <SHR>` (reads
   the full PDF text). Federal: the Fedlex filestore PDF and XML
   (`…/eli/cc/<eli>/<YYYYMMDD>/de/pdf-a/…pdf`, the XML under the same path with `xml`), then
@@ -155,9 +185,9 @@ Traps that each cost a rerun:
 
 | Check | Command | Last run | Cadence |
 |---|---|---|---|
-| DVSH harvest | section 5 → `load_dvsh_harvest.py` | 2026-10-28 | monthly |
-| SHEP and live portal | `load_shep.py`, `load_portal.py`, `load_online.py` | 2026-10-28 / 2026-11-03 | monthly |
-| Currency of the Formulare | `check_online.py` + `load_currency.py` | 2026-09-26 (partial; 301 re-checks overdue) | every 6 weeks |
+| DVSH harvest | section 5 → `load_dvsh_harvest.py` (new DVSH services are matched by our slug, the slug of a live page, a held file's sha256, then the title — check `match_kind`), then `load_portal.py` and `load_online.py` again | 2026-11-26 | monthly |
+| SHEP and live portal | `harvest_portal.py`, `load_shep.py`, `load_portal.py`, `load_online.py` | 2026-10-28 / 2026-11-26 | monthly |
+| Currency of the Formulare | `check_online.py` + `load_currency.py` | 2026-07-31 full, 2026-09-26 partial; as of 2026-11-26 all 393 checked Formulare overdue, 139 never checked (current figure: Datenstand on the dashboard) | every 6 weeks |
 | Law editions in force | `check_gesetz_stand.py`, then re-read newer editions | 2026-10-04/05 | quarterly, and before 1 January |
 | eCH catalogue | `sweep_ech_xsd.py` | 2026-09-26 | quarterly |
 | Duplicate radar | `build_similarity.py` | 2026-11-05 | after each intake |
@@ -203,7 +233,22 @@ format, Stand, Absender), the 90 pairs of the duplicate radar.
   (README, «Known gaps»).
 
 **Passed on to the offices:** the six corrections for services.sh.ch (dashboard, Abgleich, «Was
-auf services.sh.ch zu korrigieren ist») — record in the evidence file when an office has fixed one.
+auf services.sh.ch zu korrigieren ist»; state of 2026-11-26: five of 2026-11-05 unchanged, the
+Eigentümerbestätigung page gone, new: the page «Bewirtschafterwechsel Rebbau NICHT-DZ-Betrieb»
+offers the Direktzahlungen form) — record in the evidence file when an office has fixed one.
+
+**Cleanup plan of 2026-11-26** (`docs/bereinigung_2026-11-26.md`): the duplicates, older editions,
+rows that are no service of their own or no Formular, wrong titles and offices, and the downloads
+it needs — from the quality check and the DVSH comparison of 2026-11-26, nothing changed yet; the
+owner decides. **Findings of 2026-11-26 to decide:** the page «Nichtkommerzielle Tierhaltung / Hobbytierhaltung
+melden» names the Landwirtschaftsamt as contact, the databank the Veterinäramt (kept until
+decided). The DVSH harvest of 2026-11-26 now holds both: DVSH 109 «Meldeformular Tierbestand
+Nichtkommerzielle Tierhalter» (Veterinäramt, not online) and DVSH 425 «Nichtkommerzielle
+Tierhaltung / Hobbytierhaltung melden» (Landwirtschaftsamt, online — the live page); both are
+linked to service 447. Services 339/340 hold their Formulare crosswise («NICHT-DZ» holds the
+Direktzahlungen form, as DVSH 125 links it). The DVSH harvest of 2026-11-26 names the federal LBV
+(SR 910.91, not ingested) as a legal basis of the BZG service (DVSH 418, Formular 599): the legal
+basis layer of 599 waits until the LBV is ingested (its panel result is kept, not loaded).
 
 ## 9. Moving the repository
 

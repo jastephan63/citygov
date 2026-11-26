@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated_at": "2026-11-06T10:40:30",
+  "generated_at": "2026-11-26T18:14:14",
   "datenstand": {
-   "build": "2026-11-06",
+   "build": "2026-11-26",
    "xsd_sweep": {
     "date": "2026-09-26",
     "n": 116,
@@ -96,7 +96,7 @@
   },
   "quelle": "citygov.db (generated_at = Stempel von data_export.json)",
   "vertrag": {
-   "version": "1.0.4",
+   "version": "1.0.5",
    "schema": "schema/citygov_ech_schemas.schema.json",
    "aenderungen": "exportvertrag.json"
   }
@@ -108256,6 +108256,401 @@
     {
      "feld": "Umschlagsmethode",
      "kennung": "sh:formular:kapitalgewinn-aus-beteiligungen-fur-juristische-personen-for:feld:11",
+     "format": ""
+    }
+   ]
+  },
+  {
+   "form_id": 599,
+   "formular_kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg",
+   "titel": "Gesuch um Anerkennung einer Betriebszweiggemeinschaft (BZG)",
+   "dienststelle": "Landwirtschaftsamt",
+   "exchange_ready": "teilweise",
+   "abdeckung_pct": 49,
+   "ech": {
+    "eCH-0044": {
+     "personIdentificationLightType": [
+      {
+       "element": "officialName",
+       "datatype": "baseNameType",
+       "feld": "Name",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:1:teil:1",
+       "angabe_kennung": "sh:angabe:eCH-0044:officialName:personIdentificationLightType"
+      }
+     ],
+     "datePartiallyKnownType": [
+      {
+       "element": "year",
+       "datatype": "gYear",
+       "feld": "Jahrgang",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:1:teil:4",
+       "angabe_kennung": "sh:angabe:eCH-0044:year:datePartiallyKnownType"
+      }
+     ]
+    },
+    "eCH-0010": {
+     "mailAddressType": [
+      {
+       "element": "addressInformation",
+       "datatype": "addressInformationType",
+       "feld": "Adresse",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:1:teil:2",
+       "angabe_kennung": "sh:angabe:eCH-0010:addressInformation:mailAddressType"
+      }
+     ]
+    },
+    "eCH-0046": {
+     "phoneType": [
+      {
+       "element": "phoneNumber",
+       "datatype": "phoneNumberType",
+       "feld": "Telefonnummer",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:1:teil:3",
+       "angabe_kennung": "sh:angabe:eCH-0046:phoneNumber:phoneType"
+      }
+     ]
+    },
+    "eCH-0261": {
+     "agriculturalAdditionToLegalUnitType": [
+      {
+       "element": "personWithFunction",
+       "datatype": "personWithFunctionType",
+       "feld": "von Mitglied",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:8:teil:1",
+       "angabe_kennung": "sh:angabe:eCH-0261:personWithFunction:agriculturalAdditionToLegalUnitType"
+      },
+      {
+       "element": "personWithFunction",
+       "datatype": "personWithFunctionType",
+       "feld": "Mitglied",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:9:teil:1",
+       "angabe_kennung": "sh:angabe:eCH-0261:personWithFunction:agriculturalAdditionToLegalUnitType"
+      }
+     ],
+     "agriculturalAdditionToLocalUnitType": [
+      {
+       "element": "agriculturalZone",
+       "datatype": "agriculturalZoneType",
+       "feld": "Zone",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:11:teil:3",
+       "angabe_kennung": "sh:angabe:eCH-0261:agriculturalZone:agriculturalAdditionToLocalUnitType"
+      },
+      {
+       "element": "agriculturalZone",
+       "datatype": "agriculturalZoneType",
+       "feld": "Zone",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:12:teil:4",
+       "angabe_kennung": "sh:angabe:eCH-0261:agriculturalZone:agriculturalAdditionToLocalUnitType"
+      }
+     ]
+    },
+    "eCH-0262": {
+     "feedstuffUtilisationType": [
+      {
+       "element": "animalCategoryPRIF",
+       "datatype": "identifierType",
+       "feld": "Bezeichnung der Tiere (Tierkategorien)",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:8:teil:2",
+       "angabe_kennung": "sh:angabe:eCH-0262:animalCategoryPRIF:feedstuffUtilisationType"
+      },
+      {
+       "element": "animalCategoryPRIF",
+       "datatype": "identifierType",
+       "feld": "Code",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:8:teil:3",
+       "angabe_kennung": "sh:angabe:eCH-0262:animalCategoryPRIF:feedstuffUtilisationType"
+      },
+      {
+       "element": "animalCategoryPRIF",
+       "datatype": "identifierType",
+       "feld": "Bezeichnung der Tiere (Tierkategorien)",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:9:teil:2",
+       "angabe_kennung": "sh:angabe:eCH-0262:animalCategoryPRIF:feedstuffUtilisationType"
+      },
+      {
+       "element": "animalCategoryPRIF",
+       "datatype": "identifierType",
+       "feld": "Code",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:9:teil:3",
+       "angabe_kennung": "sh:angabe:eCH-0262:animalCategoryPRIF:feedstuffUtilisationType"
+      }
+     ]
+    },
+    "eCH-0265": {
+     "areaType": [
+      {
+       "element": "responsibleEnterprise",
+       "datatype": "uidType",
+       "feld": "von Mitglied",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:11:teil:1",
+       "angabe_kennung": "sh:angabe:eCH-0265:responsibleEnterprise:areaType"
+      },
+      {
+       "element": "fieldName",
+       "datatype": null,
+       "feld": "Flächenbeschreibung (Name, Lage)",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:11:teil:2",
+       "angabe_kennung": "sh:angabe:eCH-0265:fieldName:areaType"
+      },
+      {
+       "element": "responsibleEnterprise",
+       "datatype": "uidType",
+       "feld": "Mitglied",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:12:teil:1",
+       "angabe_kennung": "sh:angabe:eCH-0265:responsibleEnterprise:areaType"
+      }
+     ],
+     "cultivationType": [
+      {
+       "element": "areaSize",
+       "datatype": null,
+       "feld": "Fläche (a)",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:11:teil:4",
+       "angabe_kennung": "sh:angabe:eCH-0265:areaSize:cultivationType"
+      },
+      {
+       "element": "areaSize",
+       "datatype": null,
+       "feld": "Fläche (a)",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:12:teil:5",
+       "angabe_kennung": "sh:angabe:eCH-0265:areaSize:cultivationType"
+      }
+     ],
+     "cultivationTypeType": [
+      {
+       "element": "directPaymentCrop",
+       "datatype": "directPaymentCropType",
+       "feld": "Kultur (s. Flächenkatalog)",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:12:teil:2",
+       "angabe_kennung": "sh:angabe:eCH-0265:directPaymentCrop:cultivationTypeType"
+      },
+      {
+       "element": "directPaymentCrop",
+       "datatype": "directPaymentCropType",
+       "feld": "Code",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:12:teil:3",
+       "angabe_kennung": "sh:angabe:eCH-0265:directPaymentCrop:cultivationTypeType"
+      }
+     ]
+    },
+    "eCH-0039": {
+     "contentType": [
+      {
+       "element": "document",
+       "datatype": "documentType",
+       "feld": "Vertrag über die Errichtung der Betriebszweiggemeinschaft",
+       "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:22",
+       "angabe_kennung": "sh:angabe:eCH-0039:document:contentType"
+      }
+     ]
+    }
+   },
+   "ohne_standard": [
+    {
+     "feld": "Wurden die Betriebe vor der Gründung der BZG während mindestens 3 Jahren selbständig geführt?",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:2",
+     "format": "ja / nein; je Mitglied (1. bis 4. Mitglied)"
+    },
+    {
+     "feld": "Liegen alle Betriebszentren der an der BZG beteiligten Betriebe innerhalb einer Fahrdistanz von höchsten 15 km?",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:3",
+     "format": "ja / nein"
+    },
+    {
+     "feld": "Sind Sie ausserbetrieblich tätig?",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:4",
+     "format": "ja / nein; je Mitglied (1. bis 4. Mitglied)"
+    },
+    {
+     "feld": "Anzahl Stunden pro Jahr",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:5:teil:1",
+     "format": "je Mitglied (1. bis 4. Mitglied)"
+    },
+    {
+     "feld": "Anzahl Tage pro Jahr",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:5:teil:2",
+     "format": "je Mitglied (1. bis 4. Mitglied)"
+    },
+    {
+     "feld": "Die vorgesehene BZG betrifft folgende Betriebszweige",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:6",
+     "format": "ja / nein je Betriebszweig"
+    },
+    {
+     "feld": "Bemerkungen (Zusammenarbeitsbereich)",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:7",
+     "format": "je Betriebszweig eine Zeile"
+    },
+    {
+     "feld": "Stück",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:8:teil:4",
+     "format": "Tabelle mit 19 Zeilen"
+    },
+    {
+     "feld": "Stück",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:9:teil:4",
+     "format": "Tabelle mit 19 Zeilen"
+    },
+    {
+     "feld": "Vor der Gründung der BZG – Milchkontingent (kg)",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:10:teil:1",
+     "format": "kg; je Mitglied (1. bis 4. Mitglied)"
+    },
+    {
+     "feld": "Nach der Gründung der BZG – Milchkontingent (kg)",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:10:teil:2",
+     "format": "kg; je Mitglied (1. bis 4. Mitglied)"
+    },
+    {
+     "feld": "Haben Sie bisher Direktzahlungen bezogen?",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:13",
+     "format": "ja / nein; je Mitglied (1. bis 4. Mitglied)"
+    },
+    {
+     "feld": "Wenn nein, warum nicht?",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:14",
+     "format": "je Mitglied (1. bis 4. Mitglied)"
+    },
+    {
+     "feld": "Bemerkungen",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:15",
+     "format": "10 Zeilen"
+    },
+    {
+     "feld": "Ort",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:16:teil:1",
+     "format": "5 Zeilen"
+    },
+    {
+     "feld": "Datum",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:16:teil:2",
+     "format": "5 Zeilen"
+    },
+    {
+     "feld": "Die Gesuchsteller (1)",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:17",
+     "format": ""
+    },
+    {
+     "feld": "Die Gesuchsteller (2)",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:18",
+     "format": ""
+    },
+    {
+     "feld": "Die Gesuchsteller (3)",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:19",
+     "format": ""
+    },
+    {
+     "feld": "Die Gesuchsteller (4)",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:20",
+     "format": ""
+    },
+    {
+     "feld": "Die Gesuchsteller (5)",
+     "kennung": "sh:formular:gesuch-um-anerkennung-einer-betriebszweiggemeinschaft-bzg:feld:21",
+     "format": ""
+    }
+   ]
+  },
+  {
+   "form_id": 600,
+   "formular_kennung": "sh:formular:vereinbarung-uber-den-einsatz-von-nahrstoffreduziertem-futte",
+   "titel": "Vereinbarung über den Einsatz von nährstoffreduziertem Futter",
+   "dienststelle": "Landwirtschaftsamt",
+   "exchange_ready": "teilweise",
+   "abdeckung_pct": 42,
+   "ech": {
+    "eCH-0039": {
+     "referenceType": [
+      {
+       "element": "caseId",
+       "datatype": "token",
+       "feld": "Laufnr.",
+       "kennung": "sh:formular:vereinbarung-uber-den-einsatz-von-nahrstoffreduziertem-futte:feld:1",
+       "angabe_kennung": "sh:angabe:eCH-0039:caseId:referenceType"
+      }
+     ]
+    },
+    "eCH-0010": {
+     "countryType": [
+      {
+       "element": "organisationMailAdress",
+       "datatype": "organisationMailAddressType",
+       "feld": "Futterlieferant",
+       "kennung": "sh:formular:vereinbarung-uber-den-einsatz-von-nahrstoffreduziertem-futte:feld:2",
+       "angabe_kennung": "sh:angabe:eCH-0010:organisationMailAdress:countryType"
+      }
+     ]
+    },
+    "eCH-0108": {
+     "localUnitMasterDataType": [
+      {
+       "element": "localId",
+       "datatype": "localIdType",
+       "feld": "Betriebsnummer",
+       "kennung": "sh:formular:vereinbarung-uber-den-einsatz-von-nahrstoffreduziertem-futte:feld:3",
+       "angabe_kennung": "sh:angabe:eCH-0108:localId:localUnitMasterDataType"
+      }
+     ]
+    },
+    "eCH-0261": {
+     "localUnitType": [
+      {
+       "element": "localUnitMasterData",
+       "datatype": "localUnitMasterDataType",
+       "feld": "Tierhaltungsbetrieb",
+       "kennung": "sh:formular:vereinbarung-uber-den-einsatz-von-nahrstoffreduziertem-futte:feld:4",
+       "angabe_kennung": "sh:angabe:eCH-0261:localUnitMasterData:localUnitType"
+      }
+     ]
+    },
+    "eCH-0263": {
+     "manureDerivationType": [
+      {
+       "element": "nprCode",
+       "datatype": "nprCodeType",
+       "feld": "Einsatz von nährstoffreduziertem Futter",
+       "kennung": "sh:formular:vereinbarung-uber-den-einsatz-von-nahrstoffreduziertem-futte:feld:5",
+       "angabe_kennung": "sh:angabe:eCH-0263:nprCode:manureDerivationType"
+      }
+     ]
+    }
+   },
+   "ohne_standard": [
+    {
+     "feld": "Weitere Abmachungen",
+     "kennung": "sh:formular:vereinbarung-uber-den-einsatz-von-nahrstoffreduziertem-futte:feld:6",
+     "format": "2 Zeilen"
+    },
+    {
+     "feld": "Ort",
+     "kennung": "sh:formular:vereinbarung-uber-den-einsatz-von-nahrstoffreduziertem-futte:feld:7:teil:1",
+     "format": ""
+    },
+    {
+     "feld": "Datum",
+     "kennung": "sh:formular:vereinbarung-uber-den-einsatz-von-nahrstoffreduziertem-futte:feld:7:teil:2",
+     "format": ""
+    },
+    {
+     "feld": "Unterschrift (Bestätigung Futterlieferant)",
+     "kennung": "sh:formular:vereinbarung-uber-den-einsatz-von-nahrstoffreduziertem-futte:feld:8",
+     "format": ""
+    },
+    {
+     "feld": "Ort",
+     "kennung": "sh:formular:vereinbarung-uber-den-einsatz-von-nahrstoffreduziertem-futte:feld:9:teil:1",
+     "format": ""
+    },
+    {
+     "feld": "Datum",
+     "kennung": "sh:formular:vereinbarung-uber-den-einsatz-von-nahrstoffreduziertem-futte:feld:9:teil:2",
+     "format": ""
+    },
+    {
+     "feld": "Unterschrift (Bestätigung Tierhaltungsbetrieb)",
+     "kennung": "sh:formular:vereinbarung-uber-den-einsatz-von-nahrstoffreduziertem-futte:feld:10",
      "format": ""
     }
    ]

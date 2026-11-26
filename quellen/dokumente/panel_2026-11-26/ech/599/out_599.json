@@ -1,0 +1,377 @@
+{
+ "hinweis": "eCH-Urteile Formular 599, panel_2026-11-26, Zweitprüfung angewendet",
+ "anwenden": "python3 scripts/load_ech_verdicts_new.py quellen/dokumente/panel_2026-11-26/ech/599 --nur-offene=599",
+ "urteile": [
+  {
+   "art": "feld",
+   "urteil": "besser",
+   "grund": "Ein Block je Mitglied mit Name, Adresse, Telefon und Jahrgang. Das 1. Mitglied vertritt die Gemeinschaft. Das sind Personen mit einer Funktion (Mitglied/Vertreter) in einer landwirtschaftlichen Einheit. Der Container ist eCH-0261 personWithFunction, wie bei den Bewirtschafter-Personalien der Geschwisterformulare 331, 334, 335 und 338–340. personWithFunctionType enthält nur personIdentifier und personFunction, deshalb erhält jeder Teil ein eigenes Element.",
+   "feld": "Mitglieder der BZG",
+   "standard": "eCH-0261",
+   "element": "personWithFunction"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Name des Gesuchstellers bzw. Mitglieds, einer natürlichen Person. Nach der Regel gilt Name → eCH-0044 officialName, die häufigste Zuordnung von «Name» in der Databank. Einen eigenen Vornamensteil hat das Formular nicht.",
+   "elternfeld": "Mitglieder der BZG",
+   "teilfeld": "Name",
+   "standard": "eCH-0044",
+   "element": "officialName"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Die Adresszeile enthält Strasse, PLZ und Ort, eigene PLZ- oder Ortsteile gibt es nicht. Deshalb gilt der eCH-0010-Container addressInformation und nicht nur street, sonst blieben PLZ und Ort ohne Element. Auch eCH-0261 personType addressForCorrespondence hat den Typ eCH-0010 addressInformationType.",
+   "elternfeld": "Mitglieder der BZG",
+   "teilfeld": "Adresse",
+   "standard": "eCH-0010",
+   "element": "addressInformation"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Telefonnummer des Mitglieds. Nach der Regel gilt Telefon → eCH-0046 phoneNumber. eCH-0261 personType phone hat denselben Typ eCH-0046 phoneNumberType.",
+   "elternfeld": "Mitglieder der BZG",
+   "teilfeld": "Telefonnummer",
+   "standard": "eCH-0046",
+   "element": "phoneNumber"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Jahrgang ist nur das Geburtsjahr, kein volles Geburtsdatum. In eCH-0044 ist das year (gYear) im datePartiallyKnownType. Diesen Typ haben auch eCH-0044 dateOfBirth und eCH-0261 personType dateOfBirth. In der Databank ist year die häufigste Zuordnung für «Jahrgang» (5 von 10 Teilfeldern).",
+   "elternfeld": "Mitglieder der BZG",
+   "teilfeld": "Jahrgang",
+   "standard": "eCH-0044",
+   "element": "year"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Ja/Nein je Mitglied, ob der Betrieb vor der Gründung mindestens 3 Jahre selbständig geführt wurde. Gesucht im ganzen Katalog: eCH-0261 validFromInclusive und eCH-0098 foundationDate sind Datumswerte, kein Ja/Nein. eCH-0262/0263/0265 und die Booleans von eCH-0119/0278 haben kein Element für diese Prüfangabe.",
+   "feld": "Wurden die Betriebe vor der Gründung der BZG während mindestens 3 Jahren selbständig geführt?"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Ja/Nein für die ganze Gemeinschaft (Fahrdistanz ≤ 15 km). Gesucht: eCH-0261 hat für die Betriebseinheit kein Distanzelement. eCH-0265 coordinates, eCH-0129 coordinates und eCH-0108 coordinatesEast/North sind Koordinatenwerte, keine Ja/Nein-Prüfung. eCH-0119 distance und eCH-0278 travelDistance sind Arbeitsweg-km der Steuererklärung. Kein Standard deckt diese Angabe.",
+   "feld": "Liegen alle Betriebszentren der an der BZG beteiligten Betriebe innerhalb einer Fahrdistanz von höchsten 15 km?"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Ja/Nein je Mitglied zu einer Tätigkeit ausserhalb des eigenen Betriebs. Gesucht: eCH-0278 isSidelineRevenue sagt nur, ob eine erfasste unselbständige Erwerbstätigkeit in der Steuererklärung Nebenerwerb ist. eCH-0021 occupationData und kindOfEmployment sind Werte bzw. Codes, kein Ja/Nein. eCH-0260 und die Agrarstandards eCH-0261/0262/0265 haben kein Element dafür.",
+   "feld": "Sind Sie ausserbetrieblich tätig?"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Umfang der ausserbetrieblichen Tätigkeit in Stunden und Tagen pro Jahr. Dafür gibt es keinen Container. eCH-0260 workhours (Stunden und Arbeitstage pro Woche) gilt für den Lehrvertrag. eCH-0278 employmentPercentage ist ein Pensum in Prozent. eCH-0119 numberOfWorkdays betrifft den Fahrkostenabzug. Die Agrarstandards haben nichts dazu.",
+   "feld": "Wenn ja, wieviel?"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "kein_standard",
+   "grund": "Jahresstunden der ausserbetrieblichen Tätigkeit. Gesucht: eCH-0260 hoursPerWeek (Lehrvertrag, pro Woche), eCH-0278 employmentPercentage (Prozent) sowie eCH-0119 numberOfWorkdays und eCH-0278 travelDays (Steuerabzüge). Keines definiert diese Angabe.",
+   "elternfeld": "Wenn ja, wieviel?",
+   "teilfeld": "Anzahl Stunden pro Jahr"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "kein_standard",
+   "grund": "Jahrestage der ausserbetrieblichen Tätigkeit. Gesucht: eCH-0260 workingDaysPerWeek (Lehrvertrag, pro Woche), eCH-0119 numberOfWorkdays und eCH-0278 travelDays (Fahrkostenabzug) sowie eCH-0278 taxLiabilityDays. Keines definiert diese Angabe.",
+   "elternfeld": "Wenn ja, wieviel?",
+   "teilfeld": "Anzahl Tage pro Jahr"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Auswahl der Betriebszweige der Zusammenarbeit (Tierhaltung, Milchproduktion, Futterbau, Ackerbau, Spezialkulturen), je ein Ja/Nein-Kästchen. Gesucht: eCH-0261 farmType ist die Betriebsform (Codeliste Ganzjahresbetrieb, Betriebszweiggemeinschaft …), nicht der Betriebszweig. eCH-0115 NOGA ordnet die Tätigkeit eines Unternehmens ein. eCH-0265 agronomicCropCategory kategorisiert nur botanische Kulturen.",
+   "feld": "Die vorgesehene BZG betrifft folgende Betriebszweige"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Freitext-Bemerkung je Betriebszweig. Gesucht: eCH-0039 comments (Dossier/Dokument), eCH-0058 comment (Meldungskopf) und eCH-0276 generalRemarks (Jahresrechnung). Keines definiert eine Bemerkung zum Zusammenarbeitsbereich. Wie bei der grossen Mehrheit der Bemerkungsfelder: kein Standard.",
+   "feld": "Bemerkungen (Zusammenarbeitsbereich)"
+  },
+  {
+   "art": "feld",
+   "urteil": "besser",
+   "grund": "Tabelle der eingebrachten Tiere je Mitglied nach Tierkategorie und Stückzahl. Einen Tierbestands-Container gibt es nicht, eCH-0266 Nutztierhaltung ist aufgehoben. Die tragende Angabe ist die Tierkategorie, eCH-0262 animalCategoryPRIF. So sind auch die Tierhaltungs-Tabellen der Geschwisterformulare 259, 260 und 331 zugeordnet.",
+   "feld": "In die BZG eingebrachter Tierbestand",
+   "standard": "eCH-0262",
+   "element": "animalCategoryPRIF"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Verweis auf das Mitglied, das die Tiere einbringt. Das ist dieselbe Person mit Funktion in der BZG wie im Block «Mitglieder der BZG». eCH-0262 hat kein Element für den Tierhalter. utilisedBy und appliedBy nennen nur das Unternehmen, das ein Betriebsmittel (Futter, Dünger, Pflanzenschutz) verwendet hat.",
+   "elternfeld": "In die BZG eingebrachter Tierbestand",
+   "teilfeld": "von Mitglied",
+   "standard": "eCH-0261",
+   "element": "personWithFunction"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Tierkategorie im Klartext. eCH-0262 animalCategoryPRIF ist die «Referenz (ID) eines Tieres aus der GRUD-Liste», also die Kategorie. Gemeint sind weder die zoologische Art (zoologicalAnimal) noch ein Einzeltier.",
+   "elternfeld": "In die BZG eingebrachter Tierbestand",
+   "teilfeld": "Bezeichnung der Tiere (Tierkategorien)",
+   "standard": "eCH-0262",
+   "element": "animalCategoryPRIF"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Code der Tierkategorie, also dieselbe Kategorie als Kennung. animalCategoryPRIF ist ein identifierType (Referenz-ID der Kategorie) und definiert genau diesen Code.",
+   "elternfeld": "In die BZG eingebrachter Tierbestand",
+   "teilfeld": "Code",
+   "standard": "eCH-0262",
+   "element": "animalCategoryPRIF"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "kein_standard",
+   "grund": "Anzahl Tiere je Kategorie. Gesucht: eCH-0262 quantity/value mit Einheit pc gilt nur für Mengen von Futter, Dünger und Pflanzenschutz. eCH-0266 Nutztierhaltung ist aufgehoben. eCH-0309 Tierverkehrsdaten ist in Arbeit, hat keine Elemente und betrifft Einzeltierbewegungen. eCH-0119 selfEmployedLiveStock ist ein Vermögenswert. Kein Element für die Stückzahl, wie bei den übrigen Tieranzahlen der Databank.",
+   "elternfeld": "In die BZG eingebrachter Tierbestand",
+   "teilfeld": "Stück"
+  },
+  {
+   "art": "feld",
+   "urteil": "besser",
+   "grund": "Tabelle, die den Tierbestand der BZG je Tierkategorie den Mitgliedern zuordnet. Einen Bestands-Container gibt es nicht (eCH-0266 aufgehoben). Die tragende Angabe ist die Tierkategorie, eCH-0262 animalCategoryPRIF.",
+   "feld": "Aufteilung des Tierbestandes der BZG auf die einzelnen Mitglieder",
+   "standard": "eCH-0262",
+   "element": "animalCategoryPRIF"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Mitglied, dem die Tiere zugeordnet werden. Das ist ein Verweis auf die Person mit Funktion in der BZG, dieselbe Angabe wie im Block «Mitglieder der BZG». eCH-0262 hat kein Element für den Tierhalter.",
+   "elternfeld": "Aufteilung des Tierbestandes der BZG auf die einzelnen Mitglieder",
+   "teilfeld": "Mitglied",
+   "standard": "eCH-0261",
+   "element": "personWithFunction"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Tierkategorie im Klartext, eCH-0262 animalCategoryPRIF (Referenz auf eine Kategorie der GRUD-Liste).",
+   "elternfeld": "Aufteilung des Tierbestandes der BZG auf die einzelnen Mitglieder",
+   "teilfeld": "Bezeichnung der Tiere (Tierkategorien)",
+   "standard": "eCH-0262",
+   "element": "animalCategoryPRIF"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Code der Tierkategorie. animalCategoryPRIF ist die Referenz-ID (identifierType) der Kategorie.",
+   "elternfeld": "Aufteilung des Tierbestandes der BZG auf die einzelnen Mitglieder",
+   "teilfeld": "Code",
+   "standard": "eCH-0262",
+   "element": "animalCategoryPRIF"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "kein_standard",
+   "grund": "Anzahl zugeordneter Tiere. Gesucht: eCH-0262 quantity/value gilt nur für Betriebsmittelmengen. eCH-0266 ist aufgehoben, eCH-0309 ist in Arbeit und hat keine Elemente, eCH-0119 selfEmployedLiveStock ist ein Vermögenswert. Kein Element für die Tierzahl.",
+   "elternfeld": "Aufteilung des Tierbestandes der BZG auf die einzelnen Mitglieder",
+   "teilfeld": "Stück"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Milchkontingent je Mitgliedsbetrieb vor und nach der Gründung. Gesucht: eCH-0261/0262/0263/0265 (kein Milch- oder Kontingentelement, quantity nur für Betriebsmittel) sowie eCH-0119/0276/0278. Kein Standard definiert ein Milchkontingent.",
+   "feld": "Milchkontingent der einzelnen Mitgliedsbetriebe"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "kein_standard",
+   "grund": "Früheres Milchkontingent in kg vor der Gründung. Weder die Agrarstandards eCH-0261/0262/0263/0265 noch ein anderer Standard haben ein Kontingentelement. Ein generisches measurementType value/unit wäre nur eine Masszahl ohne diese Bedeutung.",
+   "elternfeld": "Milchkontingent der einzelnen Mitgliedsbetriebe",
+   "teilfeld": "Vor der Gründung der BZG – Milchkontingent (kg)"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "kein_standard",
+   "grund": "Milchkontingent in kg nach der Gründung. Im ganzen Katalog gibt es kein Element für Milchkontingente: Die Agrarstandards kennen keine Milchmenge, die Steuerstandards erfassen nur Beträge.",
+   "elternfeld": "Milchkontingent der einzelnen Mitgliedsbetriebe",
+   "teilfeld": "Nach der Gründung der BZG – Milchkontingent (kg)"
+  },
+  {
+   "art": "feld",
+   "urteil": "besser",
+   "grund": "Tabelle der eingebrachten Flächen mit Mitglied, Flurname/Lage, Zone und Fläche. Der Flächen-Container ist eCH-0265 area (areaType mit fieldName und responsibleEnterprise), wie bei den Flächenlisten der Geschwisterformulare 257, 338 und 342.",
+   "feld": "In die BZG eingebrachte Kulturflächen",
+   "standard": "eCH-0265",
+   "element": "area"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Mitglied bzw. Mitgliedsbetrieb, das die Fläche einbringt. eCH-0265 areaType responsibleEnterprise bedeutet «Unter Verantwortung von (Unternehmen/Betrieb)» und definiert genau, welchem Betrieb eine Fläche zugeordnet ist (so auch Formular 338 «Verpachtete Flächen»).",
+   "elternfeld": "In die BZG eingebrachte Kulturflächen",
+   "teilfeld": "von Mitglied",
+   "standard": "eCH-0265",
+   "element": "responsibleEnterprise"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Name und Lage der Fläche. Das entspricht eCH-0265 areaType fieldName («Flurname»). Gleich zugeordnet sind «Lagebezeichnung» und «Bezeichnung» der Geschwisterformulare.",
+   "elternfeld": "In die BZG eingebrachte Kulturflächen",
+   "teilfeld": "Flächenbeschreibung (Name, Lage)",
+   "standard": "eCH-0265",
+   "element": "fieldName"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Landwirtschaftliche Zone der Kulturfläche, nicht die Bauzone. Die Klassierung definiert nur eCH-0261 agriculturalZone (Codeliste Talzone, Hügelzone, Bergzone 1–4, Sömmerungsgebiet). Das Element steht auf Stufe Betrieb und ist laut Standard der gewichtete Durchschnitt der Zonen der Kulturen. eCH-0265 hat kein Zonenelement je Fläche.",
+   "elternfeld": "In die BZG eingebrachte Kulturflächen",
+   "teilfeld": "Zone",
+   "standard": "eCH-0261",
+   "element": "agriculturalZone"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Grösse der Fläche, im Formular in Aren. Das ist eCH-0265 areaSize, die numerische Flächengrösse (im Standard in m²). Die Angabe ist dieselbe, nur die Einheit ist umzurechnen. Gleich zugeordnet ist «Fläche in Aren» der Geschwisterformulare.",
+   "elternfeld": "In die BZG eingebrachte Kulturflächen",
+   "teilfeld": "Fläche (a)",
+   "standard": "eCH-0265",
+   "element": "areaSize"
+  },
+  {
+   "art": "feld",
+   "urteil": "besser",
+   "grund": "Tabelle, die Teilflächen mit Kultur, Code, Zone und Fläche den Mitgliedern zuordnet. Der Container ist eCH-0265 cultivation (cultivationType: area mit responsibleEnterprise, Nutzungsart mit directPaymentCrop, areaSize).",
+   "feld": "Aufteilung der Kulturflächen der BZG auf die einzelnen Mitglieder",
+   "standard": "eCH-0265",
+   "element": "cultivation"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Mitglied, dem die Teilfläche zugeordnet wird (laut Formular «so dass jede Teilfläche je einem Mitglied zugeordnet wird»). Das ist eCH-0265 responsibleEnterprise, das Unternehmen bzw. der Betrieb, unter dessen Verantwortung die Fläche steht.",
+   "elternfeld": "Aufteilung der Kulturflächen der BZG auf die einzelnen Mitglieder",
+   "teilfeld": "Mitglied",
+   "standard": "eCH-0265",
+   "element": "responsibleEnterprise"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Kultur gemäss dem Flächenkatalog, also die Kulturen für den Direktzahlungsvollzug. eCH-0265 directPaymentCrop («Kultur Direktzahlung») sind die Kulturen nach DZV, die den Hauptkulturen entsprechen. Das ist genauer als die allgemeine Nutzungsart cultivationType (GRUD-Liste).",
+   "elternfeld": "Aufteilung der Kulturflächen der BZG auf die einzelnen Mitglieder",
+   "teilfeld": "Kultur (s. Flächenkatalog)",
+   "standard": "eCH-0265",
+   "element": "directPaymentCrop"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Code der Kultur aus dem Flächenkatalog, die Kennung derselben Direktzahlungskultur, also eCH-0265 directPaymentCrop (mit id und descriptor). Das blosse Element «id» würde im Katalog auf die Flächen-ID (areaType) zeigen statt auf die Kultur.",
+   "elternfeld": "Aufteilung der Kulturflächen der BZG auf die einzelnen Mitglieder",
+   "teilfeld": "Code",
+   "standard": "eCH-0265",
+   "element": "directPaymentCrop"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Landwirtschaftliche Produktionszone der Teilfläche. Die Klassierung definiert nur eCH-0261 agriculturalZone (Codeliste Tal-, Hügel-, Bergzonen, Sömmerungsgebiet). Das Element steht auf Stufe Betrieb, eCH-0265 hat kein Zonenelement je Kultur.",
+   "elternfeld": "Aufteilung der Kulturflächen der BZG auf die einzelnen Mitglieder",
+   "teilfeld": "Zone",
+   "standard": "eCH-0261",
+   "element": "agriculturalZone"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Grösse der zugeordneten Teilfläche in Aren, eCH-0265 cultivationType areaSize (numerische Fläche, im Standard in m²).",
+   "elternfeld": "Aufteilung der Kulturflächen der BZG auf die einzelnen Mitglieder",
+   "teilfeld": "Fläche (a)",
+   "standard": "eCH-0265",
+   "element": "areaSize"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Ja/Nein je Mitglied zum bisherigen Bezug. Gesucht: eCH-0265 directPaymentProgramme, explicitDirectPaymentProgramme und directPaymentCrop sind Programm- und Kulturcodes, also Werte und keine Ja/Nein-Angabe zum früheren Bezug. eCH-0217 subsidies und die eCH-0278-Elemente sind Beträge. Kein Element passt.",
+   "feld": "Haben Sie bisher Direktzahlungen bezogen?"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Freitext-Begründung, warum keine Direktzahlungen bezogen wurden. Gesucht: eCH-0265 (nur Programme und Kulturen), eCH-0039/0058 (allgemeine Kommentare) und eCH-0261. Kein Standard definiert eine solche Begründung.",
+   "feld": "Wenn nein, warum nicht?"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Freiwillige allgemeine Bemerkungen zum Gesuch. Gesucht: eCH-0039 comments, eCH-0058 comment (Meldungskopf), eCH-0276 generalRemarks und eCH-0178 remarks. Alle sind fachfremde oder technische Kommentarelemente. Wie bei der grossen Mehrheit der Bemerkungsfelder: kein Standard.",
+   "feld": "Bemerkungen"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Ort und Datum der Unterzeichnung. Gesucht: eCH-0119 locationAndDate gilt nur für Steuerbeilagen. eCH-0039 und eCH-0058 haben kein Element für Unterzeichnungsort und -datum. Wie bei den übrigen «Ort und Datum»-Feldern (38 von 44): kein Standard.",
+   "feld": "Ort und Datum"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "kein_standard",
+   "grund": "Ort der Unterzeichnung, keine Postadresse. eCH-0010 town ist der Ort einer Adresse und passt nicht. Kein Standard definiert einen Unterzeichnungsort.",
+   "elternfeld": "Ort und Datum",
+   "teilfeld": "Ort"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "kein_standard",
+   "grund": "Datum der Unterzeichnung. Gesucht: eCH-0058/0039 messageDate und eCH-0039 openingDate (Meldungs- bzw. Dossierdatum) sowie eCH-0010 dateFrom (Gültigkeit). Keines ist das Unterschriftsdatum.",
+   "elternfeld": "Ort und Datum",
+   "teilfeld": "Datum"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Eigenhändige Unterschrift. Gesucht: eCH-0039 signer nennt nur, wer unterzeichnet hat. eCH-0220/0230/0250/0274/0282 regeln die elektronische Signatur und haben keine Elemente. Wie alle Unterschriftsfelder: kein Standard.",
+   "feld": "Die Gesuchsteller (1)"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Unterschrift eines weiteren Gesuchstellers. eCH-0039 signer ist nur ein Name. Die Signaturstandards eCH-0220/0230/0250 haben keine Elemente. Kein Standard.",
+   "feld": "Die Gesuchsteller (2)"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Unterschrift eines weiteren Gesuchstellers. eCH-0039 signer ist nur ein Name. Die Signaturstandards eCH-0220/0230/0250 haben keine Elemente. Kein Standard.",
+   "feld": "Die Gesuchsteller (3)"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Unterschrift eines weiteren Gesuchstellers. eCH-0039 signer ist nur ein Name. Die Signaturstandards eCH-0220/0230/0250 haben keine Elemente. Kein Standard.",
+   "feld": "Die Gesuchsteller (4)"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Unterschrift eines weiteren Gesuchstellers. eCH-0039 signer ist nur ein Name. Die Signaturstandards eCH-0220/0230/0250 haben keine Elemente. Kein Standard.",
+   "feld": "Die Gesuchsteller (5)"
+  },
+  {
+   "art": "feld",
+   "urteil": "besser",
+   "grund": "Beilage: der Vertrag über die Errichtung der BZG, der dem Gesuch beizulegen ist. Das ist ein Dokument zum Geschäft, also eCH-0039 document (documentType mit titles, files, signer), wie bei den Beilagen der Formulare 507, 537 und 585.",
+   "feld": "Vertrag über die Errichtung der Betriebszweiggemeinschaft",
+   "standard": "eCH-0039",
+   "element": "document"
+  }
+ ]
+}

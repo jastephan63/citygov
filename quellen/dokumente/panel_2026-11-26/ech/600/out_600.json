@@ -1,0 +1,106 @@
+{
+ "hinweis": "eCH-Urteile Formular 600, panel_2026-11-26, Zweitprüfung angewendet",
+ "anwenden": "python3 scripts/load_ech_verdicts_new.py quellen/dokumente/panel_2026-11-26/ech/600 --nur-offene=600",
+ "urteile": [
+  {
+   "art": "feld",
+   "urteil": "besser",
+   "grund": "Running number of the agreement in the title bar. It identifies the case (the agreement filed with and approved by the KLS), not a person or a farm. eCH-0039 caseId (referenceType, token) exists verbatim and is documented as «Identifikation des Geschäftsfalls (wird von der federführenden Stelle vergeben)». Caveat: the Formular does not say who assigns the number. Practice is the same for case numbers: Geschäftsnummer 531, Konkurs-Nr. 525/527 and Betreibung Nr. 575/576 (576 zweitgeprüft) all use caseId. Second review: confirmed.",
+   "feld": "Laufnr.",
+   "standard": "eCH-0039",
+   "element": "caseId"
+  },
+  {
+   "art": "feld",
+   "urteil": "besser",
+   "grund": "Three unlabelled lines for the feed supplier's name and address as a contract party. The supplier is a feed company (Ziff. 3). The field has no parts, so the block takes the eCH-0010 container for an organisation's name plus postal address. The global element is spelled organisationMailAdress in the XSD and is copied verbatim. Practice for an organisation's «Name und Adresse» is the same, e.g. 126, 282 and 239/243 «Firma und Adresse». I searched supplier, lieferant, deliver and vendor. eCH-0263 has no supplier element, and eCH-0276 …Suppliers are balance-sheet amounts. Second review: confirmed.",
+   "feld": "Futterlieferant",
+   "standard": "eCH-0010",
+   "element": "organisationMailAdress"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Confirms the propagated eCH-0108 localId (localUnitMasterDataType, localIdType). This is the number of the Tierhaltungsbetrieb. eCH-0261 (Genehmigt) models a farm as a localUnitType whose localUnitMasterData is eCH-0108:localUnitMasterDataType, and its parentLocalId is also localIdType. So localId is the farm identifier there, and eCH-0261 has no separate farm-number element. This is the same as Betriebsnummer on 332, 336 and 340 and Betriebs-Nummer on 338 and 339.",
+   "feld": "Betriebsnummer"
+  },
+  {
+   "art": "feld",
+   "urteil": "besser",
+   "grund": "Three unlabelled lines naming the livestock farm as a contract party (name and address), identified by the Betriebsnummer (eCH-0108 localId). In eCH-0261 (Genehmigt), a farm is a localUnitType, and its name, address and localId sit in localUnitMasterData («Stammdaten der örtlichen Einheit»). The element exists verbatim (context localUnitType). Landwirtschaftsamt practice is the same: 331 Betrieb Anschrift, and the farm contract parties of the ÖLN agreements 345, 346 and 347. Second review: confirmed.",
+   "feld": "Tierhaltungsbetrieb",
+   "standard": "eCH-0261",
+   "element": "localUnitMasterData"
+  },
+  {
+   "art": "feld",
+   "urteil": "besser",
+   "grund": "Agreed NPr variant, chosen among six variants (multiselect). It is not a yes/no box, so a coded value element fits. eCH-0263 nprCode (nprCodeType, «NPr-Code») exists verbatim. Its code list is exactly the Suisse-Bilanz NPr variants: nPrSchMLin/nPrSchZLin, nPrLegLin, nPrSchMImpx/nPrSchZImpx, nPrJungImpx, nPrPoulImpx, nPrKanImpx and nPrTrutImpx. Caveats: the element sits in manureDerivationType, the form's «Schweine» does not split Mast- from Zuchtschweine, and Truten are not offered. These are code-list divergences, not a reason to reject. I rejected eCH-0261 nprCertified because it is a veracityType certification flag.",
+   "feld": "Einsatz von nährstoffreduziertem Futter",
+   "standard": "eCH-0263",
+   "element": "nprCode"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Free-text additional contract clauses (Ziff. 7). I searched the whole catalogue for contract, agreement, Vereinbarung, Abmachung, comment and remark. eCH-0260 contract* covers apprenticeship contracts and eCH-0112 contract covers rental contracts on a move. eCH-0039/0147 comments are dossier, document or header comments, eCH-0058 comment is a message-header comment, and eCH-0276 remark* belongs to tax balance sheets. None defines extra terms agreed between contract parties. This is consistent with «Weitere Vereinbarungen» on 342-344 (kein_standard). Second review: confirmed.",
+   "feld": "Weitere Abmachungen"
+  },
+  {
+   "art": "feld",
+   "urteil": "besser",
+   "grund": "Place and date where the feed supplier signs, a composite of Ort and Datum. eCH-0119 locationAndDate (attachedFormsType, string) exists verbatim and is the only combined place-plus-date element. Its home context is the tax filing, so this is a borrowed element. Corpus practice is split overall (31 locationAndDate, 43 kein_standard). For «Ort/Datum» labels it is uniform: 452, 579, 580, 586, 587, plus 553 and 576 (zweitgeprüft). The parts stay without an element.",
+   "feld": "Ort/Datum (Bestätigung Futterlieferant)",
+   "standard": "eCH-0119",
+   "element": "locationAndDate"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "kein_standard",
+   "grund": "Place where the feed supplier signs. It is not an address, nor a place of birth, origin or work. I searched the catalogue for location, town, place*, placeOf* and sign*. eCH-0010/0011/0108 town are address parts. eCH-0119 location (concernedPersonType) is tax related, eCH-0262 location is a storage localId, and eCH-0033 location is an address part. No place-of-signing element exists. This matches all 57 «Ort» parts under Ort/Datum parents (kein_standard).",
+   "elternfeld": "Ort/Datum (Bestätigung Futterlieferant)",
+   "teilfeld": "Ort"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "kein_standard",
+   "grund": "Date of the feed supplier's signature; under Ziff. 4 it is also the date the agreement starts. I searched sign*, signature*, dateOf*, validFrom, dateFrom and beginOf*. eCH-0262 dates refer to feed use, eCH-0261 validFromInclusive to person or code validity, and eCH-0010 dateFrom to address validity. eCH-0112 beginOfContract refers to a rental contract on a move, and eCH-0260 contract dates to apprenticeships. None is a signing date. This matches the 57 «Datum» parts under Ort/Datum (kein_standard).",
+   "elternfeld": "Ort/Datum (Bestätigung Futterlieferant)",
+   "teilfeld": "Datum"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Handwritten signature of the feed supplier. I searched all 290 standards for sign, signature, signer and Unterschrift. eCH-0039 signer (documentType, token) names a document's signer; it is not the signature itself. eCH-0260 signatures/…SignatureConfirmation are apprenticeship-contract booleans. Consistent with the 147 signature fields marked kein_standard. Second review: confirmed.",
+   "feld": "Unterschrift (Bestätigung Futterlieferant)"
+  },
+  {
+   "art": "feld",
+   "urteil": "besser",
+   "grund": "Place and date where the livestock farm signs, a composite of Ort and Datum. It is mapped like the supplier's line. eCH-0119 locationAndDate (attachedFormsType, string) exists verbatim and is the only combined place-plus-date element (borrowed from the tax filing). Practice for «Ort/Datum» labels is uniform: 452, 579, 580, 586, 587, 553 and 576. The parts stay without an element.",
+   "feld": "Ort/Datum (Bestätigung Tierhaltungsbetrieb)",
+   "standard": "eCH-0119",
+   "element": "locationAndDate"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "kein_standard",
+   "grund": "Place where the livestock farm signs. Same whole-catalogue search as for the supplier's Ort (location, town, placeOf*, sign*): only address parts (eCH-0010/0011/0108/0033), tax-related eCH-0119 location and the eCH-0262 storage location. No place-of-signing element exists. Consistent with the 57 «Ort» parts under Ort/Datum (kein_standard).",
+   "elternfeld": "Ort/Datum (Bestätigung Tierhaltungsbetrieb)",
+   "teilfeld": "Ort"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "kein_standard",
+   "grund": "Date of the livestock farm's signature (also the start of the agreement, Ziff. 4). Same search as for the supplier's Datum (sign*, dateOf*, validFrom, dateFrom, beginOf*). The date elements cover feed use, code or person validity, address validity, rental-contract begin on a move and apprenticeship contracts. None is a signing date. Consistent with the 57 «Datum» parts under Ort/Datum (kein_standard).",
+   "elternfeld": "Ort/Datum (Bestätigung Tierhaltungsbetrieb)",
+   "teilfeld": "Datum"
+  },
+  {
+   "art": "feld",
+   "urteil": "kein_standard",
+   "grund": "Handwritten signature of the livestock farm. Same search of all 290 standards for sign, signature, signer and Unterschrift. eCH-0039 signer only names a signer, and eCH-0260 …SignatureConfirmation are apprenticeship-contract booleans. Consistent with the 147 signature fields marked kein_standard. Second review: confirmed.",
+   "feld": "Unterschrift (Bestätigung Tierhaltungsbetrieb)"
+  }
+ ]
+}

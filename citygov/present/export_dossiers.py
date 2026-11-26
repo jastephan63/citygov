@@ -77,6 +77,7 @@ STAND = ""
 TEXTE = {}
 DATENSTAND = {}
 ZITATE = {}
+DVSH_ERSTER = None      # the first DVSH harvest of the databank (quellenabgleich.marken.dvsh_erster_abzug)
 # DATA.labels (data_export.json) — tones, priority tiers and Handlungsbedarf
 # wording are read from there, the same mapping the dashboard uses
 LAB = {}
@@ -610,7 +611,8 @@ def ergebnis_html(out, forms, s=None):
     else:
         val = (esc(render_label(LABELS.OUTCOME, ea))
                + (f' — «{esc(out["ergebnis_dokument"])}»' if out.get("ergebnis_dokument") else "")
-               + ' <span class="small muted">(aus dem DVSH-Ablauftext abgeleitet)</span>')
+               + (f' <span class="small muted">({esc(render_label(LABELS.ENTSCHEID_BELEG, out.get("beleg_quelle")))})</span>'
+                  if out.get("beleg_quelle") in LABELS.ENTSCHEID_BELEG else ""))
     return f"<div><b>Ergebnis des Verfahrens:</b> {val}</div>"
 
 
@@ -683,14 +685,37 @@ def verdikt_html(out):
             else f'<div class="small muted">Prüfvermerk: {esc(v)}</div>')
 
 
+def dvsh_weg_text(s):
+    """Why a service lacks the DVSH mark although the databank once linked it — the same source
+    (services[].marken.dvsh_weg) and wording (labels.MARKE_DVSH_WEG) as the dashboard's dvshWegText()."""
+    w = (s.get("marken") or {}).get("dvsh_weg")
+    if not w:
+        return ""
+    if w == "unbelegt":
+        return LABELS.MARKE_DVSH_WEG["unbelegt"].replace("{erster}", fmt_date(DVSH_ERSTER) if DVSH_ERSTER else "—")
+    return LABELS.MARKE_DVSH_WEG["geloescht"].replace("{datum}", fmt_date(w))
+
+
+def dvsh_grund_text(s):
+    """Why the DVSH model lacks the service and whether the databank holds it rightly (dvsh_abgleich) —
+    the labels the dashboard's dvshGrund() shows."""
+    u = s.get("dvsh_abgleich")
+    if not u:
+        return ""
+    # the service wording (dossiers are per service; a Formular's own wording: DVSH_GRUND_FORMULAR)
+    return (f"Warum nicht im DVSH: {render_label(LABELS.DVSH_GRUND, u['grund'])} "
+            f"({render_label(LABELS.DVSH_KORREKT, u['korrekt'])}) — {u['befund']}")
+
+
 def formless_html(s, dv):
     """What a service without a Formular in the databank really is, per the DVSH."""
     if s.get("dvsh") is None:
-        # in_dvsh=1 without a row: the service IS in the DVSH, only its
-        # modelling is missing from the current harvest — not «nicht modelliert»
-        head = ("DVSH-Modellierung nicht in der Databank" if s.get("in_dvsh") else "Nicht im DVSH modelliert")
+        weg = dvsh_weg_text(s)
+        head = f"Nicht im aktuellen DVSH-Abzug: {weg}" if weg else "Nicht im DVSH-Modell"
+        grund = dvsh_grund_text(s)
         return (f"<div class='box small'>{esc(head)}; kein Formular in der Databank — "
-                "weder eine Feld-Schicht noch ein Verfahren ist erfasst.</div>")
+                "weder eine Feld-Schicht noch ein Verfahren ist erfasst."
+                + (f"<br>{esc(grund)}" if grund else "") + "</div>")
     ep = dv.get("endpoint_typ")
     txt = f"Kein Formular in der Databank — laut DVSH Kanal: {esc(render_label(LABELS.ENDPOINT, ep) or 'im DVSH nicht angegeben')}"
     if ep == "eformular":
@@ -804,10 +829,12 @@ def dossier(s, forms, kontakt):
                (forms[0].get("outcome") if forms else None)) or {}
     rm_html = rechtsmittel_html(out)
     if s.get("dvsh") is None:
-        # the dashboard's two states (assets/dashboard/dashboard.js, nodvbox): linked in the
-        # DVSH but the row is absent from the harvest, vs. not modelled at all
-        dv_txt = ("DVSH-Modellierung nicht in der Databank (im DVSH verknüpft, beim letzten Abzug nicht mitgeliefert)"
-                  if s.get("in_dvsh") else "nicht modelliert")
+        # the dashboard's wording (assets/dashboard/dashboard.js, nodvbox): no DVSH mark — once
+        # linked but removed or never evidenced (marken.dvsh_weg), or never in the DVSH model
+        weg = dvsh_weg_text(s)
+        dv_txt = f"nicht im aktuellen DVSH-Abzug: {weg}" if weg else "nicht im DVSH-Modell"
+        if dvsh_grund_text(s):
+            dv_txt += " · " + dvsh_grund_text(s)
     else:
         dv_txt = render_label(LABELS.DVSH_STATUS, dv.get("status")) or "Statuswert im DVSH nicht angegeben"
     if s.get("dvsh_n"):
@@ -961,7 +988,7 @@ def dossier(s, forms, kontakt):
 
 
 def main():
-    global STAND, TEXTE, DATENSTAND, ZITATE, LAB, TODO
+    global STAND, TEXTE, DATENSTAND, ZITATE, LAB, TODO, DVSH_ERSTER
     pdf = "--pdf" in sys.argv
     only = None
     if "--only" in sys.argv:
@@ -972,6 +999,7 @@ def main():
     TEXTE = D.get("texte") or {}
     DATENSTAND = D.get("datenstand") or {}
     ZITATE = D.get("zitate") or {}
+    DVSH_ERSTER = ((D.get("quellenabgleich") or {}).get("marken") or {}).get("dvsh_erster_abzug")
     # the dashboard's DATA.labels; labels.py only fills a key an older export lacks
     LAB = {**LABELS.as_export(), **(D.get("labels") or {})}
     TODO = {c[0]: c for c in (LAB.get("todo_cats") or [])}

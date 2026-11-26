@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "data_export.json",
- "description": "Struktur von data_export.json, Version 1.8.2. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
+ "description": "Struktur von data_export.json, Version 2.0.0. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
  "$ref": "#/$defs/datei",
  "$defs": {
   "datei": {
@@ -1384,6 +1384,9 @@
       "build": {
        "type": "string"
       },
+      "dvsh_harvest": {
+       "type": "string"
+      },
       "dvsh_stand": {
        "type": "string"
       },
@@ -1455,6 +1458,7 @@
      },
      "required": [
       "build",
+      "dvsh_harvest",
       "dvsh_stand",
       "gesetzesstand_geprueft",
       "online_check",
@@ -2657,6 +2661,52 @@
        "dsfa_status": {
         "type": "null"
        },
+       "dvsh_abgleich": {
+        "type": "object",
+        "properties": {
+         "abzug": {
+          "type": "string"
+         },
+         "befund": {
+          "type": "string"
+         },
+         "beleg": {
+          "type": "string"
+         },
+         "dvsh_id": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "grund": {
+          "type": "string"
+         },
+         "korrekt": {
+          "type": "string"
+         },
+         "vorschlag": {
+          "type": "string"
+         },
+         "ziel_service_id": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "abzug",
+         "befund",
+         "beleg",
+         "dvsh_id",
+         "grund",
+         "korrekt",
+         "vorschlag",
+         "ziel_service_id"
+        ],
+        "additionalProperties": false
+       },
        "dvsh_match": {
         "type": [
          "string",
@@ -2919,6 +2969,22 @@
         ],
         "additionalProperties": false
        },
+       "marken": {
+        "type": "object",
+        "properties": {
+         "dvsh": {
+          "type": "boolean"
+         },
+         "live": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "dvsh",
+         "live"
+        ],
+        "additionalProperties": false
+       },
        "mismatch_note": {
         "type": "null"
        },
@@ -2943,6 +3009,12 @@
          "artikel_kennung": {
           "type": "string",
           "pattern": "^sh:gesetz:[a-z0-9][a-z0-9.-]*(?:~[0-9]+)?:(?:art|par|nr)-[a-z0-9][a-z0-9.-]*(?:~[0-9]+)?$"
+         },
+         "beleg_quelle": {
+          "type": [
+           "string",
+           "null"
+          ]
          },
          "entscheid_art": {
           "type": "string"
@@ -3152,6 +3224,7 @@
         },
         "required": [
          "article_id",
+         "beleg_quelle",
          "entscheid_art",
          "ergebnis_dokument",
          "last_checked",
@@ -3681,6 +3754,7 @@
        "kennung",
        "konzepte",
        "live",
+       "marken",
        "mismatch_note",
        "next_check_due",
        "outcome",
@@ -6914,6 +6988,26 @@
        ],
        "additionalProperties": false
       },
+      "definition": {
+       "type": "object",
+       "properties": {
+        "dvsh": {
+         "type": "string"
+        },
+        "formular": {
+         "type": "string"
+        },
+        "service": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "dvsh",
+        "formular",
+        "service"
+       ],
+       "additionalProperties": false
+      },
       "dftype": {
        "type": "object",
        "properties": {
@@ -7174,15 +7268,167 @@
        ],
        "additionalProperties": false
       },
+      "dvsh_grund": {
+       "type": "object",
+       "properties": {
+        "duplikat": {
+         "type": "string"
+        },
+        "dvsh_andere_ausgabe": {
+         "type": "string"
+        },
+        "dvsh_anders_geschnitten": {
+         "type": "string"
+        },
+        "dvsh_dienststelle_nicht_modelliert": {
+         "type": "string"
+        },
+        "dvsh_dienststelle_teilweise": {
+         "type": "string"
+        },
+        "dvsh_kanal_ohne_datei": {
+         "type": "string"
+        },
+        "dvsh_nennt_ohne_datei": {
+         "type": "string"
+        },
+        "falscher_service": {
+         "type": "string"
+        },
+        "frueher_im_dvsh": {
+         "type": "string"
+        },
+        "intern": {
+         "type": "string"
+        },
+        "kein_eigener_service": {
+         "type": "string"
+        },
+        "kein_formular": {
+         "type": "string"
+        },
+        "service_nicht_im_dvsh": {
+         "type": "string"
+        },
+        "sonstiges": {
+         "type": "string"
+        },
+        "veraltet": {
+         "type": "string"
+        },
+        "zusatzformular": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "duplikat",
+        "dvsh_andere_ausgabe",
+        "dvsh_anders_geschnitten",
+        "dvsh_dienststelle_nicht_modelliert",
+        "dvsh_dienststelle_teilweise",
+        "dvsh_kanal_ohne_datei",
+        "dvsh_nennt_ohne_datei",
+        "falscher_service",
+        "frueher_im_dvsh",
+        "intern",
+        "kein_eigener_service",
+        "kein_formular",
+        "service_nicht_im_dvsh",
+        "sonstiges",
+        "veraltet",
+        "zusatzformular"
+       ],
+       "additionalProperties": false
+      },
+      "dvsh_grund_formular": {
+       "type": "object",
+       "properties": {
+        "dvsh_dienststelle_teilweise": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "dvsh_dienststelle_teilweise"
+       ],
+       "additionalProperties": false
+      },
+      "dvsh_korrekt": {
+       "type": "object",
+       "properties": {
+        "ja": {
+         "type": "string"
+        },
+        "nein": {
+         "type": "string"
+        },
+        "teilweise": {
+         "type": "string"
+        },
+        "unklar": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "ja",
+        "nein",
+        "teilweise",
+        "unklar"
+       ],
+       "additionalProperties": false
+      },
       "dvsh_status": {
        "type": "object",
        "properties": {
+        "draft": {
+         "type": "string"
+        },
         "uebergeben": {
          "type": "string"
         }
        },
        "required": [
+        "draft",
         "uebergeben"
+       ],
+       "additionalProperties": false
+      },
+      "dvsh_vorschlag": {
+       "type": "object",
+       "properties": {
+        "als_ausgabe_erfassen": {
+         "type": "string"
+        },
+        "behalten": {
+         "type": "string"
+        },
+        "entscheid_noetig": {
+         "type": "string"
+        },
+        "in_service_aufgehen": {
+         "type": "string"
+        },
+        "kein_formular_erfassen": {
+         "type": "string"
+        },
+        "kennzeichen_berichtigen": {
+         "type": "string"
+        },
+        "mit_dvsh_verknuepfen": {
+         "type": "string"
+        },
+        "service_wechseln": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "als_ausgabe_erfassen",
+        "behalten",
+        "entscheid_noetig",
+        "in_service_aufgehen",
+        "kein_formular_erfassen",
+        "kennzeichen_berichtigen",
+        "mit_dvsh_verknuepfen",
+        "service_wechseln"
        ],
        "additionalProperties": false
       },
@@ -7331,6 +7577,42 @@
         "formular_pdf",
         "telefon",
         "vor_ort"
+       ],
+       "additionalProperties": false
+      },
+      "entscheid_beleg": {
+       "type": "object",
+       "properties": {
+        "dvsh": {
+         "type": "string"
+        },
+        "portal": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "dvsh",
+        "portal"
+       ],
+       "additionalProperties": false
+      },
+      "entscheid_geprueft": {
+       "type": "object",
+       "properties": {
+        "dvsh": {
+         "type": "string"
+        },
+        "dvsh_portal": {
+         "type": "string"
+        },
+        "portal": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "dvsh",
+        "dvsh_portal",
+        "portal"
        ],
        "additionalProperties": false
       },
@@ -7715,6 +7997,126 @@
         "nicht_live",
         "online_live",
         "service_live"
+       ],
+       "additionalProperties": false
+      },
+      "marke": {
+       "type": "object",
+       "properties": {
+        "dvsh": {
+         "type": "string"
+        },
+        "live": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "dvsh",
+        "live"
+       ],
+       "additionalProperties": false
+      },
+      "marke_dvsh_weg": {
+       "type": "object",
+       "properties": {
+        "geloescht": {
+         "type": "string"
+        },
+        "unbelegt": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "geloescht",
+        "unbelegt"
+       ],
+       "additionalProperties": false
+      },
+      "marke_dvsh_weg_kurz": {
+       "type": "object",
+       "properties": {
+        "geloescht": {
+         "type": "string"
+        },
+        "unbelegt": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "geloescht",
+        "unbelegt"
+       ],
+       "additionalProperties": false
+      },
+      "marke_erkl": {
+       "type": "object",
+       "properties": {
+        "dvsh": {
+         "type": "string"
+        },
+        "dvsh_formular": {
+         "type": "string"
+        },
+        "live": {
+         "type": "string"
+        },
+        "live_formular": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "dvsh",
+        "dvsh_formular",
+        "live",
+        "live_formular"
+       ],
+       "additionalProperties": false
+      },
+      "marke_kombi": {
+       "type": "object",
+       "properties": {
+        "dvsh_live": {
+         "type": "string"
+        },
+        "keins": {
+         "type": "string"
+        },
+        "nur_dvsh": {
+         "type": "string"
+        },
+        "nur_live": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "dvsh_live",
+        "keins",
+        "nur_dvsh",
+        "nur_live"
+       ],
+       "additionalProperties": false
+      },
+      "marke_nein": {
+       "type": "object",
+       "properties": {
+        "dvsh": {
+         "type": "string"
+        },
+        "dvsh_formular": {
+         "type": "string"
+        },
+        "live": {
+         "type": "string"
+        },
+        "live_formular": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "dvsh",
+        "dvsh_formular",
+        "live",
+        "live_formular"
        ],
        "additionalProperties": false
       },
@@ -8594,6 +8996,30 @@
          ],
          "additionalProperties": false
         },
+        "dvsh_korrekt": {
+         "type": "object",
+         "properties": {
+          "ja": {
+           "type": "string"
+          },
+          "nein": {
+           "type": "string"
+          },
+          "teilweise": {
+           "type": "string"
+          },
+          "unklar": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "ja",
+          "nein",
+          "teilweise",
+          "unklar"
+         ],
+         "additionalProperties": false
+        },
         "ech": {
          "type": "object",
          "properties": {
@@ -8795,6 +9221,7 @@
         "dok",
         "dsfa",
         "dup",
+        "dvsh_korrekt",
         "ech",
         "korrektur",
         "live",
@@ -8927,6 +9354,7 @@
       "cat_order",
       "chan",
       "check",
+      "definition",
       "dftype",
       "disposition",
       "div",
@@ -8934,10 +9362,16 @@
       "dok_art",
       "dok_rolle",
       "dok_stand",
+      "dvsh_grund",
+      "dvsh_grund_formular",
+      "dvsh_korrekt",
       "dvsh_status",
+      "dvsh_vorschlag",
       "ebene",
       "einheit",
       "endpoint",
+      "entscheid_beleg",
+      "entscheid_geprueft",
       "esh_status",
       "feld_quelle",
       "halter",
@@ -8949,6 +9383,12 @@
       "live_auff",
       "live_erkl",
       "live_stand",
+      "marke",
+      "marke_dvsh_weg",
+      "marke_dvsh_weg_kurz",
+      "marke_erkl",
+      "marke_kombi",
+      "marke_nein",
       "minmax",
       "mode",
       "node_typ",
@@ -9209,6 +9649,333 @@
        ],
        "additionalProperties": false
       },
+      "dvsh_abgleich": {
+       "type": "object",
+       "properties": {
+        "abzug": {
+         "type": "string"
+        },
+        "formular": {
+         "type": "object",
+         "properties": {
+          "fehler": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "abzug": {
+              "type": "string"
+             },
+             "befund": {
+              "type": "string"
+             },
+             "beleg": {
+              "type": "string"
+             },
+             "dvsh_id": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "grund": {
+              "type": "string"
+             },
+             "id": {
+              "type": "integer"
+             },
+             "korrekt": {
+              "type": "string"
+             },
+             "titel": {
+              "type": "string"
+             },
+             "vorschlag": {
+              "type": "string"
+             },
+             "ziel_service_id": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "abzug",
+             "befund",
+             "beleg",
+             "dvsh_id",
+             "grund",
+             "id",
+             "korrekt",
+             "titel",
+             "vorschlag",
+             "ziel_service_id"
+            ],
+            "additionalProperties": false
+           }
+          },
+          "grund": {
+           "type": "object",
+           "properties": {
+            "duplikat": {
+             "type": "integer"
+            },
+            "dvsh_andere_ausgabe": {
+             "type": "integer"
+            },
+            "dvsh_anders_geschnitten": {
+             "type": "integer"
+            },
+            "dvsh_dienststelle_nicht_modelliert": {
+             "type": "integer"
+            },
+            "dvsh_dienststelle_teilweise": {
+             "type": "integer"
+            },
+            "dvsh_kanal_ohne_datei": {
+             "type": "integer"
+            },
+            "dvsh_nennt_ohne_datei": {
+             "type": "integer"
+            },
+            "falscher_service": {
+             "type": "integer"
+            },
+            "frueher_im_dvsh": {
+             "type": "integer"
+            },
+            "intern": {
+             "type": "integer"
+            },
+            "service_nicht_im_dvsh": {
+             "type": "integer"
+            },
+            "sonstiges": {
+             "type": "integer"
+            },
+            "veraltet": {
+             "type": "integer"
+            },
+            "zusatzformular": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "duplikat",
+            "dvsh_andere_ausgabe",
+            "dvsh_anders_geschnitten",
+            "dvsh_dienststelle_nicht_modelliert",
+            "dvsh_dienststelle_teilweise",
+            "dvsh_kanal_ohne_datei",
+            "dvsh_nennt_ohne_datei",
+            "falscher_service",
+            "frueher_im_dvsh",
+            "intern",
+            "service_nicht_im_dvsh",
+            "sonstiges",
+            "veraltet",
+            "zusatzformular"
+           ],
+           "additionalProperties": false
+          },
+          "korrekt": {
+           "type": "object",
+           "properties": {
+            "ja": {
+             "type": "integer"
+            },
+            "nein": {
+             "type": "integer"
+            },
+            "teilweise": {
+             "type": "integer"
+            },
+            "unklar": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "ja",
+            "nein",
+            "teilweise",
+            "unklar"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "required": [
+          "fehler",
+          "grund",
+          "korrekt"
+         ],
+         "additionalProperties": false
+        },
+        "ohne_urteil": {
+         "type": "object",
+         "properties": {
+          "formular": {
+           "type": "integer"
+          },
+          "service": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "formular",
+          "service"
+         ],
+         "additionalProperties": false
+        },
+        "service": {
+         "type": "object",
+         "properties": {
+          "fehler": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "abzug": {
+              "type": "string"
+             },
+             "befund": {
+              "type": "string"
+             },
+             "beleg": {
+              "type": "string"
+             },
+             "dvsh_id": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "grund": {
+              "type": "string"
+             },
+             "id": {
+              "type": "integer"
+             },
+             "korrekt": {
+              "type": "string"
+             },
+             "titel": {
+              "type": "string"
+             },
+             "vorschlag": {
+              "type": "string"
+             },
+             "ziel_service_id": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "abzug",
+             "befund",
+             "beleg",
+             "dvsh_id",
+             "grund",
+             "id",
+             "korrekt",
+             "titel",
+             "vorschlag",
+             "ziel_service_id"
+            ],
+            "additionalProperties": false
+           }
+          },
+          "grund": {
+           "type": "object",
+           "properties": {
+            "duplikat": {
+             "type": "integer"
+            },
+            "dvsh_anders_geschnitten": {
+             "type": "integer"
+            },
+            "dvsh_dienststelle_nicht_modelliert": {
+             "type": "integer"
+            },
+            "dvsh_dienststelle_teilweise": {
+             "type": "integer"
+            },
+            "frueher_im_dvsh": {
+             "type": "integer"
+            },
+            "intern": {
+             "type": "integer"
+            },
+            "kein_eigener_service": {
+             "type": "integer"
+            },
+            "sonstiges": {
+             "type": "integer"
+            },
+            "veraltet": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "duplikat",
+            "dvsh_anders_geschnitten",
+            "dvsh_dienststelle_nicht_modelliert",
+            "dvsh_dienststelle_teilweise",
+            "frueher_im_dvsh",
+            "intern",
+            "kein_eigener_service",
+            "sonstiges",
+            "veraltet"
+           ],
+           "additionalProperties": false
+          },
+          "korrekt": {
+           "type": "object",
+           "properties": {
+            "ja": {
+             "type": "integer"
+            },
+            "nein": {
+             "type": "integer"
+            },
+            "teilweise": {
+             "type": "integer"
+            },
+            "unklar": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "ja",
+            "nein",
+            "teilweise",
+            "unklar"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "required": [
+          "fehler",
+          "grund",
+          "korrekt"
+         ],
+         "additionalProperties": false
+        },
+        "veraltet": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "abzug",
+        "formular",
+        "ohne_urteil",
+        "service",
+        "veraltet"
+       ],
+       "additionalProperties": false
+      },
       "dvsh_ohne_service": {
        "type": "integer"
       },
@@ -9217,6 +9984,72 @@
       },
       "entfernte_ohne_zeile": {
        "type": "integer"
+      },
+      "marken": {
+       "type": "object",
+       "properties": {
+        "dvsh_erster_abzug": {
+         "type": "string"
+        },
+        "dvsh_weg": {
+         "type": "integer"
+        },
+        "formulare": {
+         "type": "object",
+         "properties": {
+          "dvsh_live": {
+           "type": "integer"
+          },
+          "keins": {
+           "type": "integer"
+          },
+          "nur_dvsh": {
+           "type": "integer"
+          },
+          "nur_live": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "dvsh_live",
+          "keins",
+          "nur_dvsh",
+          "nur_live"
+         ],
+         "additionalProperties": false
+        },
+        "services": {
+         "type": "object",
+         "properties": {
+          "dvsh_live": {
+           "type": "integer"
+          },
+          "keins": {
+           "type": "integer"
+          },
+          "nur_dvsh": {
+           "type": "integer"
+          },
+          "nur_live": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "dvsh_live",
+          "keins",
+          "nur_dvsh",
+          "nur_live"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "required": [
+        "dvsh_erster_abzug",
+        "dvsh_weg",
+        "formulare",
+        "services"
+       ],
+       "additionalProperties": false
       },
       "n_dokumente": {
        "type": "integer"
@@ -9582,11 +10415,49 @@
           },
           "nur_live": {
            "type": "array",
-           "items": {}
+           "items": {
+            "type": "object",
+            "properties": {
+             "service_id": {
+              "type": "integer"
+             },
+             "slug": {
+              "type": "string"
+             },
+             "titel": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "service_id",
+             "slug",
+             "titel"
+            ],
+            "additionalProperties": false
+           }
           },
           "nur_shep": {
            "type": "array",
-           "items": {}
+           "items": {
+            "type": "object",
+            "properties": {
+             "service_id": {
+              "type": "integer"
+             },
+             "slug": {
+              "type": "string"
+             },
+             "titel": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "service_id",
+             "slug",
+             "titel"
+            ],
+            "additionalProperties": false
+           }
           },
           "umbenannt": {
            "type": "array",
@@ -9746,7 +10617,41 @@
           },
           "aenderungen": {
            "type": "array",
-           "items": {}
+           "items": {
+            "type": "object",
+            "properties": {
+             "art": {
+              "type": "string"
+             },
+             "felder": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
+             "quelle": {
+              "type": "string"
+             },
+             "schluessel": {
+              "type": "string"
+             },
+             "service_id": {
+              "type": "integer"
+             },
+             "titel": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "art",
+             "felder",
+             "quelle",
+             "schluessel",
+             "service_id",
+             "titel"
+            ],
+            "additionalProperties": false
+           }
           },
           "anzahl": {
            "type": "integer"
@@ -9775,10 +10680,10 @@
            "additionalProperties": false
           },
           "vorher": {
-           "type": "null"
+           "type": "string"
           },
           "vorher_anzahl": {
-           "type": "null"
+           "type": "integer"
           }
          },
          "required": [
@@ -9897,9 +10802,11 @@
      },
      "required": [
       "dokumente",
+      "dvsh_abgleich",
       "dvsh_ohne_service",
       "dvsh_services",
       "entfernte_ohne_zeile",
+      "marken",
       "n_dokumente",
       "portal",
       "quellen",
@@ -10308,7 +11215,10 @@
          "type": "object",
          "properties": {
           "art": {
-           "type": "string"
+           "type": [
+            "string",
+            "null"
+           ]
           },
           "datei": {
            "type": [
@@ -10414,10 +11324,7 @@
           }
          },
          "address": {
-          "type": [
-           "string",
-           "null"
-          ]
+          "type": "string"
          },
          "bearbeitungsdauer": {
           "type": [
@@ -10561,10 +11468,7 @@
           "type": "string"
          },
          "email": {
-          "type": [
-           "string",
-           "null"
-          ]
+          "type": "string"
          },
          "endpoint_typ": {
           "type": [
@@ -10704,10 +11608,7 @@
           ]
          },
          "opening_hours": {
-          "type": [
-           "object",
-           "array"
-          ],
+          "type": "object",
           "properties": {
            "appointmentText": {
             "type": "string"
@@ -10751,17 +11652,13 @@
            }
           },
           "required": [],
-          "additionalProperties": false,
-          "items": {}
+          "additionalProperties": false
          },
          "org_id": {
           "type": "integer"
          },
          "phone": {
-          "type": [
-           "string",
-           "null"
-          ]
+          "type": "string"
          },
          "published_at": {
           "type": [
@@ -10912,10 +11809,7 @@
           "type": "string"
          },
          "vollzugsbehoerde": {
-          "type": [
-           "string",
-           "null"
-          ]
+          "type": "string"
          },
          "voraussetzungen": {
           "type": "array",
@@ -10966,6 +11860,52 @@
         ],
         "additionalProperties": false
        },
+       "dvsh_abgleich": {
+        "type": "object",
+        "properties": {
+         "abzug": {
+          "type": "string"
+         },
+         "befund": {
+          "type": "string"
+         },
+         "beleg": {
+          "type": "string"
+         },
+         "dvsh_id": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "grund": {
+          "type": "string"
+         },
+         "korrekt": {
+          "type": "string"
+         },
+         "vorschlag": {
+          "type": "string"
+         },
+         "ziel_service_id": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "abzug",
+         "befund",
+         "beleg",
+         "dvsh_id",
+         "grund",
+         "korrekt",
+         "vorschlag",
+         "ziel_service_id"
+        ],
+        "additionalProperties": false
+       },
        "dvsh_n": {
         "type": "integer"
        },
@@ -10978,6 +11918,25 @@
        "kennung": {
         "type": "string",
         "pattern": "^sh:(?:service|formular|angabe|gesetz):[A-Za-z0-9_.:~-]+$"
+       },
+       "marken": {
+        "type": "object",
+        "properties": {
+         "dvsh": {
+          "type": "boolean"
+         },
+         "dvsh_weg": {
+          "type": "string"
+         },
+         "live": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "dvsh",
+         "live"
+        ],
+        "additionalProperties": false
        },
        "name": {
         "type": "string"
@@ -11446,6 +12405,7 @@
        "id",
        "in_dvsh",
        "kennung",
+       "marken",
        "name",
        "name_alt",
        "online",

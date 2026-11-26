@@ -33,8 +33,8 @@ every button of the evidence exists in the harvest; a named form_id exists; a na
 document is one of the harvest's documents. Idempotent (tables rebuilt). Staging ->
 validate -> swap.
 
-    python3 scripts/load_online.py ../SHEP/live-2026-11-03/online quellen/dokumente/online_2026-11-03.json \
-        [--shch ../SHEP/live-2026-11-05/steuer/manifest.json] [--korrekturen quellen/korrekturen/portal_korrekturen_2026-11-05.json]
+    python3 scripts/load_online.py ../SHEP/live-2026-11-26/online quellen/dokumente/online_2026-11-26.json \
+        [--shch ../SHEP/live-2026-11-05/steuer/manifest.json] [--korrekturen quellen/korrekturen/portal_korrekturen_2026-11-26.json]
 """
 import glob, html, json, os, re, shutil, sys
 from citygov.core.common import DB_PATH, connect
@@ -148,11 +148,15 @@ def main():
     for ln in open(cf, encoding="utf-8") if os.path.exists(cf) else []:
         k, _, rest = ln.strip().partition(" ")
         codes[k] = rest
-    docs = {}
+    docs, ohne = {}, []
     for mf, herkunft in [(os.path.join(src, "dateien", "manifest.json"), "verlinkt"),
                          (os.path.join(src, "suche", "manifest.json"), "websuche")] + [(m, "shch") for m in shch]:
         for u, d in (json.load(open(mf, encoding="utf-8"))["dateien"].items() if os.path.exists(mf) else []):
+            if not d.get("sha256"):          # a link that could not be fetched (dead link, error page): no document
+                ohne.append(f"{u} (Status {d.get('status')})"); continue
             docs[u] = {**d, "herkunft": herkunft}
+    if ohne:
+        print(f"{len(ohne)} verlinkte Datei(en) ohne Abruf — nicht als Dokument geladen:", *ohne[:5], sep="\n  ")
     ev = json.load(open(ev_path, encoding="utf-8"))
     st = DB_PATH + ".staging"
     if os.path.exists(st):
@@ -163,6 +167,12 @@ def main():
     for t in ("online_formular_seite", "online_formular", "online_ziel", "online_datei", "portal_korrektur"):
         c.execute(f"DROP TABLE IF EXISTS {t}")
     c.executescript(DDL)
+    # the service of a live page is what load_portal.py tied it to NOW — ziele.json carries the
+    # mapping known at harvest time, which misses pages mapped by a later review or DVSH harvest
+    if c.execute("SELECT 1 FROM sqlite_master WHERE name='portal_service'").fetchone():
+        for r in c.execute("SELECT slug, service_id FROM portal_service"):
+            if r["slug"] in Z:         # also «no service»: load_portal.py ties the page to none now
+                Z[r["slug"]]["service_id"] = r["service_id"]
     forms = {r[0] for r in c.execute("SELECT id FROM form")}
     held = {r[0]: r[1] for r in c.execute("SELECT file_hash, id FROM form WHERE file_hash IS NOT NULL")}
     shas = {d["sha256"] for d in docs.values()}

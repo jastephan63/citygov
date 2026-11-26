@@ -7,8 +7,15 @@ The harvest file is produced in the browser from the modeller's own tRPC
 queries (strictly GETs) and saved to ../DVSH/. DVSH is the source of truth for
 service modelling — this loader REPLACES the dvsh_service rows wholesale but
 never invents a match: existing service_id links are preserved by dvsh_id, new
-DVSH services are matched by slug/normalised title, and whatever stays
-unmatched becomes a NEW service row (DVSH-first world) rather than a guess.
+DVSH services are matched by evidence in this order — our slug, the slug of a
+services.sh.ch page already tied to one of our services (the portal publishes
+DVSH slugs), the model's own submission file (documents rolle 'endpunkt') that we hold
+as a Formular (same sha256,
+one service only; also the sha256 of its submissionEndpoint), the normalised title — and
+match_kind records which; a rerun keeps it. When the file and the title name different services
+the run stops; `--zuordnung <file>` ({zuordnungen: [{dvsh_id, service_id, grund}]}, reviewed,
+kept under quellen/korrekturen/) then names the service. Whatever
+stays unmatched becomes a NEW service row (DVSH-first world) rather than a guess.
 A new row takes the databank's spelling of its office (the office of our rows
 already linked to the same DVSH organisation, else the closest existing office
 name, else DVSH's own) and is marked «Themengruppe noch nicht zugeordnet» until
@@ -21,7 +28,7 @@ yet (only the first logged run needs it).
 
 Idempotent. Staging -> validate -> swap.
 
-    python3 scripts/load_dvsh_harvest.py ../DVSH/dvsh_harvest_2026-10-28.json [--vorher 2026-09-03]
+    python3 scripts/load_dvsh_harvest.py ../DVSH/dvsh_harvest_2026-10-28.json [--vorher 2026-09-03] [--zuordnung <file>]
 """
 import difflib, json, os, re, shutil, sys
 from collections import Counter
@@ -131,11 +138,55 @@ def main():
         return (dept, name)
 
     # preserve existing matches, then match the rest by slug/normalised title
-    old_match = {r["dvsh_id"]: r["service_id"] for r in
-                 c.execute("SELECT dvsh_id, service_id FROM dvsh_service WHERE service_id IS NOT NULL")}
+    old_match, old_kind = {}, {}
+    for r in c.execute("SELECT dvsh_id, service_id, match_kind FROM dvsh_service WHERE service_id IS NOT NULL"):
+        old_match[r["dvsh_id"]] = r["service_id"]
+        old_kind[r["dvsh_id"]] = r["match_kind"]
     before = quellen_log.snapshot(c, "dvsh_service", "dvsh_id", COMPARE)
     svc_by_norm = {norm(r["name"]): r["id"] for r in c.execute("SELECT id, name FROM service")}
     svc_by_slug = {r["slug"]: r["id"] for r in c.execute("SELECT id, slug FROM service") if r["slug"]}
+    # services.sh.ch publishes the DVSH model under the DVSH slug: a portal page
+    # already tied to one of our services names that service (load_portal.py)
+    svc_by_portal = {}
+    if c.execute("SELECT 1 FROM sqlite_master WHERE name='portal_service'").fetchone():
+        svc_by_portal = {r["slug"]: r["service_id"] for r in
+                         c.execute("SELECT slug, service_id FROM portal_service WHERE service_id IS NOT NULL")}
+    # the model's OWN submission file (documents rolle 'endpunkt') that we hold as a Formular (same
+    # sha256) names its service — only when every such file sits under ONE service. An 'info'
+    # document (a Merkblatt, a Hilfsblatt, the Formular of another procedure) proves nothing:
+    # over the 369 models of 2026-11-26 it would have tied six to a foreign service
+    svc_by_hash = {}
+    for r in c.execute("SELECT file_hash, service_id FROM form WHERE file_hash IS NOT NULL AND service_id IS NOT NULL"):
+        svc_by_hash.setdefault(r["file_hash"], set()).add(r["service_id"])
+
+    def match_by_file(p):
+        hashes = {(doc or {}).get("sha256") for doc in (p.get("documents") or [])
+                  if (doc or {}).get("rolle") == "endpunkt"}
+        hashes.add((p.get("submissionEndpoint") or {}).get("sha256"))   # often the newer edition
+        hashes.discard(None)
+        ids = set()
+        for h in hashes:
+            ids |= svc_by_hash.get(h, set())
+        return next(iter(ids)) if len(ids) == 1 else None
+    widerspruch = []
+    # a reviewed manual link per DVSH model ({zuordnungen: [{dvsh_id, service_id, grund}]}) — the way to
+    # settle a file/title conflict the run stopped on; gated before anything is written
+    zuordnung = {}
+    if "--zuordnung" in sys.argv:
+        zf = sys.argv[sys.argv.index("--zuordnung") + 1]
+        zfehler = []
+        for z in json.load(open(zf, encoding="utf-8"))["zuordnungen"]:
+            if str(z.get("dvsh_id")) not in d["services"]:
+                zfehler.append(f"DVSH {z.get('dvsh_id')}: kein Modell dieses Abzugs")
+            elif not c.execute("SELECT 1 FROM service WHERE id=?", [z.get("service_id")]).fetchone():
+                zfehler.append(f"DVSH {z['dvsh_id']}: Service {z.get('service_id')} fehlt")
+            elif len((z.get("grund") or "").strip()) < 20:
+                zfehler.append(f"DVSH {z['dvsh_id']}: Grund fehlt")
+            else:
+                zuordnung[int(z["dvsh_id"])] = int(z["service_id"])
+        if zfehler:
+            c.close(); os.remove(st)
+            sys.exit("ABBRUCH — nichts geschrieben:\n  " + "\n  ".join(zfehler))
 
     c.execute("DELETE FROM dvsh_service")
     n = new_svc = 0
@@ -151,8 +202,23 @@ def main():
         j = lambda v: json.dumps(v, ensure_ascii=False) if v not in (None, "", []) else None
         title = p.get("serviceName") or li.get("title")
         # resolve/create the service link — DVSH is the catalogue of record now
-        svc_id = old_match.get(did) or svc_by_slug.get(s.get("slug")) \
-                 or svc_by_norm.get(norm(title))
+        if did in old_match:            # a rerun keeps how the link was first made (its evidence)
+            svc_id, kind = old_match[did], old_kind.get(did) or "kept"
+        elif did in zuordnung:          # a reviewed manual link (--zuordnung) before any automatic match
+            svc_id, kind = zuordnung[did], "zuordnung"
+        elif svc_by_slug.get(s.get("slug")):
+            svc_id, kind = svc_by_slug[s.get("slug")], "slug"
+        elif svc_by_portal.get(s.get("slug")):
+            svc_id, kind = svc_by_portal[s.get("slug")], "portal-slug"
+        elif match_by_file(p):
+            fm, nm = match_by_file(p), svc_by_norm.get(norm(title))
+            if nm and nm != fm:      # file and title name different services: never guess
+                widerspruch.append(f"DVSH {did} «{title}»: Datei -> Service {fm}, Titel -> Service {nm}")
+            svc_id, kind = fm, "datei-sha256"
+        elif svc_by_norm.get(norm(title)):
+            svc_id, kind = svc_by_norm[norm(title)], "normalized"
+        else:
+            svc_id, kind = None, f"harvest-{abzug[:7]}"
         if not svc_id:
             dep_db, off_db = office_of(int(s["organisationId"])) if s.get("organisationId") else (None, None)
             c.execute("INSERT INTO service(slug,name,dienststelle,department,in_dvsh) "
@@ -181,8 +247,7 @@ def main():
              j(p.get("rechtsgrundlagen")), j(p.get("bundesrecht")), j(p.get("externalLinks")),
              j([ (p.get("submissionEndpoint") or {}).get("typ"),
                  (p.get("submissionEndpoint") or {}).get("titel") ]),
-             p.get("emailAddress"), svc_id,
-             f"harvest-{abzug[:7]}" if did not in old_match else "kept",
+             p.get("emailAddress"), svc_id, kind,
              li.get("status"), 1 if li.get("online") else 0, li.get("onlineVersion"),
              li.get("publishedAt"), li.get("updatedAt"), li.get("endpointTyp"),
              p.get("vollzugsbehoerde"), j(p.get("submissionEndpoint")), j(p.get("documents")),
@@ -202,6 +267,10 @@ def main():
     after = quellen_log.snapshot(c, "dvsh_service", "dvsh_id", COMPARE)
     logged, counts = quellen_log.record_changes(c, "DVSH", abzug, os.path.basename(path), n,
                                                 before, after, COMPARE, vorher_arg)
+    if widerspruch:
+        c.close(); os.remove(st)
+        sys.exit("ABBRUCH — nichts geschrieben: Datei- und Titel-Treffer nennen verschiedene Services; "
+                 "von Hand entscheiden und mit --zuordnung <Datei> erneut laden:\n  " + "\n  ".join(widerspruch))
     c.commit()
     errs = validate(c)
     c.close()

@@ -502,7 +502,10 @@ CREATE TABLE IF NOT EXISTS dvsh_service (          -- one row per DVSH service, 
     recht_kantonal TEXT, recht_bund TEXT,          -- JSON arrays [{titel, ssr}] / [{titel, sr}]
     externe_links TEXT, abgabe TEXT, kontakt TEXT, -- JSON arrays
     service_id   INTEGER REFERENCES service(id),   -- our matched service (nullable)
-    match_kind   TEXT,                             -- exact | normalized | fuzzy | none | kept | harvest-<date>
+    match_kind   TEXT,                             -- how the link was first made (a rerun keeps it): slug | portal-slug | datei-sha256 (the model's
+                                                   -- own submission file) | normalized | harvest-<YYYY-MM> (= new row) |
+                                                   -- kept (linked before kinds were kept); older: exact | fuzzy | none |
+                                                   -- zusammengefuehrt-<date> | aufgeteilt-<date>
     status TEXT, online INTEGER, online_version INTEGER, published_at TEXT, dvsh_updated_at TEXT,
     endpoint_typ TEXT, vollzugsbehoerde TEXT, submission_endpoint TEXT,
     documents TEXT, sources TEXT, form_definitions TEXT, completeness TEXT,   -- JSON
@@ -531,6 +534,9 @@ CREATE TABLE IF NOT EXISTS portal_service (        -- one row per page of the LI
     service_id INTEGER REFERENCES service(id),
     dvsh_id INTEGER,
     zuordnung TEXT,                                -- 'slug' (DVSH slug) / 'umbenannt, vorher <SHEP slug>'
+                                                   -- (title + teaser equal) / 'neu auf services.sh.ch' /
+                                                   -- '<umbenannt|zusammengelegt> (geprüft <abzug>): <grund>'
+                                                   -- (reviewed record, --services) / NULL = no service
     title TEXT, teaser TEXT, updated TEXT, kurzbeschreibung TEXT,
     voraussetzungen TEXT, unterlagen TEXT, ablauf TEXT,            -- JSON arrays
     formular_url TEXT,
@@ -633,6 +639,32 @@ CREATE TABLE IF NOT EXISTS dokument_urteil (       -- what a file DVSH or SHEP o
     beleg         TEXT,                            -- verbatim evidence from the texts
     zweitgeprueft INTEGER NOT NULL DEFAULT 0,      -- a sceptical second review agreed (or corrected it)
     abzug         TEXT);                           -- the harvest in which it was judged
+
+CREATE TABLE IF NOT EXISTS dvsh_abgleich (        -- why the DVSH model lacks a service / Formular the databank holds,
+    art             TEXT NOT NULL CHECK (art IN ('service','formular')),   -- and whether holding it so is right
+    ref_id          INTEGER NOT NULL,              -- service.id / form.id (load_dvsh_abgleich.py from
+                                                   -- quellen/dokumente/dvsh_abgleich_<date>.json, second review loaded)
+    grund           TEXT NOT NULL CHECK (grund IN ('dvsh_dienststelle_nicht_modelliert','dvsh_dienststelle_teilweise',
+                        'dvsh_anders_geschnitten','frueher_im_dvsh','kein_eigener_service','intern',
+                        'service_nicht_im_dvsh','dvsh_andere_ausgabe','dvsh_nennt_ohne_datei','dvsh_kanal_ohne_datei',
+                        'zusatzformular','falscher_service','kein_formular','duplikat','veraltet','sonstiges')),
+    korrekt         TEXT NOT NULL CHECK (korrekt IN ('ja','nein','teilweise','unklar')),
+    befund          TEXT NOT NULL,
+    beleg           TEXT NOT NULL,                 -- DVSH ids searched, sha256, file names, queries, harvest dates
+    vorschlag       TEXT NOT NULL CHECK (vorschlag IN ('behalten','mit_dvsh_verknuepfen','in_service_aufgehen',
+                        'service_wechseln','kennzeichen_berichtigen','als_ausgabe_erfassen','kein_formular_erfassen',
+                        'entscheid_noetig')),
+    dvsh_id         INTEGER,                       -- the DVSH model it matches or belongs to (no FK: the mirror is
+                                                   -- replaced per harvest; a removed model is in quellen_aenderung)
+    ziel_service_id INTEGER REFERENCES service(id),-- our service it should belong to / merge into
+    erst_grund      TEXT CHECK (erst_grund IS NULL OR erst_grund IN ('dvsh_dienststelle_nicht_modelliert',
+                        'dvsh_dienststelle_teilweise','dvsh_anders_geschnitten','frueher_im_dvsh','kein_eigener_service',
+                        'intern','service_nicht_im_dvsh','dvsh_andere_ausgabe','dvsh_nennt_ohne_datei',
+                        'dvsh_kanal_ohne_datei','zusatzformular','falscher_service','kein_formular','duplikat',
+                        'veraltet','sonstiges')),                -- the first verdict where the second review changed it
+    erst_korrekt    TEXT CHECK (erst_korrekt IS NULL OR erst_korrekt IN ('ja','nein','teilweise','unklar')),
+    abzug           TEXT NOT NULL,                 -- the DVSH harvest judged against
+    PRIMARY KEY (art, ref_id));
 
 CREATE TABLE IF NOT EXISTS form_check (            -- is the Formular still the current one online?
     form_id     INTEGER PRIMARY KEY REFERENCES form(id) ON DELETE CASCADE,   -- (load_currency.py, from
