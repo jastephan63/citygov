@@ -1,0 +1,124 @@
+{
+ "hinweis": "Not quite finished: 4 of the 37 verdicts need changing so sibling forms match. The other 33 are consistent. Where they differ, the procedure explains it: first application (§ 31a) versus renewal (§ 31c), in-canton versus out-of-canton (§ 32a), and 217 being the only operating-permit application (Betriebsbewilligung). That is why only 1729, 1733 and 1739 can rest on Art. 27a Abs. 3 Bst. b. Fields 1681, 1797, 1687, 1803 and 1819 rightly stay «aufgabe». Changes: (1) 1686 gets the § 32a Abs. 3 link that 1688, 1730, 1731 and 1736 already have. (2) 1802 and 1818 (renewals) get § 31c Abs. 2 as the source naming the applicant, the same as 1795. (3) 1728 now rests on Art. 27a Abs. 3 plus § 31a Abs. 4, not Art. 27, to match 1678 and 1794; § 32a stays. I checked every new beleg with Python: each is a verbatim substring of its article's official text and 38–185 characters long. No repository file was changed and no loader or build was run.",
+ "stufe": "harmonisierung",
+ "korrekturen": [
+  {
+   "data_field_id": 1686,
+   "form_id": 211,
+   "name": "Sicherheitsangestellte/-r",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "sie Schweizer Staatsangehörige, Staatsangehörige eines Mitgliedstaates der Europäischen Union oder der Europäischen Freihandelsassoziation"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31a",
+     "beleg": "Wohnsitzangaben der letzten fünf Jahre"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 32a",
+     "beleg": "Der ausserkantonale Sicherheitsdienstleister muss die in § 31a dieser Verordnung aufgeführten Unterlagen der Schaffhauser Polizei zur Prüfung einreichen."
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Die Schwesterfelder 1688, 1730, 1731 und 1736 stützen § 31a-Unterlagen für ausserkantonale Fälle zusätzlich auf die Brücke § 32a Abs. 3; hier fehlte sie, obwohl die Begründung sie nennt. Art. 27a Abs. 1 Bst. a und § 31a Abs. 2 Bst. e bleiben."
+  },
+  {
+   "data_field_id": 1802,
+   "form_id": 225,
+   "name": "Personalien Sicherheitsangestellte/-r",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "sie Schweizer Staatsangehörige, Staatsangehörige eines Mitgliedstaates der Europäischen Union oder der Europäischen Freihandelsassoziation"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31c",
+     "beleg": "Sicherheitsangestellte bzw. Personen, die ein Sicherheitsunternehmen oder eine Zweigniederlassung führen, sind verpflichtet, folgende Unterlagen mit dem Verlängerungsgesuch einzureichen"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Schwesterfeld 1795 (Verlängerung 224) stützt die Personalien der gesuchstellenden Person auf Art. 27a und § 31c; 225 ist ebenfalls eine Verlängerung. § 31c Abs. 2 nennt die Sicherheitsangestellten als Gesuchsteller, Art. 27a Abs. 1 Bst. a die Staatsangehörigkeit."
+  },
+  {
+   "data_field_id": 1818,
+   "form_id": 227,
+   "name": "Sicherheitsangestellte/-r",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "sie Schweizer Staatsangehörige, Staatsangehörige eines Mitgliedstaates der Europäischen Union oder der Europäischen Freihandelsassoziation"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31c",
+     "beleg": "Sicherheitsangestellte bzw. Personen, die ein Sicherheitsunternehmen oder eine Zweigniederlassung führen, sind verpflichtet, folgende Unterlagen mit dem Verlängerungsgesuch einzureichen"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Schwesterfeld 1795 (Verlängerung 224) stützt die Personalien der gesuchstellenden Person auf Art. 27a und § 31c; 227 ist ebenfalls eine Verlängerung. § 31c Abs. 2 nennt die Sicherheitsangestellten als Gesuchsteller, Art. 27a Abs. 1 Bst. a die Staatsangehörigkeit."
+  },
+  {
+   "data_field_id": 1728,
+   "form_id": 217,
+   "name": "Sicherheitsunternehmen",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "Einem Sicherheitsunternehmen bzw. einer Zweigniederlassung wird die Betriebsbewilligung erteilt"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31a",
+     "beleg": "Gesuche um eine Betriebsbewilligung für ein Sicherheitsunternehmen oder eine Zweigniederlassung gemäss Art. 27a Abs. 3 PolG"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 32a",
+     "beleg": "Wer in einem anderen Kanton private Sicherheitsdienstleistungen rechtmässig erbringt (ausserkantonale Anbieter)"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Die Schwesterfelder 1678 (210) und 1794 (224) stützen dieselben Unternehmensangaben auf Art. 27a mit § 31a bzw. § 31c. 217 ist ein Betriebsbewilligungsgesuch nach Art. 27a Abs. 3 und § 31a Abs. 4; § 32a kommt nur wegen des ausserkantonalen Sitzes hinzu. Art. 27 entfällt."
+  }
+ ]
+}

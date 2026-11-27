@@ -31,7 +31,7 @@
    "datenhandhabung.scope": "allgemein=applies to every personal-data field; besonders_schuetzenswert=additionally applies to fields with a sensitive category (matching sensitive_category, or all when null); sektoral=applies only to fields whose legal basis cites the same law (match on law). The addressee is part of the claim: rules from DSG/DSV/BGA/EMBAG bind Bundesorgane, not the canton (see each rule's law and quote).",
    "process_steps / findings": "legacy service-level rows of the 2026-06 era, kept as text (process_steps mode is a code; findings are the auto-draft's notes, status as drafted, never reviewed — see retired_layer); the Verfahren facts a reader should rely on are dvsh_verfahren and forms[].verfahren."
   },
-  "generated_at": "2026-11-27T16:47:20",
+  "generated_at": "2026-11-27T22:08:05",
   "datenstand": {
    "build": "2026-11-27",
    "shep_harvest": "2026-10-28",
@@ -56,9 +56,9 @@
   },
   "zitate": {
    "verifiziert": 3992,
-   "quelle_pdf": 4044,
+   "quelle_pdf": 4065,
    "unverifiziert": 0,
-   "total": 8036
+   "total": 8057
   },
   "umfang": {
    "services": 485,
@@ -303016,8 +303016,19 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -303144,8 +303155,19 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -303334,8 +303356,8 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -303379,22 +303401,10 @@
         "url": "https://www.ech.ch/de/ech/ech-0051",
         "standard_status": "Genehmigt"
        },
-       "legal_basis": [
-        {
-         "jurisdiction": "cantonal",
-         "law_title": "Polizeigesetz",
-         "law_short": "Polizeigesetz",
-         "sr_number": null,
-         "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
-         "citation_detail": null,
-         "verification": "sourced_pdf"
-        }
-       ],
+       "legal_basis": [],
        "over_collection": false,
-       "basis_typ": "artikel",
-       "basis_begruendung": null,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Die Polizei braucht die Angabe, um den Einsatz der geschäftsführenden Person im Verkehrsregeldienst auf öffentlichem Grund einzuordnen; keine Bestimmung von PolG oder PolV nennt sie.",
        "art5_offen": false,
        "subjekt": null,
        "partei": {
@@ -303428,12 +303438,23 @@
        "legal_basis": [
         {
          "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
          "law_title": "Polizeigesetz",
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -303478,12 +303499,23 @@
        "legal_basis": [
         {
          "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
          "law_title": "Polizeigesetz",
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -303638,7 +303670,7 @@
         "element": "originName",
         "hier": "Pflicht",
         "andere": "39× Pflicht, 20× optional (59 Datenpunkte) auf 42 anderen Formularen",
-        "basis": "Art. 26 Polizeigesetz",
+        "basis": "Art. 27a Polizeigesetz",
         "aktion": "Die übrigen Formulare sind bei dieser Angabe selbst uneinheitlich — hier ist nicht dieses Formular die Ausnahme, sondern es fehlt eine kantonale Festlegung, ob die Angabe verlangt wird."
        }
       ],
@@ -303796,12 +303828,12 @@
        "legal_basis": [
         {
          "jurisdiction": "cantonal",
-         "law_title": "Polizeigesetz",
-         "law_short": "Polizeigesetz",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
          "sr_number": null,
-         "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 32a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-32a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -303945,8 +303977,8 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -303992,8 +304024,30 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 32a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-32a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -304181,22 +304235,10 @@
         "url": "https://www.ech.ch/de/ech/ech-0051",
         "standard_status": "Genehmigt"
        },
-       "legal_basis": [
-        {
-         "jurisdiction": "cantonal",
-         "law_title": "Polizeigesetz",
-         "law_short": "Polizeigesetz",
-         "sr_number": null,
-         "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
-         "citation_detail": null,
-         "verification": "sourced_pdf"
-        }
-       ],
+       "legal_basis": [],
        "over_collection": false,
-       "basis_typ": "artikel",
-       "basis_begruendung": null,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Die Angabe dient der polizeilichen Übersicht, wer (auch) Verkehrsdienste leistet. Keine Norm verlangt sie; Art. 27 Abs. 3 PolG nennt Verkehrsdienste nur, um geringfügige von der Bewilligungspflicht auszunehmen.",
        "art5_offen": false,
        "subjekt": null,
        "partei": {
@@ -304230,12 +304272,34 @@
        "legal_basis": [
         {
          "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 32a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-32a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
          "law_title": "Polizeigesetz",
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -308714,8 +308778,30 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 32a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-32a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -308845,8 +308931,8 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -308888,12 +308974,23 @@
        "legal_basis": [
         {
          "jurisdiction": "cantonal",
-         "law_title": "Polizeigesetz",
-         "law_short": "Polizeigesetz",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
          "sr_number": null,
-         "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 32a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-32a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -309020,8 +309117,30 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 32a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-32a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -309219,8 +309338,8 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -309269,8 +309388,8 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -309309,22 +309428,10 @@
         "url": "https://www.ech.ch/de/ech/ech-0108",
         "standard_status": "Genehmigt"
        },
-       "legal_basis": [
-        {
-         "jurisdiction": "cantonal",
-         "law_title": "Polizeigesetz",
-         "law_short": "Polizeigesetz",
-         "sr_number": null,
-         "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
-         "citation_detail": null,
-         "verification": "sourced_pdf"
-        }
-       ],
+       "legal_basis": [],
        "over_collection": false,
-       "basis_typ": "artikel",
-       "basis_begruendung": null,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Keine Norm nennt die Anzahl Angestellter; die Polizei braucht die Angabe, um den Umfang der Prüfung nach § 31a Abs. 4 lit. c und § 31h PolV (bewilligte Angestellte) abzuschätzen.",
        "art5_offen": false,
        "subjekt": null,
        "partei": null,
@@ -309451,22 +309558,10 @@
        "ech": {
         "status": "kein_standard"
        },
-       "legal_basis": [
-        {
-         "jurisdiction": "cantonal",
-         "law_title": "Polizeigesetz",
-         "law_short": "Polizeigesetz",
-         "sr_number": null,
-         "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
-         "citation_detail": null,
-         "verification": "sourced_pdf"
-        }
-       ],
-       "over_collection": false,
-       "basis_typ": "artikel",
-       "basis_begruendung": null,
+       "legal_basis": [],
+       "over_collection": true,
+       "basis_typ": "ohne",
+       "basis_begruendung": "Weder PolG noch PolV nennen die Unterstellung unter einen Gesamtarbeitsvertrag; sie ist keine Bewilligungsvoraussetzung nach Art. 27a PolG.",
        "art5_offen": false,
        "subjekt": null,
        "partei": {
@@ -309504,8 +309599,30 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 32a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-32a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -309607,8 +309724,19 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 32a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-32a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -309651,12 +309779,34 @@
        "legal_basis": [
         {
          "jurisdiction": "cantonal",
-         "law_title": "Polizeigesetz",
-         "law_short": "Polizeigesetz",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
          "sr_number": null,
-         "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 32a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-32a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31g",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31g",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -309705,8 +309855,30 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 32a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-32a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -309746,10 +309918,33 @@
        "ech": {
         "status": "kein_standard"
        },
-       "legal_basis": [],
+       "legal_basis": [
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 32a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-32a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31h",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31h",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        }
+       ],
        "over_collection": false,
-       "basis_typ": "aufgabe",
-       "basis_begruendung": "Die Kennzeichnung freiwillig beigelegter Unterlagen dokumentiert lediglich den Gesuchsinhalt und stellt keine zusätzliche Datenerhebung dar.",
+       "basis_typ": "artikel",
+       "basis_begruendung": null,
        "art5_offen": false,
        "subjekt": null,
        "partei": {
@@ -316478,8 +316673,19 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31c",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31c",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -316606,8 +316812,19 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31c",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31c",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -316799,8 +317016,8 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -316847,22 +317064,10 @@
         "url": "https://www.ech.ch/de/ech/ech-0051",
         "standard_status": "Genehmigt"
        },
-       "legal_basis": [
-        {
-         "jurisdiction": "cantonal",
-         "law_title": "Polizeigesetz",
-         "law_short": "Polizeigesetz",
-         "sr_number": null,
-         "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
-         "citation_detail": null,
-         "verification": "sourced_pdf"
-        }
-       ],
+       "legal_basis": [],
        "over_collection": false,
-       "basis_typ": "artikel",
-       "basis_begruendung": null,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Die Polizei braucht die Angabe, um den Einsatz der geschäftsführenden Person im Verkehrsregeldienst auf öffentlichem Grund einzuordnen; keine Bestimmung von PolG oder PolV nennt sie.",
        "art5_offen": false,
        "subjekt": null,
        "partei": {
@@ -316895,12 +317100,23 @@
        "legal_basis": [
         {
          "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31c",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31c",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
          "law_title": "Polizeigesetz",
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -316944,12 +317160,12 @@
        "legal_basis": [
         {
          "jurisdiction": "cantonal",
-         "law_title": "Polizeigesetz",
-         "law_short": "Polizeigesetz",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
          "sr_number": null,
-         "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31c",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31c",
          "citation_detail": null,
          "verification": "sourced_pdf"
         },
@@ -316959,8 +317175,8 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 28",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-28",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -317115,7 +317331,7 @@
         "element": "originName",
         "hier": "Pflicht",
         "andere": "39× Pflicht, 20× optional (59 Datenpunkte) auf 42 anderen Formularen",
-        "basis": "Art. 26 Polizeigesetz",
+        "basis": "Art. 27a Polizeigesetz",
         "aktion": "Die übrigen Formulare sind bei dieser Angabe selbst uneinheitlich — hier ist nicht dieses Formular die Ausnahme, sondern es fehlt eine kantonale Festlegung, ob die Angabe verlangt wird."
        }
       ],
@@ -317262,12 +317478,12 @@
        "legal_basis": [
         {
          "jurisdiction": "cantonal",
-         "law_title": "Polizeigesetz",
-         "law_short": "Polizeigesetz",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
          "sr_number": null,
-         "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 32a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-32a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -317411,8 +317627,8 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -317458,8 +317674,19 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31c",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31c",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -317641,22 +317868,10 @@
        "ech": {
         "status": "kein_standard"
        },
-       "legal_basis": [
-        {
-         "jurisdiction": "cantonal",
-         "law_title": "Polizeigesetz",
-         "law_short": "Polizeigesetz",
-         "sr_number": null,
-         "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 6",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-6",
-         "citation_detail": null,
-         "verification": "sourced_pdf"
-        }
-       ],
+       "legal_basis": [],
        "over_collection": false,
-       "basis_typ": "artikel",
-       "basis_begruendung": null,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Die Angabe dient der polizeilichen Übersicht, wer (auch) Verkehrsdienste leistet. Keine Norm verlangt sie; Art. 27 Abs. 3 PolG nennt Verkehrsdienste nur, um geringfügige von der Bewilligungspflicht auszunehmen.",
        "art5_offen": false,
        "subjekt": null,
        "partei": {
@@ -317695,12 +317910,23 @@
        "legal_basis": [
         {
          "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31c",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31c",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
          "law_title": "Polizeigesetz",
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -319387,7 +319613,7 @@
         "element": "originName",
         "hier": "Pflicht",
         "andere": "39× Pflicht, 20× optional (59 Datenpunkte) auf 42 anderen Formularen",
-        "basis": "Art. 26 Polizeigesetz",
+        "basis": "Art. 27a Polizeigesetz",
         "aktion": "Die übrigen Formulare sind bei dieser Angabe selbst uneinheitlich — hier ist nicht dieses Formular die Ausnahme, sondern es fehlt eine kantonale Festlegung, ob die Angabe verlangt wird."
        }
       ],
@@ -319545,12 +319771,12 @@
        "legal_basis": [
         {
          "jurisdiction": "cantonal",
-         "law_title": "Polizeigesetz",
-         "law_short": "Polizeigesetz",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
          "sr_number": null,
-         "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 32a",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-32a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -319694,8 +319920,8 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -319741,8 +319967,19 @@
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31c",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31c",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }
@@ -319930,33 +320167,10 @@
         "url": "https://www.ech.ch/de/ech/ech-0051",
         "standard_status": "Genehmigt"
        },
-       "legal_basis": [
-        {
-         "jurisdiction": "cantonal",
-         "law_title": "Polizeigesetz",
-         "law_short": "Polizeigesetz",
-         "sr_number": null,
-         "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 6",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-6",
-         "citation_detail": null,
-         "verification": "sourced_pdf"
-        },
-        {
-         "jurisdiction": "cantonal",
-         "law_title": "Polizeigesetz",
-         "law_short": "Polizeigesetz",
-         "sr_number": null,
-         "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
-         "citation_detail": null,
-         "verification": "sourced_pdf"
-        }
-       ],
+       "legal_basis": [],
        "over_collection": false,
-       "basis_typ": "artikel",
-       "basis_begruendung": null,
+       "basis_typ": "aufgabe",
+       "basis_begruendung": "Die Angabe dient der polizeilichen Übersicht, wer (auch) Verkehrsdienste leistet, und löst den Ausbildungsnachweis für Verkehrsregeldienstleistende aus. Keine Norm verlangt sie; Art. 27 Abs. 3 PolG nimmt Verkehrsdienste nur aus.",
        "art5_offen": false,
        "subjekt": null,
        "partei": {
@@ -319994,12 +320208,23 @@
        "legal_basis": [
         {
          "jurisdiction": "cantonal",
+         "law_title": "Polizeiverordnung (PolV)",
+         "law_short": "Polizeiverordnung (PolV)",
+         "sr_number": null,
+         "cantonal_ref": "SHR 354.111",
+         "article_no": "§ 31c",
+         "artikel_kennung": "sh:gesetz:shr-354.111:par-31c",
+         "citation_detail": null,
+         "verification": "sourced_pdf"
+        },
+        {
+         "jurisdiction": "cantonal",
          "law_title": "Polizeigesetz",
          "law_short": "Polizeigesetz",
          "sr_number": null,
          "cantonal_ref": "SHR 354.100",
-         "article_no": "Art. 26",
-         "artikel_kennung": "sh:gesetz:shr-354.100:art-26",
+         "article_no": "Art. 27a",
+         "artikel_kennung": "sh:gesetz:shr-354.100:art-27a",
          "citation_detail": null,
          "verification": "sourced_pdf"
         }

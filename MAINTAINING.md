@@ -276,6 +276,7 @@ Direktzahlungen form, as DVSH 125 links it). The DVSH harvest of 2026-11-26 name
 (SR 910.91) as a legal basis of the BZG service (DVSH 418, Formular 599); with the owner's yes it
 was fetched from Fedlex (Stand 1. Juli 2026) and ingested the same day, and the legal bases of 599
 were judged again with it (the earlier, never loaded panel stays as `recht/gehalten_599.json`).
+**Findings of 2026-11-27 to report to the Polizei (Formulare not changed):** the six security-service Formulare (210, 211, 217, 224, 225, 227) cited Polizeigesetz Art. 26 (private Grossveranstaltungen); re-judged with the owner's yes against Polizeigesetz Art. 27/27a and Polizeiverordnung §§ 31a–32a (`quellen/korrekturen/zitate_polg26_2026-11-27.json`, `scripts/migrate_2026_11_27c.py`, panel `quellen/dokumente/panel_2026-11-27/recht/polg26/`). The panel noted where the Formulare and the Verordnung differ: 210 and 224 do not ask for the Strafregisterauszug that § 31a Abs. 3 lit. c and § 31c Abs. 2 lit. c PolV demand (210 also not the Wohnsitzangaben of the last five years); 211 and 225 do not list the copy of the out-of-canton permit that § 32a Abs. 1 PolV demands; the Beilagen for Diensthunde, Detektiv-, Türsteher- and Verkehrsregeldienst rest on no article of the Polizeigesetz or the Polizeiverordnung. «Personal im Gesamtarbeitsvertrag» (217) is now «ohne Grundlage».
 
 ## 9. Moving the repository
 

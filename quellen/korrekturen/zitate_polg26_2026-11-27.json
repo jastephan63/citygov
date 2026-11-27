@@ -1,0 +1,1155 @@
+{
+ "hinweis": "Entscheid des Inhabers vom 27.11.2026: die 38 Zitate auf Polizeigesetz (SHR 354.100) Art. 26 der sechs Sicherheitsdienst-Formulare neu beurteilen. Art. 26 regelt private Grossveranstaltungen; die Formulare sind Bewilligungsgesuche für private Sicherheitsdienstleistungen (PolG Art. 27 und 27a, PolV §§ 31a–32a). Je Feld: die zu entfernenden Zitate, die hinzukommenden mit wörtlichem Beleg aus dem amtlichen Text, sonst basis_typ mit Begründung; «zweitpruefung» ist das Urteil der skeptischen Zweitprüfung, «harmonisiert» markiert die Felder, die die Harmonisierung über die Schwesterformulare geändert hat. Beurteilt sind alle 40 Felder der sechs Formulare (die zwei ohne Art.-26-Zitat, 1740 und 1803, der Einheitlichkeit wegen). Panel: quellen/dokumente/panel_2026-11-27/recht/polg26/. Angewendet von scripts/migrate_2026_11_27c.py.",
+ "felder": [
+  {
+   "data_field_id": 1678,
+   "form_id": 210,
+   "name": "Sicherheitsunternehmen",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "Einer Person wird bewilligt, ein Sicherheitsunternehmen oder eine Zweigniederlassung zu führen"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31a",
+     "beleg": "Bewilligungsgesuche zur Führung eines Sicherheitsunternehmens oder einer Zweigniederlassung gemäss Art. 27a Abs. 2 PolG"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Art. 26 betrifft Grossveranstaltungen. Art. 27a Abs. 2 PolG macht das zu führende Sicherheitsunternehmen zum Gegenstand der Bewilligung; § 31a Abs. 3 PolV regelt das Gesuch zur Führung dieses Unternehmens. Name und Geschäftsadresse bezeichnen es.",
+   "zweitpruefung": {
+    "urteil": "geaendert",
+    "grund": "Belege wörtlich geprüft. Art. 26 zu Recht entfernt. Ergänzt um § 31a Abs. 3 PolV, der das Gesuch zur Führung eines Sicherheitsunternehmens nennt – parallel zu § 31c beim Verlängerungsformular 224."
+   }
+  },
+  {
+   "data_field_id": 1679,
+   "form_id": 210,
+   "name": "Geschäftsführer/-in",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "Schweizer Staatsangehörige, Staatsangehörige eines Mitgliedstaates der Europäischen Union oder der Europäischen Freihandelsassoziation oder Inhaberin einer Niederlassungsbewilligung ist"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31a",
+     "beleg": "Wohnsitzangaben der letzten fünf Jahre"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Art. 27a Abs. 2 Buchstabe a PolG verlangt die Staatsangehörigkeit der führenden Person (Heimatort, Land); § 31a Abs. 3 Buchstabe c mit Abs. 2 Buchstabe e PolV verlangt die Wohnsitzangaben.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Belege wörtlich im amtlichen Artikeltext; der Art.-27a-Beleg ist die Fassung von Abs. 2 (führende Person), nicht Abs. 1. § 31a Abs. 3 lit. c verweist auf Abs. 2 lit. e (Wohnsitzangaben). Art. 26 nennt keine Personalien."
+   }
+  },
+  {
+   "data_field_id": 1680,
+   "form_id": 210,
+   "name": "Leistet sicherheitsdienstliche Einsätze",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27",
+     "beleg": "Personen, die Sicherheitsdienstleistungen erbringen (Sicherheitsangestellte)"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Art. 27 Abs. 1 PolG knüpft an das Erbringen von Sicherheitsdienstleistungen eine eigene Bewilligungspflicht als Sicherheitsangestellte; die Angabe klärt, ob dies für die führende Person zutrifft (Ausbildungsnachweis).",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Beleg wörtlich. Art. 27 Abs. 1 nennt genau den Sachverhalt, den die Ja/Nein-Angabe erfragt (Erbringen von Sicherheitsdienstleistungen), und knüpft daran eine Bewilligungspflicht; kein blosser Aufgabenartikel."
+   }
+  },
+  {
+   "data_field_id": 1681,
+   "form_id": 210,
+   "name": "(auch) verkehrsdienstlich im Einsatz",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [],
+   "behalten": [],
+   "basis_typ": "aufgabe",
+   "begruendung": "Die Polizei braucht die Angabe, um den Einsatz der geschäftsführenden Person im Verkehrsregeldienst auf öffentlichem Grund einzuordnen; keine Bestimmung von PolG oder PolV nennt sie.",
+   "grund": "Art. 26 nennt die Angabe nicht. Art. 27 Abs. 3 PolG erwähnt Verkehrsdienste nur als Ausnahme von untergeordneter Bedeutung, Art. 6 PolG nur die Aufgabe der Verkehrspolizei; keine Norm verlangt die Angabe.",
+   "zweitpruefung": {
+    "urteil": "geaendert",
+    "grund": "Ohne Norm bestätigt, basis_typ «aufgabe» bleibt. Begründung umformuliert: Die «Schulungspflicht» stammt nur aus der Erklärung im Formular, nicht aus PolG oder PolV, und darf nicht als gesetzliche Pflicht erscheinen."
+   }
+  },
+  {
+   "data_field_id": 1682,
+   "form_id": 210,
+   "name": "Zwingende Beilagen",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31a",
+     "beleg": "Bewilligungsgesuche zur Führung eines Sicherheitsunternehmens oder einer Zweigniederlassung gemäss Art. 27a Abs. 2 PolG haben folgende Unterlagen zu enthalten"
+    },
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "die Voraussetzungen von Abs. 1 Bst. b–d erfüllt"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "§ 31a Abs. 3 PolV listet Ausweiskopie, Betreibungsauszug sowie über Abs. 2 Buchstaben b–f Handlungsfähigkeitszeugnis und Lebenslauf; Art. 27a Abs. 2 Buchstabe b PolG verlangt die Voraussetzungen, die diese Belege nachweisen.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Belege wörtlich. Alle vier Beilagen in Formular 210 (Ausweis, Betreibungsauszug, Handlungsfähigkeitszeugnis, Lebenslauf) stehen in § 31a Abs. 3 lit. a–c PolV; Art. 27a Abs. 2 lit. b nennt die damit belegten Bedingungen."
+   }
+  },
+  {
+   "data_field_id": 1683,
+   "form_id": 210,
+   "name": "Bedingt zwingende Beilagen",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31a",
+     "beleg": "Strafregisterauszug, der höchstens drei Monate vor der Einreichung des Gesuches ausgestellt wurde"
+    },
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "keine im Strafregisterauszug erscheinende Verurteilung wegen eines Verbrechens oder Vergehens vorliegt"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Das Führungszeugnis ersetzt bei Auslandwohnsitz den Strafregisterauszug (§ 31a Abs. 3 Buchstabe c mit Abs. 2 Buchstabe c PolV; Art. 27a Abs. 1 Buchstabe c PolG). Ausbildungs- und Diensthundenachweise nennt keine Norm.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Belege wörtlich. Das Führungszeugnis ist der ausländische Ersatz für den Strafregisterauszug. Art. 27a Abs. 3 lit. b (Ausbildung) gilt nur für die Betriebsbewilligung, nicht für diese Führungsbewilligung; Diensthunde nennt keine Norm."
+   }
+  },
+  {
+   "data_field_id": 1684,
+   "form_id": 211,
+   "name": "Unternehmen / Betrieb",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 32a",
+     "beleg": "Gelten im Herkunftskanton des ausserkantonalen Anbieters gleichwertige Marktzulassungsvoraussetzungen"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Art. 26 betrifft Grossveranstaltungen. § 32a PolV regelt ausserkantonale Anbieter; Abs. 2 knüpft an den Herkunftskanton des Unternehmens an, den die Angaben zu Betrieb und Geschäftsadresse liefern.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Beleg mechanisch als wörtlicher Teil von § 32a geprüft. Das Formular verlangt die Bewilligung des Kantons des Unternehmenssitzes; § 32a Abs. 2 macht genau diesen Herkunftskanton massgebend. Entfernung von Art. 26 richtig."
+   }
+  },
+  {
+   "data_field_id": 1685,
+   "form_id": 211,
+   "name": "Sicherheitsunternehmen?",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27",
+     "beleg": "natürliche und juristische Personen, die Sicherheitsdienstleistungen anbieten und erbringen (Sicherheitsunter-nehmen)"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Art. 27 Abs. 1 PolG definiert das Sicherheitsunternehmen als eigene bewilligungspflichtige Kategorie; die Ja/Nein-Angabe ordnet den Betrieb danach ein. Art. 26 nennt die Angabe nicht.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Beleg wörtlich in Art. 27 (mit Trennstrich wie im amtlichen Artikeltext). Art. 27 Abs. 1 unterscheidet im Bewilligungstatbestand selbst Sicherheitsangestellte und Sicherheitsunternehmen; die Angabe ordnet den Arbeitgeber dieser Kategorie zu. Genügt."
+   }
+  },
+  {
+   "data_field_id": 1686,
+   "form_id": 211,
+   "name": "Sicherheitsangestellte/-r",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "sie Schweizer Staatsangehörige, Staatsangehörige eines Mitgliedstaates der Europäischen Union oder der Europäischen Freihandelsassoziation"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31a",
+     "beleg": "Wohnsitzangaben der letzten fünf Jahre"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 32a",
+     "beleg": "Der ausserkantonale Sicherheitsdienstleister muss die in § 31a dieser Verordnung aufgeführten Unterlagen der Schaffhauser Polizei zur Prüfung einreichen."
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Die Schwesterfelder 1688, 1730, 1731 und 1736 stützen § 31a-Unterlagen für ausserkantonale Fälle zusätzlich auf die Brücke § 32a Abs. 3; hier fehlte sie, obwohl die Begründung sie nennt. Art. 27a Abs. 1 Bst. a und § 31a Abs. 2 Bst. e bleiben.",
+   "zweitpruefung": {
+    "urteil": "geaendert",
+    "grund": "Fehlende Zitierung ergänzt: «Land» gehört zur Wohnadresse, nicht zur Staatsangehörigkeit; die Adressteile stützt erst § 31a Abs. 2 Bst. e (Wohnsitzangaben). Beide Belege wörtlich geprüft. Gleiche Herleitung über § 32a Abs. 3 wie bei den Beilagen. Harmonisierung: Die Schwesterfelder 1688, 1730, 1731 und 1736 stützen § 31a-Unterlagen für ausserkantonale Fälle zusätzlich auf die Brücke § 32a Abs. 3; hier fehlte sie, obwohl die Begründung sie nennt. Art. 27a Abs. 1 Bst. a und § 31a Abs. 2 Bst. e bleiben."
+   },
+   "harmonisiert": true
+  },
+  {
+   "data_field_id": 1687,
+   "form_id": 211,
+   "name": "(auch) verkehrsdienstlich im Einsatz?",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [],
+   "behalten": [],
+   "basis_typ": "aufgabe",
+   "begruendung": "Die Angabe dient der polizeilichen Übersicht, wer (auch) Verkehrsdienste leistet. Keine Norm verlangt sie; Art. 27 Abs. 3 PolG nennt Verkehrsdienste nur, um geringfügige von der Bewilligungspflicht auszunehmen.",
+   "grund": "Art. 26 betrifft Grossveranstaltungen. Art. 27 Abs. 3 PolG nennt Verkehrsdienste nur als Ausnahme von der Bewilligungspflicht; für ein Gesuch um Sicherheitsbewilligung ändert die Zusatzangabe daran nichts. Keine Norm verlangt sie.",
+   "zweitpruefung": {
+    "urteil": "geaendert",
+    "grund": "Art. 27 Abs. 3 zu schwach: Er nimmt geringfügige Verkehrsdienste aus, verlangt die Angabe aber nicht. Wer ohnehin eine Sicherheitsbewilligung beantragt, braucht sie nicht wegen der Abgrenzung. Daher keine Zitierung, basis_typ «aufgabe»."
+   }
+  },
+  {
+   "data_field_id": 1688,
+   "form_id": 211,
+   "name": "Beilagen",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31a",
+     "beleg": "Bewilligungsgesuche als Sicherheitsangestellte gemäss Art. 27a Abs. 1 PolG haben folgende Unterlagen zu enthalten: Kopie einer gültigen Identitätskarte bzw. eines gültigen Reisepasses"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 32a",
+     "beleg": "Der ausserkantonale Sicherheitsdienstleister muss die in § 31a dieser Verordnung aufgeführten Unterlagen der Schaffhauser Polizei zur Prüfung einreichen."
+    },
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "keine im Strafregisterauszug erscheinende Verurteilung wegen eines Verbrechens oder Vergehens vorliegt"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Ausweiskopie: § 31a Abs. 2 Bst. a PolV, für Ausserkantonale über § 32a Abs. 3. Führungszeugnis belegt Art. 27a Abs. 1 Bst. c PolG. Diensthund- und Detektiv-Beilagen nennt keine Norm.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Alle drei Belege wörtlich geprüft. Ausweiskopie und Strafregisterauszug (Führungszeugnis) stehen in § 31a Abs. 2; § 32a Abs. 3 verweist Ausserkantonale darauf. Diensthund- und Detektivbeilagen bleiben ohne Norm; Gesamtfeld ist nur teilweise gestützt."
+   }
+  },
+  {
+   "data_field_id": 1728,
+   "form_id": 217,
+   "name": "Sicherheitsunternehmen",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "Einem Sicherheitsunternehmen bzw. einer Zweigniederlassung wird die Betriebsbewilligung erteilt"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31a",
+     "beleg": "Gesuche um eine Betriebsbewilligung für ein Sicherheitsunternehmen oder eine Zweigniederlassung gemäss Art. 27a Abs. 3 PolG"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 32a",
+     "beleg": "Wer in einem anderen Kanton private Sicherheitsdienstleistungen rechtmässig erbringt (ausserkantonale Anbieter)"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Die Schwesterfelder 1678 (210) und 1794 (224) stützen dieselben Unternehmensangaben auf Art. 27a mit § 31a bzw. § 31c. 217 ist ein Betriebsbewilligungsgesuch nach Art. 27a Abs. 3 und § 31a Abs. 4; § 32a kommt nur wegen des ausserkantonalen Sitzes hinzu. Art. 27 entfällt.",
+   "zweitpruefung": {
+    "urteil": "geaendert",
+    "grund": "Beide Belege sind wörtliche Teilstrings (Python geprüft). Art. 27 Abs. 1 bezeichnet das Unternehmen als Bewilligungsadressaten, § 32a Abs. 1 den ausserkantonalen Anbieter als Meldepflichtigen; Name und Kontakt identifizieren genau diesen Adressaten. Art. 26 nennt die Angabe nicht. Harmonisierung: Die Schwesterfelder 1678 (210) und 1794 (224) stützen dieselben Unternehmensangaben auf Art. 27a mit § 31a bzw. § 31c. 217 ist ein Betriebsbewilligungsgesuch nach Art. 27a Abs. 3 und § 31a Abs. 4; § 32a kommt nur wegen des ausserkantonalen Sitzes hinzu. Art. 27 entfällt."
+   },
+   "harmonisiert": true
+  },
+  {
+   "data_field_id": 1729,
+   "form_id": 217,
+   "name": "Unternehmen ist (auch) Verkehrsdienstleister",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "gewährleistet ist, dass die Sicherheitsangestellten für die ihnen übertragenen Aufgaben hinreichend ausgebildet sind und regelmässig weitergebildet werden"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Art. 27a Abs. 3 lit. b knüpft die Betriebsbewilligung an eine aufgabengerechte Ausbildung; ob Verkehrsdienste geleistet werden, bestimmt den verlangten Ausbildungsnachweis (bedingt zwingende Beilage).",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Beleg wörtlich. Die Bewilligungsvoraussetzung knüpft an die «übertragenen Aufgaben»; ob Verkehrsregeldienst geleistet wird, bestimmt laut Formular den nötigen Ausbildungsnachweis. Art. 6 PolG wäre nur eine Aufgabennorm. Art. 26 entfällt."
+   }
+  },
+  {
+   "data_field_id": 1730,
+   "form_id": 217,
+   "name": "Handelsregisterangaben",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31a",
+     "beleg": "Handelsregisterauszug, der höchstens drei Monate vor der Einreichung des Gesuches ausgestellt wurde"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 32a",
+     "beleg": "Der ausserkantonale Sicherheitsdienstleister muss die in § 31a dieser Verordnung aufgeführten Unterlagen der Schaffhauser Polizei zur Prüfung einreichen."
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "§ 31a Abs. 4 Buchstabe b verlangt den Handelsregisterauszug; für ausserkantonale Anbieter gilt dies über § 32a Abs. 3.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Belege wörtlich. Rechtsform, Eintragung, Zweck, UID und zeichnungsberechtigte Person sind Inhalt des verlangten Handelsregisterauszugs (§ 31a Abs. 4 lit. b); § 32a Abs. 3 macht ihn für ausserkantonale Anbieter massgeblich."
+   }
+  },
+  {
+   "data_field_id": 1731,
+   "form_id": 217,
+   "name": "Geschäftsführer/-in Personalien",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "Einer Person wird bewilligt, ein Sicherheitsunternehmen oder eine Zweigniederlassung zu führen, wenn sie: Schweizer Staatsangehörige"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31a",
+     "beleg": "Bewilligungsgesuche zur Führung eines Sicherheitsunternehmens oder einer Zweigniederlassung gemäss Art. 27a Abs. 2 PolG haben folgende Unterlagen zu enthalten: a) Kopie einer gültigen Identitätskarte bzw. eines gültigen Reisepasses"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 32a",
+     "beleg": "Der ausserkantonale Sicherheitsdienstleister muss die in § 31a dieser Verordnung aufgeführten Unterlagen der Schaffhauser Polizei zur Prüfung einreichen."
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Führungsbewilligung nach Art. 27a Abs. 2 (Staatsangehörigkeit, Heimatort); § 31a Abs. 3 verlangt Ausweis sowie über Buchstabe c Wohnsitzangaben und Lebenslauf (Beruf, Adresse); § 32a Abs. 3 für ausserkantonale Anbieter.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Belege wörtlich (231 Zeichen, unter 250). Art. 27a Abs. 2 nennt die Staatsangehörigkeit (Heimatort, Land), § 31a Abs. 3 Ausweis und über lit. c Wohnsitzangaben und Lebenslauf; § 32a Abs. 3 als Brücke. Korrekt die Führungs-, nicht die Angestelltenbewilligung."
+   }
+  },
+  {
+   "data_field_id": 1732,
+   "form_id": 217,
+   "name": "Geschäftsführer/-in leistet sicherheitsdienstliche Einsätze",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27",
+     "beleg": "Personen, die Sicherheitsdienstleistungen erbringen (Sicherheitsangestellte)"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Art. 27 Abs. 1: Wer selbst Sicherheitsdienstleistungen erbringt, braucht zusätzlich eine Bewilligung als Sicherheitsangestellte; die Angabe zeigt, ob diese nötig ist.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Beleg wörtlich. Art. 27 Abs. 1 unterscheidet Sicherheitsangestellte (wer erbringt) vom Unternehmen; ob die Geschäftsführerin selbst Einsätze leistet, entscheidet über die zusätzliche Bewilligungspflicht. Art. 26 entfällt."
+   }
+  },
+  {
+   "data_field_id": 1733,
+   "form_id": 217,
+   "name": "Geschäftsführer/-in (auch) verkehrsdienstlich im Einsatz",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "gewährleistet ist, dass die Sicherheitsangestellten für die ihnen übertragenen Aufgaben hinreichend ausgebildet sind und regelmässig weitergebildet werden"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Art. 27a Abs. 3 lit. b verlangt eine aufgabengerechte Ausbildung; der verkehrsdienstliche Einsatz bestimmt den nötigen Ausbildungsnachweis.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Beleg wörtlich; gleiche Begründung wie beim Feld 1729 und damit im Formular einheitlich. Die im Einsatz stehende Geschäftsführerin ist Sicherheitsangestellte im Sinne der Ausbildungsvoraussetzung."
+   }
+  },
+  {
+   "data_field_id": 1734,
+   "form_id": 217,
+   "name": "Personalbestand",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [],
+   "behalten": [],
+   "basis_typ": "aufgabe",
+   "begruendung": "Keine Norm nennt die Anzahl Angestellter; die Polizei braucht die Angabe, um den Umfang der Prüfung nach § 31a Abs. 4 lit. c und § 31h PolV (bewilligte Angestellte) abzuschätzen.",
+   "grund": "Art. 26 betrifft Grossveranstaltungen; § 31a Abs. 4 lit. c und § 31h verlangen Bewilligungen der Angestellten, nennen aber keine Personalzahlen nach Herkunft.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Keine Bestimmung von PolG oder PolV nennt Personalzahlen oder deren Aufschlüsselung; § 31a Abs. 4 lit. c verlangt nur den Bewilligungsnachweis. Die Prüfung braucht die Angabe aber, daher «aufgabe» richtig. Begründung ohne «Datum», 178 Zeichen."
+   }
+  },
+  {
+   "data_field_id": 1735,
+   "form_id": 217,
+   "name": "Personal im Gesamtarbeitsvertrag",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [],
+   "behalten": [],
+   "basis_typ": "ohne",
+   "begruendung": "Weder PolG noch PolV nennen die Unterstellung unter einen Gesamtarbeitsvertrag; sie ist keine Bewilligungsvoraussetzung nach Art. 27a PolG.",
+   "grund": "Art. 26 nennt die Angabe nicht; keine Bestimmung von PolG oder PolV knüpft an einen Gesamtarbeitsvertrag an.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Kein Artikel des amtlichen Texts von PolG und PolV nennt einen Gesamtarbeitsvertrag, und keine Voraussetzung nach Art. 27a oder § 32a hängt davon ab. Für die Bewilligung nicht nötig, daher «ohne» richtig."
+   }
+  },
+  {
+   "data_field_id": 1736,
+   "form_id": 217,
+   "name": "Betriebshaftpflichtversicherung",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "eine Betriebshaftpflichtversicherung mit einer Deckungssumme von mindestens Fr. 3'000'000.00 besteht"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31a",
+     "beleg": "Nachweis einer genügenden Betriebshaftpflichtversicherung mit einer Deckungssumme von mindestens Fr. 3'000'000.00"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 32a",
+     "beleg": "Der ausserkantonale Sicherheitsdienstleister muss die in § 31a dieser Verordnung aufgeführten Unterlagen der Schaffhauser Polizei zur Prüfung einreichen."
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Art. 27a Abs. 3 Buchstabe a (Bewilligungsvoraussetzung) und § 31a Abs. 4 Buchstabe a (Nachweis) nennen Versicherung und Deckungssumme; § 32a Abs. 3 für ausserkantonale Anbieter.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Belege wörtlich. Versicherer und Schadensumme belegen genau die Voraussetzung Art. 27a Abs. 3 lit. a und den Nachweis § 31a Abs. 4 lit. a; § 32a Abs. 3 als Brücke. Stärkstes Zitat des Formulars."
+   }
+  },
+  {
+   "data_field_id": 1737,
+   "form_id": 217,
+   "name": "Vorgesehene Dienstleistungsangebote im Kanton Schaffhausen",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27",
+     "beleg": "Als Sicherheitsdienstleistungen gelten namentlich Kontrollund Aufsichtsdienste einschliesslich des Türsteherdienstes, Bewachungsund Überwachungsdienste, Schutzdienste für Personen und Güter mit erhöhter Gefährdung"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 32a",
+     "beleg": "wird im Anschluss an die Meldung die Ausübung der betreffenden Tätigkeit ohne Auflagen gewährt"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Art. 27 Abs. 2 zählt die bewilligungspflichtigen Dienstleistungsarten auf; § 32a Abs. 2 und 3 gewähren die Ausübung der betreffenden Tätigkeit, die deshalb anzugeben ist.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Belege wörtlich (213 Zeichen). Art. 27 Abs. 2 zählt die Dienstleistungsarten auf, die das Formular abfragt; § 32a Abs. 2 knüpft die Zulassung an die «betreffende Tätigkeit». Beide nennen die Angabe für dieses Verfahren."
+   }
+  },
+  {
+   "data_field_id": 1738,
+   "form_id": 217,
+   "name": "Zwingende Beilagen",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31a",
+     "beleg": "Gesuche um eine Betriebsbewilligung für ein Sicherheitsunternehmen oder eine Zweigniederlassung gemäss Art. 27a Abs. 3 PolG haben folgende Unterlagen zu enthalten"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 32a",
+     "beleg": "unter Beilage einer Kopie einer allenfalls bereits vorhandenen ausserkantonalen Bewilligung Meldung erstatten"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31g",
+     "beleg": "Das Uniformkonzept ist im Rahmen des Betriebsbewilligungsverfahrens gemäss Art. 27a Abs. 3 PolG i.V.m. § 31a Abs. 4 lit. d PolV genehmigen zu lassen."
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "§ 31a Abs. 3 und 4: Ausweis, Handelsregisterauszug, Versicherungsnachweis, Uniformkonzept; § 32a Abs. 1: Kopie der ausserkantonalen Bewilligung; § 31g Abs. 2: Uniformfotos. Dienstausweis-Muster und Unfallversicherung nennt keine Norm.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Belege wörtlich. § 31a verlangt die Unterlagenliste (Ausweis, Handelsregister, Versicherung, Uniformkonzept), § 32a Abs. 1 die Kopie der ausserkantonalen Bewilligung, § 31g Abs. 2 die Uniformfotos. Dienstausweis und Unfallversicherung nennt keine Norm, richtig vermerkt."
+   }
+  },
+  {
+   "data_field_id": 1739,
+   "form_id": 217,
+   "name": "Bedingt zwingende Beilagen",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "gewährleistet ist, dass die Sicherheitsangestellten für die ihnen übertragenen Aufgaben hinreichend ausgebildet sind und regelmässig weitergebildet werden"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31a",
+     "beleg": "Strafregisterauszug, der höchstens drei Monate vor der Einreichung des Gesuches ausgestellt wurde"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 32a",
+     "beleg": "Der ausserkantonale Sicherheitsdienstleister muss die in § 31a dieser Verordnung aufgeführten Unterlagen der Schaffhauser Polizei zur Prüfung einreichen."
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Ausbildungsnachweis Verkehrsregeldienst nach Art. 27a Abs. 3 lit. b; das ausländische Führungszeugnis ersetzt den Strafregisterauszug (§ 31a Abs. 3 lit. c mit Abs. 2 lit. c), für ausserkantonale Anbieter über § 32a Abs. 3. Hundenachweise nennt keine Norm.",
+   "zweitpruefung": {
+    "urteil": "geaendert",
+    "grund": "Belege wörtlich. Das Führungszeugnis ist eine § 31a-Unterlage wie Handelsregister und Versicherung; dort wird § 32a Abs. 3 als Brücke zitiert, hier fehlte er. Für die Einheitlichkeit im Formular § 32a ergänzt. Übrige Zitate bestätigt."
+   }
+  },
+  {
+   "data_field_id": 1740,
+   "form_id": 217,
+   "name": "Fakultative Beilagen",
+   "entfernen": [],
+   "hinzu": [
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 32a",
+     "beleg": "unter Beilage einer Kopie einer allenfalls bereits vorhandenen ausserkantonalen Bewilligung Meldung erstatten"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31h",
+     "beleg": "ihren Meldepflichten gemäss § 32a Abs. 1 dieser Verordnung nachgekommen sind"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Die Liste meldet Sicherheitsangestellte mit gültiger ausserkantonaler Bewilligung; das verlangen § 32a Abs. 1 (Meldung mit Bewilligungskopie) und § 31h (Einsatz nur gemeldeter bzw. bewilligter Angestellter).",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Belege wörtlich. Laut Formular ist die Liste nur für Angestellte mit ausserkantonaler Bewilligung oder Meldung möglich; das ist die Meldung nach § 32a Abs. 1, auf die § 31h verweist. Die Norm nennt die Angabe, deshalb nicht mehr «aufgabe»."
+   }
+  },
+  {
+   "data_field_id": 1794,
+   "form_id": 224,
+   "name": "Sicherheitsunternehmen",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "Einer Person wird bewilligt, ein Sicherheitsunternehmen oder eine Zweigniederlassung zu führen"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31c",
+     "beleg": "Sicherheitsangestellte bzw. Personen, die ein Sicherheitsunternehmen oder eine Zweigniederlassung führen, sind verpflichtet, folgende Unterlagen mit dem Verlängerungsgesuch einzureichen"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Art. 26 betrifft Grossveranstaltungen. Gegenstand der verlängerten Bewilligung ist das geführte Sicherheitsunternehmen (Art. 27a Abs. 2 PolG); § 31c Abs. 2 PolV regelt das Verlängerungsgesuch der führenden Person.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Belege wörtlich. Für eine Verlängerung ist § 31c PolV einschlägig; zusammen mit Art. 27a Abs. 2 bezeichnet er das geführte Unternehmen. Art. 26 nennt die Angabe nicht."
+   }
+  },
+  {
+   "data_field_id": 1795,
+   "form_id": 224,
+   "name": "Geschäftsführer/-in",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "Schweizer Staatsangehörige, Staatsangehörige eines Mitgliedstaates der Europäischen Union oder der Europäischen Freihandelsassoziation oder Inhaberin einer Niederlassungsbewilligung ist"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31c",
+     "beleg": "Sicherheitsangestellte bzw. Personen, die ein Sicherheitsunternehmen oder eine Zweigniederlassung führen, sind verpflichtet, folgende Unterlagen mit dem Verlängerungsgesuch einzureichen"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Die Staatsangehörigkeit muss bei der Verlängerung weiter erfüllt sein (Art. 27a Abs. 2 Buchstabe a PolG); § 31c Abs. 2 PolV verpflichtet die führende Person als Gesuchstellerin.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Belege wörtlich. § 31c verlangt keine Wohnsitzangaben, daher richtig kein § 31a. Laut § 31c Abs. 3 muss Art. 27a bei der Verlängerung weiterhin erfüllt sein, die Staatsangehörigkeit (Heimatort, Land) also auch."
+   }
+  },
+  {
+   "data_field_id": 1796,
+   "form_id": 224,
+   "name": "Leistet sicherheitsdienstliche Einsätze",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27",
+     "beleg": "Personen, die Sicherheitsdienstleistungen erbringen (Sicherheitsangestellte)"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Wie in Formular 210: Art. 27 Abs. 1 PolG knüpft an das Erbringen von Sicherheitsdienstleistungen die Bewilligungspflicht als Sicherheitsangestellte; die Angabe klärt dies für die führende Person.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Beleg wörtlich und gleich wie beim Schwesterfeld 1680. Art. 27 Abs. 1 nennt den erfragten Sachverhalt (Erbringen von Sicherheitsdienstleistungen)."
+   }
+  },
+  {
+   "data_field_id": 1797,
+   "form_id": 224,
+   "name": "(auch) verkehrsdienstlich im Einsatz",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [],
+   "behalten": [],
+   "basis_typ": "aufgabe",
+   "begruendung": "Die Polizei braucht die Angabe, um den Einsatz der geschäftsführenden Person im Verkehrsregeldienst auf öffentlichem Grund einzuordnen; keine Bestimmung von PolG oder PolV nennt sie.",
+   "grund": "Wie in Formular 210: Art. 26 nennt die Angabe nicht, Art. 27 Abs. 3 PolG erwähnt Verkehrsdienste nur als Ausnahme; keine Norm verlangt die Angabe.",
+   "zweitpruefung": {
+    "urteil": "geaendert",
+    "grund": "Ohne Norm bestätigt, basis_typ «aufgabe» bleibt. Begründung wie beim Schwesterfeld 1681 umformuliert: Eine «Schulungspflicht» steht in keiner Bestimmung von PolG oder PolV, nur in der Erklärung im Formular."
+   }
+  },
+  {
+   "data_field_id": 1798,
+   "form_id": 224,
+   "name": "Zwingende Beilagen",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31c",
+     "beleg": "Sicherheitsangestellte bzw. Personen, die ein Sicherheitsunternehmen oder eine Zweigniederlassung führen, sind verpflichtet, folgende Unterlagen mit dem Verlängerungsgesuch einzureichen"
+    },
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "die Voraussetzungen von Abs. 1 Bst. b–d erfüllt"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "§ 31c Abs. 2 PolV verlangt für die Verlängerung Ausweis- und Aufenthaltstitelkopie, Handlungsfähigkeitszeugnis und Betreibungsauszug; Art. 27a Abs. 2 Buchstabe b PolG nennt die nachzuweisenden Voraussetzungen.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Belege wörtlich. Formular 224 verlangt Ausweis, Betreibungsauszug und Handlungsfähigkeitszeugnis, aber keinen Lebenslauf; das entspricht § 31c Abs. 2 lit. a, b und d PolV. Für die Verlängerung ist § 31c richtig, nicht § 31a."
+   }
+  },
+  {
+   "data_field_id": 1799,
+   "form_id": 224,
+   "name": "Bedingt zwingende Beilagen",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    },
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 28"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31c",
+     "beleg": "Strafregisterauszug, der höchstens drei Monate vor der Einreichung des Gesuches ausgestellt wurde"
+    },
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "keine im Strafregisterauszug erscheinende Verurteilung wegen eines Verbrechens oder Vergehens vorliegt"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Führungszeugnis ersetzt bei Auslandwohnsitz den Strafregisterauszug (§ 31c Abs. 2 Buchstabe c PolV; Art. 27a Abs. 1 Buchstabe c PolG). Art. 28 betrifft Waffen, nicht Diensthunde; Diensthundenachweise nennt keine Norm.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Belege wörtlich; der Strafregister-Beleg steht in § 31c Abs. 2 lit. c. Art. 28 regelt nur Erwerb, Besitz und Tragen von Waffen, nennt also weder Diensthunde noch Führungszeugnis – die Entfernung ist richtig."
+   }
+  },
+  {
+   "data_field_id": 1800,
+   "form_id": 225,
+   "name": "Unternehmen / Betrieb",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 32a",
+     "beleg": "Gelten im Herkunftskanton des ausserkantonalen Anbieters gleichwertige Marktzulassungsvoraussetzungen"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Wie Formular 211: § 32a Abs. 2 PolV knüpft beim ausserkantonalen Anbieter an dessen Herkunftskanton an, den die Betriebs- und Adressangaben liefern. Art. 26 betrifft Grossveranstaltungen.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Beleg wörtlich geprüft; gleiche Grundlage wie im Schwesterformular 211, da auch 225 eine Bewilligung des Kantons des Unternehmenssitzes voraussetzt."
+   }
+  },
+  {
+   "data_field_id": 1801,
+   "form_id": 225,
+   "name": "Sicherheitsunternehmen",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27",
+     "beleg": "natürliche und juristische Personen, die Sicherheitsdienstleistungen anbieten und erbringen (Sicherheitsunter-nehmen)"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Art. 27 Abs. 1 PolG definiert das Sicherheitsunternehmen; die Angabe ordnet den Betrieb dieser Kategorie zu. Gleich wie in den Schwesterformularen 211 und 227.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Beleg wörtlich geprüft; gleiche Grundlage wie 211 und 227."
+   }
+  },
+  {
+   "data_field_id": 1802,
+   "form_id": 225,
+   "name": "Personalien Sicherheitsangestellte/-r",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "sie Schweizer Staatsangehörige, Staatsangehörige eines Mitgliedstaates der Europäischen Union oder der Europäischen Freihandelsassoziation"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31c",
+     "beleg": "Sicherheitsangestellte bzw. Personen, die ein Sicherheitsunternehmen oder eine Zweigniederlassung führen, sind verpflichtet, folgende Unterlagen mit dem Verlängerungsgesuch einzureichen"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Schwesterfeld 1795 (Verlängerung 224) stützt die Personalien der gesuchstellenden Person auf Art. 27a und § 31c; 225 ist ebenfalls eine Verlängerung. § 31c Abs. 2 nennt die Sicherheitsangestellten als Gesuchsteller, Art. 27a Abs. 1 Bst. a die Staatsangehörigkeit.",
+   "zweitpruefung": {
+    "urteil": "geaendert",
+    "grund": "Beleg wörtlich geprüft. Für die Verlängerung nennt § 31c keine Wohnsitzangaben, daher anders als beim Erstgesuch 211 kein § 31a; die Stütze bleibt Art. 27a Abs. 1 Bst. a. Entfernung von Art. 26 richtig. Harmonisierung: Schwesterfeld 1795 (Verlängerung 224) stützt die Personalien der gesuchstellenden Person auf Art. 27a und § 31c; 225 ist ebenfalls eine Verlängerung. § 31c Abs. 2 nennt die Sicherheitsangestellten als Gesuchsteller, Art. 27a Abs. 1 Bst. a die Staatsangehörigkeit."
+   },
+   "harmonisiert": true
+  },
+  {
+   "data_field_id": 1803,
+   "form_id": 225,
+   "name": "Verkehrsdienstlich im Einsatz",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 6"
+    }
+   ],
+   "hinzu": [],
+   "behalten": [],
+   "basis_typ": "aufgabe",
+   "begruendung": "Die Angabe dient der polizeilichen Übersicht, wer (auch) Verkehrsdienste leistet. Keine Norm verlangt sie; Art. 27 Abs. 3 PolG nennt Verkehrsdienste nur, um geringfügige von der Bewilligungspflicht auszunehmen.",
+   "grund": "Art. 6 PolG beschreibt nur die Aufgabe der Verkehrspolizei. Art. 27 Abs. 3 PolG nennt Verkehrsdienste nur als Ausnahme von der Bewilligungspflicht und verlangt die Angabe nicht.",
+   "zweitpruefung": {
+    "urteil": "geaendert",
+    "grund": "Entfernung von Art. 6 (reine Aufgabennorm) bestätigt. Art. 27 Abs. 3 als Ersatz zu schwach, da er die Angabe nicht verlangt; wie in 211 und 227 basis_typ «aufgabe»."
+   }
+  },
+  {
+   "data_field_id": 1804,
+   "form_id": 225,
+   "name": "Beilagen",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31c",
+     "beleg": "folgende Unterlagen mit dem Verlängerungsgesuch einzureichen: a) Kopie eines gültigen Reisepasses einschliesslich Kopie eines gültigen Aufenthaltstitels"
+    },
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "keine im Strafregisterauszug erscheinende Verurteilung wegen eines Verbrechens oder Vergehens vorliegt"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Für Verlängerungen nennt § 31c Abs. 2 Bst. a PolV die Ausweiskopie; das Führungszeugnis belegt Art. 27a Abs. 1 Bst. c PolG. Diensthund- und Detektiv-Beilagen nennt keine Norm.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Beide Belege wörtlich geprüft. § 31c Abs. 2 ist die richtige Norm für die Verlängerung (Ausweis, Strafregisterauszug); § 32a Abs. 3 verweist nur auf die Erstgesuchsunterlagen nach § 31a und ist hier nicht nötig."
+   }
+  },
+  {
+   "data_field_id": 1816,
+   "form_id": 227,
+   "name": "Unternehmen / Betrieb",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 32a",
+     "beleg": "Gelten im Herkunftskanton keine gleichwertigen Marktzugangsordnungen"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Art. 26 betrifft Grossveranstaltungen. Formular 227 gilt laut Untertitel auch für Angestellte ausserkantonaler Betriebe ohne Bewilligung im Niederlassungskanton; § 32a Abs. 3 PolV knüpft an den Herkunftskanton an, den die Betriebsangaben liefern.",
+   "zweitpruefung": {
+    "urteil": "geaendert",
+    "grund": "Erstverdikt übersah den Untertitel: 227 dient ausdrücklich auch dem Fall von § 32a Abs. 3 (Herkunftskanton ohne Bewilligung). Die Begründung «nur kantonsansässig» trifft daher nicht zu; gleiche Herleitung wie 211/225. Beleg wörtlich geprüft."
+   }
+  },
+  {
+   "data_field_id": 1817,
+   "form_id": 227,
+   "name": "Sicherheitsunternehmen?",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27",
+     "beleg": "natürliche und juristische Personen, die Sicherheitsdienstleistungen anbieten und erbringen (Sicherheitsunter-nehmen)"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Art. 27 Abs. 1 PolG definiert das Sicherheitsunternehmen; die Ja/Nein-Angabe ordnet den Betrieb zu. Gleich wie in 211 und 225.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Beleg wörtlich geprüft; gleiche Grundlage wie 211 und 225."
+   }
+  },
+  {
+   "data_field_id": 1818,
+   "form_id": 227,
+   "name": "Sicherheitsangestellte/-r",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "sie Schweizer Staatsangehörige, Staatsangehörige eines Mitgliedstaates der Europäischen Union oder der Europäischen Freihandelsassoziation"
+    },
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31c",
+     "beleg": "Sicherheitsangestellte bzw. Personen, die ein Sicherheitsunternehmen oder eine Zweigniederlassung führen, sind verpflichtet, folgende Unterlagen mit dem Verlängerungsgesuch einzureichen"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "Schwesterfeld 1795 (Verlängerung 224) stützt die Personalien der gesuchstellenden Person auf Art. 27a und § 31c; 227 ist ebenfalls eine Verlängerung. § 31c Abs. 2 nennt die Sicherheitsangestellten als Gesuchsteller, Art. 27a Abs. 1 Bst. a die Staatsangehörigkeit.",
+   "zweitpruefung": {
+    "urteil": "geaendert",
+    "grund": "Beleg wörtlich geprüft; Verlängerung wie 225 ohne § 31a, da § 31c keine Wohnsitzangaben verlangt. Entfernung von Art. 26 richtig. Harmonisierung: Schwesterfeld 1795 (Verlängerung 224) stützt die Personalien der gesuchstellenden Person auf Art. 27a und § 31c; 227 ist ebenfalls eine Verlängerung. § 31c Abs. 2 nennt die Sicherheitsangestellten als Gesuchsteller, Art. 27a Abs. 1 Bst. a die Staatsangehörigkeit."
+   },
+   "harmonisiert": true
+  },
+  {
+   "data_field_id": 1819,
+   "form_id": 227,
+   "name": "(auch) verkehrsdienstlich im Einsatz?",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 6"
+    },
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [],
+   "behalten": [],
+   "basis_typ": "aufgabe",
+   "begruendung": "Die Angabe dient der polizeilichen Übersicht, wer (auch) Verkehrsdienste leistet, und löst den Ausbildungsnachweis für Verkehrsregeldienstleistende aus. Keine Norm verlangt sie; Art. 27 Abs. 3 PolG nimmt Verkehrsdienste nur aus.",
+   "grund": "Art. 6 PolG beschreibt nur die Aufgabe der Verkehrspolizei, Art. 26 betrifft Grossveranstaltungen. Art. 27 Abs. 3 PolG nennt Verkehrsdienste nur als Ausnahme und verlangt die Angabe nicht.",
+   "zweitpruefung": {
+    "urteil": "geaendert",
+    "grund": "Entfernungen von Art. 6 und Art. 26 bestätigt. Art. 27 Abs. 3 als Ersatz zu schwach; die Angabe dient hier dem formulareigenen Ausbildungsnachweis, den keine Norm nennt. Daher basis_typ «aufgabe», gleich wie 211 und 225."
+   }
+  },
+  {
+   "data_field_id": 1820,
+   "form_id": 227,
+   "name": "Beilagen des Gesuchs",
+   "entfernen": [
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 26"
+    }
+   ],
+   "hinzu": [
+    {
+     "cref": "SHR 354.111",
+     "article_no": "§ 31c",
+     "beleg": "Aufenthaltstitels b) Handlungsfähigkeitszeugnis c) Strafregisterauszug, der höchstens drei Monate vor der Einreichung des Gesuches ausgestellt wurde d) Auszug aus dem Betreibungsund Konkursregister"
+    },
+    {
+     "cref": "SHR 354.100",
+     "article_no": "Art. 27a",
+     "beleg": "b) sie handlungsfähig ist c) keine im Strafregisterauszug erscheinende Verurteilung wegen eines Verbrechens oder Vergehens vorliegt"
+    }
+   ],
+   "behalten": [],
+   "basis_typ": null,
+   "begruendung": null,
+   "grund": "§ 31c Abs. 2 PolV nennt für Verlängerungen Ausweiskopie, Handlungsfähigkeitszeugnis, Strafregister- und Betreibungsauszug; Art. 27a Abs. 1 Bst. b und c PolG die geprüften Voraussetzungen. Diensthund-, Türsteher-, Detektiv- und Verkehrsbeilagen nennt keine Norm.",
+   "zweitpruefung": {
+    "urteil": "bestaetigt",
+    "grund": "Beide Belege wörtlich geprüft (197 bzw. 131 Zeichen). § 31c Abs. 2 deckt die vier zwingenden Beilagen genau ab. Türsteher-, Verkehrs-, Diensthund- und Detektivbeilagen bleiben ohne Norm; Art. 27a Abs. 3 betrifft nur die Betriebsbewilligung."
+   }
+  }
+ ]
+}

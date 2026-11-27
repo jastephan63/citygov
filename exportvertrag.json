@@ -7,15 +7,15 @@
  },
  "exporte": {
   "citygov_datafields.jsonl": {
-   "version": "1.1.1",
+   "version": "1.1.2",
    "schema": "schema/citygov_datafields.schema.json",
-   "schema_sha256": "08a03f52b628f7f6ffdbc285596757847ea0da387bb3176e687e0aac6a58bbce",
+   "schema_sha256": "7da40d96b9f45729e3bc0e5a001299518711218d3e127a4dddc0b1849e5de5b2",
    "version_steht": "nur hier: eine JSON-Zeilen-Datei hat keine Kopfzeile",
-   "seit": "2026-11-27T15:41:24",
+   "seit": "2026-11-27T22:08:05",
    "zaehlungen": {
     "$": 6863,
     "$.allowed_values[]": 5104,
-    "$.legal_basis[]": 8036,
+    "$.legal_basis[]": 8057,
     "$.subfields[]": 8874
    }
   },
@@ -118,11 +118,11 @@
    }
   },
   "data_export.json": {
-   "version": "4.0.0",
+   "version": "4.0.1",
    "schema": "schema/data_export.schema.json",
-   "schema_sha256": "6da934e874218aa7ed3028c5178851364cf5cbadf648126c18d01d48ac9a66b2",
+   "schema_sha256": "e78a376b7a2249ffcbb4fe7c636642c16eb86423aebbea73c154c457b3d7696a",
    "version_steht": "vertrag.version",
-   "seit": "2026-11-27T15:41:24",
+   "seit": "2026-11-27T22:08:05",
    "zaehlungen": {
     "$.attribut_katalog[]": 2830,
     "$.begriffe[]": 464,
@@ -174,7 +174,7 @@
     "$.forms[].data_fields[]": 6863,
     "$.forms[].disclosures[]": 393,
     "$.forms[].gestaltung.merkmale[]": 6213,
-    "$.forms[].handlungsbedarf[]": 2872,
+    "$.forms[].handlungsbedarf[]": 2873,
     "$.forms[].konzepte.abweichungen[]": 222,
     "$.forms[].live.angebot[]": 171,
     "$.forms[].outcome.gesetzesebenen[]": 41,
@@ -308,11 +308,11 @@
     "$.themenkatalog[].services_ohne_daten[]": 135,
     "$.themenkatalog[].wiederholt[]": 1303,
     "$.wirkung.gesetze[]": 104,
-    "$.wirkung.gesetze[].artikel[]": 1155,
+    "$.wirkung.gesetze[].artikel[]": 1157,
     "$.wirkung.gesetze[].dienststellen[]": 140,
-    "$.wirkung.gesetze[].formulare[]": 645,
+    "$.wirkung.gesetze[].formulare[]": 651,
     "$.wirkung.gesetze[].pruefung.kuenftig[]": 20,
-    "$.wirkung.gesetze[].services[]": 499,
+    "$.wirkung.gesetze[].services[]": 505,
     "$.wirkung.gesetze[].weitere.bekanntgabe_formulare[]": 204,
     "$.wirkung.gesetze[].weitere.entscheid_formulare[]": 151,
     "$.wirkung.gesetze[].weitere.rechtsmittel_formulare[]": 151,
@@ -6137,6 +6137,49 @@
      "pfad": "$.formulare[].ohne_standard[]",
      "vorher": 4709,
      "nachher": 4572
+    }
+   ]
+  },
+  {
+   "export": "data_export.json",
+   "version": "4.0.1",
+   "vorher": "4.0.0",
+   "stufe": "patch",
+   "stand": "2026-11-27T22:08:05",
+   "zaehlungen": [
+    {
+     "pfad": "$.forms[].handlungsbedarf[]",
+     "vorher": 2872,
+     "nachher": 2873
+    },
+    {
+     "pfad": "$.wirkung.gesetze[].artikel[]",
+     "vorher": 1155,
+     "nachher": 1157
+    },
+    {
+     "pfad": "$.wirkung.gesetze[].formulare[]",
+     "vorher": 645,
+     "nachher": 651
+    },
+    {
+     "pfad": "$.wirkung.gesetze[].services[]",
+     "vorher": 499,
+     "nachher": 505
+    }
+   ]
+  },
+  {
+   "export": "citygov_datafields.jsonl",
+   "version": "1.1.2",
+   "vorher": "1.1.1",
+   "stufe": "patch",
+   "stand": "2026-11-27T22:08:05",
+   "zaehlungen": [
+    {
+     "pfad": "$.legal_basis[]",
+     "vorher": 8036,
+     "nachher": 8057
     }
    ]
   }
