@@ -406,15 +406,17 @@ DEFINITION = {
                "Eintrag, eine Auszahlung, eine Bestätigung. Die Databank führt jeden Service, den eine dieser Quellen "
                "belegt: das DVSH-Modell, eine Seite auf services.sh.ch oder ein Formular, das die Verwaltung "
                "veröffentlicht. Wo das DVSH ein Verfahren nicht modelliert, ist der Service aus seinem Formular "
-               "abgeleitet; er bleibt in der Databank, auch wenn das DVSH ihn später löscht.",
+               "abgeleitet; er bleibt in der Databank, auch wenn das DVSH ihn später löscht. Ein Formular, das zu "
+               "keinem Verfahren gehört (eine Vorlage ohne Behörde als Empfängerin, ein internes Arbeitsblatt, eine "
+               "abgelaufene Vernehmlassung), steht in der Sammlung «Formulare ohne Service» und zählt nicht als Service.",
     "formular": "Ein Formular ist in der Databank jedes Dokument, das die Verwaltung veröffentlicht und das nach seinem "
-                "Inhalt Angaben für ein Verfahren erhebt — auf Papier, als ausfüllbares PDF oder Word-Dokument oder "
-                "online. Quellen: die "
-                "Seiten des Kantons sh.ch, der SVA Schaffhausen (svash.ch) und der Schaffhauser Polizei (shpol.ch), "
-                "gesammelt im Juni 2026, die Dateien des DVSH-Modells, services.sh.ch mit den Online-Formularen hinter "
-                "«Online erledigen». Merkblätter, Wegleitungen und Rechner sind kein Formular, ebenso wenig Arbeits- "
-                "und Kontrollblätter, die eine Stelle nur für sich selbst führt, und Umfragen ohne Verfahren; von einem "
-                "Formular gilt nur die neueste Ausgabe.",
+                "Inhalt Angaben erhebt, in der Regel für ein Verfahren — auf Papier, als ausfüllbares PDF oder "
+                "Word-Dokument oder online. Quellen: die Seiten des Kantons sh.ch, der SVA Schaffhausen (svash.ch) und "
+                "der Schaffhauser Polizei (shpol.ch), gesammelt im Juni 2026, die Dateien des DVSH-Modells, "
+                "services.sh.ch mit den Online-Formularen hinter «Online erledigen». Merkblätter, Wegleitungen und "
+                "Rechner sind kein Formular. Was Angaben erhebt, aber zu keinem Verfahren gehört (eine Vorlage ohne "
+                "Behörde als Empfängerin, ein internes Arbeitsblatt), steht in der Sammlung «Formulare ohne Service». "
+                "Von einem Formular gilt nur die neueste Ausgabe.",
     "dvsh": "Das DVSH-Modell ist enger. Es modelliert die Dienstleistungen, die der Kanton über sein Portal "
             "anbietet, und je Service meist die Datei, die eingereicht wird, und Begleitdokumente. Ganze Stellen "
             "fehlen: die SVA Schaffhausen und die Schaffhauser Polizei sind im DVSH als Organisation angelegt, aber "

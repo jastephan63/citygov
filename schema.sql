@@ -39,7 +39,8 @@ CREATE TABLE IF NOT EXISTS service (
     department   TEXT,
     description  TEXT,
     notes        TEXT
-, in_dvsh INTEGER DEFAULT 0, name_alt TEXT);
+, in_dvsh INTEGER DEFAULT 0, name_alt TEXT,
+  art TEXT NOT NULL DEFAULT 'service' CHECK (art IN ('service','sammlung')));   -- 'sammlung' = «Formulare ohne Service» (owner decision 2026-11-27), never counted as a service
 
 -- ---------------------------------------------------------------------------
 -- law / article — legal acts and their articles.
@@ -664,6 +665,7 @@ CREATE TABLE IF NOT EXISTS dvsh_abgleich (        -- why the DVSH model lacks a 
                         'veraltet','sonstiges')),                -- the first verdict where the second review changed it
     erst_korrekt    TEXT CHECK (erst_korrekt IS NULL OR erst_korrekt IN ('ja','nein','teilweise','unklar')),
     abzug           TEXT NOT NULL,                 -- the DVSH harvest judged against
+    umgesetzt       TEXT,                          -- a proposal the owner carried out (formulare_ohne_service_*.json)
     PRIMARY KEY (art, ref_id));
 
 CREATE TABLE IF NOT EXISTS form_check (            -- is the Formular still the current one online?

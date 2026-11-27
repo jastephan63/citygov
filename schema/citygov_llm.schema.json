@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "citygov_llm.json",
- "description": "Struktur von citygov_llm.json, Version 1.5.1. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
+ "description": "Struktur von citygov_llm.json, Version 1.6.0. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
  "$ref": "#/$defs/datei",
  "$defs": {
   "datei": {
@@ -471,7 +471,11 @@
           "type": "object",
           "properties": {
            "abgeloest_durch": {
-            "type": "null"
+            "type": [
+             "string",
+             "null"
+            ],
+            "pattern": "^sh:(?:service|formular|angabe|gesetz):[A-Za-z0-9_.:~-]+$"
            },
            "art": {
             "type": "string"
@@ -3239,6 +3243,9 @@
         "formulare_mit_verfahren": {
          "type": "integer"
         },
+        "sammlungen": {
+         "type": "integer"
+        },
         "services": {
          "type": "integer"
         },
@@ -3252,6 +3259,7 @@
         "formulare",
         "formulare_mit_datenfeldern",
         "formulare_mit_verfahren",
+        "sammlungen",
         "services",
         "services_mit_dvsh"
        ],
@@ -3322,8 +3330,14 @@
      "items": {
       "type": "object",
       "properties": {
-       "department": {
+       "art": {
         "type": "string"
+       },
+       "department": {
+        "type": [
+         "string",
+         "null"
+        ]
        },
        "description": {
         "type": [
@@ -3332,7 +3346,10 @@
         ]
        },
        "dienststelle": {
-        "type": "string"
+        "type": [
+         "string",
+         "null"
+        ]
        },
        "dvsh_hinweis": {
         "type": "string"
@@ -4661,6 +4678,7 @@
        }
       },
       "required": [
+       "art",
        "department",
        "description",
        "dienststelle",

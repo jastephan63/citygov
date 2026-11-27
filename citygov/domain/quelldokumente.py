@@ -451,6 +451,8 @@ def marken(conn, services, forms):
             weg[sid] = abzug
     for s in services:
         s["marken"] = {"dvsh": bool(s.get("dvsh")), "live": bool(s.get("portal"))}
+        if s.get("art") == "sammlung":              # «Formulare ohne Service»: no service, never counted
+            continue
         if not s["marken"]["dvsh"] and (s["id"] in weg or s.get("in_dvsh")):
             s["marken"]["dvsh_weg"] = weg.get(s["id"]) or "unbelegt"
 
@@ -463,7 +465,7 @@ def marken(conn, services, forms):
     # the number of DVSH models is quellenabgleich.dvsh_services (berechne) — not counted twice
     erster = (conn.execute("SELECT MIN(datum) FROM quellen_abzug WHERE quelle='DVSH'").fetchone()[0]
               if "quellen_abzug" in have else None)
-    return {"services": zaehlen(services), "formulare": zaehlen(forms),
+    return {"services": zaehlen([s for s in services if s.get("art") != "sammlung"]), "formulare": zaehlen(forms),
             "dvsh_weg": sum(1 for s in services if s["marken"].get("dvsh_weg")),
             "dvsh_erster_abzug": erster}
 
@@ -476,12 +478,12 @@ def dvsh_abgleich(conn, services, forms):
     the DVSH mark by now (judged against an older harvest; not shown). Raises «no such table» when
     the table is missing (the export skips the layer loudly). Call after marken()."""
     rows = {(r[0], r[1]): {"grund": r[2], "korrekt": r[3], "befund": r[4], "beleg": r[5], "vorschlag": r[6],
-                           "dvsh_id": r[7], "ziel_service_id": r[8], "abzug": r[9]}
+                           "dvsh_id": r[7], "ziel_service_id": r[8], "abzug": r[9], "umgesetzt": r[10]}
             for r in conn.execute("SELECT art, ref_id, grund, korrekt, befund, beleg, vorschlag, dvsh_id, "
-                                  "ziel_service_id, abzug FROM dvsh_abgleich")}
+                                  "ziel_service_id, abzug, umgesetzt FROM dvsh_abgleich")}
     out = {"abzug": max((v["abzug"] for v in rows.values()), default=None), "veraltet": 0, "ohne_urteil": {}}
-    for art, liste in (("service", services), ("formular", forms)):
-        grund, korrekt, fehler, ohne = {}, {}, [], 0
+    for art, liste in (("service", [s for s in services if s.get("art") != "sammlung"]), ("formular", forms)):
+        grund, korrekt, fehler, ohne, umgesetzt = {}, {}, [], 0, 0
         for x in liste:
             u = rows.get((art, x["id"]))
             if (x.get("marken") or {}).get("dvsh"):
@@ -492,9 +494,12 @@ def dvsh_abgleich(conn, services, forms):
                 continue
             x["dvsh_abgleich"] = u
             grund[u["grund"]] = grund.get(u["grund"], 0) + 1
+            if u.get("umgesetzt"):             # carried out: counted once, apart from the verdicts
+                umgesetzt += 1
+                continue
             korrekt[u["korrekt"]] = korrekt.get(u["korrekt"], 0) + 1
             if u["korrekt"] in ("nein", "teilweise"):
                 fehler.append({"id": x["id"], "titel": x.get("name") or x.get("title"), **u})
-        out[art] = {"grund": grund, "korrekt": korrekt, "fehler": fehler}
+        out[art] = {"grund": grund, "korrekt": korrekt, "fehler": fehler, "umgesetzt": umgesetzt}
         out["ohne_urteil"][art] = ohne
     return out

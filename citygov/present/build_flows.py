@@ -535,13 +535,14 @@ def main():
     n_forms = c.execute("SELECT count(*) FROM form").fetchone()[0]
     try:
         for r in c.execute("""SELECT ff.form_id, ff.flow, ff.form_hash, ff.generated_at,
-                              f.source_file, s.id sid, s.dienststelle, s.department FROM formflow ff
+                              f.source_file, f.publisher_dienststelle, s.id sid, s.dienststelle, s.department FROM formflow ff
                               JOIN form f ON f.id=ff.form_id JOIN service s ON s.id=f.service_id
                               ORDER BY s.department, s.name"""):
             fl = json.loads(r["flow"])
             # DB is the source of truth for office/department — flow drafts sometimes
             # "correct" the spelling (Departement vs Department) and split the sidebar
-            fl["meta"]["amt"] = r["dienststelle"] or fl["meta"].get("amt")
+            fl["meta"]["amt"] = r["dienststelle"] or r["publisher_dienststelle"] or fl["meta"].get("amt")
+            fl["meta"]["service_id"] = r["sid"]            # the service the Formular sits under NOW
             fl["meta"]["departement"] = r["department"] or fl["meta"].get("departement")
             fl["meta"]["stand"] = (r["generated_at"] or "")[:10]
             fl["meta"]["stand_txt"] = LABELS.fmt_date(fl["meta"]["stand"])   # reader-facing dd.mm.yyyy

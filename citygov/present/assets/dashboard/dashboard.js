@@ -196,11 +196,14 @@ function deptName(s){return (s.department||'(ohne Departement)').trim();}
 const lawById={}, svcById={};
 DATA.laws.forEach(l=>lawById[l.id]=l);
 DATA.services.forEach(s=>svcById[s.id]=s);
+// the collection «Formulare ohne Service» (services[].art 'sammlung', owner decision 2026-11-27) is no
+// service: it is never counted, never in the office tree; SVCS is the list every service figure reads
+const SAMMLUNG=DATA.services.find(s=>s.art==='sammlung')||null, SVCS=DATA.services.filter(s=>s.art!=='sammlung');
 const formsByService={};
 DATA.forms.forEach(f=>{(formsByService[f.service_id]=formsByService[f.service_id]||[]).push(f);});
 // department -> office -> services
 const deptTree={};
-DATA.services.forEach(s=>{const d=deptName(s), o=(s.dienststelle||'(ohne Dienststelle)').trim();
+SVCS.forEach(s=>{const d=deptName(s), o=(s.dienststelle||'(ohne Dienststelle)').trim();
   (deptTree[d]=deptTree[d]||{})[o]=(deptTree[d][o]||[]); deptTree[d][o].push(s);});
 function deptKeys(){return Object.keys(deptTree).sort((a,b)=>{
   const ia=DEPT_ORDER.indexOf(a), ib=DEPT_ORDER.indexOf(b);
@@ -330,7 +333,7 @@ const ZIT=DATA.zitate;
 let _navSvc=null, _navDst=null;
 function renderSidebar(){
   const nForms=DATA.forms.length;
-  const noForm=DATA.services.filter(x=>!(formsByService[x.id]||[]).length);
+  const noForm=SVCS.filter(x=>!(formsByService[x.id]||[]).length);
   const nEs=noForm.length, nEsDv=noForm.filter(x=>x.dvsh).length;
   // the headline figure of the start page (kopfzahlen.standard_ech): the ATOMIC data points
   // — a composite's Teilfelder replace it — that carry a citable eCH ELEMENT
@@ -361,7 +364,7 @@ function renderSidebar(){
     <button data-nm="formulare" class="${state.navmode==='formulare'?'active':''}">nach Formular</button></div>`);
   sv.appendChild(modes);
   modes.querySelectorAll('button').forEach(b=>b.onclick=()=>{state.navmode=b.dataset.nm;renderSidebar();});
-  const allr=el(`<div class="svc" style="margin-left:0;font-weight:600">▤ Alle Services · Übersicht <span class="meta">${pl(DATA.services.length,'Service','Services')}, ${pl(deptKeys().length,'Departement','Departemente')}</span></div>`);
+  const allr=el(`<div class="svc" style="margin-left:0;font-weight:600">▤ Alle Services · Übersicht <span class="meta">${pl(SVCS.length,'Service','Services')}, ${pl(deptKeys().length,'Departement','Departemente')}</span></div>`);
   // the row is «current» only on the service page — on every other tab the
   // active tab button is the one current location
   if(state.service==='all'&&state.tab==='fields'){allr.classList.add('active'); allr.setAttribute('aria-current','page');}
@@ -546,6 +549,11 @@ function renderNav(){
     h+=`<div class="dept ${open?'':'collapsed'}"><div class="dephd" data-d="${esc(d)}" role="button" aria-expanded="${open?'true':'false'}">`+
        `<span class="tg">${open?'▾':'▸'}</span>${esc(d)}<span class="ct">${svcMatch}</span></div>${deptHTML}</div>`;
   });
+  if(SAMMLUNG){const own=!f||(SAMMLUNG.name+' '+(SAMMLUNG.description||'')).toLowerCase().includes(f);
+    const fs=(formsByService[SAMMLUNG.id]||[]).filter(fm=>own||(fm.title+' '+(fm.dienststelle||'')+' '+(fm.data_fields||[]).map(x=>x.name).join(' ')).toLowerCase().includes(f));
+    if(!f||fs.length){const on=String(SAMMLUNG.id)===String(state.service)&&state.tab==='fields';
+      h+=`<div class="dept sammlung"><div class="svc ${on?'active':''}"${on?' aria-current="page"':''} data-sid="${SAMMLUNG.id}" style="margin-left:0">`+
+        `<a class="svname" href="#fields/${encodeURIComponent(SAMMLUNG.id)}" data-rowlink title="${esc(SAMMLUNG.description||'')}">▤ ${esc(SAMMLUNG.name)}</a><span class="ct">${fs.length}</span></div></div>`;}}
   nav.innerHTML=h || '<div class="nores small">keine Treffer</div>';
   // a toggle redraws the tree: the keyboard focus stays on the toggle
   const refocus=(sel,k,v)=>{const n=[...nav.querySelectorAll(sel)].find(x=>x.dataset[k]===v); if(n) n.focus({preventScroll:true});};
@@ -730,7 +738,7 @@ const mzKurz=g=>AKTION.divergenz_codeliste&&g.aktion===AKTION.divergenz_codelist
 // own title only where it says something else
 const sameName=(a,b)=>String(a||'').toLowerCase().replace(/[^a-z0-9äöüéèà]+/g,'')===String(b||'').toLowerCase().replace(/[^a-z0-9äöüéèà]+/g,'');
 function mzFormRef(f, cat, cls){
-  const s=svcById[f.service_id], nm=s?s.name:f.title;
+  const s0=svcById[f.service_id], s=s0&&s0.art!=='sammlung'?s0:null, nm=s?s.name:f.title;
   return `«${formLink(f.service_id,f.id,esc(nm),cls||'dlink lt',DIV_SEC(cat))}»${s&&!sameName(f.title,s.name)?` <span class="muted mzft">(Formular «${esc(f.title)}»)</span>`:''}`;
 }
 // the kinds of a divergence Massnahme, in words
@@ -1229,9 +1237,9 @@ function viewMethode(){
     ${tile(nf(K.length),'verschiedene Attribute','katalog')}
     ${tile((DATA.esh_katalog||[]).length,'eSH-Entwürfe','esh')}
     ${QA.marken?tile(nf(QA.marken.services.dvsh_live+QA.marken.services.nur_dvsh),`Services im DVSH (${nf(QA.dvsh_services||0)} DVSH-Modellierungen)`,'abgleich'):''}
-    ${(()=>{const noF=DATA.services.filter(x=>!(formsByService[x.id]||[]).length), dv=noF.filter(x=>x.dvsh).length;
+    ${(()=>{const noF=SVCS.filter(x=>!(formsByService[x.id]||[]).length), dv=noF.filter(x=>x.dvsh).length;
       return tile(nf(noF.length),`Services ohne Formular (${nf(dv)} mit DVSH-Modellierung, ${nf(noF.length-dv)} ohne)`,'fields');})()}
-    ${tile(DATA.services.filter(s=>s.shep).length,'auf SHEP publiziert','fields')}
+    ${tile(SVCS.filter(s=>s.shep).length,'auf SHEP publiziert','fields')}
     ${tile(F.length,'Formulare','fields')}
     ${tile(nf(nDf),'Datenfelder','fields')}
     ${tile(H.length,'Regeln, Zitat PDF-verifiziert','rules')}
@@ -2251,6 +2259,9 @@ function viewDienststelle(slug){
         :fs.length===1&&sameName(fs[0].title,s.name)?`<span class="small muted">· ${formLink(fs[0].service_id,fs[0].id,'Formular','dlink lt')}</span>`
         :`<span class="small muted dsfl">· ${plw(fs.length,'Formular','Formulare')} ${fs.map(f=>`«${formLink(f.service_id,f.id,esc(f.title),'dlink lt')}»`).join(' · ')}</span><span class="small muted dsfc">· ${fs.length===1?'Formular':pl(fs.length,'Formular','Formulare')}</span>`}</li>`;}).join('')}</ul>`
     :'<p class="dsnone">Keine Services in der Databank.</p>';
+  // its Formulare in the collection «Formulare ohne Service» (no service of their own)
+  const ohneSvc=SAMMLUNG?(formsByService[SAMMLUNG.id]||[]).filter(fm=>fm.dienststelle===d.name):[];
+  const s6s=ohneSvc.length?`<ul class="dssvc"><li>${svcLink(SAMMLUNG.id,esc(SAMMLUNG.name))} <span class="small muted dsfl">· ${plw(ohneSvc.length,'Formular','Formulare')} ${ohneSvc.map(f=>`«${formLink(f.service_id,f.id,esc(f.title),'dlink lt')}»`).join(' · ')}</span><span class="small muted dsfc">· ${pl(ohneSvc.length,'Formular','Formulare')}</span></li></ul>`:'';
   // printed, more than a dozen services would push the briefing onto a third page
   const longList=svcs.length>12;
   const s6print=longList?`<div class="printonly small">${pl(svcs.length,'Service','Services')} mit ${pl(fms.length,'Formular','Formularen')} — vollständige Liste mit Links online: ${esc(online)}</div>`:'';
@@ -2274,7 +2285,7 @@ function viewDienststelle(slug){
     +sec('Recherche der Databank',s5)
     +(gestBrief(d)?sec('Gestaltung ihrer Formulare',gestBrief(d)):'')
     +(dmBrief(d)?sec('Datenmodell und Register',dmBrief(d)):'')
-    +sec('Services und Formulare',`<div class="card">${s6}</div>`+s6print,false,'dssvcsec'+(longList?' long':''))
+    +sec('Services und Formulare',`<div class="card">${svcs.length||!ohneSvc.length?s6:''}${s6s}</div>`+s6print,false,'dssvcsec'+(longList?' long':''))
     +`<div class="datenstand"><b>Datenstand</b> — ${esc(datenstandKurz(fms))}</div>`;
   const pb=document.getElementById('dsprint'); if(pb) pb.onclick=()=>window.print();
   wireGo(m);
@@ -2802,6 +2813,8 @@ const grundLab=(g,formular)=>formular&&DVSH_GRUND_FORMULAR[g]?DVSH_GRUND_FORMULA
 function dvshGrund(x, formular){
   const u=x.dvsh_abgleich; if(!u) return '';
   const tip=u.befund+(u.vorschlag&&u.vorschlag!=='behalten'?'\nVorschlag: '+lab(DVSH_VORSCHLAG,u.vorschlag):'')+'\nBeleg: '+u.beleg+'\nGeprüft gegen den DVSH-Abzug vom '+fmtDate(u.abzug)+' (Urteil und skeptische Zweitprüfung)';
+  // a proposal carried out (the Formular now sits under the service the verdict named) is settled
+  if(u.umgesetzt) return mkBadge('Warum nicht im DVSH: '+esc(grundLab(u.grund,formular)),tip)+stBadge('ok','Vorschlag umgesetzt',tip+'\n'+u.umgesetzt);
   return mkBadge('Warum nicht im DVSH: '+esc(grundLab(u.grund,formular)),tip)+stBadge(tonOf('dvsh_korrekt',u.korrekt),esc(lab(DVSH_KORREKT,u.korrekt)),tip);
 }
 // why a service lacks the DVSH mark although the databank once linked it (marken.dvsh_weg)
@@ -2936,7 +2949,7 @@ function viewAbgleich(){
       const G=Object.entries(X.grund||{}).sort((a,b)=>b[1]-a[1]), K=X.korrekt||{}, tot=G.reduce((n,g)=>n+g[1],0);
       const ohne=((A.ohne_urteil||{})[art])||0;
       return `<div class="card"><h4 style="margin-top:0">${esc(namePl)} ohne DVSH-Marke: <b>${nf(tot+ohne)}</b></h4>
-        <div class="regstats">${['ja','teilweise','nein','unklar'].filter(k=>K[k]).map(k=>`<span class="rstat">${stBadge(tonOf('dvsh_korrekt',k),esc(lab(DVSH_KORREKT,k)),'')} <b>${nf(K[k])}</b></span>`).join('')}${ohne?`<span class="rstat">noch nicht beurteilt <b>${nf(ohne)}</b></span>`:''}</div>
+        <div class="regstats">${['ja','teilweise','nein','unklar'].filter(k=>K[k]).map(k=>`<span class="rstat">${stBadge(tonOf('dvsh_korrekt',k),esc(lab(DVSH_KORREKT,k)),'')} <b>${nf(K[k])}</b></span>`).join('')}${ohne?`<span class="rstat">noch nicht beurteilt <b>${nf(ohne)}</b></span>`:''}${X.umgesetzt?`<span class="rstat">${stBadge('ok','Vorschlag umgesetzt','Der Inhaber hat am 27.11.2026 entschieden; das Formular steht jetzt unter dem genannten Service oder in der Sammlung «Formulare ohne Service».')} <b>${nf(X.umgesetzt)}</b></span>`:''}</div>
         <div class="tscroll"><table class="ft fit"><thead><tr><th>Warum das DVSH ${art==='service'?'ihn':'es'} nicht hat</th><th>${esc(namePl)}</th></tr></thead><tbody>${
           G.map(([g,n])=>`<tr><td>${esc(grundLab(g,art==='formular'))}</td><td><b>${nf(n)}</b></td></tr>`).join('')}${ohne?`<tr><td>noch nicht beurteilt</td><td><b>${nf(ohne)}</b></td></tr>`:''}</tbody></table></div>
         ${(X.fehler||[]).length?`<details><summary><b>Von der Prüfung als Fehler oder teilweise falsch befunden (${nf(X.fehler.length)})</b> — die Databank korrigiert sie</summary><ul class="small">${X.fehler.map(e=>`<li>${art==='service'?(svcById[e.id]?svcLink(e.id,esc(e.titel||'')):esc(e.titel||'')):(()=>{const fm=DATA.forms.find(f=>f.id===e.id); return fm?formLink(fm.service_id,fm.id,esc(fm.title)):esc(e.titel||'');})()} — ${esc(grundLab(e.grund,art==='formular'))}: ${esc(e.befund)}${e.vorschlag&&e.vorschlag!=='behalten'?` <span class="muted">(${esc(lab(DVSH_VORSCHLAG,e.vorschlag))})</span>`:''}</li>`).join('')}</ul></details>`:''}</div>`;};
@@ -3159,6 +3172,7 @@ function formSection(s,fm,single,sec){
   let h=`<div class="${single?'':'formsec'}" ${single?'':`id="fsec-${fm.id}"`}>
     <div class="card" style="padding:9px 16px 7px">
       ${single?'':`<div style="float:right"><button class="fmopen srcbtn" data-fid="${fm.id}" title="dieses Formular als eigene Seite öffnen">▣ Formular-Ansicht</button></div>`}
+      ${s.art==='sammlung'&&!single?`<div class="dvsub">${esc(fm.title)} <span class="muted small">· ${esc(fm.dienststelle||'Dienststelle nicht erfasst')}</span></div>`:''}
       ${formFacts(fm)}${hasDF?handlingStrip(s,fm):''}</div>`;
   h+= hasDF? viewDataFields([fm],single) : noFieldsCard(fm);
   h+= beilagenPanel([fm]);
@@ -3190,6 +3204,11 @@ function viewFields(){
   const s=svcById[state.service];
   // a stale or mistyped shared link (#fields/99999): an empty state, never the
   // previous page under the wrong address
+  if(!s&&String(state.sub||'').startsWith('form-')){
+    // the Formular still exists under another row (a reviewed migration moved it): go there
+    const fx=formById[+String(state.sub).slice(5).split('~')[0]];
+    if(fx&&svcById[fx.service_id]){state.service=String(fx.service_id); return render();}
+  }
   if(!s){m.innerHTML=pageHead('Service-Seite','Dieser Service ist nicht in der Databank (ID '+esc(String(state.service))+') — der Link ist veraltet oder vertippt.')
     +`<div class="nores">Unbekannter Service — bitte in der Navigation einen Service wählen. ${goLink('fields','','Alle Services ›','inl')} · ${goLink('home','','Zur Übersicht ›','inl')}</div>`;
     wireGo(m); return;}
@@ -3205,7 +3224,7 @@ function viewFields(){
       // a section the page does not know falls back to the plain Formular-Ansicht
       if(sec&&!['div','gest','part','reg'].includes(sec)) state.sub='form-'+fid;
       m.innerHTML=`<h3 class="view" tabindex="-1">${esc(fm.title)}</h3>
-        <p class="hint">Formular-Ansicht · gehört zum Service <a class="simlink" id="backsvc" href="#fields/${encodeURIComponent(s.id)}">${esc(s.name)}</a> · ${esc(s.dienststelle||'')}</p>
+        <p class="hint">Formular-Ansicht · ${s.art==='sammlung'?'kein Service — in der Sammlung':'gehört zum Service'} <a class="simlink" id="backsvc" href="#fields/${encodeURIComponent(s.id)}">${esc(s.name)}</a> · ${esc(s.dienststelle||fm.dienststelle||'')}</p>
         ${fm.kennung?`<p class="hint kennline">${kennTag(fm.kennung,'Dauerhafte Kennung')}</p>`:''}
         ${formSection(s,fm,true,sec)}`;
       document.getElementById('backsvc').onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button) return; e.preventDefault(); state.sub='felder';render();};
@@ -3228,15 +3247,15 @@ function viewFields(){
     <a class="bc-flt" data-f="${esc(s.department||'')}">${esc(s.department||'—')}</a><span>›</span>
     <a class="bc-flt" data-f="${esc(s.dienststelle||'')}">${esc(s.dienststelle||'—')}</a></div>
   <h3 class="view" tabindex="-1">${esc(s.name)}</h3>
-  <p class="hint" style="margin-bottom:8px">Service-Seite · ${dv
+  ${s.art==='sammlung'?`<p class="hint" style="margin-bottom:8px">Keine Service-Seite: ${esc(s.description||'')} Unten die Formulare mit ihrer Dienststelle und — bei jedem — dem Grund aus dem Abgleich mit dem DVSH. ${goLink('abgleich','','Zum Abgleich ›','inl')}</p>`:`<p class="hint" style="margin-bottom:8px">Service-Seite · ${dv
     ?'Verfahren und Rechtsgrundlage aus dem DVSH-Dienstleistungsmodell (amtlich, nur lesend übernommen)'+(sp?' und dem publizierten SHEP-Portal (Bürgersicht)':'')
-    :'für diesen Service liegt keine DVSH-Modellierung in der Databank vor, Verfahren und Service-Recht sind darum nicht belegt'} — darunter die Formulare und ihre Daten mit Rechtsgrundlage, Standard und Handhabung: die eigene, quellenbelegte Schicht der Databank.</p>
+    :'für diesen Service liegt keine DVSH-Modellierung in der Databank vor, Verfahren und Service-Recht sind darum nicht belegt'} — darunter die Formulare und ihre Daten mit Rechtsgrundlage, Standard und Handhabung: die eigene, quellenbelegte Schicht der Databank.</p>`}
   ${forms.length>1?`<div class="fjump"><span class="hsl">Formulare</span>${forms.map(fm=>
     `<button class="fjc" data-fid="${fm.id}">${esc(fm.title.length>44?fm.title.slice(0,42)+'…':fm.title)}</button>`).join('')}</div>`:''}
-  ${serviceHead(s,forms)}${aenderungLine(s)}${portalLine(s)}`;
+  ${s.art==='sammlung'?'':serviceHead(s,forms)+aenderungLine(s)+portalLine(s)}`;
   if(dv&&dv.kurzbeschreibung) h+=`<div class="zweckline" style="margin:2px 2px 10px">${esc(dv.kurzbeschreibung)}</div>`;
   h+=laws.length?`<div class="svclaws"><span class="hsl">Rechtsgrundlage des Services (DVSH)</span>${laws.join('')}</div>`:'';
-  if(!s.dvsh) h+=`<div class="card nodvbox"><span class="muted small">${(s.marken||{}).dvsh_weg
+  if(!s.dvsh&&s.art!=='sammlung') h+=`<div class="card nodvbox"><span class="muted small">${(s.marken||{}).dvsh_weg
       ?'Nicht im aktuellen DVSH-Abzug: '+esc(dvshWegText(s.marken))+'.'
       :'Dieser Service ist in der Databank erfasst, aber nicht im DVSH-Modell.'} Die Rechtsgrundlagen unten stammen aus der eigenen, quellenbelegten Analyse der Databank.</span>
     ${s.dvsh_abgleich?`<div style="margin-top:6px">${dvshGrund(s)} <span class="small">${esc(s.dvsh_abgleich.befund)}</span></div>`:''}
@@ -3493,7 +3512,7 @@ function viewGuide(){
 // ---------- tree (list + diagram) ----------
 function needService(label){
   return `<h3 class="view" tabindex="-1">${label}</h3><div class="nores">Bitte in der Navigation einen einzelnen Service wählen `+
-         `(bei ${nf(DATA.services.length)} Services ist die Gesamtansicht zu gross).</div>`;
+         `(bei ${nf(SVCS.length)} Services ist die Gesamtansicht zu gross).</div>`;
 }
 // build the law -> article -> data-field structure for the current selection
 function treeModel(){
@@ -3670,7 +3689,9 @@ function viewRegister(){
   // the register itself, one row per SERVICE (its forms aggregated)
   const bySvc={};
   st.forEach(({f,s})=>{
-    const e=bySvc[f.service_id]=bySvc[f.service_id]||{svc:svcById[f.service_id],forms:0,n:0,sens:0,lb:0,
+    // a Formular of the collection «Formulare ohne Service» is grouped by its own office
+    const sam=SAMMLUNG&&String(f.service_id)===String(SAMMLUNG.id), key=sam?'S|'+(f.dienststelle||''):f.service_id;
+    const e=bySvc[key]=bySvc[key]||{svc:sam?{id:SAMMLUNG.id,name:SAMMLUNG.name+' · '+(f.dienststelle||'—'),dienststelle:f.dienststelle}:svcById[f.service_id],forms:0,n:0,sens:0,lb:0,
       auf:0,a5:0,ohne:0,offen:0,todo:0,empf:0,zweck:true,frist:false,purpose:null};
     e.forms++; e.n+=s.n; e.sens+=s.sens; e.lb+=s.lb; e.empf+=(f.disclosures||[]).length;
     e.auf+=s.auf; e.a5+=s.a5; e.ohne+=s.ohne; e.offen+=s.offen; e.todo+=s.todo;
@@ -3680,8 +3701,9 @@ function viewRegister(){
     <th class="wd">Formulare</th><th>Zweck</th><th>Felder</th><th>Grundlagen</th><th>Empfänger</th><th title="Regelfrist = die allgemeine Aufbewahrung (Registraturperiode); Spezialfrist = eine eigene Frist aus dem Fachrecht oder ein Fristentscheid">Frist</th></tr></thead><tbody>`;
   Object.entries(bySvc).forEach(([sid,e])=>{
     const nm=e.svc?e.svc.name:'?';
-    h+=`<tr data-sid="${sid}" style="cursor:pointer">
-      <td><a class="dlink" href="#fields/${encodeURIComponent(sid)}" data-nav="1">${esc(nm)}</a><div class="small muted nw">${esc((e.svc&&e.svc.dienststelle)||'')} · ${pl(e.forms,'Formular','Formulare')}</div></td>
+    const lid=e.svc?e.svc.id:sid;
+    h+=`<tr data-sid="${lid}" style="cursor:pointer">
+      <td><a class="dlink" href="#fields/${encodeURIComponent(lid)}" data-nav="1">${esc(nm)}</a><div class="small muted nw">${esc((e.svc&&e.svc.dienststelle)||'')} · ${pl(e.forms,'Formular','Formulare')}</div></td>
       <td class="small muted wd hy">${esc((e.svc&&e.svc.dienststelle)||'')}</td>
       <td class="small wd">${e.forms}</td>
       <td>${e.zweck?stBadge('ok','erfasst','Zweck der Bearbeitung festgehalten'+(e.purpose?': «'+e.purpose+'»':'')):stBadge(catTon('zweck'),'fehlt','Der Bearbeitungszweck ist für mindestens ein Formular dieses Services noch nicht festgehalten')}</td>
@@ -3991,7 +4013,7 @@ function searchIndex(){
     if(b.law_id==null) return; (formsByLaw[b.law_id]=formsByLaw[b.law_id]||new Set()).add(f);
     (formsByArt[b.law_id+'|'+b.article_no]=formsByArt[b.law_id+'|'+b.article_no]||new Set()).add(f);})));
   const fmLink=f=>({tab:'fields',service:f.service_id,sub:'form-'+f.id,label:f.title});
-  DATA.services.forEach(s=>ix.push({t:'Service',label:s.name,sub:[s.dienststelle,s.name_alt?'auch: '+s.name_alt:''].filter(Boolean).join(' · '),
+  DATA.services.forEach(s=>ix.push({t:s.art==='sammlung'?'Sammlung':'Service',label:s.name,sub:[s.dienststelle,s.name_alt?'auch: '+s.name_alt:''].filter(Boolean).join(' · '),
     key:lc(s.name+' '+(s.name_alt||'')+' '+(s.dienststelle||'')),go:{tab:'fields',service:s.id,sub:'felder'}}));
   const qd={};
   DATA.services.forEach(s=>(s.dokumente||[]).forEach(d=>{if(d.stand==='erfasst') return;
@@ -4146,7 +4168,7 @@ function viewSearch(){
   const hits=searchIndex().filter(e=>toks.every(t=>e.key.includes(t)))
     .map(e=>{const L=e.label.toLowerCase();return {e,sc:(L.startsWith(toks[0])?2:0)+(toks.every(t=>L.includes(t))?1:0)+(toks.every(t=>wb(e.key,t))?3:0)};})
     .sort((a,b)=>b.sc-a.sc);
-  const order=['Glossar','Themengruppe','Service','Formular','Datenfeld','Begriff','Gesetz','Artikel','Regel','Empfänger','Beilage','eCH-Standard','eSH-Entwurf','Dienststelle','Gestaltung','Datenmodell','Rolle','Konzept','Register','Quelldatei'];
+  const order=['Glossar','Themengruppe','Service','Sammlung','Formular','Datenfeld','Begriff','Gesetz','Artikel','Regel','Empfänger','Beilage','eCH-Standard','eSH-Entwurf','Dienststelle','Gestaltung','Datenmodell','Rolle','Konzept','Register','Quelldatei'];
   const byT={}; hits.forEach(x=>(byT[x.e.t]=byT[x.e.t]||[]).push(x.e));
   h+=`<div class="regstats">${order.filter(t=>byT[t]).map(t=>`<span class="rstat">${esc(t)} <b>${byT[t].length}</b></span>`).join('')}${hits.length?'':'<span class="rstat">keine Treffer</span>'}</div>`;
   if(!hits.length&&toks.length>1) h+=`<div class="nores">Alle Wörter müssen im selben Eintrag vorkommen. Mit einem einzelnen Begriff suchen (${toks.map(t=>`<a class="simlink" data-q="${esc(t)}">${esc(t)}</a>`).join(' · ')}) oder die Schreibweise des Gesetzestexts verwenden — Fristen stehen dort meist als Zahlwort («zehn Jahre»), nicht als Ziffer.</div>`;
@@ -4309,7 +4331,7 @@ function viewLebenslagen(){
     h+=`</div>`;
     if(without.length) h+=`<div class="small muted" style="margin:2px 0 10px">ohne kantonalen Service in der Databank: ${without.map(t=>esc(t.gruppe)).join(' · ')}</div>`;
   });
-  const none=DATA.services.filter(sv=>!(sv.themen||[]).length);
+  const none=SVCS.filter(sv=>!(sv.themen||[]).length);
   if(none.length) h+=`<details class="card"><summary class="small"><b>${pl(none.length,'Service','Services')} ohne Themengruppe</b> — z. B. rein behördeninterne Verfahren; der Grund steht je Service</summary>
     ${none.map(sv=>`<div class="small">• <a class="simlink" data-sid="${sv.id}">${esc(sv.name)}</a> <span class="muted">— ${esc(sv.themen_grund||'')}</span></div>`).join('')}</details>`;
   m.innerHTML=h;

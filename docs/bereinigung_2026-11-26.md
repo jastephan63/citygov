@@ -1,8 +1,8 @@
 # Cleanup plan of 2026-11-26 — for the owner's decision
 
-Nothing in this list has been changed. It combines the quality check of 2026-11-26 (duplicates, redundancy, dashboard; every finding second-reviewed) and the DVSH comparison of 2026-11-26 (every service and Formular without the DVSH mark, judged and second-reviewed; `quellen/dokumente/dvsh_abgleich_2026-11-26.json`, shown per item on the dashboard). Each step names what stays, what goes and what is carried over first, so no reviewed layer (legal bases, purpose, Beilagen, remedies, flows, online-form judgements) is lost. Removing a row is never silent: its identifier is marked «entfallen» (`kennungen.py`), and the change goes through a migration with its evidence under `quellen/korrekturen/`.
+Part of this plan was applied on 2026-11-27 by the owner's decision on the rows that are no service of their own (see the notes «Applied 2026-11-27»); everything else is still open for the owner. It combines the quality check of 2026-11-26 (duplicates, redundancy, dashboard; every finding second-reviewed) and the DVSH comparison of 2026-11-26 (every service and Formular without the DVSH mark, judged and second-reviewed; `quellen/dokumente/dvsh_abgleich_2026-11-26.json`, shown per item on the dashboard). Each step names what stays, what goes and what is carried over first, so no reviewed layer (legal bases, purpose, Beilagen, remedies, flows, online-form judgements) is lost. Removing a row is never silent: its identifier is marked «entfallen» (`kennungen.py`), and the change goes through a migration with its evidence under `quellen/korrekturen/`.
 
-**Every step that removes or merges a service row** (§2: 407→189, 213→212; §3: the service rows left empty and 492→491; §4: 9, 197, 203, 206, 208; §5: 600, 450, 535, 570) would lift the owner decision of 2026-11-26 that every service stays in the databank (MAINTAINING.md rule 3; `labels.DEFINITION`) for exactly those rows. Without the owner's yes they stay, as the dashboard shows them now: with their marks and the reason why the DVSH model lacks them.
+**A step that removes or merges a service row** would lift the owner decision of 2026-11-26 that every service stays (MAINTAINING.md rule 3) for exactly that row. On 2026-11-27 the owner lifted it for the rows the comparison judged no service of their own (§3/§4 and parts of §2/§5, applied); still open: 450, 535, 570 (§5) and the swap of 339/340 (§3). Without the owner's yes these stay, as the dashboard shows them now: with their marks and the reason why the DVSH model lacks them.
 
 ## 1. The same file held twice — merge
 
@@ -10,6 +10,8 @@ Nothing in this list has been changed. It combines the quality check of 2026-11-
 - Formular 410 «Gesuch für die Einfuhr oder Wiedereinfuhr von Hunden, Katzen oder Frettchen aus einem Tollwut-Risikoland» and Formular 499 «Gesuch für die Einfuhr oder Wiedereinfuhr von Hunden, Katzen oder Frettchen aus einem Tollwut-Risikoland»: byte-identical. Keep 499 (full field model; the file DVSH offers). Carry over from 410 first: its legal-basis links, basis types, purpose, disclosures, Beilagen, publisher, online check, title where it is the printed one. Then remove 410.
 
 ## 2. An older edition next to the newer one — only the newest edition stays (rule 5)
+
+**Applied in part 2026-11-27:** Formular 407 now sits under service 189 and Formular 213 under service 212 (their own rows dissolved); the edition question below — carry over, then remove the older edition — is still open for every pair.
 
 Before removing the older row, carry over what only it holds (citations, Beilagen, outcome, remedy verdict, flow — rebuilt for the newer fields).
 
@@ -25,6 +27,8 @@ Before removing the older row, carry over what only it holds (citations, Beilage
 - Formular 395 «Gesuch um Erteilung einer Zulassung zur Privaten Kontrolle» holds the 2013 edition. The collection has «Qualifikation_für_Private_Kontrolle_SH_V5.pdf» (2021); the online check of 2026-07-31 found «Antragsformular_für_Private_Kontrolle_SH_2024-02-22.pdf» on the Energiefachstelle's page. On 2026-11-26 that page offers neither: its only file, «Private Kontrolle TG SH Stand 2.7.26.pdf», is the list of accredited professionals, not a form (checked once with the owner's yes; the list was not kept because it holds personal data). So no newer edition of the application is online today; ask the Energiefachstelle which edition applies before porting the 2021 file.
 
 ## 3. Not a service of its own — the Formular moves; a service row left empty goes
+
+**Applied 2026-11-27 (owner's decision, `scripts/migrate_2026_11_27.py`):** every row the comparison judged no service of its own (except 74, which stays) — its Formular moved under the procedure the comparison names, or into the collection «Formulare ohne Service» (including the Feuerwehr fitness forms 195, 198, 199 and §4's sheets, which stay Formulare there). Still open from this section: Formular 306 (under service 371) and the swap of 339/340.
 
 - Formular 11 «Angaben zur Unternehmung / Selbstdeklaration – Fragebogen für Anbieterinnen und Anbieter im Submissionsverfahren» → service 10 «Teilnahmeantrag für die erste Stufe des selektiven Verfahrens» (a Beilage or step of that procedure; evidence in the comparison).
 - Formular 112 «Arbeitslosenversicherung – Arbeitgeberbescheinigung» → service 111 «Antrag auf Arbeitslosenentschädigung (Formular 10000d)» (a Beilage or step of that procedure; evidence in the comparison).
@@ -43,6 +47,8 @@ Before removing the older row, carry over what only it holds (citations, Beilage
 
 ## 4. Not a Formular in the sense of the databank — record as «kein Formular»
 
+**Applied in part 2026-11-27:** the five sheets below sit in the collection «Formulare ohne Service» (their service rows are dissolved); whether they are recorded as «kein Formular» is still open.
+
 The definition shown on the dashboard excludes working and check sheets an office keeps only for itself and surveys without a procedure (`labels.DEFINITION`), as the collection already does for documents 10, 225, 227, 255 and 424.
 
 - Formular 9 «Unbefangenheitserklärung und Meldepflicht» — an internal sheet or a website survey, filed nowhere; its service row 9 would go with it (see the note at the top).
@@ -52,6 +58,8 @@ The definition shown on the dashboard excludes working and check sheets an offic
 - Formular 208 «Feedback Website» — an internal sheet or a website survey, filed nowhere; its service row 208 would go with it (see the note at the top).
 
 ## 5. No longer offered or not a cantonal procedure — remove, or keep marked as historical
+
+**Applied in part 2026-11-27:** 173–175, 348 and 351 sit in the collection «Formulare ohne Service»; service 600 (Merkblatt only) and 492 (merged into 491) are dissolved; 97 and 388 keep their service rows. Whether the Formulare stay (as historical) or go is still open.
 
 - Formular 173 «Stellungnahme betreffend Totalrevision des Polizeigesetzes» — consultation questionnaire, deadline passed (2024).
 - Formular 174 «Stellungnahme betreffend Teilrevision des Bevölkerungsschutzgesetzes» — consultation questionnaire, deadline passed (2024).

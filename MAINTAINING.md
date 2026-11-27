@@ -85,7 +85,13 @@ re-enabled (`gh repo edit … --visibility public --accept-visibility-change-con
    conflict between a derived citation and the DVSH law set resolves towards DVSH. Owner decision
    of 2026-11-26: the live portal services.sh.ch is a source of services in its own right — a page
    DVSH does not know becomes a service (reviewed record `quellen/korrekturen/portal_services_<date>.json`,
-   `load_portal.py --services`) — and every service stays in the databank. Every service and every
+   `load_portal.py --services`) — and every service stays in the databank. Owner decision of
+   2026-11-27: a row the DVSH comparison judged to be no service of its own is no service — its
+   Formular moves under the procedure it belongs to, or into the collection «Formulare ohne Service»
+   (`service.art = 'sammlung'`, one row, never counted as a service); evidence
+   `quellen/korrekturen/formulare_ohne_service_2026-11-27.json`, applied by
+   `scripts/migrate_2026_11_27.py` (14 Formulare moved, 19 into the collection, 35 rows dissolved,
+   their identifiers «abgelöst» in `quellen/kennung_abloesungen.json` where a target exists). Every service and every
    Formular carries two independent marks: «DVSH» (the CURRENT DVSH harvest models it; for a
    Formular: a DVSH model offers its file in any edition, or its fields come from a DVSH form
    definition — a Formular without the mark can still sit under a DVSH service, the page then says

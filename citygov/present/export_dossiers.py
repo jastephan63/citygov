@@ -591,6 +591,10 @@ def prio_html(forms):
 
 def ergebnis_html(out, forms, s=None):
     ea = out.get("entscheid_art")
+    if (s or {}).get("art") == "sammlung":
+        # the collection «Formulare ohne Service» has no Verfahren of its own
+        return ("<div><b>Ergebnis des Verfahrens:</b> <span class='small muted'>entfällt — Sammlung ohne eigenes "
+                "Verfahren; bei jedem Formular unten, wo bekannt</span></div>")
     if not forms:
         # the Verfahren is modelled on a Formular; no Formular, no Verfahren — said
         # without «nicht modelliert», which the head line uses for the DVSH state
@@ -828,7 +832,10 @@ def dossier(s, forms, kontakt):
                 if f.get("outcome") and (f["outcome"].get("rechtsmittel") or f["outcome"].get("entscheid_art"))),
                (forms[0].get("outcome") if forms else None)) or {}
     rm_html = rechtsmittel_html(out)
-    if s.get("dvsh") is None:
+    if s.get("art") == "sammlung":
+        # «Formulare ohne Service» (owner decision 2026-11-27) is no service: no DVSH state to report
+        dv_txt = "keiner — Sammlung «Formulare ohne Service», kein Service: " + (s.get("description") or "")
+    elif s.get("dvsh") is None:
         # the dashboard's wording (assets/dashboard/dashboard.js, nodvbox): no DVSH mark — once
         # linked but removed or never evidenced (marken.dvsh_weg), or never in the DVSH model
         weg = dvsh_weg_text(s)
@@ -843,12 +850,14 @@ def dossier(s, forms, kontakt):
          f"<!DOCTYPE html><html lang='de'><head><meta charset='utf-8'>{HEAD}<title>Datenschutz-Dossier · {esc(s['name'])}</title><style>{CSS}</style></head><body>",
          "<button class='print' onclick='window.print()'>⎙ Drucken / als PDF sichern</button>",
          f"<div class='nav'><a href='index.html'>← Alle Dossiers</a> "
-         f"<a href='{page_href('../dashboard.html', 'fields/' + str(s['id']))}'>Service in der Databank</a></div>",
+         f"<a href='{page_href('../dashboard.html', 'fields/' + str(s['id']))}'>"
+         f"{'Sammlung in der Databank' if s.get('art') == 'sammlung' else 'Service in der Databank'}</a></div>",
          f"<div class='sub'>Kanton Schaffhausen · Compliance-Databank · Datenschutz-Dossier · Stand {esc(fmt_date(STAND))}</div>",
          f"<h1>{esc(s['name'])}</h1>",
-         f"<div class='sub'>{' · '.join(esc(x) for x in (s.get('dienststelle'), s.get('department')) if x)}</div>",
+         f"<div class='sub'>{' · '.join(esc(x) for x in (s.get('dienststelle'), s.get('department')) if x)}</div>"
+         if s.get("art") != "sammlung" else "<div class='sub'>Keine Service-Seite — die Dienststelle steht bei jedem Formular</div>",
          # the contact of the Dienststelle, worded as in the dashboard; telephone and e-mail are links
-         f"<div class='sub'>{kontakt_html(kontakt)}</div>",
+         f"<div class='sub'>{kontakt_html(kontakt)}</div>" if s.get("art") != "sammlung" else "",
          "<div class='grid'>",
          f"<div><b>DVSH-Status:</b> {esc(dv_txt)}{' · online' if dv.get('online') else ''}"
          f"{(' · Vollzug: ' + esc(dv.get('vollzugsbehoerde'))) if dv.get('vollzugsbehoerde') else ''}</div>",
@@ -869,7 +878,8 @@ def dossier(s, forms, kontakt):
     for f in forms:
         dfs = f.get("data_fields") or []
         bu = f.get("burden") or {}
-        h.append(f"<div class='form'><h2>Formular: {esc(f['title'])}</h2>")
+        h.append(f"<div class='form'><h2>Formular: {esc(f['title'])}</h2>"
+                 + (f"<div class='sub'>Dienststelle: {esc(f.get('dienststelle') or '—')}</div>" if s.get("art") == "sammlung" else ""))
         facts = [esc(render_label(LABELS.CHAN, f.get("submission_channel")) or LABELS.CHAN["unbekannt"])]   # every fact is ready HTML
         if f.get("signature_requirement"):
             facts.append("Unterschrift: " + esc(render_label(LABELS.SIG, f["signature_requirement"])))
@@ -1083,7 +1093,9 @@ def main():
             GENERATED + "\n"
             f"<!DOCTYPE html><html lang='de'><head><meta charset='utf-8'>{HEAD}<title>Datenschutz-Dossiers</title><style>{CSS}</style></head><body class='idx'>"
             f"<h1>Datenschutz-Dossiers je Service</h1>"
-            f"<div class='sub'><a href='../dashboard.html'>Dashboard</a> · {esc(n)} Services · Stand {esc(fmt_date(STAND))} · ein bis wenige A4-Seiten je Service, druckbar</div>"
+            f"<div class='sub'><a href='../dashboard.html'>Dashboard</a> · {esc(sum(1 for x in index if x[0].get('art') != 'sammlung'))} Services"
+            f"{' und die Sammlung «Formulare ohne Service»' if any(x[0].get('art') == 'sammlung' for x in index) else ''}"
+            f" · Stand {esc(fmt_date(STAND))} · ein bis wenige A4-Seiten je Service, druckbar</div>"
             "<div class='small gap6'>Jedes Dossier zeigt für einen Service zuerst den Handlungsbedarf nach Priorität "
             "(der Datenstandard vorn), dann Dienststelle und Kontakt, DVSH-Status, Rechtsgrundlagen, Ergebnis des Verfahrens "
             "und Rechtsmittel, je Formular die verlangten Daten mit Pflicht, eCH-Element, Rechtsgrundlage und Kennzeichen (⛨, ↺), "
@@ -1096,6 +1108,18 @@ def main():
             f"{'<th>PDF</th>' if pdf_any else ''}</tr></thead><tbody>{rows}</tbody></table>"
             f"<div class='foot'>Datenstand: Export {esc(fmt_date(STAND))}"
             f"{(' · DVSH-Stand ' + esc(fmt_date(DATENSTAND['dvsh_stand']))) if DATENSTAND.get('dvsh_stand') else ''}.</div></body></html>")
+        # a dossier this run no longer writes (its service was dissolved or renamed) is stale: removed,
+        # but only a page this script generated (the marker) — never another file in dossiers/
+        geschrieben = {slug + ".html" for _, slug, _ in index} | {"index.html"}
+        alt = 0
+        for f in os.listdir(OUT):
+            if f.endswith(".html") and f not in geschrieben:
+                with open(os.path.join(OUT, f), encoding="utf-8") as fh:
+                    kopf = fh.read(len(GENERATED))
+                if kopf == GENERATED:
+                    os.remove(os.path.join(OUT, f)); alt += 1
+        if alt:
+            print(f"dossiers: {alt} veraltete Seite(n) entfernt (Service nicht mehr in der Databank)")
     print(f"dossiers: {n} HTML" + (" + PDF" if pdf else "") + f" in {OUT}")
 
 

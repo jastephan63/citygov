@@ -1,0 +1,624 @@
+{
+ "hinweis": "Entscheid des Inhabers vom 27.11.2026: «Formulare that have a service row of their own should be put in like an uncategorised Formulare category», Umfang «Only the ~36 non-services»: Die Zeilen, die der DVSH-Abgleich vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, Urteil und skeptische Zweitprüfung) als keinen eigenen Service beurteilt hat (Grund kein_eigener_service, intern, dvsh_anders_geschnitten, duplikat, veraltet), sind keine Services mehr. Ein Formular, das zu einem bekannten Verfahren gehört (der Abgleich nennt den Ziel-Service), kommt unter dieses Verfahren; die übrigen kommen in die Sammlung «Formulare ohne Service». Service 74 bleibt (der Abgleich schlägt «behalten» vor). Die leeren Zeilen entfallen; ihre Kennung wird durch die des Ziel-Services abgelöst, wo es einen gibt. Angewendet von migrate_2026_11_27.py.",
+ "sammlung": {
+  "slug": "formulare-ohne-service",
+  "name": "Formulare ohne Service",
+  "beschreibung": "Formulare, die nach der Prüfung vom 26.11.2026 kein eigenes Verfahren bei der kantonalen Verwaltung sind und zu keinem bekannten Verfahren gehören: Vorlagen ohne Behörde als Empfängerin, interne Arbeits- und Kontrollblätter, abgelaufene Vernehmlassungen, Fassungen anderer Kantone. Sie bleiben in der Databank, zählen aber nicht als Service; jedes nennt den Grund."
+ },
+ "verschieben": [
+  {
+   "form_id": 11,
+   "titel": "Angaben zur Unternehmung / Selbstdeklaration – Fragebogen für Anbieterinnen und Anbieter im Submissionsverfahren",
+   "von_service_id": 11,
+   "nach_service_id": 10,
+   "nach_service": "Teilnahmeantrag für die erste Stufe des selektiven Verfahrens",
+   "grund": "Es ist ein echtes Formular, das die Anbietenden ganz ausfüllen (Firmendaten, Versicherung, Sozialversicherung, Ja/Nein-Selbstdeklaration), und es ist aktuell. Es ist aber eine Beilage zum Teilnahmeantrag bzw. zum Angebot und hängt an einem eigenen Schein-Service. Bleibt das Beschaffungswesen in der Databank, gehört es zu Service 10. Das DVSH hat weder Verfahren noch Datei.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "nein",
+    "vorschlag": "in_service_aufgehen",
+    "ziel_service_id": 10,
+    "befund": "«Angaben zur Unternehmung / Selbstdeklaration» ist eine Pflichtbeilage zum Teilnahmeantrag und zu den Angeboten im offenen, selektiven und Einladungsverfahren. Sie wird nie allein eingereicht und ist kein eigenes Verfahren mit Ergebnis. Anders als beim Brandschutznachweis (DVSH 211) prüft dieselbe Vergabestelle Beilage und Hauptgesuch. Bleibt das Beschaffungswesen in der Databank, gehört die Beilage zu Service 10, weil die Angebotsverfahren dort nicht geführt sind; das DVSH hat weder Verfahren noch Datei, in_dvsh=0 ist richtig."
+   }
+  },
+  {
+   "form_id": 72,
+   "titel": "Auszahlungsgesuch für die Gewährung eines Beitrages an die Kosten berufspädagogischer Weiterbildungen (Art. 7 EG FAP)",
+   "von_service_id": 72,
+   "nach_service_id": 80,
+   "nach_service": "Beitrag an die Kosten berufspädagogischer Weiterbildungen (Pflege)",
+   "grund": "Nach dem Inhalt ein Formular (Einrichtung, bewilligte Massnahme, effektive Kosten, Konto). Kein DVSH-Service bietet es an. Die gehaltene Ausgabe ist laut form_check nicht mehr online; auf sh.ch liegt '26-07-03_PI_Gesuchsformular-Kurskosten-Auszahlung.docx' (Status 'veraltet_verdacht', die neue Datei wurde nicht inhaltlich verglichen). Die Zuordnung hängt am Entscheid zu Service 72, der vermutlich ein Schritt von 80 ist.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "unklar",
+    "vorschlag": "entscheid_noetig",
+    "ziel_service_id": 80,
+    "befund": "Das DVSH modelliert die Kursbeiträge nach Art. 7 EG FAP gar nicht; DVSH 337 betrifft Lebensunterhaltsbeiträge an Studierende HF/FH. Nach dem Reglement ist das Auszahlungsgesuch der zweite Schritt desselben Beitragsverfahrens wie Service 80, nach unserer Definition also kein eigener Service. Das DVSH schneidet solche Schritte uneinheitlich: DVSH 360 fasst Gesuch und Ausführungsbestätigung zusammen, DVSH 361–368 trennen die IFEG-Schritte. Deshalb entscheidet der Inhaber."
+   }
+  },
+  {
+   "form_id": 81,
+   "titel": "Nachweis der Qualitätsanforderungen gemäss Art. 58g KVV",
+   "von_service_id": 81,
+   "nach_service_id": 70,
+   "nach_service": "OKP-Zulassung für Organisationen der Krankenpflege und Hilfe zu Hause",
+   "grund": "Nach dem Inhalt ein Formular (Selbstdeklaration zu Personal, Qualitätsmanagement, Lernsystem; 35 AcroForm-Felder), laut form_check aktuell. Es ist die Pflichtbeilage der OKP-Zulassung von Institutionen (Formular 70 verlangt sie). Das DVSH hat weder Beilage noch Hauptverfahren. Ob es unter eigener Zeile oder unter Service 70 hängt, entscheidet der Inhaber (siehe Service 81). Formular 93 trägt denselben Titel, ist aber eine andere Datei für Personen, also keine Dublette.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "unklar",
+    "vorschlag": "entscheid_noetig",
+    "ziel_service_id": 70,
+    "befund": "Der 58g-Nachweis für Institutionen ist eine Pflichtbeilage zur OKP-Zulassung, kein eigenes Verfahren. Formular 70 nennt ihn unter 'Einzureichende Unterlagen'. Die Datei liegt auf der eigenen Seite 'Antrag OKP-Zulassung Institutionen'; deren Gesuchformular fehlt in der Sammlung. Das DVSH kennt den Nachweis nicht, schneidet aber eine vergleichbare Beilage selbst als Service (DVSH 204 = Beilage von DVSH 186). Die Databank hängt andere Beilagen (95, 96) unter den Hauptservice 66; deshalb entscheidet der Inhaber."
+   }
+  },
+  {
+   "form_id": 112,
+   "titel": "Arbeitslosenversicherung – Arbeitgeberbescheinigung",
+   "von_service_id": 112,
+   "nach_service_id": 111,
+   "nach_service": "Antrag auf Arbeitslosenentschädigung (Formular 10000d)",
+   "grund": "Es ist ein Formular (151 Felder, Ausgabe 02-2025), aber eine Beilage zum Antrag 10000d («Nr. 10006d beilegen») und gehört deshalb zu #111. Das DVSH hat die Datei nicht, auch DVSH 320 nennt sie nicht unter den Unterlagen. Die Aktualität ist nicht bestätigt: form_check «nicht_gefunden», weil die sh.ch-Suche nur einen falschen Namenstreffer lieferte.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "nein",
+    "vorschlag": "in_service_aufgehen",
+    "ziel_service_id": 111,
+    "befund": "Das Formular 10006d ist eine Beilage zum Antrag auf Arbeitslosenentschädigung: 10000d verlangt dreimal «Bitte das Formular «Arbeitgeberbescheinigung» Nr. 10006d beilegen», und 10006d selbst sagt, der Arbeitgeber habe es «dem/der Arbeitnehmenden auf Verlangen … zuzustellen». Es löst kein eigenes Verfahren aus. Die eigene Service-Zeile stammt aus dem auto_draft (eine Datei, eine Zeile)."
+   }
+  },
+  {
+   "form_id": 137,
+   "titel": "Unterhaltspflicht gegenüber Kindern",
+   "von_service_id": 137,
+   "nach_service_id": 111,
+   "nach_service": "Antrag auf Arbeitslosenentschädigung (Formular 10000d)",
+   "grund": "Es ist ein Formular (10009d 04-2025, 57 Felder) und laut form_check aktuell. Laut 10000d ist es vor allem eine Beilage zum Antrag auf Arbeitslosenentschädigung (#111). Laut eigenem Text wird es aber auch bei einer Änderung der Unterhaltspflicht eingereicht. Wohin es gehört, hängt vom Entscheid zu Service #137 ab. Kein DVSH-Treffer.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "teilweise",
+    "vorschlag": "entscheid_noetig",
+    "ziel_service_id": 111,
+    "befund": "Das Formular 10009d «Unterhaltspflicht gegenüber Kindern» ist in erster Linie eine Beilage zum Antrag auf Arbeitslosenentschädigung: 10000d sagt «Bitte das Formular «Unterhaltspflicht gegenüber Kindern» Nr. 10009d beilegen». Laut eigenem Text gilt es aber auch für den Zeitpunkt, «ab dem sich Ihre Unterhaltspflicht ändert», wird also auch später einzeln bei der Kasse eingereicht. Der Service-Name gibt die Frage des Formulars wieder («Beantragen Sie den Zuschlag für Kinder-/Ausbildungszulagen?»). Der Zuschlag ist aber Teil der Arbeitslosenentschädigung und kein eigenes Verfahren. Ob die Zeile in #111 aufgeht oder als Änderungsmeldung bleibt, muss der Inhaber entscheiden."
+   }
+  },
+  {
+   "form_id": 132,
+   "titel": "Fragebogen zur Anmeldung: Kapitalbezüge aus der 2. Säule (BVG) und der Säule 3a",
+   "von_service_id": 132,
+   "nach_service_id": 131,
+   "nach_service": "Anmeldung für Ergänzungsleistungen (EL)",
+   "grund": "Es ist ein Formular (el02 11.23, 46 Felder) und laut form_check aktuell. Als «Fragebogen zur Anmeldung» der EL-Reihe gehört es aber zur EL-Anmeldung #131, nicht zu einem eigenen Service. Kein DVSH-Treffer.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "nein",
+    "vorschlag": "in_service_aufgehen",
+    "ziel_service_id": 131,
+    "befund": "Das Formular ist laut seiner Überschrift ein «Fragebogen zur Anmeldung» und gehört mit der Nummer el02 zur EL-Reihe, deren Anmeldung el01 (#131) ist; el01 fragt selbst nach einmaligen Kapitalauszahlungen. Es ist also eine Beilage zur EL-Anmeldung, kein eigenes Verfahren. el01 nennt el02 allerdings nicht ausdrücklich. Die eigene Zeile stammt aus dem auto_draft. Gegenbeispiel: Das DVSH führt Beilage-Fragebögen zur Steuererklärung teils als eigene Services (275, 276)."
+   }
+  },
+  {
+   "form_id": 204,
+   "titel": "Rapport Ausbildungszentrum Oberwiesen \"Durchgeführte Übungen\"",
+   "von_service_id": 204,
+   "nach_service_id": 200,
+   "nach_service": "Reservation von Ausbildungsanlagen im Ausbildungszentrum Oberwiesen",
+   "grund": "Es ist ein Formular und online aktuell (Stand 08.03.2012). Es ist das Folgeformular zur Reservation im Ausbildungszentrum Oberwiesen und gehört zu Service 200, nicht zu einem eigenen Service. Im DVSH fehlt es, weil die Leistungen des Feuerwehrinspektorats dort nicht modelliert sind.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "nein",
+    "vorschlag": "in_service_aufgehen",
+    "ziel_service_id": 200,
+    "befund": "Den Rapport füllt die übende Feuerwehr nach der Nutzung des Ausbildungszentrums Oberwiesen aus (benutzte Anlagen, Löschmittel, Vorkommnisse). Er ist ein Schritt der Reservation und Nutzung aus Service 200 und kein eigenes Verfahren. Das DVSH hat nichts dazu."
+   }
+  },
+  {
+   "form_id": 213,
+   "titel": "Meldung der Mitarbeiter",
+   "von_service_id": 213,
+   "nach_service_id": 212,
+   "nach_service": "Meldung des Einsatzes von Sicherheitspersonal im öffentlichen Raum",
+   "grund": "Die Datei erhebt Angaben (6 Felder: Firma, Einsatzort, Einsatzdauer, Auftraggeber, Einsatzleiter, Mitarbeiter), ist aber eine nicht mehr angebotene Einsatzmeldung von 2014. Die Polizei bietet heute nur das Formular 212 an, das denselben Kern erhebt und die Personenliste als Beilage verlangt. Als eigenständiges, aktuelles Formular unter einem eigenen Service ist es nicht belegt; die Fachstelle Sicherheitsdienste sollte bestätigen, ob es als ältere Ausgabe zu 212 kommt oder ganz entfällt.",
+   "urteil_service": {
+    "grund": "veraltet",
+    "korrekt": "nein",
+    "vorschlag": "in_service_aufgehen",
+    "ziel_service_id": 212,
+    "befund": "Das ist kein eigenes, heute angebotenes Verfahren. Einsatzmeldung.pdf (erstellt 13.03.2014) erhebt Firma, Einsatzort, Einsatzdauer, Auftraggeber, Einsatzleiter und Mitarbeitende eines Einsatzes; das ist derselbe Kern wie die Einsatzmeldung 212 von 2025, die die Personenliste als Pflichtbeilage verlangt. Die Polizei bot die Datei am 31.07.2026 nicht mehr an. Ob 213 als ältere Ausgabe zu 212 kommt oder ganz entfällt, bestätigt die Fachstelle Sicherheitsdienste."
+   }
+  },
+  {
+   "form_id": 266,
+   "titel": "Arbeitszeitbestätigung des Arbeitgebers",
+   "von_service_id": 266,
+   "nach_service_id": 441,
+   "nach_service": "Download Steuersoftware für Natürliche Personen und eFiling",
+   "grund": "Es ist ein Formular, das der Arbeitgeber ausfüllt (9 Felder, Steuern 2025, aktuell). DVSH 87 nennt solche Belege nur im Text («Belege für Abzüge, z.B. Berufskosten») und bietet keine Datei an. Die Zuordnung zum Eigenservice 266 ist falsch, das Formular gehört zu Service 441.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "nein",
+    "vorschlag": "in_service_aufgehen",
+    "ziel_service_id": 441,
+    "befund": "Die Bestätigung stellt der Arbeitgeber dem Arbeitnehmer als Beleg für Abzüge in der Steuererklärung aus; ein eigenes Verfahren bei der Verwaltung gibt es nicht. Das DVSH legt in DVSH 87 selbst fest, dass solche Belege Unterlagen der Steuererklärung sind («Belege für Abzüge, z.B. Berufskosten»). Gegenbeispiel aus einem anderen Amt: DVSH 35 führt eine Fahrpraxisbestätigung des Arbeitgebers als eigenen Service; für die Steuer gilt aber die ausdrückliche Zuordnung in DVSH 87."
+   }
+  },
+  {
+   "form_id": 267,
+   "titel": "Bestätigung des Arbeitgebers über die Benützung / Bereithaltung des privaten Motorfahrzeuges für Berufsfahrten",
+   "von_service_id": 267,
+   "nach_service_id": 441,
+   "nach_service": "Download Steuersoftware für Natürliche Personen und eFiling",
+   "grund": "Es ist ein Formular, das der Arbeitgeber ausfüllt (9 Felder, Steuern 2025, aktuell). Es ist ein Beleg für den Abzug von Berufskosten, den DVSH 87 nur im Text nennt. Die Zuordnung zum Eigenservice 267 ist falsch, das Formular gehört zu Service 441.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "nein",
+    "vorschlag": "in_service_aufgehen",
+    "ziel_service_id": 441,
+    "befund": "Auch dies ist eine Arbeitgeberbestätigung als Beleg für den Abzug von Berufskosten in der Steuererklärung, kein eigenes Verfahren bei der Verwaltung. DVSH 87 nennt solche Belege ausdrücklich als Unterlage der Steuererklärung. Das Gegenbeispiel DVSH 35 (Fahrpraxisbestätigung beim Strassenverkehrsamt) ändert daran nichts, weil DVSH 87 die Zuordnung für die Steuer selbst trifft."
+   }
+  },
+  {
+   "form_id": 269,
+   "titel": "Form. 11: Lohnausweis – Certificat de salaire – Certificato di salario",
+   "von_service_id": 269,
+   "nach_service_id": 441,
+   "nach_service": "Download Steuersoftware für Natürliche Personen und eFiling",
+   "grund": "Es ist ein amtliches Formular, das der Arbeitgeber ausfüllt (26 Felder). DVSH 87 nennt «Lohnausweise» ausdrücklich als Unterlage, bietet aber keine Datei an. Die Zuordnung zu einem Eigenservice mit dem Formulartitel als Namen ist falsch, das Formular gehört zu Service 441.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "nein",
+    "vorschlag": "in_service_aufgehen",
+    "ziel_service_id": 441,
+    "befund": "Den Lohnausweis füllt der Arbeitgeber aus, der Arbeitnehmer legt ihn der Steuererklärung bei. Ein Verfahren bei der Verwaltung ist das nicht; schon der Service-Name ist nur der Formulartitel (auto_draft). DVSH 87 nennt «Lohnausweise» ausdrücklich als Unterlage der Steuererklärung natürlicher Personen, also gehört das Formular als Beilage zu Service 441."
+   }
+  },
+  {
+   "form_id": 304,
+   "titel": "Einverständniserklärung für ein mit nur einem Elternteil reisendes Kind",
+   "von_service_id": 304,
+   "nach_service_id": 651,
+   "nach_service": "Amtliche Beglaubigungen",
+   "grund": "Das DVSH bietet genau diese Datei (sha-gleich) im Service 381 «Amtliche Beglaubigungen» an und führt sie dort auch als Formulardefinition; einen eigenen Service dafür gibt es im DVSH nicht. Auch sh.ch publiziert sie auf der Seite «Amtliche Beglaubigung». Seit dem Abzug 10-28 hat die Databank dafür Service 651 (0 Formulare), hat aber die Eigenservices 304/305 nicht aufgelöst: Das Formular trägt die DVSH-Marke, sein Service nicht.",
+   "urteil_service": {
+    "grund": "dvsh_anders_geschnitten",
+    "korrekt": "nein",
+    "vorschlag": "in_service_aufgehen",
+    "ziel_service_id": 651,
+    "befund": "Das DVSH bietet genau diese Datei (sha-gleich) im Service 381 «Amtliche Beglaubigungen» an und führt sie dort auch als Formulardefinition; einen eigenen Service dafür gibt es im DVSH nicht. Auch sh.ch publiziert sie auf der Seite «Amtliche Beglaubigung». Seit dem Abzug 10-28 hat die Databank dafür Service 651 (0 Formulare), hat aber die Eigenservices 304/305 nicht aufgelöst: Das Formular trägt die DVSH-Marke, sein Service nicht."
+   }
+  },
+  {
+   "form_id": 305,
+   "titel": "Bewilligung für ein ohne Eltern reisendes Kind",
+   "von_service_id": 305,
+   "nach_service_id": 651,
+   "nach_service": "Amtliche Beglaubigungen",
+   "grund": "Wie bei 304: DVSH 381 «Amtliche Beglaubigungen» bietet die sha-gleiche Datei an und führt sie als Formulardefinition; ein eigener Service dafür existiert im DVSH nicht. Der Eigenservice stammt aus der Formular-Zeit und wurde beim Abzug 10-28 nicht in 651 überführt.",
+   "urteil_service": {
+    "grund": "dvsh_anders_geschnitten",
+    "korrekt": "nein",
+    "vorschlag": "in_service_aufgehen",
+    "ziel_service_id": 651,
+    "befund": "Wie bei 304: DVSH 381 «Amtliche Beglaubigungen» bietet die sha-gleiche Datei an und führt sie als Formulardefinition; ein eigener Service dafür existiert im DVSH nicht. Der Eigenservice stammt aus der Formular-Zeit und wurde beim Abzug 10-28 nicht in 651 überführt."
+   }
+  },
+  {
+   "form_id": 407,
+   "titel": "Gesuch Zulassung im Einzelfall von VKF-anerkannten Bauteilen",
+   "von_service_id": 407,
+   "nach_service_id": 189,
+   "nach_service": "Gesuchsformular 160 Zulassung im Einzelfall",
+   "grund": "Es ist die Ausgabe 2008 des Gesuchsformulars 160. Ersetzt wurde sie durch die Ausgabe 20200529 (Form 189), die online angeboten wird und früher im DVSH stand. Als eigenes, aktuelles Formular unter einem eigenen Service verletzt es die Regel «nur die neueste Ausgabe». Es gehört als ältere Fassung zu Form 189, so wie document 420 (Formular 150 von 2017) an Form 188 hängt; der form_check «aktuell» ist ein Fehlbefund, weil er auf die Datei von 2020 verweist.",
+   "urteil_service": {
+    "grund": "duplikat",
+    "korrekt": "nein",
+    "vorschlag": "in_service_aufgehen",
+    "ziel_service_id": 189,
+    "befund": "Es ist dasselbe Gesuchsformular 160 und dasselbe Verfahren wie bei Service 189, nur in der älteren Ausgabe «Neuausgabe: 01.04.2008»; online wird die Ausgabe 20200529 angeboten. Nach der Regel «nur die neueste Ausgabe» (MAINTAINING.md, Regel 5) ist der eigene Service ein Duplikat. Er gehört in Service 189 (früher DVSH 213)."
+   }
+  }
+ ],
+ "in_sammlung": [
+  {
+   "form_id": 9,
+   "titel": "Unbefangenheitserklärung und Meldepflicht",
+   "von_service_id": 9,
+   "grund": "Die Erklärung unterschreiben Mitarbeitende des Auftraggebers und von ihm beauftragte Dritte, die an einem Vergabeverfahren mitwirken (Art. 13 IVöB). Sie geht an die vorgesetzte Person bzw. an den Auftraggeber. Niemand löst damit ein Verfahren bei der Verwaltung aus, es ist also kein Service in unserem Sinn. Das Schwesterdokument aus derselben Mustersammlung (22_Vergabeentscheid_Antrag.docx) hat die Databank bereits als «kein Dienstleistungs-Formular» umklassiert. Das DVSH führt das Beschaffungswesen nirgends; in_dvsh=0 ist richtig.",
+   "urteil_service": {
+    "grund": "intern",
+    "korrekt": "nein"
+   }
+  },
+  {
+   "form_id": 93,
+   "titel": "Nachweis der Qualitätsanforderungen gemäss Art. 58g KVV",
+   "von_service_id": 93,
+   "grund": "Der personenbezogene 58g-Nachweis ist die gemeinsame Beilage der zwölf OKP-Gesuche für Personen (71, 82–92) und kein eigenes Verfahren. Ein Formular kann aber nur einen Eltern-Service haben. Das DVSH kennt ihn nicht; es schneidet Beilagen teils selbst als Service (DVSH 204), die Databank hängt sie sonst unter den Hauptservice (95, 96 unter 66). Ob die Zeile bleibt, entscheidet der Inhaber. Zusätzlich ist der Name ungenau: Das Formular gilt nur für Personen, nicht für alle Leistungserbringer.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "unklar"
+   }
+  },
+  {
+   "form_id": 105,
+   "titel": "Arbeitgeberbescheinigung international",
+   "von_service_id": 105,
+   "grund": "Das DVSH führt die SVA als Organisation 23, hat ihr aber in keinem der drei Abzüge einen Service zugeordnet. Die Datei 716.052 (SECO, Stand 10.2012, Kopf «Arbeitslosenversicherung / International / Versicherungsverlauf») ist eine Bescheinigung, die der Arbeitgeber «der Arbeitslosenkasse auf deren Verlangen innerhalb einer Woche» zustellt. Die Zeile steht also nicht für ein Verfahren, das jemand bei der Verwaltung auslöst, sondern für einen Schritt in einem Verfahren der Arbeitslosenkasse. Zu welchem Verfahren sie gehört, lässt sich nicht belegen: Der Antrag 10000d (#111) verlangt für Schweizer Stellen das Formular 10006d und für EU/EFTA-Stellen das PD U1, nicht 716.052.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "nein"
+   }
+  },
+  {
+   "form_id": 173,
+   "titel": "Stellungnahme betreffend Totalrevision des Polizeigesetzes",
+   "von_service_id": 173,
+   "grund": "Das ist ein Vernehmlassungs-Fragebogen des Finanzdepartements an einen eingeladenen Kreis (Gemeinden, VGGSH, Parteien, Departemente, Staatskanzlei, Gericht, Verbände). Der Kanton löst das Verfahren aus, nicht die antwortende Stelle, und die Frist ist abgelaufen. Ein Teil der Adressaten ist zudem verwaltungsintern. Das DVSH führt keine Vernehmlassung als Service.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "nein"
+   }
+  },
+  {
+   "form_id": 174,
+   "titel": "Stellungnahme betreffend Teilrevision des Bevölkerungsschutzgesetzes",
+   "von_service_id": 174,
+   "grund": "Das ist ein Vernehmlassungs-Fragebogen an einen eingeladenen Kreis (Gemeinden, VGGSH, Parteien, Departemente, Staatskanzlei, Gericht), mit abgelaufener Frist. Es ist kein Verfahren, das eine Person bei der Verwaltung auslöst. Als Service ist die Zeile falsch; das DVSH führt keine Vernehmlassungen.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "nein"
+   }
+  },
+  {
+   "form_id": 175,
+   "titel": "Stellungnahme betreffend Teilrevision des Zivilschutzgesetzes",
+   "von_service_id": 175,
+   "grund": "Es ist dieselbe Vernehmlassung wie Service 174: gleiche Seite, gleiche Frist, gleiche Beilagennummer. Der Kanton löst die Konsultation aus; es ist kein Verwaltungsverfahren auf Antrag, und die Frist ist abgelaufen. Das DVSH führt es deshalb nicht.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "nein"
+   }
+  },
+  {
+   "form_id": 195,
+   "titel": "Selbstdeklaration zur Atemschutztauglichkeit",
+   "von_service_id": 195,
+   "grund": "Die OSFIK-Selbstdeklaration ist ein Teil der periodischen Prüfung der Atemschutztauglichkeit, zu der auch FKS-01 und FKS-03 gehören (Services 198, 199). Sie geht an das Feuerwehrkommando oder, zusammen mit dem Fragebogen, an den Atemschutzarzt und nicht an eine kantonale Stelle. Als eigener Service ist sie falsch geschnitten; falls das Thema bleibt (siehe 199), gehört sie in dieselbe Zeile wie FKS-03. Das DVSH hat weder eine Organisation Feuerwehrinspektorat noch einen Service zur Feuerwehr-Tauglichkeit.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "nein"
+   }
+  },
+  {
+   "form_id": 196,
+   "titel": "Voranmeldung einer Alarm - oder Einsatzübung",
+   "von_service_id": 196,
+   "grund": "Mit dem Formular meldet eine Feuerwehr eine geplante Alarm- oder Einsatzübung vorab der Einsatzzentrale der Schaffhauser Polizei und dem Feuerwehrinspektorat. Es gehört zu den «Kommandoakten», dient der operativen Koordination und bringt keinen Entscheid. Ob solche Meldungen zwischen Behörden als Service gelten, muss der Inhaber entscheiden. Das DVSH hat das Feuerwehrinspektorat nicht als Organisation.",
+   "urteil_service": {
+    "grund": "intern",
+    "korrekt": "unklar"
+   }
+  },
+  {
+   "form_id": 197,
+   "titel": "Prüfblatt für Atemschutzmasken mit Überdruck",
+   "von_service_id": 197,
+   "grund": "Das Prüfblatt ist ein Wartungsnachweis, den die Feuerwehr für jede Maske selbst führt (Kontrolle nach Gebrauch, Visum). Es wird nirgends eingereicht und hat kein Ergebnis bei der Verwaltung, ist also kein Service in unserem Sinn. Gleichartige Arbeitsblätter aus demselben Ordner des Feuerwehrinspektorats (Spickzettel_Ausbildung, Uebungsvorbereitungsheft) hat die Databank bereits als «kein Dienstleistungs-Formular» umklassiert. Das DVSH hat nichts dazu.",
+   "urteil_service": {
+    "grund": "intern",
+    "korrekt": "nein"
+   }
+  },
+  {
+   "form_id": 198,
+   "titel": "Tauglichkeitsuntersuchung für Feuerwehrleute – Formular für die/den Ärztin/Arzt",
+   "von_service_id": 198,
+   "grund": "FKS-01 ist der ärztliche Teil derselben Tauglichkeitsuntersuchung, deren Fragebogen FKS-03 (Service 199) die Feuerwehrangehörigen ausfüllen. Ein eigener Service ist es darum nicht. Es ist ein nationales Formular von Feuerwehr Koordination Schweiz, das an das zuständige Feuerwehrkommando geht und nicht an die kantonale Verwaltung. Falls das Thema bleibt, gehört es in die Zeile 199; im DVSH gibt es dafür keinen Treffer.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "nein"
+   }
+  },
+  {
+   "form_id": 199,
+   "titel": "Tauglichkeitsuntersuchung für Feuerwehrleute – Fragebogen für Angehörige der Feuerwehr (AdF)",
+   "von_service_id": 199,
+   "grund": "Die Tauglichkeitsuntersuchung ist eine gesundheitliche Prüfung der Angehörigen der Feuerwehr. Der nationale FKS-Fragebogen geht an den Feuerwehrarzt, die Beurteilung an das zuständige Feuerwehrkommando; die kantonale Verwaltung ist weder Empfängerin, noch entscheidet sie. Damit ist es kein kantonaler Service in unserem Sinn. Wird das Thema trotzdem behalten, gehören 195 und 198 als Teile in diese Zeile; das DVSH hat dazu nichts.",
+   "urteil_service": {
+    "grund": "intern",
+    "korrekt": "nein"
+   }
+  },
+  {
+   "form_id": 203,
+   "titel": "Prüfblatt für Flucht- und Rettungsgeräte",
+   "von_service_id": 203,
+   "grund": "Das Prüfblatt ist ein Kontrollnachweis, den die Feuerwehr für jedes Gerät selbst führt (Prüfanlass, Flaschendruck, Visum). Es wird nirgends eingereicht und hat kein Ergebnis bei der Verwaltung, ist also kein Service in unserem Sinn. Gleichartige Arbeitsblätter aus demselben Ordner (document 225, 227) hat die Databank bereits als «kein Dienstleistungs-Formular» umklassiert. Das DVSH hat nichts dazu.",
+   "urteil_service": {
+    "grund": "intern",
+    "korrekt": "nein"
+   }
+  },
+  {
+   "form_id": 206,
+   "titel": "Atemschutz - Einsatz",
+   "von_service_id": 206,
+   "grund": "Das Protokoll führt der Truppüberwacher während eines Atemschutzeinsatzes und gibt es dann dem Einsatzleiter ab. Es ist ein Arbeitspapier im Einsatz, wird bei keiner Verwaltungsstelle eingereicht und ist kein Service in unserem Sinn. Gleichartige Feuerwehr-Arbeitsblätter (document 225, 227) hat die Databank bereits als «kein Dienstleistungs-Formular» umklassiert. Im DVSH gibt es dazu nichts.",
+   "urteil_service": {
+    "grund": "intern",
+    "korrekt": "nein"
+   }
+  },
+  {
+   "form_id": 262,
+   "titel": "Bescheinigung bei unterjährigem Arbeitsverhältnis für in Frankreich ansässige Arbeitnehmer gemäss Art. 5a QStV",
+   "von_service_id": 262,
+   "grund": "Der Arbeitgeber stellt die Bescheinigung dem Arbeitnehmer aus («AG an AN», Art. 5a QStV) für den «nachfolgenden Arbeitgeber»; eine Behörde ist nicht beteiligt, nach unserer Definition ist es also kein Service. Das DVSH führt aber mit DVSH 150 ebenfalls ein Formular, das nur vom bisherigen an den neuen Halter übergeben wird, als eigenen Service. Der Zielservice 439 der Erstbeurteilung ist nicht belegt, weil DVSH 85 nur den clever.tax-Datenaustausch zwischen Arbeitgeber und Steueramt beschreibt und diese Bescheinigung nicht ans Steueramt geht. Ob eigener Service, Beilage der Quellensteuer-Abwicklung oder kein Service, muss der Inhaber festlegen.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "unklar"
+   }
+  },
+  {
+   "form_id": 298,
+   "titel": "Erklärungen zum Formular Erfassung der Arbeitszeit",
+   "von_service_id": 298,
+   "grund": "Die Datei ist eine Muster-Arbeitszeitdokumentation für Privathaushalte nach NAV HW SH. Arbeitgeber und Arbeitnehmende unterschreiben sie, die Kopie geht an die Arbeitnehmenden, eine Einreichung bei einer Behörde ist nicht vorgesehen. Damit ist es kein Verfahren bei der Verwaltung. Der Name ist zudem falsch: Er übernimmt den Titel des Erklärungsblatts statt den des Formulars.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "nein"
+   }
+  },
+  {
+   "form_id": 301,
+   "titel": "Ärztliches Zeugnis für schwangere Frauen und stillende Mütter (nach Artikel 3 der Mutterschutzverordnung)",
+   "von_service_id": 301,
+   "grund": "Das ist eine SECO-Vorlage für das ärztliche Zeugnis nach Art. 3 MuSchV. Ärztin oder Arzt stellen es aus, und es geht an die Frau und an den Arbeitgeber. Keine kantonale Stelle empfängt es oder entscheidet darüber, also ist es kein Verfahren bei der Verwaltung, und es fehlt deshalb im DVSH.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "nein"
+   }
+  },
+  {
+   "form_id": 302,
+   "titel": "Checkliste - Mutterschutz am Arbeitsplatz",
+   "von_service_id": 302,
+   "grund": "Das ist eine SECO-Checkliste, mit der Arbeitgeber selbst prüfen, ob sie den Mutterschutz umsetzen. Sie wird nirgends eingereicht und löst kein Verfahren aus. Damit ist sie kein Service, und das DVSH führt sie zu Recht nicht.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "nein"
+   }
+  },
+  {
+   "form_id": 348,
+   "titel": "Pflanzenschutzgeräteprüfung Obst-/Weinbau 2026",
+   "von_service_id": 348,
+   "grund": "Die Anmeldung geht an einen privaten Verband im Kanton Thurgau, VTL Landtechnik in Münchwilen, und geprüft wird in Thurgauer Testregionen. Kein Schaffhauser Amt empfängt die Anmeldung oder entscheidet, also ist es kein Service der SH-Verwaltung. Die Ausgabe 2026 ist zudem abgelaufen.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "nein"
+   }
+  },
+  {
+   "form_id": 351,
+   "titel": "Gesuch für die Neupflanzung von Reben zur Weinerzeugung",
+   "von_service_id": 351,
+   "grund": "Die Datei ist die Thurgauer Fassung des Rebengesuchs der Fachstelle Rebbau SH/TG. Sie gilt für Parzellen im Kanton Thurgau, stützt sich auf § 33 der TG-Verordnung zum Landwirtschaftsgesetz und ist laut Formular beim Landwirtschaftsamt Thurgau in Frauenfeld einzureichen. Damit ist sie kein Verfahren der SH-Verwaltung und auch kein Duplikat des SH-Service 329 (DVSH 431), in dem sie aufgehen könnte. Als eigene SH-Service-Zeile ist sie falsch; ob die TG-Fassung entfällt oder als Hinweis bei 329 bleibt, entscheidet der Inhaber.",
+   "urteil_service": {
+    "grund": "kein_eigener_service",
+    "korrekt": "nein"
+   }
+  }
+ ],
+ "aufloesen": [
+  {
+   "service_id": 11,
+   "name": "Selbstdeklaration für Anbietende im Submissionsverfahren",
+   "nach_service_id": 10,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 11 gehört zum Verfahren «Teilnahmeantrag für die erste Stufe des selektiven Verfahrens»."
+  },
+  {
+   "service_id": 72,
+   "name": "Auszahlung des Beitrags an Kosten berufspädagogischer Weiterbildungen",
+   "nach_service_id": 80,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 72 gehört zum Verfahren «Beitrag an die Kosten berufspädagogischer Weiterbildungen (Pflege)»."
+  },
+  {
+   "service_id": 81,
+   "name": "Nachweis der Qualitätsanforderungen gemäss Art. 58g KVV (Zusatz Institutionen)",
+   "nach_service_id": 70,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 81 gehört zum Verfahren «OKP-Zulassung für Organisationen der Krankenpflege und Hilfe zu Hause»."
+  },
+  {
+   "service_id": 112,
+   "name": "Arbeitgeberbescheinigung für die Arbeitslosenversicherung",
+   "nach_service_id": 111,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 112 gehört zum Verfahren «Antrag auf Arbeitslosenentschädigung (Formular 10000d)»."
+  },
+  {
+   "service_id": 137,
+   "name": "Antrag auf Zuschlag für Kinder-/Ausbildungszulagen",
+   "nach_service_id": 111,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 137 gehört zum Verfahren «Antrag auf Arbeitslosenentschädigung (Formular 10000d)»."
+  },
+  {
+   "service_id": 132,
+   "name": "Fragebogen zu Kapitalbezügen aus der 2. Säule (BVG) und der Säule 3a",
+   "nach_service_id": 131,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 132 gehört zum Verfahren «Anmeldung für Ergänzungsleistungen (EL)»."
+  },
+  {
+   "service_id": 204,
+   "name": "Rapport über durchgeführte Übungen im Ausbildungszentrum Oberwiesen",
+   "nach_service_id": 200,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 204 gehört zum Verfahren «Reservation von Ausbildungsanlagen im Ausbildungszentrum Oberwiesen»."
+  },
+  {
+   "service_id": 213,
+   "name": "Meldung der Mitarbeiter für einen Einsatz",
+   "nach_service_id": 212,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «veraltet»); sein Formular 213 gehört zum Verfahren «Meldung des Einsatzes von Sicherheitspersonal im öffentlichen Raum»."
+  },
+  {
+   "service_id": 266,
+   "name": "Arbeitszeitbestätigung des Arbeitgebers",
+   "nach_service_id": 441,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 266 gehört zum Verfahren «Download Steuersoftware für Natürliche Personen und eFiling»."
+  },
+  {
+   "service_id": 267,
+   "name": "Arbeitgeberbestätigung zur Benützung des Privatautos für Berufsfahrten",
+   "nach_service_id": 441,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 267 gehört zum Verfahren «Download Steuersoftware für Natürliche Personen und eFiling»."
+  },
+  {
+   "service_id": 269,
+   "name": "Form. 11: Lohnausweis – Certificat de salaire – Certificato di salario",
+   "nach_service_id": 441,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 269 gehört zum Verfahren «Download Steuersoftware für Natürliche Personen und eFiling»."
+  },
+  {
+   "service_id": 304,
+   "name": "Einverständniserklärung für ein mit nur einem Elternteil reisendes Kind",
+   "nach_service_id": 651,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «dvsh_anders_geschnitten»); sein Formular 304 gehört zum Verfahren «Amtliche Beglaubigungen»."
+  },
+  {
+   "service_id": 305,
+   "name": "Bewilligung für ein ohne Eltern reisendes Kind",
+   "nach_service_id": 651,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «dvsh_anders_geschnitten»); sein Formular 305 gehört zum Verfahren «Amtliche Beglaubigungen»."
+  },
+  {
+   "service_id": 407,
+   "name": "Zulassung im Einzelfall von VKF-anerkannten Bauteilen",
+   "nach_service_id": 189,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «duplikat»); sein Formular 407 gehört zum Verfahren «Gesuchsformular 160 Zulassung im Einzelfall»."
+  },
+  {
+   "service_id": 9,
+   "name": "Unbefangenheitserklärung und Meldepflicht",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «intern»); sein Formular 9 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 93,
+   "name": "Nachweis der Qualitätsanforderungen gemäss Art. 58g KVV (alle Leistungserbringer)",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 93 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 105,
+   "name": "Arbeitgeberbescheinigung international",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 105 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 173,
+   "name": "Stellungnahme zur Totalrevision des Polizeigesetzes",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 173 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 174,
+   "name": "Stellungnahme zur Teilrevision des Bevölkerungsschutzgesetzes",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 174 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 175,
+   "name": "Stellungnahme zur Teilrevision des Zivilschutzgesetzes",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 175 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 195,
+   "name": "Selbstdeklaration zur Atemschutztauglichkeit",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 195 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 196,
+   "name": "Voranmeldung einer Alarm - oder Einsatzübung",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «intern»); sein Formular 196 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 197,
+   "name": "Prüfblatt für Atemschutzmasken mit Überdruck",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «intern»); sein Formular 197 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 198,
+   "name": "Tauglichkeitsuntersuchung Feuerwehr (FKS-01, Formular für den Arzt)",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 198 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 199,
+   "name": "Tauglichkeitsuntersuchung Feuerwehr (FKS-03, Fragebogen für Angehörige der Feuerwehr)",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «intern»); sein Formular 199 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 203,
+   "name": "Kontrolle und Dichtigkeitsprüfung von Flucht- und Rettungsgeräten",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «intern»); sein Formular 203 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 206,
+   "name": "Protokoll für Atemschutz-Einsatz (Truppüberwachung)",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «intern»); sein Formular 206 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 262,
+   "name": "Bescheinigung bei unterjährigem Arbeitsverhältnis (Frankreich)",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 262 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 298,
+   "name": "Erklärungen zum Formular Erfassung der Arbeitszeit",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 298 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 301,
+   "name": "Ärztliches Zeugnis für schwangere Frauen und stillende Mütter",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 301 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 302,
+   "name": "Checkliste - Mutterschutz am Arbeitsplatz",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 302 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 348,
+   "name": "Anmeldung zur Pflanzenschutzgeräteprüfung Obst-/Weinbau 2026",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 348 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 351,
+   "name": "Gesuch für die Neupflanzung von Reben zur Weinerzeugung (ab 7.5.2025)",
+   "nach_service_id": null,
+   "grund": "Kein eigener Service (Abgleich vom 26.11.2026, Grund «kein_eigener_service»); sein Formular 351 kommt in die Sammlung «Formulare ohne Service»."
+  },
+  {
+   "service_id": 492,
+   "name": "Nur Identitätskarte bestellen",
+   "nach_service_id": 491,
+   "grund": "Das Verfahren fehlt nicht im DVSH, es ist dort neu geschnitten. Die eigene Leistung 236 wurde am 04.11.2026 gelöscht und liegt im Papierkorb; am 11.11.2026 wurde DVSH 234 zu «…oder nur den Schweizer Pass oder nur die Identitätskarte beantragen» erweitert, die Identitätskarte allein läuft jetzt über schweizerpass.ch oder den Schalter des Passbüros. Auch das Live-Portal hat die eigene Seite entfernt und führt das Verfahren unter 491, deshalb ist die Zeile 492 mit in_dvsh=1 überholt und gehört in Service 491. Der Name von 491 in der Databank trägt noch den alten DVSH-Titel ohne «oder nur die Identitätskarte»."
+  },
+  {
+   "service_id": 600,
+   "name": "Anmeldung von Weiden als landwirtschaftliche Nutzfläche",
+   "nach_service_id": null,
+   "grund": "Die Quelldatei 'Anmeldung von Weiden.pdf' ist ein Merkblatt. Es präzisiert die Zurechnung von Weiden als LN nach Art. 2, 14 und 19 LBV, hat keine Eingabefelder und sieht keine Einreichung vor (Belege nur bei Kontrolle). Die Databank selbst stuft sie als 'kein Formular' ein, eine Formularzeile gibt es nicht. in_dvsh=1 beruht auf einem unscharfen Dateiabgleich vom August mit DVSH 131 'Direktzahlungen', der in keinem Vollabzug mehr vorkommt; die Zeile hat damit weder als Service noch für das Kennzeichen einen Beleg."
+  }
+ ]
+}

@@ -16,12 +16,14 @@ Gates: the harvest is a logged DVSH harvest; vocabularies (also of the first ver
 service / Formular exists; a named DVSH id is a model of the current harvest or one a logged
 harvest removed; «mit DVSH verknüpfen» names a DVSH model, «in einem anderen Service aufgehen» /
 «unter einen anderen Service stellen» a target service that exists and is not the item's own;
-finding and evidence are written out. The table's CHECKs cover the first verdict too. The table is rebuilt from the file (idempotent). Staging -> validate -> swap.
+finding and evidence are written out. The table's CHECKs cover the first verdict too. A verdict
+on a row a reviewed migration dissolved (quellen/korrekturen/formulare_ohne_service_*.json,
+«aufloesen») is not loaded; one that names such a row as its target loses the target. The table is rebuilt from the file (idempotent). Staging -> validate -> swap.
 
     python3 scripts/load_dvsh_abgleich.py quellen/dokumente/dvsh_abgleich_<date>.json
 """
-import json, os, shutil, sys
-from citygov.core.common import DB_PATH, connect
+import glob, json, os, shutil, sys
+from citygov.core.common import DB_PATH, ROOT, connect
 from citygov.checks.validate_db import validate
 
 GRUND = ("dvsh_dienststelle_nicht_modelliert", "dvsh_dienststelle_teilweise", "dvsh_anders_geschnitten",
@@ -46,6 +48,7 @@ CREATE TABLE IF NOT EXISTS dvsh_abgleich (
     erst_grund      TEXT CHECK (erst_grund IS NULL OR erst_grund IN ({','.join(repr(g) for g in GRUND)})),
     erst_korrekt    TEXT CHECK (erst_korrekt IS NULL OR erst_korrekt IN ({','.join(repr(g) for g in KORREKT)})),
     abzug           TEXT NOT NULL,
+    umgesetzt       TEXT,              -- a proposal the owner carried out (reviewed migration), with date
     PRIMARY KEY (art, ref_id));
 """
 
@@ -64,11 +67,48 @@ def main():
     dv = {r[0] for r in c.execute("SELECT dvsh_id FROM dvsh_service")}
     dv |= {int(r[0]) for r in c.execute("SELECT schluessel FROM quellen_aenderung WHERE quelle='DVSH'")
            if str(r[0]).isdigit()}
+    # rows a later reviewed migration dissolved (owner decision 2026-11-27, «Formulare ohne Service»):
+    # their verdict is history, not loaded; a verdict naming one as its target keeps no target
+    aufgeloest, verschoben, gesammelt = set(), {}, {}
+    for f in sorted(glob.glob(os.path.join(ROOT, "quellen", "korrekturen", "formulare_ohne_service_*.json"))):
+        e = json.load(open(f, encoding="utf-8"))
+        aufgeloest |= {a["service_id"] for a in e.get("aufloesen", [])}
+        datum = os.path.basename(f)[len("formulare_ohne_service_"):-len(".json")]
+        for m in e.get("verschieben", []):
+            verschoben[m["form_id"]] = (m["nach_service_id"], f"{datum}: unter «{m['nach_service']}» gestellt (Entscheid des Inhabers)")
+        for m in e.get("in_sammlung", []):
+            gesammelt[m["form_id"]] = (f"{datum}: in die Sammlung «{(e.get('sammlung') or {}).get('name', 'Formulare ohne Service')}» "
+                                       "gestellt (Entscheid des Inhabers)")
+
+    def umgesetzt(it):
+        """A proposal the owner carried out: a move that matches the verdict, or the collection where
+        the verdict's open question was the service — never another proposal (an edition, «kein
+        Formular», whether an expired or recipient-less Formular stays)."""
+        if it["art"] != "formular":
+            return None
+        v = it.get("vorschlag")
+        if it["id"] in verschoben:
+            nach, txt = verschoben[it["id"]]
+            if v in ("service_wechseln", "in_service_aufgehen", "entscheid_noetig") and it.get("ziel_service_id") in (None, nach):
+                return txt
+        # the collection settles only the question which service a Formular belongs to — not whether an
+        # expired, foreign or recipient-less Formular stays at all (grund veraltet / sonstiges stay open)
+        if it["id"] in gesammelt and v in ("service_wechseln", "in_service_aufgehen", "entscheid_noetig") \
+                and it.get("grund") in ("intern", "zusatzformular", "service_nicht_im_dvsh",
+                                        "dvsh_dienststelle_nicht_modelliert", "dvsh_dienststelle_teilweise"):
+            return gesammelt[it["id"]]
+        return None
+    uebersprungen = 0
     fehler, n = [], {"service": 0, "formular": 0}
     if abzug not in {r[0] for r in c.execute("SELECT datum FROM quellen_abzug WHERE quelle='DVSH'")}:
         fehler.append(f"abzug {abzug}: kein protokollierter DVSH-Abzug (quellen_abzug)")
     for it in rec["items"]:
         k = f"{it.get('art')} {it.get('id')}"
+        if it.get("art") == "service" and it.get("id") in aufgeloest:
+            uebersprungen += 1; continue
+        if it.get("ziel_service_id") in aufgeloest:
+            it = {**it, "ziel_service_id": None, "vorschlag": "entscheid_noetig"
+                  if it.get("vorschlag") in ("in_service_aufgehen", "service_wechseln") else it.get("vorschlag")}
         tab = {"service": "service", "formular": "form"}.get(it.get("art"))
         if not tab:
             fehler.append(f"{k}: art"); continue
@@ -86,7 +126,9 @@ def main():
             fehler.append(f"{k}: DVSH {it['dvsh_id']} ist kein Modell des Abzugs und keins, das ein Abzug entfernte"); continue
         if it.get("ziel_service_id") is not None and not c.execute("SELECT 1 FROM service WHERE id=?", [it["ziel_service_id"]]).fetchone():
             fehler.append(f"{k}: Ziel-Service {it['ziel_service_id']} fehlt"); continue
-        if it["vorschlag"] in ("in_service_aufgehen", "service_wechseln"):
+        # a move to the item's own service is no move (a Formular a reviewed migration moved under its
+        # target is a move carried out, not a slip)
+        if it["vorschlag"] in ("in_service_aufgehen", "service_wechseln") and it["id"] not in verschoben:
             eigen = it["id"] if it["art"] == "service" else \
                 c.execute("SELECT service_id FROM form WHERE id=?", [it["id"]]).fetchone()[0]
             if it["ziel_service_id"] == eigen:
@@ -94,10 +136,11 @@ def main():
         if len((it.get("befund") or "").strip()) < 20 or len((it.get("beleg") or "").strip()) < 10:
             fehler.append(f"{k}: Befund oder Beleg fehlt"); continue
         c.execute("INSERT INTO dvsh_abgleich(art,ref_id,grund,korrekt,befund,beleg,vorschlag,dvsh_id,ziel_service_id,"
-                  "erst_grund,erst_korrekt,abzug) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                  "erst_grund,erst_korrekt,abzug,umgesetzt) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
                   [it["art"], it["id"], it["grund"], it["korrekt"], it["befund"].strip(), it["beleg"].strip(),
                    it["vorschlag"], it.get("dvsh_id"), it.get("ziel_service_id"), it.get("erst_grund"),
-                   it.get("erst_korrekt"), abzug])
+                   it.get("erst_korrekt"), abzug,
+                   umgesetzt(it)])
         n[it["art"]] += 1
     if fehler:
         c.close(); os.remove(st)
@@ -108,7 +151,8 @@ def main():
     if errs:
         os.remove(st); print("ABORT:", *errs[:3], sep="\n  "); sys.exit(1)
     os.replace(st, DB_PATH)
-    print(f"dvsh_abgleich: {n['service']} Services, {n['formular']} Formulare (DVSH-Abzug {abzug})")
+    print(f"dvsh_abgleich: {n['service']} Services, {n['formular']} Formulare (DVSH-Abzug {abzug})"
+          + (f"; {uebersprungen} Urteile über aufgelöste Zeilen nicht geladen" if uebersprungen else ""))
 
 
 if __name__ == "__main__":

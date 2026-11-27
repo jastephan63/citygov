@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "data_export.json",
- "description": "Struktur von data_export.json, Version 2.1.0. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
+ "description": "Struktur von data_export.json, Version 3.0.0. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
  "$ref": "#/$defs/datei",
  "$defs": {
   "datei": {
@@ -2685,6 +2685,12 @@
          "korrekt": {
           "type": "string"
          },
+         "umgesetzt": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
          "vorschlag": {
           "type": "string"
          },
@@ -2702,6 +2708,7 @@
          "dvsh_id",
          "grund",
          "korrekt",
+         "umgesetzt",
          "vorschlag",
          "ziel_service_id"
         ],
@@ -5061,7 +5068,11 @@
         "type": "object",
         "properties": {
          "abgeloest_durch": {
-          "type": "null"
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^sh:(?:service|formular|angabe|gesetz):[A-Za-z0-9_.:~-]+$"
          },
          "art": {
           "type": "string"
@@ -9690,6 +9701,9 @@
              "titel": {
               "type": "string"
              },
+             "umgesetzt": {
+              "type": "null"
+             },
              "vorschlag": {
               "type": "string"
              },
@@ -9709,6 +9723,7 @@
              "id",
              "korrekt",
              "titel",
+             "umgesetzt",
              "vorschlag",
              "ziel_service_id"
             ],
@@ -9802,12 +9817,16 @@
             "unklar"
            ],
            "additionalProperties": false
+          },
+          "umgesetzt": {
+           "type": "integer"
           }
          },
          "required": [
           "fehler",
           "grund",
-          "korrekt"
+          "korrekt",
+          "umgesetzt"
          ],
          "additionalProperties": false
         },
@@ -9862,14 +9881,14 @@
              "titel": {
               "type": "string"
              },
+             "umgesetzt": {
+              "type": "null"
+             },
              "vorschlag": {
               "type": "string"
              },
              "ziel_service_id": {
-              "type": [
-               "integer",
-               "null"
-              ]
+              "type": "null"
              }
             },
             "required": [
@@ -9881,6 +9900,7 @@
              "id",
              "korrekt",
              "titel",
+             "umgesetzt",
              "vorschlag",
              "ziel_service_id"
             ],
@@ -9890,9 +9910,6 @@
           "grund": {
            "type": "object",
            "properties": {
-            "duplikat": {
-             "type": "integer"
-            },
             "dvsh_anders_geschnitten": {
              "type": "integer"
             },
@@ -9905,29 +9922,16 @@
             "frueher_im_dvsh": {
              "type": "integer"
             },
-            "intern": {
-             "type": "integer"
-            },
-            "kein_eigener_service": {
-             "type": "integer"
-            },
             "sonstiges": {
-             "type": "integer"
-            },
-            "veraltet": {
              "type": "integer"
             }
            },
            "required": [
-            "duplikat",
             "dvsh_anders_geschnitten",
             "dvsh_dienststelle_nicht_modelliert",
             "dvsh_dienststelle_teilweise",
             "frueher_im_dvsh",
-            "intern",
-            "kein_eigener_service",
-            "sonstiges",
-            "veraltet"
+            "sonstiges"
            ],
            "additionalProperties": false
           },
@@ -9954,12 +9958,16 @@
             "unklar"
            ],
            "additionalProperties": false
+          },
+          "umgesetzt": {
+           "type": "integer"
           }
          },
          "required": [
           "fehler",
           "grund",
-          "korrekt"
+          "korrekt",
+          "umgesetzt"
          ],
          "additionalProperties": false
         },
@@ -11203,11 +11211,26 @@
          "additionalProperties": false
         }
        },
-       "department": {
+       "art": {
         "type": "string"
        },
+       "department": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "description": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
        "dienststelle": {
-        "type": "string"
+        "type": [
+         "string",
+         "null"
+        ]
        },
        "dokumente": {
         "type": "array",
@@ -11881,14 +11904,14 @@
          "korrekt": {
           "type": "string"
          },
+         "umgesetzt": {
+          "type": "null"
+         },
          "vorschlag": {
           "type": "string"
          },
          "ziel_service_id": {
-          "type": [
-           "integer",
-           "null"
-          ]
+          "type": "null"
          }
         },
         "required": [
@@ -11898,6 +11921,7 @@
          "dvsh_id",
          "grund",
          "korrekt",
+         "umgesetzt",
          "vorschlag",
          "ziel_service_id"
         ],
@@ -12395,7 +12419,9 @@
       },
       "required": [
        "aenderungen",
+       "art",
        "department",
+       "description",
        "dienststelle",
        "dokumente",
        "dossier_slug",

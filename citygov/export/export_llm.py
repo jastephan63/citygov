@@ -717,6 +717,8 @@ def main():
                "description": (None if (s["description"] or "").startswith("AUTO-ENTWURF")
                                else s["description"]),
                "in_dvsh": bool(s.get("in_dvsh")),
+               # 'sammlung' = «Formulare ohne Service» (owner decision 2026-11-27): no procedure of its own
+               "art": xs.get("art") or "service",
                "lebenslagen_ech0049": [{"id": t.get("id"), "katalog": t["katalog"], "bereich": t["bereich"], "gruppe": t["gruppe"]}
                                        for t in (xs.get("themen") or [])],
                "dvsh_verfahren": dvsh_svc.get(s["id"]),
@@ -730,11 +732,14 @@ def main():
         for fm in svc["forms"]:
             for d in fm["data_fields"]:
                 dfl.append({"service": s["name"], "department": s["department"],
-                            "dienststelle": s["dienststelle"], "form": fm["title"],
+                            # a Formular of the collection carries its own office (as data_export)
+                            "dienststelle": (x_forms.get(fm["id"]) or {}).get("dienststelle") or s["dienststelle"],
+                            "form": fm["title"],
                             "form_id": fm["id"], "source_file": fm["source_file"], **d})
 
     n_a5 = sum(1 for r in dfl if r["art5_offen"])
-    umfang = {"services": len(out_services), "formulare": len(forms),
+    umfang = {"services": sum(1 for s in out_services if s.get("art") != "sammlung"),
+              "sammlungen": sum(1 for s in out_services if s.get("art") == "sammlung"), "formulare": len(forms),
               "formulare_mit_datenfeldern": len(verzeichnis),
               "formulare_mit_verfahren": n_outcomes,
               "datenfelder": len(dfl), "datenfelder_art5_offen": n_a5,

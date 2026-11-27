@@ -41,10 +41,15 @@ def dash_size():
 def main():
     D = json.load(open(EXPORT_PATH, encoding="utf-8"))
     ds = D.get("datenstand") or {}
-    n_services, n_forms = len(D["services"]), len(D["forms"])
+    # the collection «Formulare ohne Service» is no service (services[].art 'sammlung')
+    n_services = sum(1 for s in D["services"] if s.get("art") != "sammlung")
+    n_forms = len(D["forms"])
     n_fields = sum(len(f.get("data_fields") or []) for f in D["forms"])
     n_flows = sum(1 for f in D["forms"] if f.get("has_flow"))
-    n_dossiers = len([x for x in os.listdir(os.path.join(ROOT, "dossiers")) if x.endswith(".html") and x != "index.html"]) \
+    # one dossier per service — the page of the collection «Formulare ohne Service» is not counted
+    sammel = {s.get("dossier_slug") + ".html" for s in D["services"] if s.get("art") == "sammlung" and s.get("dossier_slug")}
+    n_dossiers = len([x for x in os.listdir(os.path.join(ROOT, "dossiers")) if x.endswith(".html") and x != "index.html"
+                      and x not in sammel]) \
         if os.path.isdir(os.path.join(ROOT, "dossiers")) else 0
     dash = dash_size()
     fields_txt = f"{n_fields:,}".replace(",", "'")      # thousands grouped as on the dashboard: 5'991

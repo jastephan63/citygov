@@ -350,8 +350,10 @@ def judgment_layer_checks(conn):
         n = count("SELECT COUNT(*) FROM (SELECT service_id, COUNT(*) c FROM service_thema GROUP BY 1 HAVING c>3)")
         if n: errors.append(f"{n} services carry more than three Themengruppen")
         if _has(conn, "service_thema_grund"):
+            # the collection «Formulare ohne Service» (service.art 'sammlung') is no service
+            art = " AND COALESCE(s.art,'service')='service'" if "art" in {r[1] for r in conn.execute("PRAGMA table_info(service)")} else ""
             n = count("SELECT COUNT(*) FROM service s WHERE NOT EXISTS (SELECT 1 FROM service_thema t WHERE t.service_id=s.id) "
-                      "AND NOT EXISTS (SELECT 1 FROM service_thema_grund g WHERE g.service_id=s.id)")
+                      "AND NOT EXISTS (SELECT 1 FROM service_thema_grund g WHERE g.service_id=s.id)" + art)
             if n: errors.append(f"{n} services have neither a Themengruppe nor a recorded reason")
 
     # second opinions: every reviewed item exists

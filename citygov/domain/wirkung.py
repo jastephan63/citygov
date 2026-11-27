@@ -98,9 +98,13 @@ def _grundlagen(conn):
     g["einheiten"] = {r["id"]: (r["n"] or 1) for r in _rows(conn,
         "SELECT d.id, (SELECT COUNT(*) FROM data_subfield s WHERE s.data_field_id=d.id) n FROM data_field d")}
     g["feld_form"] = {r["id"]: r["form_id"] for r in _rows(conn, "SELECT id, form_id FROM data_field")}
-    g["formulare"] = {r["id"]: {"service": r["service_id"], "dst": _dst(r["sdst"], r["publisher_dienststelle"])}
-                      for r in _rows(conn, "SELECT f.id, f.service_id, f.publisher_dienststelle, s.dienststelle sdst "
-                                           "FROM form f LEFT JOIN service s ON s.id=f.service_id")}
+    # the collection «Formulare ohne Service» (service.art 'sammlung') is no service: its Formulare
+    # count with their office, never as a service
+    art = ", s.art sart" if "art" in {r["name"] for r in _rows(conn, "PRAGMA table_info(service)")} else ", NULL sart"
+    g["formulare"] = {r["id"]: {"service": None if r["sart"] == "sammlung" else r["service_id"],
+                                "dst": _dst(r["sdst"], r["publisher_dienststelle"])}
+                      for r in _rows(conn, "SELECT f.id, f.service_id, f.publisher_dienststelle, s.dienststelle sdst" + art +
+                                           " FROM form f LEFT JOIN service s ON s.id=f.service_id")}
     g["zitate"] = _rows(conn, "SELECT lb.id, lb.data_field_id, lb.article_id, a.law_id FROM data_field_legal_basis lb "
                               "JOIN article a ON a.id=lb.article_id ORDER BY lb.id")
     g["artikel"] = {r["id"]: r for r in _rows(conn, "SELECT id, law_id, article_no, heading FROM article")}

@@ -515,6 +515,8 @@ def uebersichten(conn, services, forms, dienststellen, begriffe_stats):
         by_dst.setdefault(fm["dienststelle"], []).append(fm)
     svc_by_dst = {}
     for s in services:
+        if s.get("art") == "sammlung":              # no service: its Formulare count with their own office
+            continue
         svc_by_dst.setdefault((s.get("dienststelle") or "(ohne Dienststelle)").strip(), []).append(s["id"])
     order = {c: i for i, c in enumerate(LABELS.CAT_ORDER)}
     uebersicht = []
@@ -738,8 +740,9 @@ def _summen_pruefen(data):
                f"Summe über die Dienststellen gegen kopfzahlen.{was}")
     gleich("dienststellen_uebersicht[].formulare", sorted(i for d in DU for i in d["formulare"]), sorted(fm["id"] for fm in forms),
            "jedes Formular bei genau einer Dienststelle")
-    gleich("dienststellen_uebersicht[].services", sorted(i for d in DU for i in d["services"]), sorted(sv["id"] for sv in data["services"]),
-           "jeder Service bei genau einer Dienststelle")
+    gleich("dienststellen_uebersicht[].services", sorted(i for d in DU for i in d["services"]),
+           sorted(sv["id"] for sv in data["services"] if sv.get("art") != "sammlung"),
+           "jeder Service bei genau einer Dienststelle (die Sammlung «Formulare ohne Service» ist keiner)")
     # the Gestaltung layer (gestaltung_export.pruefen holds its own invariants): its Formulare
     # per Dienststelle are the ones above, in the same order
     G = data.get("gestaltung")
@@ -1249,8 +1252,10 @@ DT_TABLES = {"meta", "subjekt", "fall", "datenpunkt", "datenpunkt_verwendung", "
 
 def build(conn):
     del SKIPPED_LAYERS[:]                  # the skips of THIS run (common._layer_skipped)
-    services = rows(conn, "SELECT id,slug,name,name_alt,dienststelle,department,"
-                          "COALESCE(in_dvsh,0) AS in_dvsh FROM service ORDER BY name")
+    # art: 'service', or 'sammlung' — the collection «Formulare ohne Service» (owner decision
+    # 2026-11-27): it stays in services[] so its Formulare have a home, but no figure counts it
+    services = rows(conn, "SELECT id,slug,name,name_alt,dienststelle,department,description,"
+                          "COALESCE(in_dvsh,0) AS in_dvsh, COALESCE(art,'service') AS art FROM service ORDER BY name")
     # placeholder rows of the retired auto-draft (last_checked 'zitiert
     # (unverifiziert)') are no laws; the migration removed them, this keeps
     # a re-run of the old tool from reintroducing them into the surfaces
@@ -2165,6 +2170,7 @@ def build(conn):
     # the persons with the most offices involved are exported, so the dashboard
     # stays small; every value is synthetic by construction of datentresor.db
     buergersicht = {"personen": [], "hinweis": None}
+    form_svc = {f["id"]: f["service_id"] for f in forms}
     # the vault build_datentresor.py writes: ROOT/datentresor.db, also when CITYGOV_DB names a
     # private copy elsewhere (where nothing writes a vault)
     dt_path = os.path.join(ROOT, "datentresor.db")
@@ -2190,6 +2196,9 @@ def build(conn):
                                     "eingereicht, abgeschlossen, entscheid FROM fall "
                                     "WHERE subjekt_id=? ORDER BY eingereicht", [p["id"]]):
                     fall = dict(f)
+                    # the service the Formular sits under now (the vault keeps the service of its build;
+                    # a later migration can move a Formular — 2026-11-27)
+                    fall["service_id"] = form_svc.get(f["form_id"], f["service_id"])
                     # newly collected in this Fall (encrypted values never leave the vault)
                     fall["neu"] = [dict(r) for r in dt.execute(
                         "SELECT attribut, ech_standard, ech_element, ech_datatype, "

@@ -47,8 +47,8 @@ def main():
                 "datatype": e["datatype"], "feld": name}, None
 
     out = []
-    for fm in rows("SELECT f.id, f.title, s.name svc, s.dienststelle FROM form f "
-                   "JOIN service s ON s.id=f.service_id ORDER BY f.id"):
+    for fm in rows("SELECT f.id, f.title, s.name svc, COALESCE(s.dienststelle, f.publisher_dienststelle) dienststelle "
+                   "FROM form f JOIN service s ON s.id=f.service_id ORDER BY f.id"):
         mapped, unmapped = [], []
         for d in rows("SELECT id, name, format, ech_element_id FROM data_field "
                       "WHERE form_id=? ORDER BY ord", fm["id"]):
