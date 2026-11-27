@@ -227,7 +227,9 @@ python3 scripts/ingest_bigcode.py <SR>=<pdf>=<title>=<short> ... [--out <dir>]  
 python3 scripts/extract_quotes.py ../Gesetze/Bund # article.text_excerpt for every cited article (federal PDFs in
                                                   # <dir>, cantonal via inventory/gesetze_index.json from ../Gesetze);
                                                   # a federal article the PDF segmentation misses («Art. 66a» with a
-                                                  # superscript letter) comes from the Fedlex XML <dir>/<SR>.xml if present
+                                                  # superscript letter) comes from the Fedlex XML <dir>/<SR>.xml if present;
+                                                  # a line that only continues a sentence («Art. 269–279 sowie …»,
+                                                  # «Art. 65 sinngemäss.») is text, not an article start (verweiszeile())
 
 # 2. services and Formulare
 python3 scripts/load_dvsh_harvest.py ../DVSH/dvsh_harvest_<date>.json [--vorher <date>]   # DVSH modeller (read-only
@@ -736,6 +738,8 @@ data and on a tampered copy (`validate_db` family by family, `export_json._summe
 that the export reads the vault and the trend notes from the repository root, the wrappers
 (one template; each resolves to its module, runs it as `__main__` with the arguments untouched,
 and an import gets the module; every wrapper a loader starts as a subprocess exists),
+the two law readers on the line sequences of their known traps (`ingest_laws.articles_text`,
+`extract_quotes.spans_aus_zeilen`),
 `theme.check()` and `theme.problems()`, the files under `citygov/present/assets/` (the byte
 rules, `template()`, `fill()`, and `node --check` on the scripts, skipped without Node) and
 the entry point. They copy `citygov.db` and `schema.sql` into a temporary folder, read-only,

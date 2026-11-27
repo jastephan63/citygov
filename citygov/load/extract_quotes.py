@@ -6,7 +6,11 @@ no judgement involved, so the never-type-a-citation-from-memory rule holds.
 Pages are streamed with pypdf and split into articles at 'Art. N' / '§ N'
 headings. Extracted headings often have footnote counters glued onto the
 number (e.g. 'Art. 91' comes out as 'Art. 911'); since article numbers only
-increase within a law, deglue() recovers the real number. Excerpts are capped,
+increase within a law, deglue() recovers the real number. A line that only continues a
+sentence of the text with a cross-reference is no heading (verweiszeile(), the tests of the
+full-text reader of ingest_laws.py): before 2026-11-27 «Art. 269–279 sowie Art. 281 StPO
+gelten sinngemäss.» in PolG Art. 24i became «Art. 26» (deglue: 269 -> 26), and since the
+first span of a number wins, the real Art. 26 was lost. Excerpts are capped,
 repeating page headers are stripped, and the DB write follows the usual
 staging -> validate -> swap pattern. A federal article the PDF segmentation does not
 find (lettered numbers such as «Art. 66a» set as superscript) is taken from the Fedlex
@@ -17,11 +21,20 @@ XML next to the PDF (<SR>.xml) when there is one.
 import json, os, re, shutil, sys
 from citygov.core.common import ROOT, DB_PATH, connect
 from citygov.checks.validate_db import validate
+from citygov.load.ingest_laws import XREF, LAWABBR   # the cross-reference tests of the full-text reader
 
 HERE = os.path.join(ROOT, "scripts")   # the folder scripts/, as before the move to citygov/load/
 ARTLINE = re.compile(r"^(Art\.|§)\s*(\d+)([a-z]{0,6})\b\.?\s*(.*)$")
 PAGEHDR = re.compile(r"^\d+\s*/\s*\d+$|^\d{3}(\.\d+)*$|^[A-ZÄÖÜ][\wäöüÄÖÜ .,()/-]{0,70}\d*$")
 CAP = 1600
+# «Art. 54 b. Errichtung …», «Art. 50 b) Genehmigung …»: a marginal letter before the heading
+RANDBUCHSTABE = re.compile(r"^[a-z]{1,2}[.)]\s+\S")
+# a line that is only a number range or pair, the heading of repealed articles
+# («Art. 83–85 * …», «§ 45–45a * …», «Art. 49 und 5094», «Art. 11a–11b42»)
+BEREICH = re.compile(r"^(?:\s*[–-]\s*|\s+und\s+|\s+bis\s+)(\d+)([a-z]*)(?:\s*\d+)?(?:\s*[*…])*\s*$")
+# a Latin suffix set apart from its number, then the heading («Art. 165f bis 238 Zentrales …»
+# is Art. 165fbis, not a second Art. 165f)
+LATEIN_GETRENNT = re.compile(r"^\s+(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)\b(?:\s*\d+)?\s+[A-ZÄÖÜ]")
 
 
 def deglue(digits, letters, last):
@@ -45,13 +58,50 @@ def deglue(digits, letters, last):
     return num + suf, int(num)
 
 
-def segments(pdf):
-    """Ordered {'<kind> <no>': text} spans from a law PDF."""
+def verweiszeile(m, n, letters, last):
+    """True when the ARTLINE match m only continues a sentence with a cross-reference, so the
+    line is text of the current article, not the start of article n (deglued, after `last`):
+    a number glued to a range or list («Art. 269–279 sowie …», «Art. 24a, ernsthaft …»), a
+    reference word or a lower-case word after it («Art. 26 lit. k», «§ 23 und § 25 fallen.»,
+    «Art. 65 sinngemäss.»), or another law's abbreviation out of number order («Art. 292 StGB
+    eröffnet.»; «§ 69 IVSE: Zuständigkeit …» right after § 68 is a heading)."""
+    after = m.string[m.end(3):]
+    if after[:1] and not after[:1].isspace() and after[:1] != ".":
+        return True
+    rest = m.group(4).strip()
+    if not rest:
+        return False
+    if XREF.match(rest):
+        return True
+    if rest[0].islower() and not RANDBUCHSTABE.match(rest):
+        return True
+    if LAWABBR.match(rest.split()[0]):
+        return not (n == last + 1 or (n == last and bool(letters)))
+    return False
+
+
+def pdf_zeilen(pdf):
+    """The text lines of a law PDF, page by page (pypdf); none when the file cannot be read."""
     from pypdf import PdfReader
     try:
         r = PdfReader(pdf)
     except Exception:
-        return {}
+        return
+    for pg in r.pages:
+        try:
+            txt = pg.extract_text() or ""
+        except Exception:
+            continue
+        yield from txt.splitlines()
+
+
+def segments(pdf):
+    """Ordered {'<kind> <no>': text} spans from a law PDF."""
+    return spans_aus_zeilen(pdf_zeilen(pdf))
+
+
+def spans_aus_zeilen(zeilen):
+    """Ordered {'<kind> <no>': text} spans from the text lines of a law PDF."""
     spans = {}
     cur = None
     buf = []
@@ -68,31 +118,41 @@ def segments(pdf):
             t = re.sub(r"([A-Za-zäöüÄÖÜ]{3,})\d{1,4}(\s|$)", r"\1\2", t)
             spans[cur] = t[:CAP]
         buf = []
-    for pg in r.pages:
-        try:
-            txt = pg.extract_text() or ""
-        except Exception:
+    for raw in zeilen:
+        line = raw.strip()
+        if not line:
             continue
-        for raw in txt.splitlines():
-            line = raw.strip()
-            if not line:
-                continue
-            # drop repeating page-header lines (law title, page counter, SR no.)
-            hdr_seen[line] = hdr_seen.get(line, 0) + 1
-            if hdr_seen[line] > 3 and len(line) < 80:
-                continue
-            if re.match(r"^\d+\s*/\s*\d+$", line):
-                continue
-            m = ARTLINE.match(line)
-            if m:
-                kind, digits, letters, rest = m.groups()
-                no, last = deglue(digits, letters.strip(), last)
+        # drop repeating page-header lines (law title, page counter, SR no.)
+        hdr_seen[line] = hdr_seen.get(line, 0) + 1
+        if hdr_seen[line] > 3 and len(line) < 80:
+            continue
+        if re.match(r"^\d+\s*/\s*\d+$", line):
+            continue
+        m = ARTLINE.match(line)
+        if m:
+            kind, digits, letters, rest = m.groups()
+            after = line[m.end(3):]
+            bereich = BEREICH.match(after)
+            if (bereich or LATEIN_GETRENNT.match(after)) and int(digits) in (last, last + 1):
+                # repealed articles in number order, or an article this reader does not key:
+                # the current span ends here and nothing is collected until the next article
                 flush()
-                cur = f"{'Art.' if kind=='Art.' else '§'} {no}"
-                if rest.strip():
-                    buf.append(rest.strip())
-            elif cur:
-                buf.append(line)
+                cur = None
+                if bereich:
+                    last = deglue(bereich.group(1), bereich.group(2), int(digits))[1]
+                continue
+            no, n = deglue(digits, letters.strip(), last)
+            if verweiszeile(m, n, letters.strip(), last):
+                if cur:
+                    buf.append(line)                   # a cross-reference inside the current article
+                continue
+            last = n
+            flush()
+            cur = f"{'Art.' if kind=='Art.' else '§'} {no}"
+            if rest.strip():
+                buf.append(rest.strip())
+        elif cur:
+            buf.append(line)
     flush()
     return spans
 

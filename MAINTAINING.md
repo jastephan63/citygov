@@ -199,7 +199,12 @@ Traps that each cost a rerun:
   Formular has them.
 * Law readers: the old line-index reader lost articles and took wrapped cross-references
   («Art. 65 sinngemäss.») for articles — check `article` before trusting «kein gültiges Ziel»;
-  Fedlex numbers are «<b>Art. 66</b><i>a</i>» (inline tags join without a space).
+  Fedlex numbers are «<b>Art. 66</b><i>a</i>» (inline tags join without a space). The quote
+  reader `extract_quotes.py` (pypdf) had the same trap until 2026-11-27: «Art. 269–279 sowie
+  Art. 281 StPO …» became PolG «Art. 26» (its footnote deglue cut 269 to 26) and hid the real
+  article, so a stored quote can belong to another article even when the heading is right —
+  compare `text_excerpt` with the heading and the PDF before judging a citation by its quote.
+  It fills only cited articles: an uncited article (PolG Art. 25) has no quote by design.
 * Remedy reasons ≤ 400 characters, without «Kandidat», «Zweitprüfung», «im Material», «Regel N».
 
 ## 7. Recurring checks
