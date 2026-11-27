@@ -1659,6 +1659,8 @@ def build(conn):
     # whether each Formular is live on services.sh.ch (forms[].live, services[].portal)
     quellenabgleich["portal"] = quelldokumente.live(conn, services, forms)
     quellenabgleich["marken"] = quelldokumente.marken(conn, services, forms)
+    # what reviewed migrations removed, with reason and successor (never silent)
+    quellenabgleich["entfernt"] = quelldokumente.entfernt(conn)
     try:
         quellenabgleich["dvsh_abgleich"] = quelldokumente.dvsh_abgleich(conn, services, forms)
     except Exception as _ex:       # skipped loudly only when the table is missing, else fatal

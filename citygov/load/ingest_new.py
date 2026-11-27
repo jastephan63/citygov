@@ -14,7 +14,9 @@ A file is already known — and skipped — when its sha256 equals a form's
 file_hash, or when its file name (composed Unicode, NFC) is already the name
 of a Formular in formulare/ or of an ingested source file (document table).
 A known name with different bytes is listed as a possible new edition and
-left for a decision by hand; nothing is overwritten.
+left for a decision by hand; nothing is overwritten. A file a reviewed migration
+removed (quellen/korrekturen/entfernt_*.json: expired, foreign, an older edition,
+no longer offered) is skipped by its sha256 and by its name: it never comes back.
 
 Each new file is copied into formulare/<NFC name> (the tracked folder the
 website's «Quelldatei» link points to) and form.source_file points there;
@@ -26,6 +28,7 @@ document.source_file keeps the ../Verwaltung/ path it was read from
 import hashlib, json, os, shutil, sys, unicodedata
 from datetime import date
 from citygov.core.common import ROOT, DB_PATH, connect
+from citygov.core import entfernt
 from citygov.checks.validate_db import validate
 from citygov.load import auto_draft as AD
 from citygov.load.classify import classify
@@ -64,6 +67,9 @@ def main():
     known_hash = {r[0] for r in conn.execute("SELECT file_hash FROM form WHERE file_hash IS NOT NULL")}
     known_name = {nfc(os.path.basename(r[0])) for r in conn.execute(
         "SELECT source_file FROM form WHERE source_file IS NOT NULL UNION SELECT source_file FROM document")}
+    weg = entfernt.dateien()                     # removed on purpose: never taken in again
+    known_hash |= set(weg)
+    known_name |= {nfc(os.path.basename(e["datei"])) for e in weg.values() if e.get("datei")}
     existing_slugs = {r["slug"] for r in conn.execute("SELECT slug FROM form")}
     svc_slugs = {r["slug"] for r in conn.execute("SELECT slug FROM service")}
 

@@ -436,6 +436,11 @@ DVSH_VORSCHLAG = {"behalten": "so behalten", "mit_dvsh_verknuepfen": "mit dem DV
                   "als_ausgabe_erfassen": "als andere Ausgabe erfassen",
                   "kein_formular_erfassen": "als «kein Formular» erfassen",
                   "entscheid_noetig": "die Databank entscheidet"}
+# why a reviewed migration removed a Formular or service (quellen/korrekturen/entfernt_*.json,
+# citygov.core.entfernt.GRUENDE) — shown on #abgleich and where an old link points at it
+ENTFERNT_GRUND = {"abgelaufen": "abgelaufen", "ausserkantonal": "ausserkantonal",
+                  "aeltere_ausgabe": "ältere Ausgabe", "nicht_mehr_angeboten": "nicht mehr angeboten",
+                  "ohne_formular": "ohne Formular und ohne DVSH-Modell"}
 # order of the categories inside a tier (first = shown first)
 CAT_ORDER = ["divergenz", "begriff", "ech", "zuordnung", "echalt", "divergenz_offen", "kein_standard",
              "ohne", "offen", "sensibel_art5", "ermitteln",
@@ -514,4 +519,4 @@ def as_export():
             "dvsh_grund": DVSH_GRUND, "dvsh_korrekt": DVSH_KORREKT, "dvsh_vorschlag": DVSH_VORSCHLAG,
             "definition": DEFINITION, "marke_dvsh_weg_kurz": MARKE_DVSH_WEG_KURZ,
             "entscheid_beleg": ENTSCHEID_BELEG, "entscheid_geprueft": ENTSCHEID_GEPRUEFT,
-            "dvsh_grund_formular": DVSH_GRUND_FORMULAR}
+            "dvsh_grund_formular": DVSH_GRUND_FORMULAR, "entfernt_grund": ENTFERNT_GRUND}

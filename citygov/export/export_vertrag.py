@@ -98,7 +98,12 @@ KARTEN = {
                          "$.datenmodell.labels.herkunft", "$.datenmodell.labels.register_ebene",
                          "$.datenmodell.labels.zugriff_status", "$.datenmodell.labels.zugriff_art",
                          "$.datenmodell.labels.ersetzt_nicht", "$.datenmodell.labels.kennung_art",
-                         "$.datenmodell.labels.kennung_status"},
+                         "$.datenmodell.labels.kennung_status",
+                         # the DVSH comparison and the removals (quelldokumente.dvsh_abgleich / entfernt):
+                         # reason and verdict -> count; a reason no item has any more is a moved count
+                         "$.quellenabgleich.dvsh_abgleich.service.grund", "$.quellenabgleich.dvsh_abgleich.service.korrekt",
+                         "$.quellenabgleich.dvsh_abgleich.formular.grund", "$.quellenabgleich.dvsh_abgleich.formular.korrekt",
+                         "$.quellenabgleich.entfernt.gruende"},
     "citygov_prefill.json": {"$.meta.zaehlung.partei"},              # party status -> points
 }
 # append-only histories: their length is not a count of the data (one entry per build day)

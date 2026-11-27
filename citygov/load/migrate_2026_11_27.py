@@ -29,6 +29,7 @@ dvsh_abgleich) stop being services:
 """
 import json, os, shutil, sys
 from citygov.core.common import ROOT, DB_PATH, connect
+from citygov.core import entfernt
 from citygov.checks.validate_db import validate
 
 BELEG = os.path.join(ROOT, "quellen", "korrekturen", "formulare_ohne_service_2026-11-27.json")
@@ -61,7 +62,11 @@ def main():
     else:
         sid_s = r["id"]
     weg = {a["service_id"] for a in ev["aufloesen"]}
+    # a Formular a later reviewed migration removed (migrate_2026_11_27b.py) is not looked for
+    spaeter_weg = set(entfernt.formulare())
     for m in ev["verschieben"]:
+        if m["form_id"] in spaeter_weg and not c.execute("SELECT 1 FROM form WHERE id=?", [m["form_id"]]).fetchone():
+            continue
         f = c.execute("SELECT service_id FROM form WHERE id=?", [m["form_id"]]).fetchone()
         z = c.execute("SELECT art FROM service WHERE id=?", [m["nach_service_id"]]).fetchone()
         if f is None or z is None or z["art"] != "service" or m["nach_service_id"] in weg:
@@ -74,6 +79,8 @@ def main():
         n["verschoben"] += 1
     for m in ev["in_sammlung"]:
         f = c.execute("SELECT service_id FROM form WHERE id=?", [m["form_id"]]).fetchone()
+        if f is None and m["form_id"] in spaeter_weg:
+            continue
         if f is None:
             fehler.append(f"Formular {m['form_id']}: fehlt"); continue
         if f["service_id"] == sid_s:

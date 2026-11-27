@@ -1,0 +1,570 @@
+{
+ "hinweis": "Entscheid des Inhabers vom 27.11.2026: «Get rid of expired and foreign Formulare in the collection and the older editions. We only want the current up to date services and Formulare», ergänzt um «Formulare no longer offered» (Formulare, die die Online-Prüfung nicht mehr fand; ein Service, der danach ohne Formular und ohne DVSH-Modell dasteht, geht mit). Angewendet von scripts/migrate_2026_11_27b.py. Jede Zeile nennt Grund und Beleg; eine ältere Ausgabe nennt das Formular mit der neueren (ihre Kennung gilt als «abgelöst», quellen/kennung_abloesungen.json). Die Dateien sind aus formulare/ entfernt (Git-Verlauf behält sie); ingest_new.py übernimmt eine Datei dieser Liste nicht wieder.",
+ "gruende": {
+  "abgelaufen": "Frist oder Ausgabe abgelaufen, kein Verfahren mehr",
+  "ausserkantonal": "Formular eines anderen Kantons oder eines privaten Anbieters ohne Schaffhauser Empfänger",
+  "aeltere_ausgabe": "ältere Ausgabe; nur die neueste Ausgabe bleibt",
+  "nicht_mehr_angeboten": "von der Dienststelle nicht mehr angeboten"
+ },
+ "formulare": [
+  {
+   "form_id": 173,
+   "service_id": 685,
+   "titel": "Stellungnahme betreffend Totalrevision des Polizeigesetzes",
+   "datei": "formulare/20231220 Fragebogen Polizeigesetz.docx",
+   "sha256": "0f6f6eeef204d4bcad36166e340e5ec45f548c30a3ded8b165b2016fef57d5b5",
+   "kennung": "sh:formular:allgemein-20231220-fragebogen-polizeigesetz-form",
+   "grund": "abgelaufen",
+   "befund": "Fragebogen der Vernehmlassung zur Totalrevision des Polizeigesetzes. Die Frist lief am 5. April 2024 ab; der Fragebogen richtete sich an einen eingeladenen Kreis und ist kein Verfahren auf Antrag.",
+   "beleg": "Abgleich DVSH vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, beurteilt und zweitgeprüft), Grund «veraltet»; Online-Prüfung vom 31.07.2026: Datei auf der sh.ch-Seite der 2. Vernehmlassung vom 07.05.2024; Bereinigungsplan docs/bereinigung_2026-11-26.md §5."
+  },
+  {
+   "form_id": 174,
+   "service_id": 685,
+   "titel": "Stellungnahme betreffend Teilrevision des Bevölkerungsschutzgesetzes",
+   "datei": "formulare/Fragebogen Bevölkerungsschutzgesetz.docx",
+   "sha256": "909f89301b8ac2b9d266cd2965afe7285345d4da7cec4e19f270e25ac004b40a",
+   "kennung": "sh:formular:allgemein-fragebogen-bev-lkerungsschutzgesetz-form",
+   "grund": "abgelaufen",
+   "befund": "Fragebogen der Vernehmlassung zur Teilrevision des Bevölkerungsschutzgesetzes. Die Frist lief am 1. März 2024 ab; Adressaten waren Gemeinden, Parteien, Departemente, Staatskanzlei und Gericht. Kein Verfahren auf Antrag.",
+   "beleg": "Abgleich DVSH vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, beurteilt und zweitgeprüft), Grund «veraltet»; Online-Prüfung vom 31.07.2026: Datei auf der sh.ch-Seite der Vernehmlassung vom 07.05.2024; Bereinigungsplan docs/bereinigung_2026-11-26.md §5."
+  },
+  {
+   "form_id": 175,
+   "service_id": 685,
+   "titel": "Stellungnahme betreffend Teilrevision des Zivilschutzgesetzes",
+   "datei": "formulare/Fragebogen Zivilschutzgesetz.docx",
+   "sha256": "2ec3fa9e998eac650fd0c93568102e8e6768c1d081bec16fd61fa31fa853855f",
+   "kennung": "sh:formular:allgemein-fragebogen-zivilschutzgesetz-form",
+   "grund": "abgelaufen",
+   "befund": "Fragebogen der Vernehmlassung zur Teilrevision des Zivilschutzgesetzes, gleiche Vorlage und gleiche Frist (1. März 2024) wie Formular 174. Kein Verfahren auf Antrag.",
+   "beleg": "Abgleich DVSH vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, beurteilt und zweitgeprüft), Grund «veraltet»; Online-Prüfung vom 31.07.2026: Datei auf derselben sh.ch-Seite der Vernehmlassung; Bereinigungsplan docs/bereinigung_2026-11-26.md §5."
+  },
+  {
+   "form_id": 348,
+   "service_id": 685,
+   "titel": "Pflanzenschutzgeräteprüfung Obst-/Weinbau 2026",
+   "datei": "formulare/07_Anmeldeformular_Obstsprayer.pdf",
+   "sha256": "0f08fe5b4d42489a7ff65d5dc33f051959e0eab588f7b4420f6a02c24ddabdf4",
+   "kennung": "sh:formular:landwirtschaftsamt-07-anmeldeformular-obstspraye-form",
+   "grund": "ausserkantonal",
+   "befund": "Anmeldeformular eines privaten Thurgauer Verbands (VTL Landtechnik), angeboten im Formularpaket des BBZ Arenenberg (TG); es hat keinen Schaffhauser Empfänger. Die Ausgabe 2026 ist zudem abgelaufen (Anmeldeschluss 01.03.2026).",
+   "beleg": "Abgleich DVSH vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, beurteilt und zweitgeprüft), Grund «sonstiges», Urteil «nein»; Online-Prüfung vom 31.07.2026: Datei im Formularpaket 2026 des BBZ Arenenberg; Bereinigungsplan docs/bereinigung_2026-11-26.md §5."
+  },
+  {
+   "form_id": 351,
+   "service_id": 685,
+   "titel": "Gesuch für die Neupflanzung von Reben zur Weinerzeugung",
+   "datei": "formulare/2025_Gesuch_für_die_Neupflanzung_von_Reben_zur_Weinerzeugung__ab_7.5.2025_.pdf",
+   "sha256": "e29f0398f3e89401e3cc4c7fd84a1b133b9b4855a3ed7a5f1e54a57932c3891a",
+   "kennung": "sh:formular:landwirtschaftsamt-2025-gesuch-f-r-die-neupflanz-form",
+   "grund": "ausserkantonal",
+   "befund": "Thurgauer Fassung des Gesuchs für die Neupflanzung von Reben: Rechtsgrundlage des Kantons Thurgau, Einreichung beim Landwirtschaftsamt Thurgau in Frauenfeld. Die Schaffhauser Fassung führt die Databank als Formular 329 (DVSH 431 bietet sie an).",
+   "beleg": "Abgleich DVSH vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, beurteilt und zweitgeprüft), Grund «sonstiges», Urteil «nein»; Bereinigungsplan docs/bereinigung_2026-11-26.md §5."
+  },
+  {
+   "form_id": 385,
+   "service_id": 53,
+   "titel": "Vorabklärung für den Entzug von Wärme mittels Erdsonden",
+   "datei": "formulare/EW__Vorabklaerung_Erdsonden.pdf",
+   "sha256": "65b106b04009ec387cf7cb8e26e87374483005959b862d78f7d08a2397227ee5",
+   "kennung": "sh:formular:energiefachstelle-ew-vorabklaerung-erdsonden-form",
+   "grund": "aeltere_ausgabe",
+   "neuere_ausgabe": 53,
+   "kennung_neu": "sh:formular:tiefbau-schaffhausen-ew-vorabklaerung-erdsonden--form",
+   "befund": "Ausgabe «März 2014» der Vorabklärung für Erdsonden; Formular 53 ist die Ausgabe «März 2026». DVSH 221 bietet noch die Ausgabe 2014 an; sie ist als ältere Ausgabe von Formular 53 erfasst (quellen/dokumente/urteile_2026-11-27_vorgaenger.json).",
+   "beleg": "Ausgabevermerk im Formular: 385 «März 2014» (PDF erstellt 28.03.2014), 53 «März 2026» (geändert 30.03.2026); Bereinigungsplan docs/bereinigung_2026-11-26.md §2."
+  },
+  {
+   "form_id": 363,
+   "service_id": 363,
+   "titel": "Neueintragung einer Kollektivgesellschaft",
+   "datei": "formulare/Anmeldeformular_Neueintragung Kollektivgesellschaft.pdf",
+   "sha256": "b31c12d86f0ca73c7d63cba7c9559ce70f8b76358063cb91d815f31a0349e209",
+   "kennung": "sh:formular:handelsregisteramt-anmeldeformular-neueintragung-form-3",
+   "grund": "aeltere_ausgabe",
+   "neuere_ausgabe": 361,
+   "kennung_neu": "sh:formular:handelsregisteramt-anmeldeformular-neueintragung-form-2",
+   "befund": "Ausgabe 2018 der Anmeldung einer neuen Kollektivgesellschaft (ohne Ausgabevermerk, PDF erstellt am 05.11.2018); Formular 361 ist die Ausgabe «Stand Juni 2022». DVSH 84 bietet noch die Ausgabe 2018 an; sie ist als ältere Ausgabe von Formular 361 erfasst. Das eForm HRA_neu_KLG auf services.sh.ch folgt dem Wortlaut von 2018 und hat damit kein Gegenstück mehr in der Databank.",
+   "beleg": "PDF-Metadaten: 363 CreationDate 2018-11-05, 361 CreationDate 2022-09-05, Dateiname «Stand Juni 2022»; Online-Prüfung vom 26.11.2026 (quellen/dokumente/online_2026-11-26.json): das eForm entspricht 363, nicht 361; Bereinigungsplan docs/bereinigung_2026-11-26.md §2."
+  },
+  {
+   "form_id": 384,
+   "service_id": 52,
+   "titel": "Gesuch um Erteilung einer Bewilligung für den Entzug von Wärme mittels Erdsonden / Erdkörben / Erdkollektoren",
+   "datei": "formulare/EW__Gesuchsformular__Bewilligung_fuer_Erdsonden_Koerbe___Kollektoren.pdf",
+   "sha256": "48159130b4b15940f43d13b9c8ac959fb8e6686e9ce4599b41f08b9ca0bc473c",
+   "kennung": "sh:formular:energiefachstelle-ew-gesuchsformular-bewilligung-form",
+   "grund": "aeltere_ausgabe",
+   "neuere_ausgabe": 52,
+   "kennung_neu": "sh:formular:tiefbau-schaffhausen-ew-gesuch-bewilligung-fuer--form",
+   "befund": "Ausgabe 2014 des Gesuchs um Bewilligung für Erdsonden, Erdkörbe und Erdkollektoren (noch mit «Tiefbauamt» und Fax-Nummer); Formular 52 ist die Ausgabe «Febr. 2024», die sh.ch anbietet.",
+   "beleg": "Abgleich DVSH vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, beurteilt und zweitgeprüft), Vorschlag «als Ausgabe erfassen»; PDF-Metadaten: gleiche Vorlage, 384 zuletzt geändert 27.03.2014, 52 am 21.02.2024; Online-Prüfung vom 31.07.2026 «veraltet_verdacht»; Bereinigungsplan docs/bereinigung_2026-11-26.md §2."
+  },
+  {
+   "form_id": 386,
+   "service_id": 54,
+   "titel": "Vorabklärung für den Entzug von Wärme mittels Erdkörben oder Erdkollektoren",
+   "datei": "formulare/EW__Vorabklaerung_Koerbe___Kollektoren.pdf",
+   "sha256": "1b7ea50cbcebe5c49f8a7a5d3f23d7c111637a62776751353d6718c69b09a06d",
+   "kennung": "sh:formular:energiefachstelle-ew-vorabklaerung-koerbe-kollek-form",
+   "grund": "aeltere_ausgabe",
+   "neuere_ausgabe": 54,
+   "kennung_neu": "sh:formular:tiefbau-schaffhausen-ew-vorabklaerung-koerbe-kol-form",
+   "befund": "Ausgabe «März 2014» (geändert 2016) der Vorabklärung für Erdkörbe und Erdkollektoren; Formular 54 ist die Ausgabe «Sept. 2024», die DVSH 217 anbietet.",
+   "beleg": "Abgleich DVSH vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, beurteilt und zweitgeprüft), Vorschlag «als Ausgabe erfassen»; Bereinigungsplan docs/bereinigung_2026-11-26.md §2."
+  },
+  {
+   "form_id": 391,
+   "service_id": 158,
+   "titel": "Formular zur Meldung von Hundebissverletzungen beim Tier",
+   "datei": "formulare/Formular Hundebissmeldung Opfer Tier.pdf",
+   "sha256": "1cd0166bb2402d9881aa991c3cbbb94890c34a419b6d3469610630d36e83299e",
+   "kennung": "sh:formular:veterinaeramt-formular-hundebissmeldung-opfer-ti-form",
+   "grund": "aeltere_ausgabe",
+   "neuere_ausgabe": 158,
+   "kennung_neu": "sh:formular:veterinaeramt-2021-formular-hundebissmeldung-opf-form",
+   "befund": "Ausgabe 2019 der Hundebissmeldung beim Tier (Fax-Nummer, «Besitzer»); Formular 158 ist die Ausgabe 2021 (E-Mail, «Halter»), die DVSH 135 anbietet.",
+   "beleg": "Abgleich DVSH vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, beurteilt und zweitgeprüft), Vorschlag «als Ausgabe erfassen»; Bereinigungsplan docs/bereinigung_2026-11-26.md §2."
+  },
+  {
+   "form_id": 420,
+   "service_id": 159,
+   "titel": "Untersuchungsantrag auf Trichinellen",
+   "datei": "formulare/Untersuchungsantrag auf Trichinellen durch TA.DOC",
+   "sha256": "0fab6238a0f5c1f7b8ab82dffcab0d590e2c637d39aa7173496c18ca0d720ffd",
+   "kennung": "sh:formular:veterinaeramt-untersuchungsantrag-auf-trichinell-form",
+   "grund": "aeltere_ausgabe",
+   "neuere_ausgabe": 159,
+   "kennung_neu": "sh:formular:veterinaeramt-2023-formular-annahme-trichinenpro-form",
+   "befund": "Word-Fassung von 2019 des Untersuchungsantrags auf Trichinellen; Formular 159 ist die Fassung 2023, die DVSH 110 anbietet.",
+   "beleg": "Abgleich DVSH vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, beurteilt und zweitgeprüft), Vorschlag «als Ausgabe erfassen»; Bereinigungsplan docs/bereinigung_2026-11-26.md §2."
+  },
+  {
+   "form_id": 407,
+   "service_id": 189,
+   "titel": "Gesuch Zulassung im Einzelfall von VKF-anerkannten Bauteilen",
+   "datei": "formulare/Gesuchsformular 160 Zulassung im Einzelfall von VKF zertifizierten Bauteilen.pdf",
+   "sha256": "5573014acc1ff3b12e1e3c0ccbcb6c74127f0223cf7eeaa4a20a4f63bb91d479",
+   "kennung": "sh:formular:feuerpolizei-gesuchsformular-160-zulassung-im-ei-form-2",
+   "grund": "aeltere_ausgabe",
+   "neuere_ausgabe": 189,
+   "kennung_neu": "sh:formular:feuerpolizei-gesuchsformular-160-zulassung-im-ei-form",
+   "befund": "Ausgabe 2008 des Gesuchsformulars 160 «Zulassung im Einzelfall» («Neuausgabe: 01.04.2008»); Formular 189 ist die Ausgabe 20200529, die sh.ch anbietet.",
+   "beleg": "Abgleich DVSH vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, beurteilt und zweitgeprüft), Vorschlag «als Ausgabe erfassen»; Online-Prüfung vom 31.07.2026: sh.ch bietet nur die Datei 20200529 an; Bereinigungsplan docs/bereinigung_2026-11-26.md §2."
+  },
+  {
+   "form_id": 213,
+   "service_id": 212,
+   "titel": "Meldung der Mitarbeiter",
+   "datei": "formulare/Einsatzmeldung.pdf",
+   "sha256": "379039fa729c26b3f7014548c3b26ff9828bc9fe9eba4b48ac0e1e1b96eeba17",
+   "kennung": "sh:formular:polizei-einsatzmeldung-form",
+   "grund": "aeltere_ausgabe",
+   "neuere_ausgabe": 212,
+   "kennung_neu": "sh:formular:polizei-einsatzmeldung-im-ffentlichen-raum-sh-form",
+   "befund": "Einsatzmeldung von 2014 («Einsatzmeldung.pdf»), seit der Online-Prüfung vom 31.07.2026 nicht mehr angeboten. Die Polizei bietet heute nur Formular 212 an, das denselben Kern erhebt (Firma, Auftraggeber, Einsatzort, Einsatzdauer, Einsatzleitung) und die Personenliste als Beilage verlangt. Die Fachstelle Sicherheitsdienste hat nicht bestätigt, dass 212 die Nachfolge ist.",
+   "beleg": "Abgleich DVSH vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, beurteilt und zweitgeprüft), Vorschlag «als Ausgabe erfassen»; Online-Prüfung vom 31.07.2026 «nicht_auffindbar»; PDF-Metadaten 213 13.03.2014, 212 26.08.2025; Bereinigungsplan docs/bereinigung_2026-11-26.md §2."
+  },
+  {
+   "form_id": 395,
+   "service_id": 395,
+   "titel": "Gesuch um Erteilung einer Zulassung zur Privaten Kontrolle",
+   "datei": "formulare/Formular_Zulassung_PK_SH.pdf",
+   "sha256": "43f2cb9ba5d84e0d0dad14b40f1234df1db4afdae3c01cd9cb1fda70edee057d",
+   "kennung": "sh:formular:energiefachstelle-formular-zulassung-pk-sh-form",
+   "grund": "aeltere_ausgabe",
+   "ohne_nachfolger": "Keine neuere Ausgabe in der Databank; die Energiefachstelle nennt die geltende.",
+   "befund": "Ausgabe 2013 des Gesuchs um Zulassung zur Privaten Kontrolle (Adresse Frauengasse 24, Richtlinien vom 17. Juni 2013). Es gibt neuere Ausgaben (2021 «V5»; im Februar 2024 auf sh.ch als «Antragsformular_für_Private_Kontrolle_SH_2024-02-22.pdf»), keine davon ist in der Databank, und am 26.11.2026 bot die Seite der Energiefachstelle kein Antragsformular an. Service 395 bleibt, ohne Formular, bis die Energiefachstelle die geltende Ausgabe nennt.",
+   "beleg": "Abgleich DVSH vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, beurteilt und zweitgeprüft), Vorschlag «als Ausgabe erfassen»; Online-Prüfung vom 31.07.2026 «veraltet_verdacht»; Seite der Energiefachstelle am 26.11.2026 (einmal geprüft, mit Zustimmung des Inhabers); Bereinigungsplan docs/bereinigung_2026-11-26.md §2."
+  },
+  {
+   "form_id": 97,
+   "service_id": 97,
+   "titel": "Selbstdeklaration EPD-Anbindungsfähigkeit",
+   "datei": "formulare/2024_Selbstdeklarationsformular_de.xlsx",
+   "sha256": "0aa982f13fce5ed879d74dbaaf0f6c15f3b4404fa2df1d98a3c5c8cc3bc3ef8f",
+   "kennung": "sh:formular:gesundheitsamt-2024-selbstdeklarationsformular-d-form",
+   "grund": "nicht_mehr_angeboten",
+   "befund": "Selbstdeklaration von eHealth Suisse für Software-Hersteller, ohne kantonale Einreichungsstelle; auf sh.ch nicht mehr verlinkt.",
+   "beleg": "Abgleich DVSH vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, beurteilt und zweitgeprüft), Grund «sonstiges», Urteil «nein»; Online-Prüfung vom 31.07.2026: «bei eHealth Suisse verlinkt; auf sh.ch nicht mehr vorhanden»; Bereinigungsplan docs/bereinigung_2026-11-26.md §5."
+  },
+  {
+   "form_id": 275,
+   "service_id": 275,
+   "titel": "Vollständigkeitserklärung zur Jahresrechnung per 31. Dezember",
+   "datei": "formulare/Anhang 3 Vollständigkeitserklärung.docx",
+   "sha256": "f851ecf198d353137971cbf26144ae0508bf8830ba599640d81a1e76b3616274",
+   "kennung": "sh:formular:amt-fuer-justiz-und-gemeinden-anhang-3-vollst-nd-form",
+   "grund": "nicht_mehr_angeboten",
+   "befund": "Muster einer Vollständigkeitserklärung (Anhang 3 der Arbeitshilfe für Rechnungsprüfungsorgane), das das Rechnungsprüfungsorgan einer Gemeinde einfordert; es geht nicht an den Kanton und ist auf den sh.ch-Seiten des Amts für Justiz und Gemeinden nicht mehr angeboten (nur Anhang 1 und 2). Service 275 bleibt: DVSH 273 modelliert ihn.",
+   "beleg": "Abgleich DVSH vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, beurteilt und zweitgeprüft), Grund «intern»; Online-Prüfung vom 31.07.2026 «nicht_auffindbar»: «nur Anhang 1 und Anhang 2 online, keine Vollstaendigkeitserklaerung»."
+  },
+  {
+   "form_id": 299,
+   "service_id": 299,
+   "titel": "Meldeformular für Arbeitsverhältnisse in der 24-Stunden-Betreuung",
+   "datei": "formulare/Meldeformular NAV HW SH.docx",
+   "sha256": "11f7845c3118b6799a86d88f5cbb390b156704f28e4d1e206abdb950843cc915",
+   "kennung": "sh:formular:arbeitsamt-meldeformular-nav-hw-sh-form",
+   "grund": "nicht_mehr_angeboten",
+   "befund": "Meldeformular für Arbeitsverhältnisse in der 24-Stunden-Betreuung (NAV Hauswirtschaft). Die Seiten des Arbeitsamts bieten kein Meldeformular mehr an; der einzige Treffer liefert 404.",
+   "beleg": "Abgleich DVSH vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, beurteilt und zweitgeprüft), Grund «service_nicht_im_dvsh»; Online-Prüfung vom 31.07.2026 «nicht_auffindbar»; nicht auf services.sh.ch (Abzug vom 26.11.2026)."
+  },
+  {
+   "form_id": 369,
+   "service_id": 369,
+   "titel": "Berichterstattung Kinder / Jugendliche",
+   "datei": "formulare/Berichterstattung Kinder und Jugendliche Formular Beistände_neu.docx",
+   "sha256": "35ac1c10fe80053cfa3657d57315f67af766108724d887a67fc9535d8a846b55",
+   "kennung": "sh:formular:kindes-und-erwachsenenschutzbehoerde-berichterst-form",
+   "grund": "nicht_mehr_angeboten",
+   "befund": "Berichterstattung der Beistände über Kinder und Jugendliche. Die KESB publiziert auf sh.ch nur noch die Berichterstattung für Erwachsene.",
+   "beleg": "Abgleich DVSH vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, beurteilt und zweitgeprüft), Grund «service_nicht_im_dvsh»; Online-Prüfung vom 31.07.2026 «nicht_auffindbar»: «nur 'Berichterstattung Erwachsene' publiziert, keine Kinder-/Jugendlichen-Variante»."
+  },
+  {
+   "form_id": 388,
+   "service_id": 388,
+   "titel": "Anmeldung zur logopädischen Abklärung",
+   "datei": "formulare/Form01_08_Anmeldung_fuer_SpKG_SpHS-1.pdf",
+   "sha256": "3571e551683ff953814bc7b7081c4f1b5a6c3cbadaf9277da0094f5fe2f8ff1e",
+   "kennung": "sh:formular:abteilung-finanz-und-personalwesen-form01-08-anm-form",
+   "grund": "nicht_mehr_angeboten",
+   "befund": "Anmeldung zur logopädischen Abklärung, Ausgabe 01/2008, online nicht mehr verfügbar (404). Die Anmeldung läuft heute über den Online-Dienst «Anmeldung zur Schulischen Abklärung» der Schulischen Abklärung und Beratung.",
+   "beleg": "Abgleich DVSH vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, beurteilt und zweitgeprüft), Grund «veraltet»; Online-Prüfung vom 31.07.2026 «nicht_auffindbar»; Bereinigungsplan docs/bereinigung_2026-11-26.md §5."
+  },
+  {
+   "form_id": 424,
+   "service_id": 424,
+   "titel": "Bestellung Info zu Altgras oder Anmeldung zu Beratung / Massnahmenänderung",
+   "datei": "formulare/Vernetzungsprojekt_Randen_Anmeldeformular_2018.pdf",
+   "sha256": "6591210ffa9e7bdea099e10da605cf40998f9d572a88fcc1b76eefa9b0d5cc2d",
+   "kennung": "sh:formular:departementssekretariat-baudepartement-vernetzun-form",
+   "grund": "nicht_mehr_angeboten",
+   "befund": "Anmeldeformular des Vernetzungsprojekts Randen, an die Etappe 2018 gebunden («im Laufe von 2018»); seit der Online-Prüfung vom 31.07.2026 nicht mehr online, die Anmeldung läuft neu über das Landwirtschaftsamt. Service 424 bleibt: DVSH 279 modelliert ihn und nennt als Endpunkt ein PDF dieses Titels ohne Datei.",
+   "beleg": "Abgleich DVSH vom 26.11.2026 (quellen/dokumente/dvsh_abgleich_2026-11-26.json, beurteilt und zweitgeprüft), Grund «dvsh_nennt_ohne_datei»; Online-Prüfung vom 31.07.2026 «nicht_auffindbar»: «Kein Anmeldeformular mehr online; Anmeldung läuft neu über Landwirtschaftsamt, Etappe 2018 abgelaufen»."
+  }
+ ],
+ "services": [
+  {
+   "service_id": 97,
+   "name": "Selbstdeklaration EPD-Anbindungsfähigkeit",
+   "kennung": "sh:service:gesundheitsamt-2024-selbstdeklarationsformular-d",
+   "formular": 97,
+   "befund": "Der Service bestand nur aus Formular 97; weder DVSH noch services.sh.ch führen ihn."
+  },
+  {
+   "service_id": 299,
+   "name": "Meldeformular für Arbeitsverhältnisse in der 24-Stunden-Betreuung",
+   "kennung": "sh:service:arbeitsamt-meldeformular-nav-hw-sh",
+   "formular": 299,
+   "befund": "Der Service bestand nur aus Formular 299; weder DVSH noch services.sh.ch führen ihn."
+  },
+  {
+   "service_id": 369,
+   "name": "Berichterstattung der Beistände über Kinder und Jugendliche",
+   "kennung": "sh:service:kindes-und-erwachsenenschutzbehoerde-berichterst",
+   "formular": 369,
+   "befund": "Der Service bestand nur aus Formular 369; weder DVSH noch services.sh.ch führen ihn."
+  },
+  {
+   "service_id": 388,
+   "name": "Anmeldung zur logopädischen Abklärung",
+   "kennung": "sh:service:abteilung-finanz-und-personalwesen-form01-08-anm",
+   "formular": 388,
+   "befund": "Der Service bestand nur aus Formular 388; weder DVSH noch services.sh.ch führen ihn. Die Anmeldung läuft heute über einen Online-Dienst der Schulischen Abklärung und Beratung, den die Databank nicht führt."
+  }
+ ],
+ "services_bleiben": [
+  {
+   "service_id": 275,
+   "warum": "DVSH 273 modelliert den Service (Abzug vom 26.11.2026)."
+  },
+  {
+   "service_id": 424,
+   "warum": "DVSH 279 modelliert den Service (Abzug vom 26.11.2026)."
+  },
+  {
+   "service_id": 395,
+   "warum": "Die Zulassung zur Privaten Kontrolle besteht weiter (die Energiefachstelle führt die Liste der zugelassenen Fachleute); die geltende Ausgabe des Gesuchs ist nicht in der Databank."
+  }
+ ],
+ "uebertrag": {
+  "hinweis": "Vor dem Entfernen geprüft: was nur die ältere Ausgabe hält und für die neuere gilt, geht über. Beilagen, die eine ältere Ausgabe aus ihrem eigenen Text belegt, gehen nicht über (die neuere hat ihren eigenen Text); Beilagen aus den DVSH-Unterlagen des Service gelten für das Verfahren und gehen über.",
+  "363_361": {
+   "beilagen_uebernehmen": [
+    "Anmeldeformular Neueintragung Kollektivgesellschaft",
+    "Erklärung betreffend Domizil (Formular)",
+    "Handelsregisteranmeldung (Original)",
+    "Öffentliche Urkunde oder Unterschriftsbeglaubigung"
+   ],
+   "beilagen_zusammenlegen": [
+    {
+     "alt": "Passkopien",
+     "in": "Ausweiskopien",
+     "grund": "DVSH 84 verlangt «Passkopien», Formular 361 «Ausweiskopien»: dieselbe Beilage; die Zeile von 361 gilt damit aus Formular und DVSH (Quelle «beide»)."
+    }
+   ],
+   "ergebnis": "Verfahrensergebnis «Registereintrag» mit dem Rechtsmittel-Urteil «offen» und seiner Zweitprüfung: dasselbe Verfahren, die Ausgabe ändert daran nichts.",
+   "ablauf": "Der geführte Ablauf von 363 ist für die Datenfelder von 361 neu gebaut (quellen/korrekturen/ablauf_2026-11-27/361.flow.json, load_flows.py)."
+  },
+  "zitate_nicht_uebernommen": [
+   {
+    "von": 384,
+    "nach": 52,
+    "zitate": [
+     "SHR 730.100 Art. 10",
+     "SHR 730.100 Art. 12",
+     "SHR 730.100 Art. 22",
+     "SHR 730.101 § 27"
+    ],
+    "grund": "Energiegesetz Art. 10, 12 und 22 stellen Anforderungen an den Energiebedarf von Bauten und an den Wärmeerzeugerersatz; Energieverordnung § 27 verlangt den Energienachweis mit amtlichem Formular. Keine dieser Bestimmungen nennt die Angaben eines Gesuchs um Wärmeentzug aus dem Untergrund; Formular 52 stützt sie auf das Wassernutzungsgesetz (SHR 721.100) und das Baugesetz (SHR 700.100)."
+   },
+   {
+    "von": 407,
+    "nach": 189,
+    "zitate": [
+     "SHR 550.100 Art. 13",
+     "SHR 550.101 § 1"
+    ],
+    "grund": "Brandschutzgesetz Art. 13 regelt die Mitwirkung bei Kontrollen (Zutritt, Auskunft auf Verlangen), nicht ein Gesuch; Brandschutzverordnung § 1 beschreibt die Aufgaben der Feuerpolizei und nennt keine Angaben. Formular 189 stützt seine Angaben auf Brandschutzgesetz Art. 6."
+   },
+   {
+    "von": 213,
+    "nach": 212,
+    "zitate": [
+     "SHR 354.100 Art. 26"
+    ],
+    "grund": "Polizeigesetz Art. 26 betrifft private Grossveranstaltungen (Kosten, Ordnungs- und Sicherheitsdienst), nicht die Meldung eines Einsatzes von Sicherheitspersonal. Ob Art. 27 Abs. 4 lit. a (Auskunftspflicht der Sicherheitsunternehmen) die Angaben von Formular 212 trägt, ist eine eigene Prüfung der Rechtsschicht von 212."
+   }
+  ]
+ },
+ "online_gegenstueck": {
+  "eform": "handelsregisteramt/HRA_neu_KLG",
+  "vorher": {
+   "art": "databank_formular",
+   "form_id": 363
+  },
+  "nachher": {
+   "art": "keins",
+   "form_id": null
+  },
+  "grund": "Das eForm folgt dem Wortlaut der Ausgabe 2018 (Formular 363), nicht der Ausgabe 2022 (Formular 361); mit 363 entfällt sein Gegenstück in der Databank. Nachgetragen in quellen/dokumente/online_2026-11-26.json."
+ },
+ "begriffe_ohne_vorschlag": {
+  "hinweis": "Ein Begriffsvorschlag muss eine Bezeichnung sein, die ein Formular verwendet (validate_db). Diese Vorschläge standen nur auf entfernten Formularen. Mit dem Vorschlag gehen die Urteile über die übrigen Bezeichnungen des Elements (begriff_label), denn sie sind am Vorschlag gemessen («Variante» von ihm); sie stehen hier unter «bezeichnungen», damit eine neue Beurteilung der Benennung (run_begriffe.py) sie wieder aufnehmen kann. Bis dahin gelten die Bezeichnungen dieser Elemente als nicht beurteilt. Auf die Parteien wirkt das nicht: rollen.berechnen() ergibt mit und ohne diese Vorschläge dieselben Zeilen (geprüft am 27.11.2026).",
+  "elemente": [
+   {
+    "ech_element_id": 795,
+    "element": "eCH-0044 otherPersonId",
+    "vorschlag": "ID mit Nummer",
+    "stand_auf": [
+     363
+    ],
+    "begruendung": "Häufigste, korrekt geschriebene Bezeichnung; die übrigen Labels nennen andere Ausweis- oder Registernummern.",
+    "vorbehalt": true,
+    "herkunft": "eigen",
+    "bezeichnungen": [
+     {
+      "label": "Ausländisches Dokument mit Ausgabeland und Nummer",
+      "klasse": "pruefen",
+      "grund": "Dokumentart, Ausgabeland und Nummer in einem Feld: mehrere Daten.",
+      "pruefart": "aufteilen",
+      "pruefart_grund": "Dokumentart, Nummer und Ausgabeland in einem Feld; otherPersonId deckt nur Art und Nummer."
+     },
+     {
+      "label": "Begleitperson Pass- oder Identitätskartennummer",
+      "klasse": "rolle",
+      "rolle": "Pass/ID, Begleitperson"
+     },
+     {
+      "label": "Kind Pass- oder Identitätskartennummer",
+      "klasse": "rolle",
+      "rolle": "Pass/ID, Kind"
+     },
+     {
+      "label": "PIN",
+      "klasse": "rolle",
+      "rolle": "PIN"
+     },
+     {
+      "label": "Pass- oder Identitätskartennummer",
+      "klasse": "rolle",
+      "rolle": "Pass/ID"
+     },
+     {
+      "label": "Pass- oder Personalausweisnummer",
+      "klasse": "rolle",
+      "rolle": "Pass/Personalausweis"
+     },
+     {
+      "label": "Pass-Nummer",
+      "klasse": "rolle",
+      "rolle": "Pass"
+     },
+     {
+      "label": "Personalausweis-Nummer",
+      "klasse": "rolle",
+      "rolle": "Personalausweis"
+     },
+     {
+      "label": "VVA Nummer",
+      "klasse": "rolle",
+      "rolle": "VVA (Schiesswesen)"
+     },
+     {
+      "label": "ZEMIS-Nummer",
+      "klasse": "rolle",
+      "rolle": "ZEMIS",
+      "grund": "Nennt die Art der Nummer (ZEMIS), wie «Pass-Nummer» oder «PIN»."
+     },
+     {
+      "label": "oder Abrechnungs-Nr. (nur für Beitragskunden)",
+      "klasse": "rolle",
+      "rolle": "SVA-Abrechnungsnummer"
+     },
+     {
+      "label": "ZEMIS Nr.",
+      "klasse": "variante",
+      "grund": "Abkürzung bzw. Schreibvariante."
+     },
+     {
+      "label": "ZEMIS-NR.",
+      "klasse": "variante",
+      "grund": "Abkürzung bzw. Schreibvariante."
+     },
+     {
+      "label": "ID mit Nummer",
+      "klasse": "vorschlag",
+      "rolle": "Identitätskarte"
+     }
+    ]
+   },
+   {
+    "ech_element_id": 6401,
+    "element": "eCH-0260 baseEducation",
+    "vorschlag": "Grundausbildung",
+    "stand_auf": [
+     395
+    ],
+    "begruendung": "«Grundausbildung» nennt genau die Grundbildung.",
+    "vorbehalt": false,
+    "herkunft": "eigen",
+    "bezeichnungen": [
+     {
+      "label": "Abschluss",
+      "klasse": "variante",
+      "grund": "Gleiche Angabe, nur anders formuliert."
+     },
+     {
+      "label": "Ausbildungsnachweis",
+      "klasse": "variante",
+      "grund": "Gleiche Angabe; gefragt ist der nachgewiesene Ausbildungsabschluss."
+     },
+     {
+      "label": "Grundausbildung",
+      "klasse": "vorschlag"
+     }
+    ]
+   },
+   {
+    "ech_element_id": 6662,
+    "element": "eCH-0262 utilisationTechnology",
+    "vorschlag": "Bauart des Geräts",
+    "stand_auf": [
+     348
+    ],
+    "begruendung": "Einzige Bezeichnung, die nur die Ausbringtechnik bzw. Gerätebauart erfragt.",
+    "vorbehalt": false,
+    "herkunft": "eigen",
+    "bezeichnungen": [
+     {
+      "label": "Bekämpfung",
+      "klasse": "pruefen",
+      "grund": "Bezeichnet eine Bekämpfungsmassnahme, nicht die Ausbringtechnik",
+      "pruefart": "zuordnung",
+      "pruefart_grund": "Eine Bekämpfungsmassnahme ist keine Ausbringtechnik."
+     },
+     {
+      "label": "Gerätetyp mit Fassvolumen",
+      "klasse": "pruefen",
+      "grund": "Gerätetyp und Fassvolumen in einem Feld",
+      "pruefart": "aufteilen",
+      "pruefart_grund": "Gerätetyp und Fassvolumen in einem Feld; utilisationTechnology passt nur zum Gerätetyp."
+     },
+     {
+      "label": "Bauart des Geräts",
+      "klasse": "vorschlag"
+     }
+    ]
+   },
+   {
+    "ech_element_id": 7462,
+    "element": "eCH-0276 numberOfSharesUnits",
+    "vorschlag": "Stückzahl",
+    "stand_auf": [
+     407
+    ],
+    "begruendung": "Nennt das Datum schlicht; bei der GmbH heissen die Anteile rechtlich 'Stammanteile'.",
+    "vorbehalt": false,
+    "herkunft": "korpus",
+    "bezeichnungen": [
+     {
+      "label": "Stammanteile (Anzahl Anteile zu CHF)",
+      "klasse": "pruefen",
+      "grund": "Verlangt zusätzlich den Nennwert (zu CHF) – zwei Daten in einem Feld.",
+      "pruefart": "aufteilen",
+      "pruefart_grund": "Anzahl Anteile und Nennwert in einem Feld; numberOfSharesUnits passt nur zur Anzahl."
+     },
+     {
+      "label": "Anzahl Stammanteile",
+      "klasse": "rolle",
+      "rolle": "GmbH (Stammanteile)"
+     },
+     {
+      "label": "Anzahl gezeichnete Stammanteile",
+      "klasse": "rolle",
+      "rolle": "GmbH (Stammanteile)"
+     },
+     {
+      "label": "Anzahl Aktien",
+      "klasse": "variante",
+      "grund": "Zweitprüfung: numberOfSharesUnits vereint Aktien und Stammanteile; eine Gesellschaft hat nur eine der beiden Arten, «Aktien» ist also nur die AG-Bezeichnung derselben Stückzahl. Wie der Nachbar «Anzahl gezeichneter Aktien» (variante)."
+     },
+     {
+      "label": "Anzahl gezeichneter Aktien",
+      "klasse": "variante",
+      "grund": "Gleiche Angabe; die Zeichnung ergibt sich aus dem Gründungskontext."
+     }
+    ]
+   },
+   {
+    "ech_element_id": 8325,
+    "element": "eCH-0278 otherIncomeDetail",
+    "vorschlag": "Andere Einkommensquelle (Welche?)",
+    "stand_auf": [
+     369
+    ],
+    "begruendung": "Nennt als einziges Label klar, was zu beschreiben ist.",
+    "vorbehalt": true,
+    "herkunft": "eigen",
+    "bezeichnungen": [
+     {
+      "label": "Art",
+      "klasse": "variante",
+      "grund": "Gleiche Angabe, sehr knapp formuliert."
+     },
+     {
+      "label": "Welche?",
+      "klasse": "variante",
+      "grund": "Gleiche Angabe, nur als Rückfrage formuliert."
+     },
+     {
+      "label": "Andere Einkommensquelle (Welche?)",
+      "klasse": "vorschlag"
+     }
+    ]
+   }
+  ]
+ }
+}

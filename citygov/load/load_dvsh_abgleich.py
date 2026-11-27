@@ -18,12 +18,14 @@ harvest removed; «mit DVSH verknüpfen» names a DVSH model, «in einem anderen
 «unter einen anderen Service stellen» a target service that exists and is not the item's own;
 finding and evidence are written out. The table's CHECKs cover the first verdict too. A verdict
 on a row a reviewed migration dissolved (quellen/korrekturen/formulare_ohne_service_*.json,
-«aufloesen») is not loaded; one that names such a row as its target loses the target. The table is rebuilt from the file (idempotent). Staging -> validate -> swap.
+«aufloesen») or removed (quellen/korrekturen/entfernt_*.json, citygov.core.entfernt) is not
+loaded; one that names such a row as its target loses the target. The table is rebuilt from the file (idempotent). Staging -> validate -> swap.
 
     python3 scripts/load_dvsh_abgleich.py quellen/dokumente/dvsh_abgleich_<date>.json
 """
 import glob, json, os, shutil, sys
 from citygov.core.common import DB_PATH, ROOT, connect
+from citygov.core import entfernt
 from citygov.checks.validate_db import validate
 
 GRUND = ("dvsh_dienststelle_nicht_modelliert", "dvsh_dienststelle_teilweise", "dvsh_anders_geschnitten",
@@ -79,6 +81,9 @@ def main():
         for m in e.get("in_sammlung", []):
             gesammelt[m["form_id"]] = (f"{datum}: in die Sammlung «{(e.get('sammlung') or {}).get('name', 'Formulare ohne Service')}» "
                                        "gestellt (Entscheid des Inhabers)")
+    # Formulare and services a later reviewed migration removed (only current ones stay, 2026-11-27)
+    weg_formulare = set(entfernt.formulare())
+    aufgeloest |= set(entfernt.services())
 
     def umgesetzt(it):
         """A proposal the owner carried out: a move that matches the verdict, or the collection where
@@ -104,7 +109,8 @@ def main():
         fehler.append(f"abzug {abzug}: kein protokollierter DVSH-Abzug (quellen_abzug)")
     for it in rec["items"]:
         k = f"{it.get('art')} {it.get('id')}"
-        if it.get("art") == "service" and it.get("id") in aufgeloest:
+        if (it.get("art") == "service" and it.get("id") in aufgeloest) or \
+                (it.get("art") == "formular" and it.get("id") in weg_formulare):
             uebersprungen += 1; continue
         if it.get("ziel_service_id") in aufgeloest:
             it = {**it, "ziel_service_id": None, "vorschlag": "entscheid_noetig"
@@ -152,7 +158,7 @@ def main():
         os.remove(st); print("ABORT:", *errs[:3], sep="\n  "); sys.exit(1)
     os.replace(st, DB_PATH)
     print(f"dvsh_abgleich: {n['service']} Services, {n['formular']} Formulare (DVSH-Abzug {abzug})"
-          + (f"; {uebersprungen} Urteile über aufgelöste Zeilen nicht geladen" if uebersprungen else ""))
+          + (f"; {uebersprungen} Urteile über aufgelöste oder entfernte Zeilen nicht geladen" if uebersprungen else ""))
 
 
 if __name__ == "__main__":

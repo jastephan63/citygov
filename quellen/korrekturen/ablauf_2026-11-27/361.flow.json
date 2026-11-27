@@ -1,0 +1,707 @@
+{
+    "schema_version": 1,
+    "meta": {
+        "id": "hra-neueintragung-kollektivgesellschaft-2022",
+        "form_id": 361,
+        "service_id": 363,
+        "titel": "Anmeldung an das Handelsregisteramt des Kantons Schaffhausen: Neueintragung einer Kollektivgesellschaft (KLG)",
+        "titel_einfach": "Kollektivgesellschaft ins Handelsregister eintragen",
+        "amt": "Handelsregisteramt",
+        "departement": "Volkswirtschaftsdepartement",
+        "quelldatei": "formulare/Anmeldeformular Neueintragung KLG - Stand Juni 2022.pdf",
+        "formnr": "HRA · Neueintragung KLG · 2022-01",
+        "intro": "Mit dieser Anmeldung tragen Sie eine neue Kollektivgesellschaft (KLG) ins Handelsregister des Kantons Schaffhausen ein. Eine Kollektivgesellschaft entsteht, wenn sich mindestens zwei Personen zusammenschliessen, um unter einer gemeinsamen Firma ein Gewerbe zu betreiben. Halten Sie den Pass oder die ID aller Gesellschafterinnen und Gesellschafter und aller weiteren zeichnungsberechtigten Personen bereit – die Personalien übernehmen Sie am besten direkt daraus, und eine Kopie jedes Ausweises legen Sie der Anmeldung bei. Am Schluss unterschreiben alle Gesellschafterinnen und Gesellschafter die Anmeldung; sämtliche Unterschriften müssen beglaubigt sein."
+    },
+    "sections": [
+        [
+            "gesellschaft",
+            "Die Gesellschaft"
+        ],
+        [
+            "domizil",
+            "Domizil"
+        ],
+        [
+            "beginn_zweck",
+            "Beginn und Zweck"
+        ],
+        [
+            "gesellschafter",
+            "Gesellschafterinnen und Gesellschafter"
+        ],
+        [
+            "weitere",
+            "Weitere zeichnungsberechtigte Personen"
+        ],
+        [
+            "auszug",
+            "Handelsregisterauszug und Gebühren"
+        ],
+        [
+            "kontakt",
+            "Kontakt für Rückfragen"
+        ],
+        [
+            "beilagen",
+            "Beilagen und Unterschriften"
+        ]
+    ],
+    "nodes": [
+        {
+            "id": "firma",
+            "section": "gesellschaft",
+            "type": "text",
+            "ask": "Wie soll Ihre Kollektivgesellschaft heissen?",
+            "hint": "Der Name muss die Rechtsform enthalten: «Kollektivgesellschaft», «KlG» oder «KLG» – z.B. «Siebenstein KLG».",
+            "why": "Die Firma – so heisst der offizielle Name eines Unternehmens – wird zusammen mit der Unternehmens-Identifikationsnummer ins Handelsregister eingetragen (HRegV Art. 41).",
+            "hilfe": "Die Gesellschaft kann ihre Firma frei wählen. Sie muss aber die Rechtsform enthalten – ausgeschrieben «Kollektivgesellschaft» oder abgekürzt «KlG» bzw. «KLG». Zusätze wie Vor- und Familiennamen, eine Umschreibung der Geschäftstätigkeit, der Sitz oder eine Fantasiebezeichnung sind erlaubt, dürfen aber nicht täuschen – insbesondere nicht über den Zweck. Prüfen Sie vorher auf zefix.ch, ob bereits eine gleiche oder sehr ähnliche Firma eingetragen ist.",
+            "kurzlabel": "Firma",
+            "field": [
+                "Firma (Name der Gesellschaft)"
+            ]
+        },
+        {
+            "id": "sitz",
+            "section": "gesellschaft",
+            "type": "form",
+            "ask": "In welcher Gemeinde hat die Gesellschaft ihren Sitz?",
+            "why": "Der Sitz gehört zu den Pflichtangaben im Handelsregister; eingetragen wird der Name der politischen Gemeinde (HRegV Art. 41 und 117).",
+            "hilfe": "Der Sitz ist die politische Gemeinde, nicht die Adresse – z.B. «Schaffhausen» oder «Stetten SH». Tippen Sie den Gemeindenamen und wählen Sie aus der Liste. Für die Eintragung beim Handelsregisteramt Schaffhausen muss der Sitz im Kanton Schaffhausen liegen.",
+            "kurzlabel": "Sitz",
+            "field": [
+                "Sitz"
+            ],
+            "fields": [
+                {
+                    "key": "sitz_gemeinde",
+                    "label": "Sitzgemeinde",
+                    "type": "autocomplete",
+                    "datenquelle": "gemeinden",
+                    "placeholder": "Gemeinde suchen …",
+                    "pflicht": true
+                }
+            ]
+        },
+        {
+            "id": "domizil_art",
+            "section": "domizil",
+            "type": "choice",
+            "key": "domizil_art",
+            "ask": "Verfügt die Gesellschaft an ihrer Adresse über eigene Geschäftsräume?",
+            "why": "Als Rechtsdomizil wird die Adresse eingetragen, unter der die Gesellschaft an ihrem Sitz erreicht werden kann – entweder ihre eigene Adresse oder die Adresse einer anderen Person oder Firma (c/o-Adresse) (HRegV Art. 117).",
+            "hilfe": "«Eigene Geschäftsräume» wählen Sie nur, wenn an der Adresse ein administratives Leistungsangebot besteht: Mitarbeitende der Gesellschaft sind dort zu den üblichen Geschäftszeiten persönlich erreichbar. Mit dieser Wahl geben Sie die Erklärung unter Punkt 3.1 des Formulars ab. Trifft das nicht zu – etwa weil die Gesellschaft bei einem Treuhandbüro domiziliert ist und ihre Post dorthin geht –, handelt es sich um ein c/o-Domizil (Punkt 3.2). Erweckt eine Adresse den Anschein einer c/o-Adresse, kann das Handelsregisteramt Belege für eigene Räume verlangen, insbesondere einen Mietvertrag oder einen Grundbuchauszug (HRegV Art. 117).",
+            "kurzlabel": "Domizilart",
+            "options": [
+                [
+                    "Eigene Geschäftsräume",
+                    "Ja, eigene Geschäftsräume",
+                    "Mitarbeitende sind dort zu den üblichen Geschäftszeiten persönlich erreichbar"
+                ],
+                [
+                    "c/o-Domizil",
+                    "Nein, ein c/o-Domizil bei einer anderen Person oder Firma",
+                    "z.B. bei einem Treuhandbüro"
+                ]
+            ],
+            "field": [
+                "Domizilart"
+            ]
+        },
+        {
+            "id": "domizil_eigene",
+            "section": "domizil",
+            "type": "form",
+            "show_if": "domizil_art == 'Eigene Geschäftsräume'",
+            "ask": "Wie lautet die genaue Adresse der Geschäftsräume?",
+            "why": "Als Rechtsdomizil werden Strasse, Hausnummer, Postleitzahl und Ortsname der Adresse eingetragen, unter der die Gesellschaft an ihrem Sitz erreicht werden kann (HRegV Art. 41 und 117).",
+            "hilfe": "Die Adresse muss in der Sitzgemeinde liegen. Strasse mit Hausnummer, z.B. «Rheinweg 4». Bei PLZ und Ort tippen Sie die Postleitzahl oder den Ortsnamen und wählen den Eintrag aus der Liste – so vermeiden wir Tippfehler.",
+            "kurzlabel": "Adresse eigene Geschäftsräume",
+            "field": [
+                "Domiziladresse (eigene Geschäftsräume)"
+            ],
+            "fields": [
+                {
+                    "key": "dom_strasse",
+                    "label": "Geschäftsräume: Strasse und Nr.",
+                    "type": "text",
+                    "placeholder": "z.B. Rheinweg 4",
+                    "pflicht": true
+                },
+                {
+                    "key": "dom_plz_ort",
+                    "label": "Geschäftsräume: PLZ und Ort",
+                    "type": "autocomplete",
+                    "datenquelle": "plz",
+                    "placeholder": "PLZ oder Ort suchen …",
+                    "pflicht": true
+                }
+            ]
+        },
+        {
+            "id": "domizil_co",
+            "section": "domizil",
+            "type": "form",
+            "show_if": "domizil_art == 'c/o-Domizil'",
+            "ask": "Bei wem ist die Gesellschaft domiziliert, und wie lautet diese Adresse?",
+            "hint": "Name der Person oder Firma, die das Domizil zur Verfügung stellt, und ihre Adresse.",
+            "why": "Hat die Gesellschaft keine eigene Adresse, wird als Rechtsdomizil die Adresse einer anderen Person oder Firma eingetragen (c/o-Adresse) (HRegV Art. 117).",
+            "hilfe": "Tragen Sie den vollständigen Namen der Domizilhalterin oder des Domizilhalters ein – z.B. «Treuhand Muster AG» oder «Anna Beispiel» – und deren Adresse mit Strasse, Nr., PLZ und Ort. Die Adresse muss in der Sitzgemeinde liegen. Die Domizilhalterin oder der Domizilhalter muss einverstanden sein und unterschreibt die Anmeldung unter Punkt 3.2 mit.",
+            "kurzlabel": "c/o-Adresse",
+            "field": [
+                "c/o-Domiziladresse"
+            ],
+            "fields": [
+                {
+                    "key": "co_name",
+                    "label": "c/o: Domizilhalter/in (Person oder Firma)",
+                    "type": "text",
+                    "placeholder": "z.B. Treuhand Muster AG",
+                    "pflicht": true
+                },
+                {
+                    "key": "co_strasse",
+                    "label": "c/o-Adresse: Strasse und Nr.",
+                    "type": "text",
+                    "placeholder": "z.B. Bahnhofstrasse 1",
+                    "pflicht": true
+                },
+                {
+                    "key": "co_plz_ort",
+                    "label": "c/o-Adresse: PLZ und Ort",
+                    "type": "autocomplete",
+                    "datenquelle": "plz",
+                    "placeholder": "PLZ oder Ort suchen …",
+                    "pflicht": true
+                }
+            ]
+        },
+        {
+            "id": "hinweis_domizilhalter",
+            "section": "domizil",
+            "type": "note",
+            "show_if": "domizil_art == 'c/o-Domizil'",
+            "ask": "Unterschrift der Domizilhalterin oder des Domizilhalters",
+            "text": "Bei einer c/o-Adresse muss mit der Anmeldung eine Erklärung der Domizilhalterin oder des Domizilhalters als Beleg eingereicht werden (HRegV Art. 117). Auf diesem Formular geschieht das mit ihrer oder seiner Unterschrift unter Punkt 3.2 – lassen Sie die ausgedruckte Anmeldung dort unterschreiben.",
+            "kurzlabel": "Hinweis Domizilhalter/in",
+            "field": []
+        },
+        {
+            "id": "beginn",
+            "section": "beginn_zweck",
+            "type": "date",
+            "ask": "Wann hat die Gesellschaft begonnen?",
+            "hint": "Tag, Monat und Jahr.",
+            "why": "Der Zeitpunkt des Beginns der Gesellschaft wird ins Handelsregister eingetragen (HRegV Art. 41).",
+            "hilfe": "Massgebend ist in der Regel der Tag, an dem die Gesellschaft ihre Geschäftstätigkeit aufgenommen hat – etwa der erste Arbeitstag oder die Ladeneröffnung. Betreibt die Gesellschaft kein nach kaufmännischer Art geführtes Gewerbe, entspricht der Beginn dem Zeitpunkt der Eintragung ins Tagesregister (HRegV Art. 41).",
+            "kurzlabel": "Beginn",
+            "field": [
+                "Beginn der Gesellschaft"
+            ]
+        },
+        {
+            "id": "zweck",
+            "section": "beginn_zweck",
+            "type": "text",
+            "ask": "Was macht die Gesellschaft? Beschreiben Sie ihre Tätigkeit.",
+            "hint": "Kurz und allgemein verständlich – mehrere Tätigkeiten sind erlaubt.",
+            "why": "Der Zweck muss so umschrieben sein, dass das Tätigkeitsfeld für Dritte klar ersichtlich ist (HRegV Art. 118).",
+            "hilfe": "Beschreiben Sie in ein bis drei kurzen Sätzen, was die Gesellschaft tut – so, dass es auch jemand ohne Branchenkenntnis versteht. Beispiele: «Betrieb eines Malergeschäfts» oder «Handel mit Occasionsfahrzeugen sowie Reparatur- und Serviceleistungen». Vermeiden Sie reine Fachbegriffe und Abkürzungen.",
+            "kurzlabel": "Zweck",
+            "field": [
+                "Zweck"
+            ]
+        },
+        {
+            "id": "gesellschafter",
+            "section": "gesellschafter",
+            "type": "roster",
+            "ask": "Wer sind die Gesellschafterinnen und Gesellschafter?",
+            "hint": "Mindestens zwei Personen – erfassen Sie eine nach der anderen, mit den Angaben aus Pass oder ID.",
+            "why": "Alle Gesellschafterinnen und Gesellschafter werden mit Familienname, Vorname, Heimatort bzw. Staatsangehörigkeit, Wohnsitz, einem allfälligen belegten Titel und der Art ihrer Zeichnungsberechtigung ins Handelsregister eingetragen (HRegV Art. 41 und 119). Die Schreibweise der Namen richtet sich nach dem Ausweisdokument, auf dessen Grundlage die Angaben erhoben werden (HRegV Art. 119); Ausweisart und Ausweis-Nr. gehören zu den nicht öffentlichen Angaben des Formulars. Eine Kollektivgesellschaft braucht mindestens zwei Gesellschafter; zulässig sind nur natürliche Personen.",
+            "hilfe": "Erfassen Sie jede Person einzeln und tippen Sie auf «Hinzufügen». Übernehmen Sie Familienname und Vorname(n) buchstabengetreu aus Pass oder ID – inklusive Bindestriche und Doppelnamen; so vermeiden Sie Abweichungen zum Register. Der Wohnsitz ist die politische Gemeinde, in der die Person wohnt; bei einem Wohnsitz im Ausland tragen Sie Ort und Land ein. Der Heimatort steht auf der ID – er ist die Bürgergemeinde, nicht der Wohnort; ausländische Staatsangehörige lassen ihn leer. Die Staatsangehörigkeit geben alle an, Schweizerinnen und Schweizer mit «Schweiz». Ein akademischer Titel wird nur mit Nachweis eingetragen; die Kopie des Diploms laden Sie am Schluss bei den Beilagen hoch. Bei der Zeichnungsberechtigung wählen Sie «Einzelunterschrift», wenn die Person allein für die Gesellschaft unterschreiben darf, «Kollektivunterschrift zu zweien», wenn sie nur gemeinsam mit einer zweiten zeichnungsberechtigten Person zeichnet, eine der beiden Prokura-Varianten, wenn sie als Prokuristin oder Prokurist mit dem Zusatz «ppa.» zeichnet, oder «Ohne Zeichnungsberechtigung», wenn sie nicht für die Gesellschaft unterschreiben soll. Geburtsdatum, Privatadresse, Ausweisart und Ausweis-Nr. gehören zu den nicht öffentlichen Angaben des Formulars (Punkt 13). Die Ausweisart ist die ID oder der Pass – nehmen Sie das Dokument, dessen Kopie Sie beilegen; die Nummer steht auf dem Dokument.",
+            "kurzlabel": "Gesellschafter/innen",
+            "field": [
+                "Gesellschafter/innen",
+                "Nicht öffentliche Personalien"
+            ],
+            "item_fields": [
+                {
+                    "key": "name",
+                    "label": "Familienname",
+                    "type": "text",
+                    "placeholder": "wie im Pass oder in der ID",
+                    "pflicht": true
+                },
+                {
+                    "key": "vornamen",
+                    "label": "Vorname(n)",
+                    "type": "text",
+                    "placeholder": "wie im Pass oder in der ID",
+                    "pflicht": true
+                },
+                {
+                    "key": "titel",
+                    "label": "Titel (nur mit Nachweis, z.B. Kopie des Diploms)",
+                    "type": "text",
+                    "placeholder": "z.B. Dr. – leer lassen, wenn kein Titel eingetragen werden soll",
+                    "pflicht": false
+                },
+                {
+                    "key": "wohnsitz",
+                    "label": "Wohnsitz (politische Gemeinde)",
+                    "type": "autocomplete",
+                    "datenquelle": "gemeinden",
+                    "placeholder": "Gemeinde suchen … (Ausland: Ort und Land)",
+                    "pflicht": true
+                },
+                {
+                    "key": "heimatort",
+                    "label": "Heimatort (nur mit Schweizer Bürgerrecht)",
+                    "type": "autocomplete",
+                    "datenquelle": "gemeinden",
+                    "placeholder": "Gemeinde suchen …",
+                    "pflicht": false
+                },
+                {
+                    "key": "staatsangehoerigkeit",
+                    "label": "Staatsangehörigkeit",
+                    "type": "autocomplete",
+                    "datenquelle": "laender",
+                    "placeholder": "Land suchen …",
+                    "pflicht": true
+                },
+                {
+                    "key": "zeichnung",
+                    "label": "Zeichnungsberechtigung",
+                    "type": "select",
+                    "options": [
+                        [
+                            "Einzelunterschrift",
+                            "Einzelunterschrift – zeichnet allein"
+                        ],
+                        [
+                            "Kollektivunterschrift zu zweien",
+                            "Kollektivunterschrift zu zweien – nur gemeinsam mit einer zweiten Person"
+                        ],
+                        [
+                            "Einzelprokura",
+                            "Einzelprokura – als Prokurist/in allein, mit Zusatz «ppa.»"
+                        ],
+                        [
+                            "Kollektivprokura zu zweien",
+                            "Kollektivprokura zu zweien – als Prokurist/in nur zu zweit"
+                        ],
+                        [
+                            "ohne Zeichnungsberechtigung",
+                            "Ohne Zeichnungsberechtigung – darf nicht für die Gesellschaft unterschreiben"
+                        ]
+                    ],
+                    "pflicht": true
+                },
+                {
+                    "key": "geburtsdatum",
+                    "label": "Geburtsdatum (nicht öffentlich)",
+                    "type": "date",
+                    "pflicht": true
+                },
+                {
+                    "key": "privat_strasse",
+                    "label": "Privatadresse: Strasse und Nr. (nicht öffentlich)",
+                    "type": "text",
+                    "pflicht": true
+                },
+                {
+                    "key": "privat_plz_ort",
+                    "label": "Privatadresse: PLZ und Ort (nicht öffentlich)",
+                    "type": "autocomplete",
+                    "datenquelle": "plz",
+                    "placeholder": "PLZ oder Ort suchen …",
+                    "pflicht": true
+                },
+                {
+                    "key": "ausweisart",
+                    "label": "Ausweisart (nicht öffentlich)",
+                    "type": "select",
+                    "options": [
+                        [
+                            "ID",
+                            "Identitätskarte (ID)"
+                        ],
+                        [
+                            "Pass",
+                            "Pass"
+                        ]
+                    ],
+                    "pflicht": true
+                },
+                {
+                    "key": "ausweis_nr",
+                    "label": "Ausweis-Nr. (nicht öffentlich)",
+                    "type": "text",
+                    "pflicht": true
+                }
+            ]
+        },
+        {
+            "id": "wp_weiche",
+            "section": "weitere",
+            "type": "choice",
+            "key": "weitere_person",
+            "ask": "Sollen weitere Personen für die Gesellschaft unterschreiben dürfen, die nicht Gesellschafterin oder Gesellschafter sind?",
+            "why": "Auch Personen ohne Gesellschafterstellung können zeichnungsberechtigt sein – etwa als Direktorin oder als Prokurist. Sie werden dann mit ihren Personalien eingetragen (HRegV Art. 41 und 119).",
+            "hilfe": "Das kann z.B. eine leitende Angestellte sein, die Verträge für die Gesellschaft unterschreiben soll. Häufig geschieht das über eine Prokura: Die Person unterschreibt dann mit dem Zusatz «ppa.». Sollen nur die Gesellschafterinnen und Gesellschafter selbst unterschreiben, wählen Sie «Nein» – Sie können eine solche Person auch später eintragen lassen.",
+            "kurzlabel": "Weitere Personen?",
+            "options": [
+                [
+                    "nein",
+                    "Nein, nur die Gesellschafterinnen und Gesellschafter"
+                ],
+                [
+                    "ja",
+                    "Ja, weitere Personen sollen zeichnen dürfen"
+                ]
+            ],
+            "field": []
+        },
+        {
+            "id": "weitere_personen",
+            "section": "weitere",
+            "type": "roster",
+            "show_if": "weitere_person == 'ja'",
+            "ask": "Wer sind die weiteren zeichnungsberechtigten Personen?",
+            "hint": "Erfassen Sie eine Person nach der anderen, mit den Angaben aus Pass oder ID.",
+            "why": "Die zur Vertretung berechtigten Personen werden ins Handelsregister eingetragen – mit Familienname, Vorname, Heimatort bzw. Staatsangehörigkeit, Wohnsitz, einem allfälligen belegten Titel, ihrer Funktion und der Art ihrer Zeichnungsberechtigung (HRegV Art. 41 und 119). Die Schreibweise der Namen richtet sich nach dem Ausweisdokument (HRegV Art. 119).",
+            "hilfe": "Erfassen Sie jede Person einzeln und tippen Sie auf «Hinzufügen». Übernehmen Sie Familienname und Vorname(n) buchstabengetreu aus Pass oder ID – inklusive Bindestriche und Doppelnamen; so vermeiden Sie Abweichungen zum Register. Der Wohnsitz ist die politische Gemeinde, in der die Person wohnt; bei einem Wohnsitz im Ausland tragen Sie Ort und Land ein. Der Heimatort steht auf der ID – er ist die Bürgergemeinde, nicht der Wohnort; ausländische Staatsangehörige lassen ihn leer. Die Staatsangehörigkeit geben alle an, Schweizerinnen und Schweizer mit «Schweiz». Ein akademischer Titel wird nur mit Nachweis eingetragen; die Kopie des Diploms laden Sie am Schluss bei den Beilagen hoch. Die Funktion ist die Stellung der Person in der Gesellschaft, z.B. «Direktor» – hat sie keine besondere Stellung, tragen Sie «ohne Funktion» ein. «Einzelunterschrift» und «Kollektivunterschrift zu zweien» machen die Person voll zeichnungsberechtigt. Bei der Prokura unterschreibt die Person als Prokuristin bzw. Prokurist mit dem Zusatz «ppa.» – entweder allein (Einzelprokura) oder nur gemeinsam mit einer zweiten zeichnungsberechtigten Person (Kollektivprokura zu zweien). Geburtsdatum, Privatadresse, Ausweisart und Ausweis-Nr. gehören zu den nicht öffentlichen Angaben des Formulars (Punkt 13). Die Ausweisart ist die ID oder der Pass – nehmen Sie das Dokument, dessen Kopie Sie beilegen; die Nummer steht auf dem Dokument.",
+            "kurzlabel": "Weitere zeichnungsberechtigte Personen",
+            "field": [
+                "Weitere zeichnungsberechtigte Personen",
+                "Nicht öffentliche Personalien"
+            ],
+            "item_fields": [
+                {
+                    "key": "wp_name",
+                    "label": "Familienname",
+                    "type": "text",
+                    "placeholder": "wie im Pass oder in der ID",
+                    "pflicht": true
+                },
+                {
+                    "key": "wp_vornamen",
+                    "label": "Vorname(n)",
+                    "type": "text",
+                    "placeholder": "wie im Pass oder in der ID",
+                    "pflicht": true
+                },
+                {
+                    "key": "wp_titel",
+                    "label": "Titel (nur mit Nachweis, z.B. Kopie des Diploms)",
+                    "type": "text",
+                    "placeholder": "z.B. Dr. – leer lassen, wenn kein Titel eingetragen werden soll",
+                    "pflicht": false
+                },
+                {
+                    "key": "wp_wohnsitz",
+                    "label": "Wohnsitz (politische Gemeinde)",
+                    "type": "autocomplete",
+                    "datenquelle": "gemeinden",
+                    "placeholder": "Gemeinde suchen … (Ausland: Ort und Land)",
+                    "pflicht": true
+                },
+                {
+                    "key": "wp_heimatort",
+                    "label": "Heimatort (nur mit Schweizer Bürgerrecht)",
+                    "type": "autocomplete",
+                    "datenquelle": "gemeinden",
+                    "placeholder": "Gemeinde suchen …",
+                    "pflicht": false
+                },
+                {
+                    "key": "wp_staatsangehoerigkeit",
+                    "label": "Staatsangehörigkeit",
+                    "type": "autocomplete",
+                    "datenquelle": "laender",
+                    "placeholder": "Land suchen …",
+                    "pflicht": true
+                },
+                {
+                    "key": "wp_funktion",
+                    "label": "Funktion",
+                    "type": "text",
+                    "placeholder": "z.B. Direktor/in – oder «ohne Funktion»",
+                    "pflicht": true
+                },
+                {
+                    "key": "wp_zeichnung",
+                    "label": "Zeichnungsberechtigung",
+                    "type": "select",
+                    "options": [
+                        [
+                            "Einzelunterschrift",
+                            "Einzelunterschrift – zeichnet allein"
+                        ],
+                        [
+                            "Kollektivunterschrift zu zweien",
+                            "Kollektivunterschrift zu zweien – nur gemeinsam mit einer zweiten Person"
+                        ],
+                        [
+                            "Einzelprokura",
+                            "Einzelprokura – als Prokurist/in allein, mit Zusatz «ppa.»"
+                        ],
+                        [
+                            "Kollektivprokura zu zweien",
+                            "Kollektivprokura zu zweien – als Prokurist/in nur zu zweit"
+                        ]
+                    ],
+                    "pflicht": true
+                },
+                {
+                    "key": "wp_geburtsdatum",
+                    "label": "Geburtsdatum (nicht öffentlich)",
+                    "type": "date",
+                    "pflicht": true
+                },
+                {
+                    "key": "wp_privat_strasse",
+                    "label": "Privatadresse: Strasse und Nr. (nicht öffentlich)",
+                    "type": "text",
+                    "pflicht": true
+                },
+                {
+                    "key": "wp_privat_plz_ort",
+                    "label": "Privatadresse: PLZ und Ort (nicht öffentlich)",
+                    "type": "autocomplete",
+                    "datenquelle": "plz",
+                    "placeholder": "PLZ oder Ort suchen …",
+                    "pflicht": true
+                },
+                {
+                    "key": "wp_ausweisart",
+                    "label": "Ausweisart (nicht öffentlich)",
+                    "type": "select",
+                    "options": [
+                        [
+                            "ID",
+                            "Identitätskarte (ID)"
+                        ],
+                        [
+                            "Pass",
+                            "Pass"
+                        ]
+                    ],
+                    "pflicht": true
+                },
+                {
+                    "key": "wp_ausweis_nr",
+                    "label": "Ausweis-Nr. (nicht öffentlich)",
+                    "type": "text",
+                    "pflicht": true
+                }
+            ]
+        },
+        {
+            "id": "auszug_weiche",
+            "section": "auszug",
+            "type": "choice",
+            "key": "auszug_bestellen",
+            "ask": "Möchten Sie einen beglaubigten Handelsregisterauszug bestellen?",
+            "hint": "Gebühr: CHF 40.–",
+            "why": "Auf Verlangen erstellt das Handelsregisteramt beglaubigte Auszüge über die Einträge einer Rechtseinheit (HRegV Art. 11). Ob Sie einen bestellen, entscheiden Sie.",
+            "hilfe": "Der beglaubigte Auszug bestätigt die Eintragung Ihrer Gesellschaft amtlich. Banken verlangen ihn oft für die Kontoeröffnung, auch Vermieter oder Geschäftspartner fragen danach. Er kostet CHF 40.–. Unbeglaubigte Auszüge können Sie kostenlos auf zefix.ch herunterladen. Einen beglaubigten Auszug können Sie auch später bestellen – wählen Sie dann hier «Nein».",
+            "kurzlabel": "Beglaubigter Auszug",
+            "options": [
+                [
+                    "nein",
+                    "Nein, keinen beglaubigten Auszug",
+                    "unbeglaubigte Auszüge gibt es kostenlos auf zefix.ch"
+                ],
+                [
+                    "ja",
+                    "Ja, einen beglaubigten Auszug bestellen",
+                    "Gebühr CHF 40.–"
+                ]
+            ],
+            "field": [
+                "Bestellung eines beglaubigten Handelsregisterauszuges"
+            ]
+        },
+        {
+            "id": "gebuehrenadresse",
+            "section": "auszug",
+            "type": "form",
+            "ask": "An welche Adresse soll das Handelsregisteramt die Gebühren in Rechnung stellen?",
+            "hint": "Wir haben eingesetzt, was Sie bereits angegeben haben – bitte prüfen und bei Bedarf ändern.",
+            "why": "Das Formular verlangt eine Gebührenadresse (Punkt 9): An diese Adresse stellt das Handelsregisteramt seine Gebühren in Rechnung.",
+            "hilfe": "Unter «Firma / Namen» tragen Sie ein, wer die Rechnung erhält – meist die Gesellschaft selbst, z.B. «Siebenstein KLG», oder die Treuhänderin bzw. der Treuhänder, die oder der die Anmeldung erledigt. Bei der Anschrift: Strasse und Nr. (oder Postfach), dann PLZ und Ort aus der Liste. Bei einem c/o-Domizil setzen Sie vor die Adresse «c/o» mit dem Namen der Domizilhalterin oder des Domizilhalters.",
+            "kurzlabel": "Gebührenadresse",
+            "field": [
+                "Gebührenadresse"
+            ],
+            "prefill": {
+                "geb_name": "firma",
+                "geb_strasse": "dom_strasse",
+                "geb_plz_ort": "dom_plz_ort"
+            },
+            "fields": [
+                {
+                    "key": "geb_name",
+                    "label": "Gebührenadresse: Firma / Namen",
+                    "type": "text",
+                    "placeholder": "z.B. Siebenstein KLG",
+                    "pflicht": true
+                },
+                {
+                    "key": "geb_strasse",
+                    "label": "Gebührenadresse: Strasse und Nr. oder Postfach",
+                    "type": "text",
+                    "pflicht": true
+                },
+                {
+                    "key": "geb_plz_ort",
+                    "label": "Gebührenadresse: PLZ und Ort",
+                    "type": "autocomplete",
+                    "datenquelle": "plz",
+                    "placeholder": "PLZ oder Ort suchen …",
+                    "pflicht": true
+                }
+            ]
+        },
+        {
+            "id": "lieferadresse",
+            "section": "auszug",
+            "type": "form",
+            "show_if": "auszug_bestellen == 'ja'",
+            "optional": true,
+            "ask": "Soll der Auszug an eine andere Adresse gehen als an die Gebührenadresse?",
+            "hint": "Nur ausfüllen, wenn die Lieferadresse abweicht – sonst überspringen.",
+            "why": "Den beglaubigten Auszug erstellt das Handelsregisteramt auf Verlangen (HRegV Art. 11); die Lieferadresse sagt, wohin er gehen soll, wenn nicht an die Gebührenadresse.",
+            "hilfe": "Die Lieferadresse ist die Postadresse, an die der Auszug geht – z.B. Ihre Bank oder Ihr Treuhandbüro. Firma / Namen, dann Strasse und Nr. (oder Postfach) sowie PLZ und Ort aus der Liste. Geht der Auszug an die Gebührenadresse, tippen Sie auf «Überspringen».",
+            "kurzlabel": "Lieferadresse Auszug",
+            "field": [
+                "Lieferadresse für Handelsregisterauszug"
+            ],
+            "fields": [
+                {
+                    "key": "lief_name",
+                    "label": "Lieferadresse: Firma / Namen",
+                    "type": "text",
+                    "pflicht": false
+                },
+                {
+                    "key": "lief_strasse",
+                    "label": "Lieferadresse: Strasse und Nr. oder Postfach",
+                    "type": "text",
+                    "pflicht": false
+                },
+                {
+                    "key": "lief_plz_ort",
+                    "label": "Lieferadresse: PLZ und Ort",
+                    "type": "autocomplete",
+                    "datenquelle": "plz",
+                    "placeholder": "PLZ oder Ort suchen …",
+                    "pflicht": false
+                }
+            ]
+        },
+        {
+            "id": "kontakt",
+            "section": "kontakt",
+            "type": "form",
+            "ask": "Wer ist für Rückfragen des Handelsregisteramts erreichbar?",
+            "hint": "Die anmeldende Person oder die Treuhänderin bzw. der Treuhänder.",
+            "why": "Das Formular verlangt diese Kontaktangaben ausdrücklich (Punkt 14): So kann das Handelsregisteramt Rückfragen zur Anmeldung rasch klären.",
+            "hilfe": "Tragen Sie die Person ein, die über die Anmeldung Auskunft geben kann – eine Gesellschafterin, ein Gesellschafter oder die Treuhänderin bzw. der Treuhänder, die oder der die Anmeldung vorbereitet. Telefon: eine Nummer, unter der die Person tagsüber erreichbar ist, z.B. 052 632 00 00 oder 079 123 45 67. Prüfen Sie die E-Mail-Adresse auf Tippfehler – sonst erreichen unsere Rückfragen die Person nicht.",
+            "kurzlabel": "Kontaktperson",
+            "field": [
+                "Kontaktperson für Rückfragen"
+            ],
+            "fields": [
+                {
+                    "key": "kp_name",
+                    "label": "Familienname",
+                    "type": "text",
+                    "pflicht": true
+                },
+                {
+                    "key": "kp_vornamen",
+                    "label": "Vorname(n)",
+                    "type": "text",
+                    "pflicht": true
+                },
+                {
+                    "key": "kp_telefon",
+                    "label": "Telefon",
+                    "type": "text",
+                    "placeholder": "z.B. 052 632 00 00 oder 079 123 45 67",
+                    "pflicht": true
+                },
+                {
+                    "key": "kp_email",
+                    "label": "E-Mail",
+                    "type": "text",
+                    "placeholder": "z.B. name@example.ch",
+                    "pflicht": true
+                }
+            ]
+        },
+        {
+            "id": "ausweiskopien",
+            "section": "beilagen",
+            "type": "doc_scan",
+            "ask": "Legen Sie die Ausweiskopien aller erfassten Personen bei.",
+            "document": "Ausweiskopien (Pass oder ID) aller Gesellschafter/innen und weiteren zeichnungsberechtigten Personen",
+            "why": "Mit der Anmeldung sind Belege einzureichen, soweit die einzutragenden Tatsachen nicht aus der Anmeldung selbst hervorgehen oder andere Vorschriften sie verlangen (HRegV Art. 40). Für die Personalien verlangt das Formular eine Kopie des Ausweises jeder erfassten Person.",
+            "hilfe": "Für jede Gesellschafterin, jeden Gesellschafter und jede weitere zeichnungsberechtigte Person eine gut lesbare Kopie des Ausweises, den Sie bei der Ausweisart angegeben haben (ID oder Pass). Fotografieren oder scannen Sie jedes Dokument so, dass Name, Vornamen und Nummer lesbar sind.",
+            "kurzlabel": "Ausweiskopien",
+            "field": [
+                "Ausweiskopien"
+            ]
+        },
+        {
+            "id": "beleg_titel",
+            "section": "beilagen",
+            "type": "doc_scan",
+            "optional": true,
+            "ask": "Soll ein akademischer Titel eingetragen werden? Dann legen Sie den Nachweis bei.",
+            "document": "Nachweis zum akademischen Titel (z.B. Kopie des Diploms)",
+            "why": "Akademische Titel werden nur ins Handelsregister eingetragen, wenn sie belegt sind (HRegV Art. 119).",
+            "hilfe": "Als Nachweis genügt eine gut lesbare Kopie des Diploms – für jede Person mit Titel eine eigene Kopie. Hat niemand einen Titel angegeben, überspringen Sie diesen Schritt.",
+            "kurzlabel": "Titel-Nachweis",
+            "field": []
+        },
+        {
+            "id": "hinweis_unterschriften",
+            "section": "beilagen",
+            "type": "note",
+            "text": "Fast geschafft. Drucken Sie die Anmeldung aus: Alle Gesellschafterinnen und Gesellschafter unterschreiben sie (Punkt 11), alle weiteren zeichnungsberechtigten Personen ebenfalls (Punkt 12) – bei einem c/o-Domizil zusätzlich die Domizilhalterin oder der Domizilhalter (Punkt 3.2). Sämtliche Unterschriften müssen amtlich oder notariell beglaubigt sein, zum Beispiel beim Handelsregisteramt, bei einer Schaffhauser Gemeindekanzlei oder bei einem Notariat; bringen Sie dazu einen gültigen Pass oder eine gültige Identitätskarte mit. Wird eine Unterschrift im Ausland beglaubigt, braucht sie zusätzlich eine Apostille bzw. Überbeglaubigung. Reichen Sie die unterschriebene Anmeldung im Original zusammen mit den Beilagen ein.",
+            "kurzlabel": "Hinweis Unterschriften",
+            "field": []
+        }
+    ],
+    "review": {
+        "group_by": "section",
+        "editable": true,
+        "highlight": [
+            {
+                "answer": "firma",
+                "prompt": "Ist die Firma exakt so geschrieben, wie sie eingetragen werden soll – inklusive Rechtsform (Kollektivgesellschaft, KlG oder KLG)?"
+            },
+            {
+                "answer": "domizil_art",
+                "prompt": "Hat die Gesellschaft an der Adresse wirklich eigene Geschäftsräume mit persönlich erreichbaren Mitarbeitenden – oder ist es ein c/o-Domizil?"
+            },
+            {
+                "answer": "gesellschafter",
+                "prompt": "Sind alle Gesellschafterinnen und Gesellschafter erfasst – mit den Personalien buchstabengetreu wie im Ausweis?"
+            },
+            {
+                "answer": "beginn",
+                "prompt": "Stimmt das Datum des Beginns der Gesellschaft?"
+            },
+            {
+                "answer": "kontakt",
+                "prompt": "Sind Telefonnummer und E-Mail-Adresse der Kontaktperson korrekt?"
+            }
+        ]
+    },
+    "ausgelassen": []
+}

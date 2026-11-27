@@ -27,6 +27,7 @@ Afterwards scripts/gesetz_stand.py and scripts/extract_quotes.py (the new articl
 """
 import json, os, re, shutil, sys
 from citygov.core.common import ROOT, DB_PATH, connect
+from citygov.core import entfernt
 from citygov.checks.validate_db import validate
 from citygov.load.migrate_2026_11_05b import artikeltext, norm, ziel
 
@@ -45,8 +46,11 @@ def pruefen(c, beleg):
     """[(field id, removals [(article id)], additions [(article id, last_checked)], basis or None,
     review)] after every gate, and the errors."""
     tun, fehler = [], []
+    weg = set(entfernt.formulare())            # Formulare a later reviewed migration removed (275 on 2026-11-27)
     for f in beleg["felder"]:
         did = f["data_field_id"]
+        if f["form_id"] in weg and not c.execute("SELECT 1 FROM form WHERE id=?", [f["form_id"]]).fetchone():
+            continue
         r = c.execute("SELECT form_id, name, basis_typ, coalesce(basis_begruendung,''), no_basis FROM data_field "
                       "WHERE id=?", [did]).fetchone()
         if r is None or (r[0], r[1]) != (f["form_id"], f["name"]):

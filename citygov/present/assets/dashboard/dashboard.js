@@ -2806,6 +2806,11 @@ const MARKE=LAB.marke||{}, MARKE_ERKL=LAB.marke_erkl||{}, MARKE_KOMBI=LAB.marke_
   MARKE_NEIN=LAB.marke_nein||{}, MARKE_DVSH_WEG=LAB.marke_dvsh_weg||{},
   DVSH_GRUND=LAB.dvsh_grund||{}, DVSH_KORREKT=LAB.dvsh_korrekt||{}, DVSH_VORSCHLAG=LAB.dvsh_vorschlag||{}, DEFINITION=LAB.definition||{},
   MARKE_DVSH_WEG_KURZ=LAB.marke_dvsh_weg_kurz||{}, DVSH_GRUND_FORMULAR=LAB.dvsh_grund_formular||{};
+// what reviewed migrations removed (quellenabgleich.entfernt): an old link says why and where the newer edition is
+const ENTFERNT_GRUND=LAB.entfernt_grund||{}, ENTF=QA.entfernt||{formulare:[],services:[]}, entfF={}, entfS={};
+(ENTF.formulare||[]).forEach(e=>{entfF[e.id]=e;}); (ENTF.services||[]).forEach(e=>{entfS[e.id]=e;});
+const entfSatz=(e,art)=>`${art==='formular'?'Das Formular':'Der Service'} «${esc(e.titel||e.name||'')}» ist seit dem ${esc(fmtDate(e.datum))} nicht mehr in der Databank — ${esc(lab(ENTFERNT_GRUND,e.grund))}. ${esc(e.befund||'')}`
+  +(e.neuere_ausgabe&&formById[e.neuere_ausgabe]?` Die neuere Ausgabe: ${formLink(formById[e.neuere_ausgabe].service_id,e.neuere_ausgabe,esc(formById[e.neuere_ausgabe].title))}.`:'');
 // the reason in the wording of a service or of a Formular (a Formular can sit under a DVSH service)
 const grundLab=(g,formular)=>formular&&DVSH_GRUND_FORMULAR[g]?DVSH_GRUND_FORMULAR[g]:lab(DVSH_GRUND,g);
 // why the DVSH model lacks this service / Formular and whether the databank is right (dvsh_abgleich):
@@ -2960,6 +2965,16 @@ function viewAbgleich(){
         :`Jeder Service und jedes Formular ohne DVSH-Marke ist gegen den ganzen DVSH-Abzug vom ${esc(fmtDate(A.abzug))} geprüft`} (alle Modelle, auch Entwürfe und Papierkorb, die früheren Abzüge, die Dateien und ihre Fingerabdrücke): warum das DVSH es nicht hat und ob die Databank es zu Recht so führt — Urteil und skeptische Zweitprüfung, die vor allem nach verpassten DVSH-Treffern sucht. Den Grund zeigt jede Service- und Formular-Seite.</p>`;})()
       :'<p class="hint">Der Abgleich je Service und Formular ist noch nicht geladen.</p>'}</div>
     ${A?tab('service','Service','Services')+tab('formular','Formular','Formulare'):''}`;};
+  // what reviewed migrations removed: reason, evidence, the newer edition (removing is never silent)
+  const entfBlock=()=>{const F=ENTF.formulare||[], S=ENTF.services||[]; if(!F.length&&!S.length) return '';
+    const d=[...F,...S].map(x=>x.datum).sort().pop();
+    return `<h4 class="hscope" id="entfernt">Aus der Databank entfernt</h4>
+    <p class="hint">Es bleiben nur aktuelle Services und Formulare (Entscheid des Inhabers vom ${esc(fmtDate(d))}): abgelaufene und ausserkantonale Formulare, ältere Ausgaben und Formulare, die die Dienststelle nicht mehr anbietet, sind entfernt — ein Service nur, wenn er danach weder ein Formular noch ein DVSH-Modell hatte. Was nur eine ältere Ausgabe hielt und für die neuere gilt, ist vorher übertragen. Die Kennungen bleiben als «entfallen» oder «abgelöst» stehen.</p>
+    <div class="regstats">${Object.entries(ENTF.gruende||{}).map(([g,n])=>`<span class="rstat">${esc(lab(ENTFERNT_GRUND,g))} <b>${nf(n)}</b></span>`).join('')}${S.length?`<span class="rstat">Services ${esc(lab(ENTFERNT_GRUND,'ohne_formular'))} <b>${nf(S.length)}</b></span>`:''}</div>
+    <details class="card"><summary><b>${pl(F.length,'Formular','Formulare')}${S.length?' und '+pl(S.length,'Service','Services'):''}</b> — Grund und Befund anzeigen</summary>
+      <div class="tscroll"><table class="ft fit"><thead><tr><th>Entfernt</th><th>Grund</th><th>Befund</th></tr></thead><tbody>${
+      F.map(e=>`<tr><td>${esc(e.titel)} <span class="muted">(Formular ${nf(e.id)})</span></td><td class="small">${esc(lab(ENTFERNT_GRUND,e.grund))}${e.neuere_ausgabe&&formById[e.neuere_ausgabe]?`<br>neuere Ausgabe: ${formLink(formById[e.neuere_ausgabe].service_id,e.neuere_ausgabe,esc(formById[e.neuere_ausgabe].title))}`:''}</td><td class="small">${esc(e.befund)}</td></tr>`).join('')}${
+      S.map(e=>`<tr><td>${esc(e.name)} <span class="muted">(Service ${nf(e.id)})</span></td><td class="small">${esc(lab(ENTFERNT_GRUND,e.grund))}</td><td class="small">${esc(e.befund)}</td></tr>`).join('')}</tbody></table></div></details>`;};
   // the online forms behind «Online erledigen», by what the databank holds of them
   const onlineBlock=()=>{const O=QP&&QP.online; if(!O) return '';
     const all=[]; const seen={};
@@ -3025,6 +3040,7 @@ function viewAbgleich(){
       ${QA.marken?['services','formulare'].map(t=>`<div class="regstats" role="group" aria-label="${t==='services'?'Services':'Formulare'} nach DVSH und Live"><span class="rstat"><b>${t==='services'?'Services':'Formulare'} der Databank</b></span>${['dvsh_live','nur_dvsh','nur_live','keins'].map(k=>`<span class="rstat">${esc(lab(MARKE_KOMBI,k))} <b>${nf(QA.marken[t][k]||0)}</b></span>`).join('')}</div>`).join('')
         +`<p class="hint">Eine DVSH-Modellierung ist ein Eintrag im DVSH-Modell; ein Service der Databank kann mehrere davon tragen, wenn sie dasselbe Verfahren abbilden — darum weichen die Zahlen voneinander ab. ${esc(lab(MARKE_ERKL,'dvsh_formular'))}${QA.marken.dvsh_weg?` ${pl(QA.marken.dvsh_weg,'Service war','Services waren')} mit dem DVSH verknüpft, ${plw(QA.marken.dvsh_weg,'ist','sind')} im aktuellen Abzug aber nicht mehr (oder nie belegt) enthalten — ${plw(QA.marken.dvsh_weg,'er bleibt','sie bleiben')} in der Databank und ${plw(QA.marken.dvsh_weg,'trägt','tragen')} keine DVSH-Marke.`:''}</p>`:''}
     ${defBlock()}
+    ${entfBlock()}
     ${liveBlock()}
     <div class="sumbox card"><div class="gcap">Dateien aus DVSH, SHEP und dem Live-Portal: <b class="sumtot">${nf(QA.n_dokumente||0)}</b></div>
       <ul class="gdist">${DOK_ORDER.filter(k=>D[k]).map(k=>`<li>${dokBadge({stand:k})} <a class="dlink" href="#dok-${k}"><b class="sumn">${nf(D[k])}</b></a></li>`).join('')}</ul></div>
@@ -3209,6 +3225,10 @@ function viewFields(){
     const fx=formById[+String(state.sub).slice(5).split('~')[0]];
     if(fx&&svcById[fx.service_id]){state.service=String(fx.service_id); return render();}
   }
+  if(!s){const eF=String(state.sub||'').startsWith('form-')?entfF[+String(state.sub).slice(5).split('~')[0]]:null, eS=entfS[state.service];
+    if(eF||eS){m.innerHTML=pageHead(eF?'Formular entfernt':'Service entfernt','Der Link zeigt auf eine Zeile, die aus der Databank entfernt ist.')
+      +`<div class="nores">${entfSatz(eF||eS,eF?'formular':'service')} ${goLink('abgleich','','Alles Entfernte ›','inl')} · ${goLink('fields','','Alle Services ›','inl')}</div>`;
+      wireGo(m); return;}}
   if(!s){m.innerHTML=pageHead('Service-Seite','Dieser Service ist nicht in der Databank (ID '+esc(String(state.service))+') — der Link ist veraltet oder vertippt.')
     +`<div class="nores">Unbekannter Service — bitte in der Navigation einen Service wählen. ${goLink('fields','','Alle Services ›','inl')} · ${goLink('home','','Zur Übersicht ›','inl')}</div>`;
     wireGo(m); return;}
@@ -3239,7 +3259,8 @@ function viewFields(){
       dmWire(m);
       return;
     }
-    fBad=`Formular «${esc(fidS)}» gehört nicht zu diesem Service — gezeigt wird die Service-Seite.`; state.sub='felder';
+    fBad=entfF[fid]?`${entfSatz(entfF[fid],'formular')} Gezeigt wird die Service-Seite.`
+      :`Formular «${esc(fidS)}» gehört nicht zu diesem Service — gezeigt wird die Service-Seite.`; state.sub='felder';
   }
   if(state.sub!=='gesetze'&&state.sub!=='felder'){fBad=`Ansicht «${esc(String(state.sub))}» ist auf dieser Seite unbekannt — gezeigt wird die Service-Seite.`; state.sub='felder';}
   const laws=svcLaws(dv);

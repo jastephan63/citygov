@@ -91,7 +91,18 @@ re-enabled (`gh repo edit … --visibility public --accept-visibility-change-con
    (`service.art = 'sammlung'`, one row, never counted as a service); evidence
    `quellen/korrekturen/formulare_ohne_service_2026-11-27.json`, applied by
    `scripts/migrate_2026_11_27.py` (14 Formulare moved, 19 into the collection, 35 rows dissolved,
-   their identifiers «abgelöst» in `quellen/kennung_abloesungen.json` where a target exists). Every service and every
+   their identifiers «abgelöst» in `quellen/kennung_abloesungen.json` where a target exists). Owner
+   decision of 2026-11-27 (second): «We only want the current up to date services and Formulare» —
+   expired and foreign Formulare, older editions and Formulare the Dienststelle no longer offers are
+   removed, and a service only when nothing else holds it (no Formular, no DVSH model); evidence
+   `quellen/korrekturen/entfernt_2026-11-27.json` (reason, proof, the newer edition), applied by
+   `scripts/migrate_2026_11_27b.py` (20 Formulare, 4 services; what only an older edition held and
+   that is valid for the newer one moved over first). A removed row is never silent: its identifier
+   stays «entfallen» or «abgelöst», the page «Abgleich DVSH, SHEP & Live» lists it under «Aus der
+   Databank entfernt», and an old link to it says why (`quellenabgleich.entfernt`). Replaying older
+   evidence skips what `citygov/core/entfernt.py` lists, and `ingest_new.py` never takes a removed
+   file in again. A newer edition found online is taken in like any new file (download only with
+   the owner's yes), never by keeping the old one. Every service and every
    Formular carries two independent marks: «DVSH» (the CURRENT DVSH harvest models it; for a
    Formular: a DVSH model offers its file in any edition, or its fields come from a DVSH form
    definition — a Formular without the mark can still sit under a DVSH service, the page then says

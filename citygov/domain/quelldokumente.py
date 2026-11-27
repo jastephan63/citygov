@@ -424,6 +424,26 @@ def pruefen_live(forms, portal):
 _LIVE_FORMULAR = ("datei_live", "inhalt_live", "aeltere_live", "neuere_live", "online_live")
 
 
+def entfernt(conn):
+    """What reviewed migrations removed (quellen/korrekturen/entfernt_*.json, citygov.core.entfernt):
+    the Formulare and services no longer in the databank, each with its reason, its evidence and —
+    for an older edition — the Formular that holds the newer one. Only rows that are really gone
+    are listed (a file not yet applied lists nothing). Shown on #abgleich and where an old link
+    points at a removed row: removing a row is never silent."""
+    from citygov.core import entfernt as E
+    da_f = {r[0] for r in conn.execute("SELECT id FROM form")}
+    da_s = {r[0] for r in conn.execute("SELECT id FROM service")}
+    formulare = [{"id": e["form_id"], "titel": e["titel"], "service_id": e["service_id"], "grund": e["grund"],
+                  "befund": e["befund"], "neuere_ausgabe": e.get("neuere_ausgabe"), "kennung": e.get("kennung"),
+                  "datum": e["datum"]}
+                 for e in sorted(E.formulare().values(), key=lambda x: x["form_id"]) if e["form_id"] not in da_f]
+    services = [{"id": e["service_id"], "name": e["name"], "grund": "ohne_formular", "befund": e["befund"],
+                 "formular": e.get("formular"), "kennung": e.get("kennung"), "datum": e["datum"]}
+                for e in sorted(E.services().values(), key=lambda x: x["service_id"]) if e["service_id"] not in da_s]
+    return {"formulare": formulare, "services": services,
+            "gruende": {g: sum(1 for f in formulare if f["grund"] == g) for g in E.GRUENDE if any(f["grund"] == g for f in formulare)}}
+
+
 def marken(conn, services, forms):
     """The two marks every service and Formular carries (owner decision 2026-11-26), independent of
     each other: «DVSH» — the current DVSH harvest holds it (a service with a DVSH model row; a

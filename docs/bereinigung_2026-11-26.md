@@ -1,6 +1,6 @@
 # Cleanup plan of 2026-11-26 — for the owner's decision
 
-Part of this plan was applied on 2026-11-27 by the owner's decision on the rows that are no service of their own (see the notes «Applied 2026-11-27»); everything else is still open for the owner. It combines the quality check of 2026-11-26 (duplicates, redundancy, dashboard; every finding second-reviewed) and the DVSH comparison of 2026-11-26 (every service and Formular without the DVSH mark, judged and second-reviewed; `quellen/dokumente/dvsh_abgleich_2026-11-26.json`, shown per item on the dashboard). Each step names what stays, what goes and what is carried over first, so no reviewed layer (legal bases, purpose, Beilagen, remedies, flows, online-form judgements) is lost. Removing a row is never silent: its identifier is marked «entfallen» (`kennungen.py`), and the change goes through a migration with its evidence under `quellen/korrekturen/`.
+Part of this plan was applied on 2026-11-27 by the owner's decisions on the rows that are no service of their own and on keeping only current Formulare and services (see the notes «Applied 2026-11-27»); everything else is still open for the owner. It combines the quality check of 2026-11-26 (duplicates, redundancy, dashboard; every finding second-reviewed) and the DVSH comparison of 2026-11-26 (every service and Formular without the DVSH mark, judged and second-reviewed; `quellen/dokumente/dvsh_abgleich_2026-11-26.json`, shown per item on the dashboard). Each step names what stays, what goes and what is carried over first, so no reviewed layer (legal bases, purpose, Beilagen, remedies, flows, online-form judgements) is lost. Removing a row is never silent: its identifier is marked «entfallen» (`kennungen.py`), and the change goes through a migration with its evidence under `quellen/korrekturen/`.
 
 **A step that removes or merges a service row** would lift the owner decision of 2026-11-26 that every service stays (MAINTAINING.md rule 3) for exactly that row. On 2026-11-27 the owner lifted it for the rows the comparison judged no service of their own (§3/§4 and parts of §2/§5, applied); still open: 450, 535, 570 (§5) and the swap of 339/340 (§3). Without the owner's yes these stay, as the dashboard shows them now: with their marks and the reason why the DVSH model lacks them.
 
@@ -11,7 +11,9 @@ Part of this plan was applied on 2026-11-27 by the owner's decision on the rows 
 
 ## 2. An older edition next to the newer one — only the newest edition stays (rule 5)
 
-**Applied in part 2026-11-27:** Formular 407 now sits under service 189 and Formular 213 under service 212 (their own rows dissolved); the edition question below — carry over, then remove the older edition — is still open for every pair.
+**Applied 2026-11-27 (owner's decision «We only want the current up to date services and Formulare», `scripts/migrate_2026_11_27b.py`, evidence `quellen/korrekturen/entfernt_2026-11-27.json`):** the older editions 385, 363, 384, 386, 391, 420, 407, 213 and 395 are removed. Carried over first: for 363 -> 361 the Beilagen from the DVSH Unterlagen, the outcome with its remedy verdict and the guided flow (rebuilt for 361's fields); the citations only 384, 407 and 213 held were checked against the law text and do not apply to the newer edition (reasons in the evidence). The files DVSH still offers (385, 363) are recorded as older editions of 53 and 361; the eForm HRA_neu_KLG, which follows the 2018 wording of 363, has no counterpart in the databank any more. 395 had no newer edition in the databank: service 395 stays without a Formular until the Energiefachstelle names the current edition. The text below is the plan as it stood.
+
+**Applied in part 2026-11-27 (earlier):** Formular 407 now sits under service 189 and Formular 213 under service 212 (their own rows dissolved); the edition question below — carry over, then remove the older edition — is still open for every pair.
 
 Before removing the older row, carry over what only it holds (citations, Beilagen, outcome, remedy verdict, flow — rebuilt for the newer fields).
 
@@ -59,7 +61,9 @@ The definition shown on the dashboard excludes working and check sheets an offic
 
 ## 5. No longer offered or not a cantonal procedure — remove, or keep marked as historical
 
-**Applied in part 2026-11-27:** 173–175, 348 and 351 sit in the collection «Formulare ohne Service»; service 600 (Merkblatt only) and 492 (merged into 491) are dissolved; 97 and 388 keep their service rows. Whether the Formulare stay (as historical) or go is still open.
+**Applied 2026-11-27 (same decision and evidence as §2):** removed the expired consultation questionnaires 173–175, the Thurgau Formulare 348 and 351, and the Formulare the Dienststelle no longer offers — 97, 388 and, beyond this list, 275, 299, 369 and 424 (the online check of 2026-07-31 no longer found them); services 97, 299, 369 and 388 went with them, 275 and 424 stay (DVSH models them). Still open: services 450, 535 and 570.
+
+**Applied in part 2026-11-27 (earlier):** 173–175, 348 and 351 sit in the collection «Formulare ohne Service»; service 600 (Merkblatt only) and 492 (merged into 491) are dissolved; 97 and 388 keep their service rows. Whether the Formulare stay (as historical) or go is still open.
 
 - Formular 173 «Stellungnahme betreffend Totalrevision des Polizeigesetzes» — consultation questionnaire, deadline passed (2024).
 - Formular 174 «Stellungnahme betreffend Teilrevision des Bevölkerungsschutzgesetzes» — consultation questionnaire, deadline passed (2024).
