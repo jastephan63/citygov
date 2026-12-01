@@ -17,9 +17,9 @@ service / Formular exists; a named DVSH id is a model of the current harvest or 
 harvest removed; «mit DVSH verknüpfen» names a DVSH model, «in einem anderen Service aufgehen» /
 «unter einen anderen Service stellen» a target service that exists and is not the item's own;
 finding and evidence are written out. The table's CHECKs cover the first verdict too. A verdict
-on a row a reviewed migration dissolved (quellen/korrekturen/formulare_ohne_service_*.json,
-«aufloesen») or removed (quellen/korrekturen/entfernt_*.json, citygov.core.entfernt) is not
-loaded; one that names such a row as its target loses the target. The table is rebuilt from the file (idempotent). Staging -> validate -> swap.
+on a row a reviewed migration dissolved (quellen/korrekturen/formulare_ohne_service_*.json and
+einordnung_*.json, «aufloesen») or removed (quellen/korrekturen/entfernt_*.json, citygov.core.entfernt)
+is not loaded; one that names such a row as its target loses the target. The table is rebuilt from the file (idempotent). Staging -> validate -> swap.
 
     python3 scripts/load_dvsh_abgleich.py quellen/dokumente/dvsh_abgleich_<date>.json
 """
@@ -81,6 +81,20 @@ def main():
         for m in e.get("in_sammlung", []):
             gesammelt[m["form_id"]] = (f"{datum}: in die Sammlung «{(e.get('sammlung') or {}).get('name', 'Formulare ohne Service')}» "
                                        "gestellt (Entscheid des Inhabers)")
+    # the strict review of 2026-11-30 (quellen/korrekturen/einordnung_*.json): merged and dissolved rows,
+    # Formulare moved under their procedure, into the new row or into a category
+    for f in sorted(glob.glob(os.path.join(ROOT, "quellen", "korrekturen", "einordnung_*.json"))):
+        e = json.load(open(f, encoding="utf-8"))
+        datum = os.path.basename(f)[len("einordnung_"):-len(".json")]
+        aufgeloest |= {a["service_id"] for a in e.get("aufloesen", [])} | {(e.get("sammlung_alt") or {}).get("service_id")}
+        for m in e.get("verschieben", []):
+            verschoben[m["form_id"]] = (m["nach_service_id"], f"{datum}: unter «{m['nach_service']}» gestellt (strenge Prüfung, "
+                                                              "Entscheid des Inhabers)")
+        nz = e.get("neue_zeile") or {}
+        for fid in nz.get("formulare", []):
+            verschoben[fid] = (None, f"{datum}: unter die neue Zeile «{nz['name']}» gestellt (Entscheid des Inhabers)")
+        for m in e.get("in_kategorie", []):
+            gesammelt[m["form_id"]] = f"{datum}: in die Kategorie «{m['sammlung_name']}» gestellt (strenge Prüfung, Entscheid des Inhabers)"
     # Formulare and services a later reviewed migration removed (only current ones stay, 2026-11-27)
     weg_formulare = set(entfernt.formulare())
     aufgeloest |= set(entfernt.services())

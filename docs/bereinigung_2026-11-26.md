@@ -1,10 +1,12 @@
 # Cleanup plan of 2026-11-26 — for the owner's decision
 
-Part of this plan was applied on 2026-11-27 by the owner's decisions on the rows that are no service of their own and on keeping only current Formulare and services (see the notes «Applied 2026-11-27»); everything else is still open for the owner. It combines the quality check of 2026-11-26 (duplicates, redundancy, dashboard; every finding second-reviewed) and the DVSH comparison of 2026-11-26 (every service and Formular without the DVSH mark, judged and second-reviewed; `quellen/dokumente/dvsh_abgleich_2026-11-26.json`, shown per item on the dashboard). Each step names what stays, what goes and what is carried over first, so no reviewed layer (legal bases, purpose, Beilagen, remedies, flows, online-form judgements) is lost. Removing a row is never silent: its identifier is marked «entfallen» (`kennungen.py`), and the change goes through a migration with its evidence under `quellen/korrekturen/`.
+Part of this plan was applied on 2026-11-27 by the owner's decisions on the rows that are no service of their own and on keeping only current Formulare and services (see the notes «Applied 2026-11-27»), most of the rest on 2026-11-30 by the strict review (`docs/bereinigung_2026-11-30.md`, notes «Applied 2026-11-30»); §6 and §7 are still open for the owner. It combines the quality check of 2026-11-26 (duplicates, redundancy, dashboard; every finding second-reviewed) and the DVSH comparison of 2026-11-26 (every service and Formular without the DVSH mark, judged and second-reviewed; `quellen/dokumente/dvsh_abgleich_2026-11-26.json`, shown per item on the dashboard). Each step names what stays, what goes and what is carried over first, so no reviewed layer (legal bases, purpose, Beilagen, remedies, flows, online-form judgements) is lost. Removing a row is never silent: its identifier is marked «entfallen» (`kennungen.py`), and the change goes through a migration with its evidence under `quellen/korrekturen/`.
 
 **A step that removes or merges a service row** would lift the owner decision of 2026-11-26 that every service stays (MAINTAINING.md rule 3) for exactly that row. On 2026-11-27 the owner lifted it for the rows the comparison judged no service of their own (§3/§4 and parts of §2/§5, applied); still open: 450, 535, 570 (§5) and the swap of 339/340 (§3). Without the owner's yes these stay, as the dashboard shows them now: with their marks and the reason why the DVSH model lacks them.
 
 ## 1. The same file held twice — merge
+
+**Applied 2026-11-30 (owner: «delete the duplicates», `scripts/migrate_2026_11_30.py`):** 154 and 410 are removed, 498 and 499 stay; carried over first: purpose, publisher, recipients and online check (the same file). The citations of 154 and 410 were judged on a coarser field model and are recorded in `quellen/korrekturen/entfernt_2026-11-30.json` for the legal-basis review of 498 and 499, not carried over.
 
 - Formular 154 «Fragebogen zur Klärung der örtlichen Zuständigkeit bei unklaren Zuständigkeitsfällen» and Formular 498 «Fragebogen zur Klärung der örtlichen Zuständigkeit»: byte-identical. Keep 498 (full field model; the file DVSH offers). Carry over from 154 first: its legal-basis links, basis types, purpose, disclosures, Beilagen, publisher, online check, title where it is the printed one. Then remove 154.
 - Formular 410 «Gesuch für die Einfuhr oder Wiedereinfuhr von Hunden, Katzen oder Frettchen aus einem Tollwut-Risikoland» and Formular 499 «Gesuch für die Einfuhr oder Wiedereinfuhr von Hunden, Katzen oder Frettchen aus einem Tollwut-Risikoland»: byte-identical. Keep 499 (full field model; the file DVSH offers). Carry over from 410 first: its legal-basis links, basis types, purpose, disclosures, Beilagen, publisher, online check, title where it is the printed one. Then remove 410.
@@ -30,6 +32,8 @@ Before removing the older row, carry over what only it holds (citations, Beilage
 
 ## 3. Not a service of its own — the Formular moves; a service row left empty goes
 
+**Applied 2026-11-30 (strict review):** Formular 306 is removed as the older copy of 371 (its file, which DVSH still offers under «Amtliche Beglaubigungen», is recorded as the older edition of 371). Of 339/340, the vineyard Formular 340 moved to service 339; the direct-payment Formular 339 stays under 339, where DVSH attaches its file (owner: «When in doubt, do what the DVSH does»), so service 340 keeps only its online form.
+
 **Applied 2026-11-27 (owner's decision, `scripts/migrate_2026_11_27.py`):** every row the comparison judged no service of its own (except 74, which stays) — its Formular moved under the procedure the comparison names, or into the collection «Formulare ohne Service» (including the Feuerwehr fitness forms 195, 198, 199 and §4's sheets, which stay Formulare there). Still open from this section: Formular 306 (under service 371) and the swap of 339/340.
 
 - Formular 11 «Angaben zur Unternehmung / Selbstdeklaration – Fragebogen für Anbieterinnen und Anbieter im Submissionsverfahren» → service 10 «Teilnahmeantrag für die erste Stufe des selektiven Verfahrens» (a Beilage or step of that procedure; evidence in the comparison).
@@ -49,6 +53,8 @@ Before removing the older row, carry over what only it holds (citations, Beilage
 
 ## 4. Not a Formular in the sense of the databank — record as «kein Formular»
 
+**Applied 2026-11-30 (strict review):** 9, 197, 203, 206 and 208 are in the category «Ohne Verfahren: interne Blätter, Bestellungen und Umfragen», which replaced the collection; they stay Formulare there.
+
 **Applied in part 2026-11-27:** the five sheets below sit in the collection «Formulare ohne Service» (their service rows are dissolved); whether they are recorded as «kein Formular» is still open.
 
 The definition shown on the dashboard excludes working and check sheets an office keeps only for itself and surveys without a procedure (`labels.DEFINITION`), as the collection already does for documents 10, 225, 227, 255 and 424.
@@ -60,6 +66,8 @@ The definition shown on the dashboard excludes working and check sheets an offic
 - Formular 208 «Feedback Website» — an internal sheet or a website survey, filed nowhere; its service row 208 would go with it (see the note at the top).
 
 ## 5. No longer offered or not a cantonal procedure — remove, or keep marked as historical
+
+**Applied 2026-12-01 (owner: «Remove both»):** services 450 and 570 are removed as no procedure of the canton. Service 535 stays (DVSH entry missing, kept on 2026-11-27).
 
 **Applied 2026-11-27 (same decision and evidence as §2):** removed the expired consultation questionnaires 173–175, the Thurgau Formulare 348 and 351, and the Formulare the Dienststelle no longer offers — 97, 388 and, beyond this list, 275, 299, 369 and 424 (the online check of 2026-07-31 no longer found them); services 97, 299, 369 and 388 went with them, 275 and 424 stay (DVSH models them). Still open: services 450, 535 and 570.
 
@@ -92,6 +100,8 @@ DVSH links the very sh.ch file of these Formulare (an endpoint URL or an externa
 - Done 2026-11-26 (owner's yes): the 11 files DVSH offers that no verdict knew (read-only from the DVSH asset store; judged from their content, the TPK Formular taken in for service 684), the federal LBV (SR 910.91, Stand 1. Juli 2026, from Fedlex; Formular 599's legal bases re-judged with it), and the evidence files for 103, 273 and 395 (above).
 
 ## 9. Decisions without a recommendation (proposal in the comparison: «die Databank entscheidet»)
+
+**Applied 2026-11-30 (strict review):** the templates without a recipient (301, 302, 298, 10, 153, 383) are in «Dokumente anderer Stellen» or «Ohne Verfahren …»; the Quellensteuer forms under 439 stay where DVSH places them (252 removed as the 2021 edition); the Feuerwehr bookings (200, 201), the exercise notice 196 and the Polizei recruitment (209) are in «Ohne Verfahren …», their rows dissolved; the fitness forms 195, 198 and 199 (templates of the FKS and the Ostschweizer Feuerwehrinspektoren) are in «Dokumente anderer Stellen».
 
 - Templates without an authority as recipient (SECO Mutterschutz 301/302, NAV Arbeitszeit 298, the Submission template 10, Gemeinde templates 153/383): does the databank keep Formulare that no cantonal office receives?
 - Quellensteuer settlement forms 239, 240 and 243–246 under service 439 (DVSH 85 «clever.tax Quellensteuer»): DVSH models only the employer case; these forms address other payers (241 and 242 are the employer settlement and stay).

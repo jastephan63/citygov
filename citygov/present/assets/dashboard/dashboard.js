@@ -196,9 +196,12 @@ function deptName(s){return (s.department||'(ohne Departement)').trim();}
 const lawById={}, svcById={};
 DATA.laws.forEach(l=>lawById[l.id]=l);
 DATA.services.forEach(s=>svcById[s.id]=s);
-// the collection «Formulare ohne Service» (services[].art 'sammlung', owner decision 2026-11-27) is no
-// service: it is never counted, never in the office tree; SVCS is the list every service figure reads
-const SAMMLUNG=DATA.services.find(s=>s.art==='sammlung')||null, SVCS=DATA.services.filter(s=>s.art!=='sammlung');
+// the categories (services[].art 'sammlung'; since the strict review of 2026-11-30 «Dokumente anderer Stellen»,
+// «Ohne Verfahren: interne Blätter, Bestellungen und Umfragen» and «Vorlagen und Hilfsmittel zu einem Verfahren»,
+// before that the one collection «Formulare ohne Service») are no service: never counted, never in the office
+// tree; SVCS is the list every service figure reads
+const SAMMLUNGEN=DATA.services.filter(s=>s.art==='sammlung'), SVCS=DATA.services.filter(s=>s.art!=='sammlung');
+const sammlungVon=id=>SAMMLUNGEN.find(s=>String(s.id)===String(id))||null;
 const formsByService={};
 DATA.forms.forEach(f=>{(formsByService[f.service_id]=formsByService[f.service_id]||[]).push(f);});
 // department -> office -> services
@@ -549,11 +552,11 @@ function renderNav(){
     h+=`<div class="dept ${open?'':'collapsed'}"><div class="dephd" data-d="${esc(d)}" role="button" aria-expanded="${open?'true':'false'}">`+
        `<span class="tg">${open?'▾':'▸'}</span>${esc(d)}<span class="ct">${svcMatch}</span></div>${deptHTML}</div>`;
   });
-  if(SAMMLUNG){const own=!f||(SAMMLUNG.name+' '+(SAMMLUNG.description||'')).toLowerCase().includes(f);
-    const fs=(formsByService[SAMMLUNG.id]||[]).filter(fm=>own||(fm.title+' '+(fm.dienststelle||'')+' '+(fm.data_fields||[]).map(x=>x.name).join(' ')).toLowerCase().includes(f));
-    if(!f||fs.length){const on=String(SAMMLUNG.id)===String(state.service)&&state.tab==='fields';
-      h+=`<div class="dept sammlung"><div class="svc ${on?'active':''}"${on?' aria-current="page"':''} data-sid="${SAMMLUNG.id}" style="margin-left:0">`+
-        `<a class="svname" href="#fields/${encodeURIComponent(SAMMLUNG.id)}" data-rowlink title="${esc(SAMMLUNG.description||'')}">▤ ${esc(SAMMLUNG.name)}</a><span class="ct">${fs.length}</span></div></div>`;}}
+  SAMMLUNGEN.forEach(SAM=>{const own=!f||(SAM.name+' '+(SAM.description||'')).toLowerCase().includes(f);
+    const fs=(formsByService[SAM.id]||[]).filter(fm=>own||(fm.title+' '+(fm.dienststelle||'')+' '+(fm.data_fields||[]).map(x=>x.name).join(' ')).toLowerCase().includes(f));
+    if(!f||fs.length){const on=String(SAM.id)===String(state.service)&&state.tab==='fields';
+      h+=`<div class="dept sammlung"><div class="svc ${on?'active':''}"${on?' aria-current="page"':''} data-sid="${SAM.id}" style="margin-left:0">`+
+        `<a class="svname" href="#fields/${encodeURIComponent(SAM.id)}" data-rowlink title="${esc(SAM.description||'')}">▤ ${esc(SAM.name)}</a><span class="ct">${fs.length}</span></div></div>`;}});
   nav.innerHTML=h || '<div class="nores small">keine Treffer</div>';
   // a toggle redraws the tree: the keyboard focus stays on the toggle
   const refocus=(sel,k,v)=>{const n=[...nav.querySelectorAll(sel)].find(x=>x.dataset[k]===v); if(n) n.focus({preventScroll:true});};
@@ -2259,9 +2262,9 @@ function viewDienststelle(slug){
         :fs.length===1&&sameName(fs[0].title,s.name)?`<span class="small muted">· ${formLink(fs[0].service_id,fs[0].id,'Formular','dlink lt')}</span>`
         :`<span class="small muted dsfl">· ${plw(fs.length,'Formular','Formulare')} ${fs.map(f=>`«${formLink(f.service_id,f.id,esc(f.title),'dlink lt')}»`).join(' · ')}</span><span class="small muted dsfc">· ${fs.length===1?'Formular':pl(fs.length,'Formular','Formulare')}</span>`}</li>`;}).join('')}</ul>`
     :'<p class="dsnone">Keine Services in der Databank.</p>';
-  // its Formulare in the collection «Formulare ohne Service» (no service of their own)
-  const ohneSvc=SAMMLUNG?(formsByService[SAMMLUNG.id]||[]).filter(fm=>fm.dienststelle===d.name):[];
-  const s6s=ohneSvc.length?`<ul class="dssvc"><li>${svcLink(SAMMLUNG.id,esc(SAMMLUNG.name))} <span class="small muted dsfl">· ${plw(ohneSvc.length,'Formular','Formulare')} ${ohneSvc.map(f=>`«${formLink(f.service_id,f.id,esc(f.title),'dlink lt')}»`).join(' · ')}</span><span class="small muted dsfc">· ${pl(ohneSvc.length,'Formular','Formulare')}</span></li></ul>`:'';
+  // its Formulare in a category (no service of their own), one line per category
+  const ohneSvcL=SAMMLUNGEN.map(SAM=>({SAM,fs:(formsByService[SAM.id]||[]).filter(fm=>fm.dienststelle===d.name)})).filter(x=>x.fs.length);
+  const s6s=ohneSvcL.length?`<ul class="dssvc">${ohneSvcL.map(({SAM,fs:ohneSvc})=>`<li>${svcLink(SAM.id,esc(SAM.name))} <span class="small muted dsfl">· ${plw(ohneSvc.length,'Formular','Formulare')} ${ohneSvc.map(f=>`«${formLink(f.service_id,f.id,esc(f.title),'dlink lt')}»`).join(' · ')}</span><span class="small muted dsfc">· ${pl(ohneSvc.length,'Formular','Formulare')}</span></li>`).join('')}</ul>`:'';
   // printed, more than a dozen services would push the briefing onto a third page
   const longList=svcs.length>12;
   const s6print=longList?`<div class="printonly small">${pl(svcs.length,'Service','Services')} mit ${pl(fms.length,'Formular','Formularen')} — vollständige Liste mit Links online: ${esc(online)}</div>`:'';
@@ -2672,7 +2675,7 @@ function formFacts(fm){
       ${fm.signature_requirement==='handschriftlich'?`<span class="hubsig" title="${esc(fm.signature_evidence||'')}">✍ Unterschrift nötig</span>`:''}
       ${fm.signature_requirement==='sig_widget'?`<span class="hubsig">✓ digitale Signatur möglich</span>`:''}
       ${fm.has_flow?`<a class="hubmeta" href="flows.html" target="_blank" rel="noopener" title="Prototyp: geführter Flow zu diesem Formular — flows.html öffnet mit eigener Formularsuche">geführter Flow (Prototyp) ↗</a>`:''}
-      ${markenBadges(fm,true)}${dvshGrund(fm,true)}${liveBadge(fm)}${checked}
+      ${markenBadges(fm,true)}${dvshGrund(fm,true)}${einordnungBadge(fm)}${liveBadge(fm)}${checked}
     </div>
     ${fm.burden?`<div class="hubburden">Bürgerlast: <b>${fm.burden.inputs}</b> ${plw(fm.burden.inputs,'Pflichtangabe','Pflichtangaben')}
       ${fm.burden.attachments?` · <b>${fm.burden.attachments}</b> ${plw(fm.burden.attachments,'Beilage','Beilagen')}`:''} · ~<b>${fm.burden.minutes}</b> Min.
@@ -2810,7 +2813,21 @@ const MARKE=LAB.marke||{}, MARKE_ERKL=LAB.marke_erkl||{}, MARKE_KOMBI=LAB.marke_
 const ENTFERNT_GRUND=LAB.entfernt_grund||{}, ENTF=QA.entfernt||{formulare:[],services:[]}, entfF={}, entfS={};
 (ENTF.formulare||[]).forEach(e=>{entfF[e.id]=e;}); (ENTF.services||[]).forEach(e=>{entfS[e.id]=e;});
 const entfSatz=(e,art)=>`${art==='formular'?'Das Formular':'Der Service'} «${esc(e.titel||e.name||'')}» ist seit dem ${esc(fmtDate(e.datum))} nicht mehr in der Databank — ${esc(lab(ENTFERNT_GRUND,e.grund))}. ${esc(e.befund||'')}`
-  +(e.neuere_ausgabe&&formById[e.neuere_ausgabe]?` Die neuere Ausgabe: ${formLink(formById[e.neuere_ausgabe].service_id,e.neuere_ausgabe,esc(formById[e.neuere_ausgabe].title))}.`:'');
+  +(e.neuere_ausgabe&&formById[e.neuere_ausgabe]?` Die neuere Ausgabe: ${formLink(formById[e.neuere_ausgabe].service_id,e.neuere_ausgabe,esc(formById[e.neuere_ausgabe].title))}.`:'')
+  +(e.behalten_als&&formById[e.behalten_als]?` Dieselbe Datei hält: ${formLink(formById[e.behalten_als].service_id,e.behalten_als,esc(formById[e.behalten_als].title))}.`:'');
+// the strict review of 2026-11-30 (forms[].einordnung): a Formular in a category says whose procedure it is
+// or which procedure it supports; a Formular DVSH keeps against the strict verdict carries the verdict as a note
+const STRENG=LAB.streng_urteil||{}, FREMD=LAB.fremde_stelle||{}, EINH=LAB.einordnung_hinweis||{};
+function einordnungZeile(fm){
+  const e=fm.einordnung; if(!e||e.art!=='kategorie') return '';
+  const wo=e.stelle?'Verfahren von: '+esc(lab(FREMD,e.stelle)):(e.bezug_service_id&&svcById[e.bezug_service_id]?'Gehört zum Verfahren '+svcLink(e.bezug_service_id,esc(svcById[e.bezug_service_id].name)):'');
+  return `<div class="small" style="margin:2px 0 4px">${wo?wo+' · ':''}<span class="muted">${esc(e.begruendung||'')}</span></div>`;
+}
+function einordnungBadge(fm){
+  const e=fm.einordnung; if(!e) return '';
+  const tip=(e.art==='kategorie'?lab(EINH,'kategorie'):lab(EINH,'dvsh_vorrang'))+'\n'+(e.begruendung||'');
+  return mkBadge(e.art==='kategorie'?'Strenge Prüfung: '+esc(lab(STRENG,e.streng)):'Strenge Prüfung: '+esc(lab(STRENG,e.streng))+' — bleibt wie im DVSH',tip);
+}
 // the reason in the wording of a service or of a Formular (a Formular can sit under a DVSH service)
 const grundLab=(g,formular)=>formular&&DVSH_GRUND_FORMULAR[g]?DVSH_GRUND_FORMULAR[g]:lab(DVSH_GRUND,g);
 // why the DVSH model lacks this service / Formular and whether the databank is right (dvsh_abgleich):
@@ -2954,7 +2971,7 @@ function viewAbgleich(){
       const G=Object.entries(X.grund||{}).sort((a,b)=>b[1]-a[1]), K=X.korrekt||{}, tot=G.reduce((n,g)=>n+g[1],0);
       const ohne=((A.ohne_urteil||{})[art])||0;
       return `<div class="card"><h4 style="margin-top:0">${esc(namePl)} ohne DVSH-Marke: <b>${nf(tot+ohne)}</b></h4>
-        <div class="regstats">${['ja','teilweise','nein','unklar'].filter(k=>K[k]).map(k=>`<span class="rstat">${stBadge(tonOf('dvsh_korrekt',k),esc(lab(DVSH_KORREKT,k)),'')} <b>${nf(K[k])}</b></span>`).join('')}${ohne?`<span class="rstat">noch nicht beurteilt <b>${nf(ohne)}</b></span>`:''}${X.umgesetzt?`<span class="rstat">${stBadge('ok','Vorschlag umgesetzt','Der Inhaber hat am 27.11.2026 entschieden; das Formular steht jetzt unter dem genannten Service oder in der Sammlung «Formulare ohne Service».')} <b>${nf(X.umgesetzt)}</b></span>`:''}</div>
+        <div class="regstats">${['ja','teilweise','nein','unklar'].filter(k=>K[k]).map(k=>`<span class="rstat">${stBadge(tonOf('dvsh_korrekt',k),esc(lab(DVSH_KORREKT,k)),'')} <b>${nf(K[k])}</b></span>`).join('')}${ohne?`<span class="rstat">noch nicht beurteilt <b>${nf(ohne)}</b></span>`:''}${X.umgesetzt?`<span class="rstat">${stBadge('ok','Vorschlag umgesetzt','Der Inhaber hat entschieden (27.11.2026, 30.11.2026); das Formular steht jetzt unter dem genannten Service oder in einer Kategorie ohne Service.')} <b>${nf(X.umgesetzt)}</b></span>`:''}</div>
         <div class="tscroll"><table class="ft fit"><thead><tr><th>Warum das DVSH ${art==='service'?'ihn':'es'} nicht hat</th><th>${esc(namePl)}</th></tr></thead><tbody>${
           G.map(([g,n])=>`<tr><td>${esc(grundLab(g,art==='formular'))}</td><td><b>${nf(n)}</b></td></tr>`).join('')}${ohne?`<tr><td>noch nicht beurteilt</td><td><b>${nf(ohne)}</b></td></tr>`:''}</tbody></table></div>
         ${(X.fehler||[]).length?`<details><summary><b>Von der Prüfung als Fehler oder teilweise falsch befunden (${nf(X.fehler.length)})</b> — die Databank korrigiert sie</summary><ul class="small">${X.fehler.map(e=>`<li>${art==='service'?(svcById[e.id]?svcLink(e.id,esc(e.titel||'')):esc(e.titel||'')):(()=>{const fm=DATA.forms.find(f=>f.id===e.id); return fm?formLink(fm.service_id,fm.id,esc(fm.title)):esc(e.titel||'');})()} — ${esc(grundLab(e.grund,art==='formular'))}: ${esc(e.befund)}${e.vorschlag&&e.vorschlag!=='behalten'?` <span class="muted">(${esc(lab(DVSH_VORSCHLAG,e.vorschlag))})</span>`:''}</li>`).join('')}</ul></details>`:''}</div>`;};
@@ -2965,15 +2982,20 @@ function viewAbgleich(){
         :`Jeder Service und jedes Formular ohne DVSH-Marke ist gegen den ganzen DVSH-Abzug vom ${esc(fmtDate(A.abzug))} geprüft`} (alle Modelle, auch Entwürfe und Papierkorb, die früheren Abzüge, die Dateien und ihre Fingerabdrücke): warum das DVSH es nicht hat und ob die Databank es zu Recht so führt — Urteil und skeptische Zweitprüfung, die vor allem nach verpassten DVSH-Treffern sucht. Den Grund zeigt jede Service- und Formular-Seite.</p>`;})()
       :'<p class="hint">Der Abgleich je Service und Formular ist noch nicht geladen.</p>'}</div>
     ${A?tab('service','Service','Services')+tab('formular','Formular','Formulare'):''}`;};
+  // the strict review of 2026-11-30: the categories that replace «Formulare ohne Service», and how often DVSH won
+  const einoBlock=()=>{const E=QA.einordnung; if(!E||!E.datum) return '';
+    return `<h4 class="hscope" id="einordnung">Strenge Prüfung: was ein Service ist und was nicht</h4>
+    <p class="hint">Am ${esc(fmtDate(E.datum))} sind alle Services und Formulare streng geprüft worden: Gehört das Formular zu einem Verfahren des Kantons mit einem Ergebnis, verlangt das Verfahren genau dieses Blatt, und bietet es eine aktuelle Quelle an? Je Gruppe ein Urteil und eine skeptische Zweitprüfung, danach eine Harmonisierung über alle Gruppen und ein Abgleich mit allen DVSH-Modellen. Ein Formular allein macht keinen Service mehr: Was nur ein Blatt eines grösseren Verfahrens ist, steht bei diesem Verfahren; was zu keinem Verfahren des Kantons gehört, steht in einer Kategorie, die nicht als Service zählt. Wo das DVSH ein Formular anbietet, verlinkt oder nennt, gilt das DVSH (Regel des Inhabers «Im Zweifel wie das DVSH»); das strenge Urteil steht dann als Hinweis beim Formular.</p>
+    <div class="regstats">${(E.kategorien||[]).map(k=>`<span class="rstat">${svcLink(k.id,esc(k.name))} <b>${nf(k.n)}</b></span>`).join('')}<span class="rstat" title="Formulare, die das DVSH anbietet, verlinkt oder nennt und die darum bei ihrem Service bleiben, obwohl die strenge Prüfung anders urteilte">wie im DVSH belassen <b>${nf(E.dvsh_vorrang||0)}</b></span></div>`;};
   // what reviewed migrations removed: reason, evidence, the newer edition (removing is never silent)
   const entfBlock=()=>{const F=ENTF.formulare||[], S=ENTF.services||[]; if(!F.length&&!S.length) return '';
     const d=[...F,...S].map(x=>x.datum).sort().pop();
     return `<h4 class="hscope" id="entfernt">Aus der Databank entfernt</h4>
-    <p class="hint">Es bleiben nur aktuelle Services und Formulare (Entscheid des Inhabers vom ${esc(fmtDate(d))}): abgelaufene und ausserkantonale Formulare, ältere Ausgaben und Formulare, die die Dienststelle nicht mehr anbietet, sind entfernt — ein Service nur, wenn er danach weder ein Formular noch ein DVSH-Modell hatte. Was nur eine ältere Ausgabe hielt und für die neuere gilt, ist vorher übertragen. Die Kennungen bleiben als «entfallen» oder «abgelöst» stehen.</p>
-    <div class="regstats">${Object.entries(ENTF.gruende||{}).map(([g,n])=>`<span class="rstat">${esc(lab(ENTFERNT_GRUND,g))} <b>${nf(n)}</b></span>`).join('')}${S.length?`<span class="rstat">Services ${esc(lab(ENTFERNT_GRUND,'ohne_formular'))} <b>${nf(S.length)}</b></span>`:''}</div>
+    <p class="hint">Entfernt ist, was nach den Entscheiden des Inhabers (${[...new Set([...F,...S].map(x=>x.datum))].sort().map(x=>esc(fmtDate(x))).join(', ')}) nicht in die Databank gehört: abgelaufene und ausserkantonale Formulare, ältere Ausgaben, Duplikate, Formulare, die keine aktuelle Quelle mehr anbietet, und Vorlagen ohne eigenes Verfahren; ein Service, wenn er danach weder ein Formular noch ein DVSH-Modell hatte oder kein Verfahren des Kantons ist. Was nur ein entferntes Formular hielt und für das verbleibende gilt, ist vorher übertragen. Die Kennungen bleiben als «entfallen» oder «abgelöst» stehen.</p>
+    <div class="regstats">${Object.entries(ENTF.gruende||{}).map(([g,n])=>`<span class="rstat">${esc(lab(ENTFERNT_GRUND,g))} <b>${nf(n)}</b></span>`).join('')}${Object.entries(ENTF.gruende_services||{ohne_formular:S.length}).filter(([g,n])=>n).map(([g,n])=>`<span class="rstat">Services ${esc(lab(ENTFERNT_GRUND,g))} <b>${nf(n)}</b></span>`).join('')}</div>
     <details class="card"><summary><b>${pl(F.length,'Formular','Formulare')}${S.length?' und '+pl(S.length,'Service','Services'):''}</b> — Grund und Befund anzeigen</summary>
       <div class="tscroll"><table class="ft fit"><thead><tr><th>Entfernt</th><th>Grund</th><th>Befund</th></tr></thead><tbody>${
-      F.map(e=>`<tr><td>${esc(e.titel)} <span class="muted">(Formular ${nf(e.id)})</span></td><td class="small">${esc(lab(ENTFERNT_GRUND,e.grund))}${e.neuere_ausgabe&&formById[e.neuere_ausgabe]?`<br>neuere Ausgabe: ${formLink(formById[e.neuere_ausgabe].service_id,e.neuere_ausgabe,esc(formById[e.neuere_ausgabe].title))}`:''}</td><td class="small">${esc(e.befund)}</td></tr>`).join('')}${
+      F.map(e=>`<tr><td>${esc(e.titel)} <span class="muted">(Formular ${nf(e.id)})</span></td><td class="small">${esc(lab(ENTFERNT_GRUND,e.grund))}${e.neuere_ausgabe&&formById[e.neuere_ausgabe]?`<br>neuere Ausgabe: ${formLink(formById[e.neuere_ausgabe].service_id,e.neuere_ausgabe,esc(formById[e.neuere_ausgabe].title))}`:''}${e.behalten_als&&formById[e.behalten_als]?`<br>bleibt als: ${formLink(formById[e.behalten_als].service_id,e.behalten_als,esc(formById[e.behalten_als].title))}`:''}</td><td class="small">${esc(e.befund)}</td></tr>`).join('')}${
       S.map(e=>`<tr><td>${esc(e.name)} <span class="muted">(Service ${nf(e.id)})</span></td><td class="small">${esc(lab(ENTFERNT_GRUND,e.grund))}</td><td class="small">${esc(e.befund)}</td></tr>`).join('')}</tbody></table></div></details>`;};
   // the online forms behind «Online erledigen», by what the databank holds of them
   const onlineBlock=()=>{const O=QP&&QP.online; if(!O) return '';
@@ -3040,6 +3062,7 @@ function viewAbgleich(){
       ${QA.marken?['services','formulare'].map(t=>`<div class="regstats" role="group" aria-label="${t==='services'?'Services':'Formulare'} nach DVSH und Live"><span class="rstat"><b>${t==='services'?'Services':'Formulare'} der Databank</b></span>${['dvsh_live','nur_dvsh','nur_live','keins'].map(k=>`<span class="rstat">${esc(lab(MARKE_KOMBI,k))} <b>${nf(QA.marken[t][k]||0)}</b></span>`).join('')}</div>`).join('')
         +`<p class="hint">Eine DVSH-Modellierung ist ein Eintrag im DVSH-Modell; ein Service der Databank kann mehrere davon tragen, wenn sie dasselbe Verfahren abbilden — darum weichen die Zahlen voneinander ab. ${esc(lab(MARKE_ERKL,'dvsh_formular'))}${QA.marken.dvsh_weg?` ${pl(QA.marken.dvsh_weg,'Service war','Services waren')} mit dem DVSH verknüpft, ${plw(QA.marken.dvsh_weg,'ist','sind')} im aktuellen Abzug aber nicht mehr (oder nie belegt) enthalten — ${plw(QA.marken.dvsh_weg,'er bleibt','sie bleiben')} in der Databank und ${plw(QA.marken.dvsh_weg,'trägt','tragen')} keine DVSH-Marke.`:''}</p>`:''}
     ${defBlock()}
+    ${einoBlock()}
     ${entfBlock()}
     ${liveBlock()}
     <div class="sumbox card"><div class="gcap">Dateien aus DVSH, SHEP und dem Live-Portal: <b class="sumtot">${nf(QA.n_dokumente||0)}</b></div>
@@ -3189,6 +3212,7 @@ function formSection(s,fm,single,sec){
     <div class="card" style="padding:9px 16px 7px">
       ${single?'':`<div style="float:right"><button class="fmopen srcbtn" data-fid="${fm.id}" title="dieses Formular als eigene Seite öffnen">▣ Formular-Ansicht</button></div>`}
       ${s.art==='sammlung'&&!single?`<div class="dvsub">${esc(fm.title)} <span class="muted small">· ${esc(fm.dienststelle||'Dienststelle nicht erfasst')}</span></div>`:''}
+      ${s.art==='sammlung'?einordnungZeile(fm):''}
       ${formFacts(fm)}${hasDF?handlingStrip(s,fm):''}</div>`;
   h+= hasDF? viewDataFields([fm],single) : noFieldsCard(fm);
   h+= beilagenPanel([fm]);
@@ -3244,7 +3268,7 @@ function viewFields(){
       // a section the page does not know falls back to the plain Formular-Ansicht
       if(sec&&!['div','gest','part','reg'].includes(sec)) state.sub='form-'+fid;
       m.innerHTML=`<h3 class="view" tabindex="-1">${esc(fm.title)}</h3>
-        <p class="hint">Formular-Ansicht · ${s.art==='sammlung'?'kein Service — in der Sammlung':'gehört zum Service'} <a class="simlink" id="backsvc" href="#fields/${encodeURIComponent(s.id)}">${esc(s.name)}</a> · ${esc(s.dienststelle||fm.dienststelle||'')}</p>
+        <p class="hint">Formular-Ansicht · ${s.art==='sammlung'?'kein Service — in der Kategorie':'gehört zum Service'} <a class="simlink" id="backsvc" href="#fields/${encodeURIComponent(s.id)}">${esc(s.name)}</a> · ${esc(s.dienststelle||fm.dienststelle||'')}</p>
         ${fm.kennung?`<p class="hint kennline">${kennTag(fm.kennung,'Dauerhafte Kennung')}</p>`:''}
         ${formSection(s,fm,true,sec)}`;
       document.getElementById('backsvc').onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button) return; e.preventDefault(); state.sub='felder';render();};
@@ -3268,7 +3292,7 @@ function viewFields(){
     <a class="bc-flt" data-f="${esc(s.department||'')}">${esc(s.department||'—')}</a><span>›</span>
     <a class="bc-flt" data-f="${esc(s.dienststelle||'')}">${esc(s.dienststelle||'—')}</a></div>
   <h3 class="view" tabindex="-1">${esc(s.name)}</h3>
-  ${s.art==='sammlung'?`<p class="hint" style="margin-bottom:8px">Keine Service-Seite: ${esc(s.description||'')} Unten die Formulare mit ihrer Dienststelle und — bei jedem — dem Grund aus dem Abgleich mit dem DVSH. ${goLink('abgleich','','Zum Abgleich ›','inl')}</p>`:`<p class="hint" style="margin-bottom:8px">Service-Seite · ${dv
+  ${s.art==='sammlung'?`<p class="hint" style="margin-bottom:8px">Keine Service-Seite: ${esc(s.description||'')} Unten die Formulare mit ihrer Dienststelle und — bei jedem — dem Grund aus der strengen Prüfung. ${goLink('abgleich','','Zur strengen Prüfung ›','inl')}</p>`:`<p class="hint" style="margin-bottom:8px">Service-Seite · ${dv
     ?'Verfahren und Rechtsgrundlage aus dem DVSH-Dienstleistungsmodell (amtlich, nur lesend übernommen)'+(sp?' und dem publizierten SHEP-Portal (Bürgersicht)':'')
     :'für diesen Service liegt keine DVSH-Modellierung in der Databank vor, Verfahren und Service-Recht sind darum nicht belegt'} — darunter die Formulare und ihre Daten mit Rechtsgrundlage, Standard und Handhabung: die eigene, quellenbelegte Schicht der Databank.</p>`}
   ${forms.length>1?`<div class="fjump"><span class="hsl">Formulare</span>${forms.map(fm=>
@@ -3710,9 +3734,9 @@ function viewRegister(){
   // the register itself, one row per SERVICE (its forms aggregated)
   const bySvc={};
   st.forEach(({f,s})=>{
-    // a Formular of the collection «Formulare ohne Service» is grouped by its own office
-    const sam=SAMMLUNG&&String(f.service_id)===String(SAMMLUNG.id), key=sam?'S|'+(f.dienststelle||''):f.service_id;
-    const e=bySvc[key]=bySvc[key]||{svc:sam?{id:SAMMLUNG.id,name:SAMMLUNG.name+' · '+(f.dienststelle||'—'),dienststelle:f.dienststelle}:svcById[f.service_id],forms:0,n:0,sens:0,lb:0,
+    // a Formular of a category (no service) is grouped by its category and its own office
+    const sam=sammlungVon(f.service_id), key=sam?'S|'+sam.id+'|'+(f.dienststelle||''):f.service_id;
+    const e=bySvc[key]=bySvc[key]||{svc:sam?{id:sam.id,name:sam.name+' · '+(f.dienststelle||'—'),dienststelle:f.dienststelle}:svcById[f.service_id],forms:0,n:0,sens:0,lb:0,
       auf:0,a5:0,ohne:0,offen:0,todo:0,empf:0,zweck:true,frist:false,purpose:null};
     e.forms++; e.n+=s.n; e.sens+=s.sens; e.lb+=s.lb; e.empf+=(f.disclosures||[]).length;
     e.auf+=s.auf; e.a5+=s.a5; e.ohne+=s.ohne; e.offen+=s.offen; e.todo+=s.todo;

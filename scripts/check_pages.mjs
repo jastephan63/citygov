@@ -89,7 +89,7 @@ const PAGES = [
   { route: 'buerger' },
   { route: 'fields' },
   { route: 'fields/296', contrast: true },                               // one service page
-  { route: 'fields/116/form-116~gest', contrast: true, open: true },     // one Formular-Ansicht, its panel «Gestaltung» open
+  { route: 'fields/115/form-116~gest', contrast: true, open: true },     // one Formular-Ansicht, its panel «Gestaltung» open (116 under 115 since 2026-11-30)
   { route: 'fields/115/form-115~part', contrast: true, open: true },     // a Formular with many parties: its panels «Parteien» and «Was Register schon wissen»
   { route: 'fields/238/form-238~reg', contrast: true },                  // a Formular opened at its panel «Was Register schon wissen»
   { route: 'search/all/zivilstand' },                                    // one search

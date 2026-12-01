@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "data_export.json",
- "description": "Struktur von data_export.json, Version 4.0.1. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
+ "description": "Struktur von data_export.json, Version 4.1.0. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
  "$ref": "#/$defs/datei",
  "$defs": {
   "datei": {
@@ -91,7 +91,10 @@
       "type": "object",
       "properties": {
        "angabe_kennung": {
-        "type": "string",
+        "type": [
+         "string",
+         "null"
+        ],
         "pattern": "^sh:angabe:e(?:CH|SH)-[0-9]{4}:[A-Za-z0-9_.-]+(?::[A-Za-z0-9_]+)?(?:~[0-9]+)?$"
        },
        "begruendung": {
@@ -2719,6 +2722,44 @@
          "string",
          "null"
         ]
+       },
+       "einordnung": {
+        "type": "object",
+        "properties": {
+         "art": {
+          "type": "string"
+         },
+         "begruendung": {
+          "type": "string"
+         },
+         "bezug_service_id": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "datum": {
+          "type": "string"
+         },
+         "stelle": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "streng": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "art",
+         "begruendung",
+         "bezug_service_id",
+         "datum",
+         "stelle",
+         "streng"
+        ],
+        "additionalProperties": false
        },
        "exchange_pct": {
         "type": "integer"
@@ -7559,6 +7600,22 @@
        ],
        "additionalProperties": false
       },
+      "einordnung_hinweis": {
+       "type": "object",
+       "properties": {
+        "dvsh_vorrang": {
+         "type": "string"
+        },
+        "kategorie": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "dvsh_vorrang",
+        "kategorie"
+       ],
+       "additionalProperties": false
+      },
       "endpoint": {
        "type": "object",
        "properties": {
@@ -7603,10 +7660,19 @@
         "ausserkantonal": {
          "type": "string"
         },
+        "duplikat": {
+         "type": "string"
+        },
+        "kein_kantonales_verfahren": {
+         "type": "string"
+        },
         "nicht_mehr_angeboten": {
          "type": "string"
         },
         "ohne_formular": {
+         "type": "string"
+        },
+        "vorlage_ohne_verfahren": {
          "type": "string"
         }
        },
@@ -7614,8 +7680,11 @@
         "abgelaufen",
         "aeltere_ausgabe",
         "ausserkantonal",
+        "duplikat",
+        "kein_kantonales_verfahren",
         "nicht_mehr_angeboten",
-        "ohne_formular"
+        "ohne_formular",
+        "vorlage_ohne_verfahren"
        ],
        "additionalProperties": false
       },
@@ -7784,6 +7853,38 @@
         "unterlagen",
         "vollzugsbehoerde",
         "voraussetzungen"
+       ],
+       "additionalProperties": false
+      },
+      "fremde_stelle": {
+       "type": "object",
+       "properties": {
+        "anderer_kanton": {
+         "type": "string"
+        },
+        "bund": {
+         "type": "string"
+        },
+        "eu": {
+         "type": "string"
+        },
+        "gemeinde": {
+         "type": "string"
+        },
+        "interkantonal": {
+         "type": "string"
+        },
+        "privat": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "anderer_kanton",
+        "bund",
+        "eu",
+        "gemeinde",
+        "interkantonal",
+        "privat"
        ],
        "additionalProperties": false
       },
@@ -8556,6 +8657,42 @@
         "keine",
         "sig_widget",
         "unbekannt"
+       ],
+       "additionalProperties": false
+      },
+      "streng_urteil": {
+       "type": "object",
+       "properties": {
+        "behalten": {
+         "type": "string"
+        },
+        "beilage_erfassen": {
+         "type": "string"
+        },
+        "entscheid_noetig": {
+         "type": "string"
+        },
+        "kein_formular": {
+         "type": "string"
+        },
+        "nicht_in_gebrauch": {
+         "type": "string"
+        },
+        "nicht_kantonal": {
+         "type": "string"
+        },
+        "service_wechseln": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "behalten",
+        "beilage_erfassen",
+        "entscheid_noetig",
+        "kein_formular",
+        "nicht_in_gebrauch",
+        "nicht_kantonal",
+        "service_wechseln"
        ],
        "additionalProperties": false
       },
@@ -9408,12 +9545,14 @@
       "dvsh_vorschlag",
       "ebene",
       "einheit",
+      "einordnung_hinweis",
       "endpoint",
       "entfernt_grund",
       "entscheid_beleg",
       "entscheid_geprueft",
       "esh_status",
       "feld_quelle",
+      "fremde_stelle",
       "halter",
       "jur",
       "kat",
@@ -9443,6 +9582,7 @@
       "scope",
       "sens",
       "sig",
+      "streng_urteil",
       "stufe_of_cat",
       "stufen",
       "subjekt",
@@ -9817,10 +9957,7 @@
               "type": "string"
              },
              "dvsh_id": {
-              "type": [
-               "integer",
-               "null"
-              ]
+              "type": "null"
              },
              "grund": {
               "type": "string"
@@ -9903,6 +10040,79 @@
       "dvsh_services": {
        "type": "integer"
       },
+      "einordnung": {
+       "type": "object",
+       "properties": {
+        "datum": {
+         "type": "string"
+        },
+        "dvsh_vorrang": {
+         "type": "integer"
+        },
+        "kategorien": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "type": "integer"
+           },
+           "n": {
+            "type": "integer"
+           },
+           "name": {
+            "type": "string"
+           },
+           "slug": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "id",
+           "n",
+           "name",
+           "slug"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "streng_dvsh_vorrang": {
+         "type": "object",
+         "properties": {
+          "beilage_erfassen": {
+           "type": "integer"
+          },
+          "kein_formular": {
+           "type": "integer"
+          },
+          "nicht_in_gebrauch": {
+           "type": "integer"
+          },
+          "nicht_kantonal": {
+           "type": "integer"
+          },
+          "service_wechseln": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "beilage_erfassen",
+          "kein_formular",
+          "nicht_in_gebrauch",
+          "nicht_kantonal",
+          "service_wechseln"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "required": [
+        "datum",
+        "dvsh_vorrang",
+        "kategorien",
+        "streng_dvsh_vorrang"
+       ],
+       "additionalProperties": false
+      },
       "entfernt": {
        "type": "object",
        "properties": {
@@ -9913,6 +10123,12 @@
           "properties": {
            "befund": {
             "type": "string"
+           },
+           "behalten_als": {
+            "type": [
+             "integer",
+             "null"
+            ]
            },
            "datum": {
             "type": "string"
@@ -9942,6 +10158,7 @@
           },
           "required": [
            "befund",
+           "behalten_als",
            "datum",
            "grund",
            "id",
@@ -9959,6 +10176,22 @@
           "type": "integer"
          }
         },
+        "gruende_services": {
+         "type": "object",
+         "properties": {
+          "kein_kantonales_verfahren": {
+           "type": "integer"
+          },
+          "ohne_formular": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "kein_kantonales_verfahren",
+          "ohne_formular"
+         ],
+         "additionalProperties": false
+        },
         "services": {
          "type": "array",
          "items": {
@@ -9971,7 +10204,10 @@
             "type": "string"
            },
            "formular": {
-            "type": "integer"
+            "type": [
+             "integer",
+             "null"
+            ]
            },
            "grund": {
             "type": "string"
@@ -10003,6 +10239,7 @@
        "required": [
         "formulare",
         "gruende",
+        "gruende_services",
         "services"
        ],
        "additionalProperties": false
@@ -10830,6 +11067,7 @@
       "dvsh_abgleich",
       "dvsh_ohne_service",
       "dvsh_services",
+      "einordnung",
       "entfernt",
       "entfernte_ohne_zeile",
       "marken",
@@ -11911,10 +12149,7 @@
           "type": "string"
          },
          "dvsh_id": {
-          "type": [
-           "integer",
-           "null"
-          ]
+          "type": "null"
          },
          "grund": {
           "type": "string"

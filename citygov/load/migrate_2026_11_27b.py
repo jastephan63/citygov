@@ -146,13 +146,14 @@ def gegenstueck(c, weg, n):
     return fehler
 
 
-def entfernen(c, e, n):
-    fid, neu = e["form_id"], e.get("neuere_ausgabe")
+def entfernen(c, e, n, datum="27.11.2026"):
+    fid, neu = e["form_id"], e.get("neuere_ausgabe") or e.get("behalten_als")
     fids = [r[0] for r in c.execute("SELECT id FROM data_field WHERE form_id=?", [fid])]
     ph = ",".join("?" * len(fids)) or "NULL"
     if neu:
         c.execute("UPDATE document SET form_id=?, classification_note=coalesce(classification_note,'') || ? WHERE form_id=?",
-                  [neu, f" | ältere Ausgabe; modelliert wird Formular #{neu} (Formular {fid} entfernt am 27.11.2026)", fid])
+                  [neu, f" | {'Duplikat' if e.get('behalten_als') else 'ältere Ausgabe'}; modelliert wird Formular #{neu} "
+                        f"(Formular {fid} entfernt am {datum})", fid])
     else:
         n["inventar"] += c.execute("DELETE FROM document WHERE form_id=?", [fid]).rowcount
     if has(c, "panel_review"):

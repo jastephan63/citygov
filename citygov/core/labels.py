@@ -403,20 +403,21 @@ DVSH_GRUND = {
 DEFINITION = {
     "service": "Ein Service ist in der Databank ein Verfahren, das eine Person, eine Firma oder eine Institution bei "
                "der kantonalen Verwaltung auslöst und das ein Ergebnis hat — eine Bewilligung, eine Verfügung, einen "
-               "Eintrag, eine Auszahlung, eine Bestätigung. Die Databank führt jeden Service, den eine dieser Quellen "
-               "belegt: das DVSH-Modell, eine Seite auf services.sh.ch oder ein Formular, das die Verwaltung "
-               "veröffentlicht. Wo das DVSH ein Verfahren nicht modelliert, ist der Service aus seinem Formular "
-               "abgeleitet; er bleibt in der Databank, auch wenn das DVSH ihn später löscht. Ein Formular, das zu "
-               "keinem Verfahren gehört (eine Vorlage ohne Behörde als Empfängerin, ein internes Arbeitsblatt, eine "
-               "abgelaufene Vernehmlassung), steht in der Sammlung «Formulare ohne Service» und zählt nicht als Service.",
-    "formular": "Ein Formular ist in der Databank jedes Dokument, das die Verwaltung veröffentlicht und das nach seinem "
-                "Inhalt Angaben erhebt, in der Regel für ein Verfahren — auf Papier, als ausfüllbares PDF oder "
-                "Word-Dokument oder online. Quellen: die Seiten des Kantons sh.ch, der SVA Schaffhausen (svash.ch) und "
-                "der Schaffhauser Polizei (shpol.ch), gesammelt im Juni 2026, die Dateien des DVSH-Modells, "
-                "services.sh.ch mit den Online-Formularen hinter «Online erledigen». Merkblätter, Wegleitungen und "
-                "Rechner sind kein Formular. Was Angaben erhebt, aber zu keinem Verfahren gehört (eine Vorlage ohne "
-                "Behörde als Empfängerin, ein internes Arbeitsblatt), steht in der Sammlung «Formulare ohne Service». "
-                "Von einem Formular gilt nur die neueste Ausgabe.",
+               "Eintrag, eine Auszahlung, eine Bestätigung. Jeder Service, den das DVSH modelliert, steht in der "
+               "Databank. Ein echtes Verfahren des Kantons, das das DVSH nicht modelliert (etwa der SVA Schaffhausen "
+               "oder der Schaffhauser Polizei), steht ebenfalls darin, mit dem Hinweis «nicht im DVSH». Ein Formular "
+               "allein macht keinen Service: Seit der strengen Prüfung vom 30.11.2026 steht ein Formular, das nur ein "
+               "Blatt eines grösseren Verfahrens ist, bei diesem Verfahren, und was zu keinem Verfahren des Kantons "
+               "gehört, steht in einer Kategorie, die nicht als Service zählt.",
+    "formular": "Ein Formular ist in der Databank ein Dokument, das eine kantonale Stelle in einem ihrer Verfahren "
+                "entgegennimmt und das dieses Verfahren verlangt — auf Papier, als ausfüllbares PDF oder Word-Dokument "
+                "oder online — und das eine aktuelle Quelle anbietet: das DVSH-Modell, services.sh.ch oder eine Seite "
+                "von sh.ch, svash.ch oder shpol.ch. Eine Datei, die das DVSH im Modell eines Services anbietet, verlinkt "
+                "oder nennt, ist Formular dieses Services (Regel des Inhabers: «Im Zweifel wie das DVSH»). Was nicht zu "
+                "einem Verfahren des Kantons gehört, steht in einer von drei Kategorien: «Dokumente anderer Stellen» "
+                "(das Verfahren gehört dem Bund, der EU, einer Gemeinde oder Privaten), «Ohne Verfahren: interne "
+                "Blätter, Bestellungen und Umfragen» und «Vorlagen und Hilfsmittel zu einem Verfahren». Merkblätter, "
+                "Wegleitungen und Rechner sind kein Formular. Von einem Formular gilt nur die neueste Ausgabe.",
     "dvsh": "Das DVSH-Modell ist enger. Es modelliert die Dienstleistungen, die der Kanton über sein Portal "
             "anbietet, und je Service meist die Datei, die eingereicht wird, und Begleitdokumente. Ganze Stellen "
             "fehlen: die SVA Schaffhausen und die Schaffhauser Polizei sind im DVSH als Organisation angelegt, aber "
@@ -440,7 +441,22 @@ DVSH_VORSCHLAG = {"behalten": "so behalten", "mit_dvsh_verknuepfen": "mit dem DV
 # citygov.core.entfernt.GRUENDE) — shown on #abgleich and where an old link points at it
 ENTFERNT_GRUND = {"abgelaufen": "abgelaufen", "ausserkantonal": "ausserkantonal",
                   "aeltere_ausgabe": "ältere Ausgabe", "nicht_mehr_angeboten": "nicht mehr angeboten",
-                  "ohne_formular": "ohne Formular und ohne DVSH-Modell"}
+                  "duplikat": "Duplikat", "vorlage_ohne_verfahren": "Vorlage ohne eigenes Verfahren",
+                  "ohne_formular": "ohne Formular und ohne DVSH-Modell",
+                  "kein_kantonales_verfahren": "kein Verfahren des Kantons"}
+# the strict review of 2026-11-30 (owner: «a stricter view of what formulare are modelled», «When in doubt, do
+# what the DVSH does»): the verdict of the strict test per Formular, who owns the procedure of a document in
+# «Dokumente anderer Stellen», and the categories that replace the collection «Formulare ohne Service»
+STRENG_URTEIL = {"behalten": "gehört zu diesem Service", "service_wechseln": "gehört zu einem anderen Verfahren",
+                 "beilage_erfassen": "Vorlage oder Hilfsmittel — das Verfahren verlangt den Inhalt, nicht dieses Blatt",
+                 "kein_formular": "kein Verfahren mit Ergebnis", "nicht_kantonal": "Verfahren einer anderen Stelle",
+                 "nicht_in_gebrauch": "nicht mehr angeboten", "entscheid_noetig": "Entscheid nötig"}
+FREMDE_STELLE = {"bund": "Bund", "eu": "EU", "interkantonal": "interkantonale Stelle", "anderer_kanton": "anderer Kanton",
+                 "gemeinde": "Gemeinde", "privat": "Private (Vereinbarung oder Bestellung zwischen Privaten)"}
+EINORDNUNG_HINWEIS = {"kategorie": "Diese Kategorie ist kein Service. Strenge Prüfung vom 30.11.2026, beurteilt und zweitgeprüft.",
+                      "dvsh_vorrang": "Die strenge Prüfung vom 30.11.2026 urteilte anders; das Formular bleibt bei diesem "
+                                      "Service, weil das DVSH es dort anbietet, verlinkt oder nennt (Regel des Inhabers: «Im "
+                                      "Zweifel wie das DVSH»)."}
 # order of the categories inside a tier (first = shown first)
 CAT_ORDER = ["divergenz", "begriff", "ech", "zuordnung", "echalt", "divergenz_offen", "kein_standard",
              "ohne", "offen", "sensibel_art5", "ermitteln",
@@ -519,4 +535,5 @@ def as_export():
             "dvsh_grund": DVSH_GRUND, "dvsh_korrekt": DVSH_KORREKT, "dvsh_vorschlag": DVSH_VORSCHLAG,
             "definition": DEFINITION, "marke_dvsh_weg_kurz": MARKE_DVSH_WEG_KURZ,
             "entscheid_beleg": ENTSCHEID_BELEG, "entscheid_geprueft": ENTSCHEID_GEPRUEFT,
-            "dvsh_grund_formular": DVSH_GRUND_FORMULAR, "entfernt_grund": ENTFERNT_GRUND}
+            "dvsh_grund_formular": DVSH_GRUND_FORMULAR, "entfernt_grund": ENTFERNT_GRUND,
+            "streng_urteil": STRENG_URTEIL, "fremde_stelle": FREMDE_STELLE, "einordnung_hinweis": EINORDNUNG_HINWEIS}

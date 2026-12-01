@@ -742,7 +742,7 @@ def _summen_pruefen(data):
            "jedes Formular bei genau einer Dienststelle")
     gleich("dienststellen_uebersicht[].services", sorted(i for d in DU for i in d["services"]),
            sorted(sv["id"] for sv in data["services"] if sv.get("art") != "sammlung"),
-           "jeder Service bei genau einer Dienststelle (die Sammlung «Formulare ohne Service» ist keiner)")
+           "jeder Service bei genau einer Dienststelle (eine Kategorie ohne Service ist keiner)")
     # the Gestaltung layer (gestaltung_export.pruefen holds its own invariants): its Formulare
     # per Dienststelle are the ones above, in the same order
     G = data.get("gestaltung")
@@ -1252,7 +1252,7 @@ DT_TABLES = {"meta", "subjekt", "fall", "datenpunkt", "datenpunkt_verwendung", "
 
 def build(conn):
     del SKIPPED_LAYERS[:]                  # the skips of THIS run (common._layer_skipped)
-    # art: 'service', or 'sammlung' — the collection «Formulare ohne Service» (owner decision
+    # art: 'service', or 'sammlung' — a category without a service (since 2026-11-30 three; before, «Formulare ohne Service»; owner decision
     # 2026-11-27): it stays in services[] so its Formulare have a home, but no figure counts it
     services = rows(conn, "SELECT id,slug,name,name_alt,dienststelle,department,description,"
                           "COALESCE(in_dvsh,0) AS in_dvsh, COALESCE(art,'service') AS art FROM service ORDER BY name")
@@ -1661,6 +1661,11 @@ def build(conn):
     quellenabgleich["marken"] = quelldokumente.marken(conn, services, forms)
     # what reviewed migrations removed, with reason and successor (never silent)
     quellenabgleich["entfernt"] = quelldokumente.entfernt(conn)
+    try:      # the strict review of 2026-11-30: categories and the DVSH notes (forms[].einordnung)
+        quellenabgleich["einordnung"] = quelldokumente.einordnung(conn, services, forms)
+    except Exception as _ex:       # skipped loudly only when the table is missing, else fatal
+        quellenabgleich["einordnung"] = None
+        _layer_skipped("Strenge Prüfung (form_einordnung)", _ex)
     try:
         quellenabgleich["dvsh_abgleich"] = quelldokumente.dvsh_abgleich(conn, services, forms)
     except Exception as _ex:       # skipped loudly only when the table is missing, else fatal

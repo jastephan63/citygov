@@ -592,7 +592,7 @@ def prio_html(forms):
 def ergebnis_html(out, forms, s=None):
     ea = out.get("entscheid_art")
     if (s or {}).get("art") == "sammlung":
-        # the collection «Formulare ohne Service» has no Verfahren of its own
+        # a category (service.art 'sammlung') has no Verfahren of its own
         return ("<div><b>Ergebnis des Verfahrens:</b> <span class='small muted'>entfällt — Sammlung ohne eigenes "
                 "Verfahren; bei jedem Formular unten, wo bekannt</span></div>")
     if not forms:
@@ -833,8 +833,8 @@ def dossier(s, forms, kontakt):
                (forms[0].get("outcome") if forms else None)) or {}
     rm_html = rechtsmittel_html(out)
     if s.get("art") == "sammlung":
-        # «Formulare ohne Service» (owner decision 2026-11-27) is no service: no DVSH state to report
-        dv_txt = "keiner — Sammlung «Formulare ohne Service», kein Service: " + (s.get("description") or "")
+        # a category (service.art 'sammlung', owner decisions 2026-11-27 and 2026-11-30) is no service: no DVSH state
+        dv_txt = "keiner — Kategorie «" + (s.get("name") or "") + "», kein Service: " + (s.get("description") or "")
     elif s.get("dvsh") is None:
         # the dashboard's wording (assets/dashboard/dashboard.js, nodvbox): no DVSH mark — once
         # linked but removed or never evidenced (marken.dvsh_weg), or never in the DVSH model
@@ -1094,7 +1094,7 @@ def main():
             f"<!DOCTYPE html><html lang='de'><head><meta charset='utf-8'>{HEAD}<title>Datenschutz-Dossiers</title><style>{CSS}</style></head><body class='idx'>"
             f"<h1>Datenschutz-Dossiers je Service</h1>"
             f"<div class='sub'><a href='../dashboard.html'>Dashboard</a> · {esc(sum(1 for x in index if x[0].get('art') != 'sammlung'))} Services"
-            f"{' und die Sammlung «Formulare ohne Service»' if any(x[0].get('art') == 'sammlung' for x in index) else ''}"
+            f"{' und die Kategorien ohne Service' if any(x[0].get('art') == 'sammlung' for x in index) else ''}"
             f" · Stand {esc(fmt_date(STAND))} · ein bis wenige A4-Seiten je Service, druckbar</div>"
             "<div class='small gap6'>Jedes Dossier zeigt für einen Service zuerst den Handlungsbedarf nach Priorität "
             "(der Datenstandard vorn), dann Dienststelle und Kontakt, DVSH-Status, Rechtsgrundlagen, Ergebnis des Verfahrens "

@@ -12,12 +12,18 @@ reason, the evidence and, for an older edition, the Formular that holds the newe
     entfernt.formulare()   # {form_id: entry}
     entfernt.services()    # {service_id: entry}   (rows dissolved with their Formular)
     entfernt.dateien()     # {sha256: entry}
+    entfernt.felder()      # {data_field.id of a removed Formular}  (evidence from 2026-11-30 on)
+
+A duplicate («duplikat») names the Formular that stays (behalten_als), an older edition the one with
+the newer edition (neuere_ausgabe); a service carries its reason (grund, GRUENDE_SERVICE; files
+before 2026-11-30 list only services left without a Formular: «ohne_formular»).
 """
 import glob, json, os
 from citygov.core.common import ROOT
 
 MUSTER = os.path.join(ROOT, "quellen", "korrekturen", "entfernt_*.json")
-GRUENDE = ("abgelaufen", "ausserkantonal", "aeltere_ausgabe", "nicht_mehr_angeboten")
+GRUENDE = ("abgelaufen", "ausserkantonal", "aeltere_ausgabe", "nicht_mehr_angeboten", "duplikat", "vorlage_ohne_verfahren")
+GRUENDE_SERVICE = ("ohne_formular", "kein_kantonales_verfahren")
 
 
 def belege():
@@ -36,6 +42,12 @@ def formulare():
 
 def services():
     return {e["service_id"]: dict(e, datum=d) for d, doc in belege() for e in doc.get("services", [])}
+
+
+def felder():
+    """The ids of the Datenfelder of removed Formulare, where the evidence lists them (from 2026-11-30):
+    an older correction that names such a field by id is history, not a gate failure."""
+    return {i for e in formulare().values() for i in e.get("felder", [])}
 
 
 def dateien():

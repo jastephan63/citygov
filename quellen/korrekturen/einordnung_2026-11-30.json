@@ -1,0 +1,1226 @@
+{
+ "hinweis": "Strenge Prüfung der Services und Formulare (Inhaber 30.11.2026: «Make sure they are actually part of a service … I want to take a stricter view of what formulare are modelled»; Ziel «greater concordance with the DVSH»; Regel «When in doubt, do what the DVSH does»). Jede Zeile und jedes Formular wurde in 22 Gruppen beurteilt und zweitgeprüft, dann über alle Gruppen harmonisiert und gegen den Volltext aller 369 DVSH-Modelle abgeglichen (quellen/dokumente/panel_2026-11-30/strenge_pruefung/). Angewendet von scripts/migrate_2026_11_30.py; Übersicht docs/bereinigung_2026-11-30.md.",
+ "datum": "2026-11-30",
+ "kategorien": {
+  "andere_stellen": {
+   "slug": "dokumente-anderer-stellen",
+   "name": "Dokumente anderer Stellen",
+   "beschreibung": "Dokumente, deren Verfahren nicht beim Kanton Schaffhausen liegt: beim Bund, bei der EU, bei einer interkantonalen Stelle, bei der Gemeinde oder zwischen Privaten. Der Kanton veröffentlicht sie nur. Sie zählen nicht als Service; bei jedem steht, wem das Verfahren gehört."
+  },
+  "ohne_verfahren": {
+   "slug": "formulare-ohne-verfahren",
+   "name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "beschreibung": "Blätter, die Angaben erheben, aber zu keinem Verfahren mit einem Ergebnis für die Bevölkerung oder eine Firma gehören: interne Arbeits- und Kontrollblätter von Ämtern und Feuerwehr, Bestellungen, eine Umfrage, Mustervorlagen für Vergabestellen. Sie zählen nicht als Service."
+  },
+  "vorlagen": {
+   "slug": "vorlagen-und-hilfsmittel",
+   "name": "Vorlagen und Hilfsmittel zu einem Verfahren",
+   "beschreibung": "Vorlagen und Hilfsblätter für etwas, das ein Verfahren verlangt, dessen Inhalt man aber auch in eigener Form einreichen kann. Sie zählen nicht als Service; bei jedem steht das Verfahren, zu dem es gehört."
+  }
+ },
+ "sammlung_alt": {
+  "service_id": 685,
+  "slug": "formulare-ohne-service"
+ },
+ "neue_zeile": {
+  "slug": "meldungen-an-die-heimaufsicht",
+  "name": "Meldungen an die Heimaufsicht",
+  "dienststelle": "Gesundheitsamt",
+  "department": "Departement des Innern",
+  "beschreibung": "Meldungen von Pflegeheimen an die Heimaufsicht des Gesundheitsamts (AbPV §§ 9–10): die Wahl der Heimärztin oder des Heimarztes und die neue Leitung vor Stellenantritt. Im DVSH nicht modelliert.",
+  "themen": [
+   132
+  ],
+  "thema_grund": "Pflegeheime melden der Heimaufsicht die Heimärztin oder den Heimarzt und die neue Leitung (AbPV §§ 9–10); Themengruppe wie die Betriebsbewilligung der Institutionen des Gesundheitswesens (Service 66).",
+  "formulare": [
+   95,
+   96
+  ],
+  "von_service_id": 66,
+  "beleg": "Entscheid des Inhabers vom 01.12.2026: «New row, marked». Strenge Prüfung: Formular 95 «Bestätigung der Trägerschaft eines Pflegeheims zum Heimarzt nach § 9 AbPV», Formular 96 «der Meldung vor Stellenantritt» beizulegen (§ 10 AbPV); DVSH-Abgleich: kein DVSH-Modell nennt sie."
+ },
+ "verschieben": [
+  {
+   "form_id": 93,
+   "von_service_id": 685,
+   "nach_service_id": 82,
+   "nach_service": "Zulassung zur Tätigkeit zulasten der OKP für Ärztinnen und Ärzte",
+   "befund": "Pflichtblatt der OKP-Zulassung für Personen (laut Beilagenliste für selbständig Erwerbende): Das Gesundheitsamt verlangt es im Original, ohne Ja auf alle Fragen keine Zulassung. Es gehört zu allen zwölf Personen-Zulassungen; hier stellvertretend zur Zulassung für Ärztinnen und Ärzte, deren Beilagenliste es wörtlich nennt.",
+   "beleg": "Formular S.1: 'Nur von Personen auszufüllen, welche im Kanton Schaffhausen zulasten der obligatorischen Krankenpflegeversicherung (OKP) tätig sein möchten'; Formular S.2: 'Eine Zulassung zur Tätigkeit zulasten der OKP kann nur erteilt werden, wenn sämtliche der vorstehenden Fragen wahrheitsgetreu mit Ja beantwortet wurden.'; Formular S.2: 'Dieses Formular muss zwingend im Original per Post an das Gesundheitsamt eingereicht werden.'; Databank-Beilage des Formulars 82: 'Ausgefüllter und unterschri"
+  },
+  {
+   "form_id": 105,
+   "von_service_id": 685,
+   "nach_service_id": 111,
+   "nach_service": "Antrag auf Arbeitslosenentschädigung (Formular 10000d)",
+   "befund": "SECO-Formular, das der Arbeitgeber auf Verlangen der Arbeitslosenkasse der SVA ausfüllt; laut SVA-Seite Grundlage für die Bescheinigung PD U1. Es besteht alle Prüfungen, doch kein Service bildet das PD-U1-Verfahren ab. Inhaber: eigenen Service «PD U1 der Arbeitslosenkasse» anlegen oder dem Antrag auf Arbeitslosenentschädigung zuordnen?",
+   "beleg": "svash.ch https://svash.ch/online-schalter/formulare-merkblaetter/formulare-arbeitslosenkasse/: 'Arbeitgeberbescheinigung (EG-AGB) Diese Bescheinigung dient als Grundlage für die PD U1 (EU-Formular)' (Rubrik 'Formulare für die Arbeitslosenentschädigung', Datei 716-052_d_V2.1-ausfuellbar.pdf; auf derselben Seite 'Merkblatt für Formular PDU1'); Formular S.1: 'Die Arbeitgeberbescheinigung ist der Arbeitslosenkasse auf deren Verlangen innerhalb einer Woche zuzustellen.'; Formular S.1: '716.052 d 10.2"
+  },
+  {
+   "form_id": 107,
+   "von_service_id": 107,
+   "nach_service_id": 144,
+   "nach_service": "Meldung zur Krankenversicherungspflicht für GrenzgängerInnen",
+   "befund": "Einheitsformular des BAG für Erwerbstätige mit Wohnsitz in Frankreich (Optionsrecht); es geht an das kantonale Organ des Arbeitskantons, hier die SVA. Gleiches Verfahren wie das Grenzgänger-Meldeformular, das ausdrücklich auf dieses separate Formular verweist; svash.ch bietet beide zusammen an.",
+   "beleg": "Formular S.3: 'Vous devez ensuite transmettre le formulaire dans le délai de 3 mois à l’organe cantonal compétent de votre canton de travail'; PDF-Metadaten /Author: 'Papaux Marie-Claire BAG'; Formular zul10 S.2: 'für Grenzgänger aus Frankreich siehe separates Formular'; svash.ch/online-schalter/formulare-merkblaetter/formulare-krankenversicherung/ (2026-11-30): 'Formulaire Choix du système d’assurance maladie' (Choix_du_système_d_assurance_maladie_juin_2019.pdf)"
+  },
+  {
+   "form_id": 109,
+   "von_service_id": 109,
+   "nach_service_id": 111,
+   "nach_service": "Antrag auf Arbeitslosenentschädigung (Formular 10000d)",
+   "befund": "Mustervollmacht für die Arbeitslosenkasse. Die Kasse verlangt eine Vollmacht, nicht genau dieses Blatt (z.B. «Bitte Vollmacht beilegen» im Zwischenverdienst-Formular); ein eigenes Verfahren mit Ergebnis hat die Vollmacht nicht. Als Beilage der Arbeitslosenentschädigung erfassen.",
+   "beleg": "Formular: 'Ich beauftrage den/die Vollmachtnehmer/in, meine Interessen gegenüber der Arbeitslosenkasse Schaffhausen vollumfänglich zu vertreten'; Formular 10018d S.1: 'Drittperson. Bitte Vollmacht beilegen.'; svash.ch/online-schalter/formulare-merkblaetter/formulare-arbeitslosenkasse/ (2026-11-30), Abschnitt 'Arbeitslosenkasse': 'Vollmacht / Ermächtigung' (alk01.pdf)"
+  },
+  {
+   "form_id": 116,
+   "von_service_id": 116,
+   "nach_service_id": 115,
+   "nach_service": "Anmeldung für Selbständigerwerbende und Gesellschaften (SE)",
+   "befund": "Von der SVA vorgeschriebenes Pflichtblatt der Anmeldung für Selbständigerwerbende und Gesellschaften: pro Teilhaber auszufüllen, es trägt dessen Selbsteinschätzung. Auch einzeln für eine bereits erfasste Firma genutzt, betrifft es dasselbe Verfahren. Kein eigener Service.",
+   "beleg": "Formular bei02 S.1: 'Bitte pro bisher nicht erfassten Teilhaber eine Anmeldung für TeilhaberInnen und Erben ausfüllen.'; Formular bei02 S.6: 'Selbsteinschätzung (GesellschafterInnen bitte Anmeldung für TeilhaberInnen (TH) benützen)'; Formular bei03 S.1: 'Gehört zu Firma Abrechnungsnummer (sofern vorhanden) (vergl.Anmeldung für Selbständigerwerbende und Gesellschaften)'; Formular bei03 S.3: 'Selbsteinschätzung (für die Berechnung des persönlichen AHV-Beitrages von Teilhabern)'; Online-Prüfung 202"
+  },
+  {
+   "form_id": 123,
+   "von_service_id": 123,
+   "nach_service_id": 122,
+   "nach_service": "Lohndeklaration 2025 (Formular bei08-2025)",
+   "befund": "Jahresdeklaration für die kantonale Familienausgleichskasse (Abrechnung nach dem kantonalen Familienzulagengesetz); svash.ch führt sie unter «Jahresabrechnung». Variante der Lohndeklaration, kein eigenes Verfahren. Online heisst die Datei heute «FAK und Sozialfonds 2026», die Sammlung hält die Ausgabe 2025.",
+   "beleg": "Formular S.1: 'Lohndeklaration 2025 - FAK' und 'Form. bei09 12.25'; Gesetz über Familien- und Sozialzulagen SHR 836.100 Art. 14 Abs. 1: 'Die Arbeitgebenden haben ihre Beiträge und die ausbezahlten Familienzulagen spätestens 30 Tage nach Ablauf eines Kalenderjahres mit der Familienausgleichskasse abzurechnen.'; svash.ch/online-schalter/formulare-merkblaetter/formulare-ahv-beitraege/ (2026-11-30), Abschnitt 'Jahresabrechnung': 'Lohndeklaration FAK und Sozialfonds 2026' (bei09.pdf)"
+  },
+  {
+   "form_id": 124,
+   "von_service_id": 124,
+   "nach_service_id": 122,
+   "nach_service": "Lohndeklaration 2025 (Formular bei08-2025)",
+   "befund": "Jahresdeklaration der Lohnbeiträge an den kantonalen Sozialfonds, den die AHV-Ausgleichskasse verwaltet; svash.ch führt sie unter «Jahresabrechnung». Variante der Lohndeklaration, kein eigenes Verfahren. Der Titel «2020» ist falsch (Inhalt: Ausgabe 2025); online heisst die Datei heute «… 2026».",
+   "beleg": "Formular S.1: 'Lohndeklaration 2025 - Sozialfonds' und 'Form. bei10 12.25'; Arbeitslosenhilfegesetz SHR 837.100 Art. 17 Abs. 3: 'Die Verwaltung des Sozialfonds obliegt der AHV-Ausgleichskasse als übertragene Aufgabe.'; SHR 837.100 Art. 20 Abs. 1: 'Die Lohnbeiträge an den kantonalen Sozialfonds gemäss Art. 17 werden von allen Arbeitgeberinnen und Arbeitgebern erhoben'; svash.ch/online-schalter/formulare-merkblaetter/formulare-ahv-beitraege/ (2026-11-30), Abschnitt 'Jahresabrechnung': 'Lohndeklara"
+  },
+  {
+   "form_id": 125,
+   "von_service_id": 125,
+   "nach_service_id": 122,
+   "nach_service": "Lohndeklaration 2025 (Formular bei08-2025)",
+   "befund": "Jahresdeklaration der Arbeitgebenden im vereinfachten Abrechnungsverfahren (Beiträge und Quellensteuer in einer Abrechnung). Pflichtblatt der Ausgleichskasse, aber dieselbe jährliche Lohnabrechnung wie die Lohndeklaration, nur für eine andere Gruppe – wie die Variante für Hausangestellte. Online heute «… 2026», Sammlung: Ausgabe 2025.",
+   "beleg": "Formular S.1: 'Lohndeklaration im vereinfachten Verfahren 2025' und 'Sie erhalten die Lohndeklaration für das Jahr 2025.'; Formular S.2: 'Steuerpflichtig'; AHVV Art. 36 Abs. 2: 'Die Arbeitgeber haben die Löhne innert 30 Tagen nach Ablauf der Abrechnungsperiode abzurechnen.'; AHVV Art. 35 Abs. 4: 'Im vereinfachten Verfahren nach den Artikeln 2 und 3 BGSA entrichten die Arbeitgeber keine Akontobeiträge.'; svash.ch/online-schalter/formulare-merkblaetter/formulare-ahv-beitraege/ (2026-11-30), Abschn"
+  },
+  {
+   "form_id": 127,
+   "von_service_id": 127,
+   "nach_service_id": 122,
+   "nach_service": "Lohndeklaration 2025 (Formular bei08-2025)",
+   "befund": "Jahresdeklaration für Arbeitgebende von Hausangestellten und Hauswartung; svash.ch führt sie unter «Jahresabrechnung». Variante der Lohndeklaration, kein eigenes Verfahren. Online heisst die Datei heute «… 2026», die Sammlung hält die Ausgabe 2025.",
+   "beleg": "Formular S.1: 'Lohndeklaration für Hausangestellte und Hauswartung 2025' und 'Form. bei15 12.25'; svash.ch/online-schalter/formulare-merkblaetter/formulare-ahv-beitraege/ (2026-11-30), Abschnitt 'Jahresabrechnung': 'Lohndeklaration Hausangestellte und Hauswartung 2026' (bei15.pdf)"
+  },
+  {
+   "form_id": 128,
+   "von_service_id": 128,
+   "nach_service_id": 117,
+   "nach_service": "Anmeldung für Hausdienstarbeitgebende (HD)",
+   "befund": "Vorgeschriebene Anmeldung für Liegenschaftseigentümer mit Hauswarten, aktuell angeboten, aber kein eigenes Verfahren: Sie ist das Gegenstück zur Anmeldung für Hausdienstarbeitgebende, mit gleicher Kennzahl im Kopf (21 | 19), gleichen Merkblättern und gemeinsamer Lohndeklaration «Hausangestellte und Hauswartung».",
+   "beleg": "Formular bei16 S.1: '21 | 19 Form. bei16 03.21'; Formular bei04 S.1: '21 | 19 Form. bei04 03.21'; Formular bei16 S.2 und bei04 S.2: 'Weitere Informationen finden Sie in den Merkblättern 2.06, 6.05, 6.06'; svash.ch/online-schalter/formulare-merkblaetter/formulare-ahv-beitraege/: '2.06 – Hausdienstarbeit' und 'Lohndeklaration Hausangestellte und Hauswartung 2026' (bei15.pdf); ebenda Abschnitt 'Anmeldung für Beitragspflichtige': 'Anmeldung für Hauswartarbeitgeber' (bei16.pdf); Online-Pr"
+  },
+  {
+   "form_id": 129,
+   "von_service_id": 129,
+   "nach_service_id": 122,
+   "nach_service": "Lohndeklaration 2025 (Formular bei08-2025)",
+   "befund": "Korrektur oder Nachtrag zu einer bereits eingereichten Lohndeklaration. Die SVA führt das Blatt im Abschnitt «Jahresabrechnung» neben den Lohndeklarationen. Pflichtblatt der Ausgleichskasse, aber kein eigenes Verfahren: es gehört zum Service der Lohndeklaration.",
+   "beleg": "Formular S.1: 'Lohndeklaration Korrektur/Nachtrag für das Jahr ____'; Formular S.2: 'Gemäss ursprünglicher Lohndeklaration … Tatsächlich … Differenz'; svash.ch/online-schalter/formulare-merkblaetter/formulare-ahv-beitraege/ (2026-11-30), Abschnitt 'Jahresabrechnung': 'Lohndeklaration Korrektur/Nachtrag' (bei17.pdf)"
+  },
+  {
+   "form_id": 130,
+   "von_service_id": 130,
+   "nach_service_id": 111,
+   "nach_service": "Antrag auf Arbeitslosenentschädigung (Formular 10000d)",
+   "befund": "Einheitliches ALV-Formular des Bundes: der Zwischenverdienst-Arbeitgeber bescheinigt Stunden und Lohn des Monats für die Arbeitslosenkasse der SVA. svash.ch führt es unter «Formulare für die Arbeitslosenentschädigung». Pflichtblatt dieses Verfahrens, kein eigener Service.",
+   "beleg": "Formular S.1: '10018d - 02-2025' und 'Arbeitslosenversicherung Bescheinigung über Zwischenverdienst für den Monat'; AVIG Art. 88 Abs. 1 lit. b (Arbeitgeber): 'stellen rechtzeitig die Bescheinigungen aus, welche die Arbeitnehmer für die Geltendmachung von Leistungsansprüchen benötigen'; svash.ch/online-schalter/formulare-merkblaetter/formulare-arbeitslosenkasse/ (2026-11-30), Abschnitt 'Formulare für die Arbeitslosenentschädigung': 'Bescheinigung über Zwischenverdienst'; Online-Prüfung 2026-07-31"
+  },
+  {
+   "form_id": 134,
+   "von_service_id": 134,
+   "nach_service_id": 133,
+   "nach_service": "Antrag auf Vergütung von Krankheits- und Behinderungskosten (ohne Zahnkosten, Formular el03)",
+   "befund": "Antrag auf Vergütung von Zahnkosten über die Ergänzungsleistungen: dieselbe Leistung (Krankheits- und Behinderungskosten) wie der Hauptantrag el03, nur getrennt einzureichen. Pflichtblatt mit Teil für den Zahnarzt; es gehört unter den Service der Krankheits- und Behinderungskosten.",
+   "beleg": "Formular S.1: 'Zahnkosten - Antrag auf Vergütung von Krankheits- und Behinderungskosten' und 'Ist das Compliance Attest nachgewiesen? (Bitte vom Zahnarzt ausfüllen lassen)'; Formular el03 (07.24): 'Zahnarztkosten und Unterlagen zur Anpassung der Ergänzungsleistungen sind separat einzureichen!'; svash.ch/online-schalter/formulare-merkblaetter/formulare-ergaenzungsleistungen/ (2026-11-30): 'Zahnkosten – Antrag auf Vergütung von Krankheits- und Behinderungskosten' (el04.pdf)"
+  },
+  {
+   "form_id": 135,
+   "von_service_id": 135,
+   "nach_service_id": 133,
+   "nach_service": "Antrag auf Vergütung von Krankheits- und Behinderungskosten (ohne Zahnkosten, Formular el03)",
+   "befund": "Vorgeschriebenes Monatsblatt der SVA für Transportkosten. Transportkosten sind eine der Kostenarten, die mit dem Antrag auf Vergütung von Krankheits- und Behinderungskosten geltend gemacht werden; das Blatt gehört zu diesem Verfahren, nicht zu einem eigenen.",
+   "beleg": "Formular el06 S.1: 'Dieses Antragsformular ist für die Abrechnung von Transportkosten zur Ergänzungsleistung bestimmt.'; Formular el06 S.1: 'Es muss für jeden Monat ein eigenes Formular ausgefüllt werden.'; Formular el03 S.1: 'Folgende Leistungen können mit diesem Antrag geltend gemacht werden' … 'Transportkosten (immer zuerst an Krankenkasse)'; Formular el03 S.1 und el06 S.2: '30 | 44'; svash.ch/online-schalter/formulare-merkblaetter/formulare-ergaenzungsleistungen/: 'Antragsformular Transportk"
+  },
+  {
+   "form_id": 147,
+   "von_service_id": 147,
+   "nach_service_id": 138,
+   "nach_service": "Anmeldung für Familienzulagen für Arbeitnehmende",
+   "befund": "Aktuelles SVA-Formular, aber kein eigenes Verfahren: Die Differenzzahlung ist ein Familienzulagen-Anspruch, wenn eine andere Stelle die Erstzulagen zahlt. Die SVA führt es bei Arbeitnehmenden und Selbständigen; es verlangt Arbeitgeberangaben, daher zur Anmeldung für Arbeitnehmende.",
+   "beleg": "Formular zul16 S.1: 'Wenn bereits Zulagen in einem anderen Kanton/Land bezogen werden'; Formular zul16 S.1: 'GesuchstellerIn ArbeitgeberIn'; svash.ch/online-schalter/formulare-merkblaetter/formulare-familienzulagen/: 'Familienzulagen: Anmeldung für Differenzzahlungen' (zul16.pdf) unter 'Familienzulagen für Arbeitnehmende' und 'Familienzulagen für Selbständigerwerbende'; Online-Prüfung 2026-07-31: 'Auf Formularseite Familienzulagen mit übereinstimmendem Titel unter zul16.pdf verlinkt.'"
+  },
+  {
+   "form_id": 148,
+   "von_service_id": 148,
+   "nach_service_id": 146,
+   "nach_service": "Familienzulagen für Arbeitnehmende Mutationsmeldung",
+   "befund": "Meldung des Arbeitgebers beim Austritt von Mitarbeitenden mit Familienzulagen. Der Austritt ist ein Mutationsgrund der Mutationsmeldung für Arbeitnehmende; die SVA führt das Blatt dort als «Mutationsformular Austritt». Ein Blatt dieses Verfahrens, kein eigener Service.",
+   "beleg": "Formular zul18 S.1: 'Bitte melden Sie uns mit diesem Formular Mitarbeitende mit Familienzulagen, welche aus Ihrem Unternehmen austreten.'; Formular zul15 S.2: 'Mutation der Bezügerdaten' … 'Austritt (Ende der Lohnzahlung)'; svash.ch/online-schalter/formulare-merkblaetter/formulare-familienzulagen/: 'Mutationsformular Austritt' (zul18.pdf) unter 'Familienzulagen für Arbeitnehmende'"
+  },
+  {
+   "form_id": 150,
+   "von_service_id": 150,
+   "nach_service_id": 146,
+   "nach_service": "Familienzulagen für Arbeitnehmende Mutationsmeldung",
+   "befund": "Aktuelles SVA-Formular ohne eigenes Verfahren: Es gilt nur bei schon laufendem Kinderzulagen-Bezug und verweist Erstanmeldungen auf die Anmeldeformulare. Es meldet also eine Änderung im laufenden Fall (Beginn Lehre/Schule), wie die Mutationsmeldung für Arbeitnehmende; die SVA bietet es auch Selbständigen und Nichterwerbstätigen an.",
+   "beleg": "Formular zul20 S.1: 'Bitte benutzen Sie dieses Formular nur wenn Sie schon jetzt Kinderzulagen für das aufgeführte Kind über unsere Ausgleichskasse beziehen.'; Formular zul20 S.1: 'Ansonsten verwenden Sie bitte das auf Ihre Situation zutreffende Formular «Anmeldung für Familienzulagen für …»'; Formular zul15 S.2: 'Mutationsgründe das Kind betreffend' … 'Beginn Lehre' … 'Beginn Schule / Studium'; svash.ch/online-schalter/formulare-merkblaetter/formulare-familienzulagen/: zul20.pdf unter 'Familien"
+  },
+  {
+   "form_id": 256,
+   "von_service_id": 256,
+   "nach_service_id": 439,
+   "nach_service": "clever.tax Quellensteuer",
+   "befund": "Vordruck nach DBA Deutschland/Schweiz, den der Arbeitgeber der für den Quellensteuerabzug zuständigen Steuerbehörde zum Sichtvermerk einreicht. Für Arbeitgeber in SH ist das ein Schritt ihrer Quellensteuerabrechnung und gehört zum Service clever.tax Quellensteuer, nicht in einen eigenen Service.",
+   "beleg": "Formular S.2: 'hat er die Nichtrückkehrtage zu bescheini- gen und der für den Einbehalt der Abzugsteuer zuständigen Steuerbehörde möglichst innerhalb von 3 Monaten nach Ende des Kalenderjahres … zuzuleiten. Die Steuerbehörde überprüft diese Bescheinigung und versieht diese mit einem Sichtvermerk' · Formular S.1: 'Sichtvermerk der für den Arbeitgeber zuständigen Steuerbehörde.' · Formular S.1: 'Gre-3 a Bescheinigung des Arbeitgebers über die Nichtrückkehr Juli 2023' · DVSH 85 Kurzbeschreibung: 'M"
+  },
+  {
+   "form_id": 264,
+   "von_service_id": 264,
+   "nach_service_id": 441,
+   "nach_service": "Download Steuersoftware für Natürliche Personen und eFiling",
+   "befund": "Antrag DA-1 in der Ausgabe 2025. Laut Formular ist er zusammen mit der Steuererklärung und dem Wertschriftenverzeichnis einzureichen und überträgt seine Beträge ins Wertschriftenverzeichnis. Er ist damit ein Ergänzungsblatt der Steuererklärung natürlicher Personen und kein eigener Service.",
+   "beleg": "Formular S.2: 'Der Berechtigte hat den Antrag in dem Kanton einzureichen, in dem er am 31. Dezember 2025 seinen Wohnsitz hatte und zwar zusammen mit der Steuererklärung und dem Wertschriftenverzeichnis.' · Formular S.2: 'In diesem Ergänzungsblatt sind nur Kapitalanlagen anzugeben, …' · Formular S.1: 'zu übertragen in das Wertschriften- und Guthaben- verzeichnis Seite 3, Ziffer 2' · Formular S.1: 'Formular 117/25 (12.25)' · Wegleitung 2025 (abgedruckte Steuererklärung, Beilagen): 'Antrag Anrechnu"
+  },
+  {
+   "form_id": 268,
+   "von_service_id": 268,
+   "nach_service_id": 441,
+   "nach_service": "Download Steuersoftware für Natürliche Personen und eFiling",
+   "befund": "Spezialformular 121/11 der Steuererklärung natürlicher Personen mit dem Antrag auf separate Besteuerung des Liquidationsgewinns und Unterschrift, aktuell (Ausgabe 12.25). Kein eigener Service: Es gehört zur Steuererklärung (Service «Download Steuersoftware für Natürliche Personen und eFiling»).",
+   "beleg": "Formular S.1: 'Formular 121/11 (12.25)', 'Hilfsblatt zur Steuererklärung', 'Grund des Antrags auf separate Besteuerung der in den letzten zwei Geschäftsjahren realisierten stillen Reserven'; S.4: 'Unterschrift Einzelperson / Ehemann / P1'. Bestellformular 112/25: 'können nachstehende Spezialformulare bestellt werden' … 'Liquidationsgewinn bei Geschäftsaufgabe'. Online-Prüfung 2026-07-31 (Steuerformulare-Nat-rliche-Personen-2244217-DE.html): 'Identischer Dateiname im Tab 2025 (neuester Jahrgang)"
+  },
+  {
+   "form_id": 318,
+   "von_service_id": 318,
+   "nach_service_id": 406,
+   "nach_service": "Statutenänderung bei einer AG, GmbH oder Genossenschaft: Beurkundung beim Handelsregisteramt",
+   "befund": "Eigene Erklärung des Handelsregisteramts, mit der die Urkundsparteien Sacheinlagen, Verrechnung und Sondervorteile verneinen. Das DVSH führt das Blatt bei der Beurkundung von Statutenänderungen/Kapitalerhöhungen, nie bei der GmbH-Gründung; dorthin verschieben. sh.ch bietet es zudem bei der AG-Gründung an.",
+   "beleg": "Formular S.1: 'erklären wir, im Bewusstsein, dass die Angaben gegenüber dem Handelsregisteramt wahr und vollständig sein müssen' | Formular S.1: 'zur Gründung, Kapitalerhöhung, nachträglichen Liberierung' | DVSH 70 Dokumente: 'Negativerklärung zuhanden der Urkundsperson.pdf' | DVSH 83 Dokumente: Datei nicht genannt | sh.ch Handelsregisterliche-Beurkundungen-836820 (Gründung AG): Download 'Negativerklärung zuhanden der Urkundsperson.pdf'; auf sh.ch Handelsregister-Portal-1242007 (Gründung GmbH) n"
+  },
+  {
+   "form_id": 340,
+   "von_service_id": 340,
+   "nach_service_id": 339,
+   "nach_service": "Bewirtschafterwechsel NICHT-DZ-Betrieb",
+   "befund": "Einseitige Meldung für den Wechsel bei einem Rebbetrieb ohne Direktzahlungen, von beiden Bewirtschaftern unterschrieben. Das ist das Verfahren «Bewirtschafterwechsel Rebbau NICHT-DZ-Betrieb», nicht der DZ-Wechsel per E-Formular. Angeboten auf sh.ch.",
+   "beleg": "Formular S.1: 'Meldeformular Bewirtschafterwechsel Rebbetrieb ohne DZ'; 'Unterschriften: ... Bisherige(r) Bewirtschafter/in ... Neue(r) Bewirtschafter/in'. DVSH 125 kurz: 'Meldung eines Bewirtschafterwechsels bei einem Rebbetrieb ohne Direktzahlungen.'; DVSH 125 Unterlagen: 'Vollständig ausgefülltes und von beiden Bewirtschaftern unterzeichnetes Formular'. DVSH 124 Beschreibung: 'Ein anstehender Bewirtschafterwechsel ist mit dem entsprechenden Gesuchsformular jeweils bis Ende November des dem Be"
+  }
+ ],
+ "in_kategorie": [
+  {
+   "form_id": 9,
+   "von_service_id": 685,
+   "kategorie": "ohne_verfahren",
+   "sammlung_name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "streng": "kein_formular",
+   "befund": "Interne Erklärung der Mitarbeitenden und beigezogenen Dritten einer Vergabestelle zu Ausstand und Interessenbindungen; sie geht an die vorgesetzte Person bzw. den Auftraggeber. Die Öffentlichkeit reicht sie in keinem Verfahren ein; Mustervorlage der Beschaffungsseite ohne eigenes Verfahren.",
+   "beleg": "Formular S.1: 'der von dieser beauftragten Dritten, die an einem Vergabeverfahren mitwirken'; Formular S.1: 'meiner vorgesetzten P erson bzw. meinem Auftraggeber umgehend schriftlich Nebenbeschäftigungen und Auftragsverhältnisse sowie Interessenbindungen mitzuteilen'; Formular S.1: 'vertrete ich ausschliesslich die Interessen des Kantons Schaffhausen / der Gemeinde ABC'; Online-Prüfung 2026-07-31: 'Auf Seite Mustervorlagen öffentliches Beschaffungswesen unter identischem Dateinamen angeboten.'"
+  },
+  {
+   "form_id": 10,
+   "von_service_id": 10,
+   "kategorie": "ohne_verfahren",
+   "sammlung_name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "streng": "kein_formular",
+   "befund": "Mustervorlage, aus der eine Vergabestelle ihre eigene Ausschreibung baut (Auftrag, Frist, Adresse und Kriterien setzt sie ein). Eingereicht wird nie dieses Muster, sondern das Dokument der jeweiligen Vergabestelle (Kanton oder Gemeinde).",
+   "beleg": "sh.ch https://sh.ch/CMS/Webseite/Kanton-Schaffhausen/Beh-rde/Verwaltung/Baudepartement/Departementssekretariat-Baudepartement/-ffentliches-Beschaffungswesen-16626114-DE.html Titel: 'Mustervorlagen öffentliches Beschaffungswesen', Liste u.a. '5_Selektives Verfahren Allgemeine Angaben zur ersten Stufe des Verfahrens Teilnahmeantrag'; Formular: '1 . Auftrag [ B sp. Totalunternehmerauftrag für den Neubau eines Werkhofs ]'; Formular: 'bis zum xx. xx .20 xx'"
+  },
+  {
+   "form_id": 11,
+   "von_service_id": 10,
+   "kategorie": "ohne_verfahren",
+   "sammlung_name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "streng": "kein_formular",
+   "befund": "Muster-Fragebogen aus den «Mustervorlagen öffentliches Beschaffungswesen»; die jeweilige Vergabestelle (Kanton oder Gemeinde) legt ihn ihrer Ausschreibung bei. Ohne konkrete Ausschreibung gibt es kein Verfahren und keinen festen Empfänger.",
+   "beleg": "sh.ch https://sh.ch/CMS/Webseite/Kanton-Schaffhausen/Beh-rde/Verwaltung/Baudepartement/Departementssekretariat-Baudepartement/-ffentliches-Beschaffungswesen-16626114-DE.html Titel: 'Mustervorlagen öffentliches Beschaffungswesen', Eintrag '9_Selbstdeklaration Fragen'; Formular: 'Ausschreibung ( Nr … ……. . , Arbeitsgattung)'; Formular: 'Die Angaben werden vertraulich behandelt und dienen ausschliesslich der Auswertung dieser Ausschreibung'"
+  },
+  {
+   "form_id": 12,
+   "von_service_id": 12,
+   "kategorie": "andere_stellen",
+   "sammlung_name": "Dokumente anderer Stellen",
+   "stelle": "gemeinde",
+   "streng": "nicht_kantonal",
+   "befund": "Amtliches Formular nach § 27 EnerV, Beilage zum Baugesuch. Bewilligungsbehörde ist meist der Gemeinderat, bei Vorhaben nach Art. 57 BauG (u. a. Gewerbe, Industrie, ausserhalb der Bauzone) das Baudepartement. Das PDF gilt nur bis Ende 2026 (danach EVEN). Inhaber: führen, dann mit EN-104 als eine Zeile «Energienachweis Neubau», oder streichen?",
+   "beleg": "EnerV SH (SHR 730.101) § 27 Abs. 1: 'Die Einhaltung der energierechtlichen Vorschriften ist vom Bauherrn und vom Projektverfasser mit amtlichem Formular nachzuweisen: 1. bei Neubauten …'; EnerV § 28 Abs. 1: 'Bewilligungsinstanz ist die nach Baugesetz zuständige Behörde.'; EnerV § 4a Abs. 2: '… obliegt den Gemeinden, sofern nicht Art. 57 des Baugesetzes zur Anwendung kommt.'; BauG SH (SHR 700.100) Art. 57 Abs. 1: 'Das Baudepartement ist zuständig für die Erteilung von Ausnahmebewilligungen sowie von Bewilligungen für: a) sämtliche Bauvorhaben ausserhalb der Bauzonen … c) industrielle und gewerb"
+  },
+  {
+   "form_id": 13,
+   "von_service_id": 13,
+   "kategorie": "andere_stellen",
+   "sammlung_name": "Dokumente anderer Stellen",
+   "stelle": "gemeinde",
+   "streng": "nicht_kantonal",
+   "befund": "Amtliches Formular nach § 27 EnerV, Beilage zum Baugesuch. Bewilligungsbehörde ist meist der Gemeinderat, bei Vorhaben nach Art. 57 BauG (u. a. Gewerbe, Industrie, ausserhalb der Bauzone) das Baudepartement. Das PDF gilt nur bis Ende 2026 (danach EVEN). Inhaber: führen, dann mit EN-101a als eine Zeile «Energienachweis Neubau», oder streichen?",
+   "beleg": "EnerV SH (SHR 730.101) § 27 Abs. 1: 'Die Einhaltung der energierechtlichen Vorschriften ist vom Bauherrn und vom Projektverfasser mit amtlichem Formular nachzuweisen: 1. bei Neubauten …'; EnerV § 28 Abs. 1: 'Bewilligungsinstanz ist die nach Baugesetz zuständige Behörde.'; EnerV § 4a Abs. 2: '… obliegt den Gemeinden, sofern nicht Art. 57 des Baugesetzes zur Anwendung kommt.'; BauG SH (SHR 700.100) Art. 57 Abs. 1: 'Das Baudepartement ist zuständig für die Erteilung von Ausnahmebewilligungen sowie von Bewilligungen für: a) sämtliche Bauvorhaben ausserhalb der Bauzonen … c) industrielle und gewerb"
+  },
+  {
+   "form_id": 14,
+   "von_service_id": 191,
+   "kategorie": "andere_stellen",
+   "sammlung_name": "Dokumente anderer Stellen",
+   "stelle": "gemeinde",
+   "streng": "nicht_kantonal",
+   "befund": "EN-120-SH ist das amtliche Formular nach § 27 EnerV. Es geht mit Meldung oder Baugesuch an die Baubehörde: meist den Gemeinderat, in den Fällen von Art. 57 BauG (z. B. ausserhalb der Bauzonen) das Baudepartement. Der Inhaber muss sagen, ob ein Service der kantonalen Baubewilligung entstehen soll; das Meldeverfahren Wärmepumpen ist dafür zu eng.",
+   "beleg": "EnerV SHR 730.101 § 27 Abs. 1 (Gesetze-PDF): 'Die Einhaltung der energierechtlichen Vorschriften ist vom Bauherrn und vom Projektverfasser mit amtlichem Formular nachzuweisen' | EnerV § 28 Abs. 1: 'Bewilligungsinstanz ist die nach Baugesetz zuständige Behörde.' | BauG SHR 700.100 Art. 57 Abs. 1: 'Das Baudepartement ist zuständig für die Erteilung von Ausnahmebewilligungen sowie von Bewilligungen für: a) sämtliche Bauvorhaben ausserhalb der Bauzonen' | BauG Art. 58 Abs. 3: 'Das Baugesuch ist beim Gemeinderat einzureichen.' | BauV SHR 700.101 § 20sexies Abs. 3: '… g Energienachweis Haustechnik ("
+  },
+  {
+   "form_id": 94,
+   "von_service_id": 94,
+   "kategorie": "andere_stellen",
+   "sammlung_name": "Dokumente anderer Stellen",
+   "stelle": "privat",
+   "streng": "nicht_kantonal",
+   "befund": "Bestellung von Impfstoff direkt bei der Herstellerin MSD auf die Kundennummer des Gesundheitsamts. Keine kantonale Stelle empfängt das Blatt, es führt zu keinem Entscheid, und die Bestellung geht auch über den Webshop ohne Formular.",
+   "beleg": "Formular S.1: 'Bestellung an: MSD Merck Sharp & Dohme AG Werftestrasse 4, 6005 Luzern'. Formular S.1: 'Direkt via Webshop: (ohne Formular ausfüllen) → www.msdorders.ch'. Formular S.1: 'Kundennummer: 50046192 Gesundheitsamt Kanton Schaffhausen'. Online-Prüfung 2026-07-31: 'Identischer Dateiname als 'HPV Gardasil Bestellformular' auf Seite Infektionskrankheiten'."
+  },
+  {
+   "form_id": 114,
+   "von_service_id": 114,
+   "kategorie": "ohne_verfahren",
+   "sammlung_name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "streng": "kein_formular",
+   "befund": "Freiwillige Belastungsermächtigung zur Zahlung von Beitragsrechnungen; die SVA bietet daneben eBill und QR-Rechnung an. Es gibt kein Verfahren mit Entscheid, und kein Verfahren verlangt dieses Blatt; ein Teil richtet sich an die Bank.",
+   "beleg": "Formular bei01 S.1: 'Mit meiner Unterschrift ermächtige ich das SVA Schaffhausen bis auf Widerruf, die fälligen Beträge meinem Postkonto gebührenfrei zu belasten.'; Formular bei01 S.1: 'Ermächtigung der Bank (Diese Felder füllt die Bank aus. Sie sendet uns eine Fotokopie dieser Ermächtigung.)'; svash.ch/online-schalter/formulare-merkblaetter/formulare-ahv-beitraege/: Abschnitt 'Lastschriftverfahren' (bei01.pdf) neben Abschnitt 'eBill & QR-Rechnung': 'Beitragsrechnungen mit eBill und QR-Rechnung bezahlen'"
+  },
+  {
+   "form_id": 153,
+   "von_service_id": 153,
+   "kategorie": "andere_stellen",
+   "sammlung_name": "Dokumente anderer Stellen",
+   "stelle": "gemeinde",
+   "streng": "nicht_kantonal",
+   "befund": "Sozialhilfe wird bei der Wohnortgemeinde beantragt, und deren Sozialhilfebehörde entscheidet. Das Sozialamt publiziert nur eine Vorlage, die die Gemeinden verwenden können, aber nicht müssen. Es ist ein Dokument für ein Gemeindeverfahren, kein kantonales Verfahren.",
+   "beleg": "Formular S.1: 'Sozialhilfebehörde der Gemeinde: xy', '(von der Sozialhilfebehörde auszufüllen:)'; sh.ch …/Sozialamt/Sozialhilfe-1226809-DE.html (2026-11-30): 'Die Sozialhilfeleistungen müssen bei der Wohnortgemeinde beantragt werden.', 'Zur Vereinfachung kann in vielen Gemeinden ein Antragsformular verwendet werden.', 'Bitte kontaktieren Sie mit dem ausgefüllten Formular und den erforderlichen Unterlagen die Sozialhilfebehörde ihrer Wohnortgemeinde.'; dort angeboten: 'Formularvorlage_Antrag_auf_Leistungen_Sozialhilfe_2020.docx'"
+  },
+  {
+   "form_id": 195,
+   "von_service_id": 685,
+   "kategorie": "andere_stellen",
+   "sammlung_name": "Dokumente anderer Stellen",
+   "stelle": "interkantonal",
+   "streng": "nicht_kantonal",
+   "befund": "Vorlage der Ostschweizer Feuerwehrinspektoren-Konferenz (OSFIK): Die Selbstdeklaration geht an das Feuerwehrkommando oder verschlossen an den Atemschutzarzt, an keine kantonale Amtsstelle. Interne Tauglichkeitsprüfung der Feuerwehr, kein kantonales Verfahren.",
+   "beleg": "Formular S.1: 'OSTSCHWEIZER FEUERWEHRINSPEKTOREN-KONFERENZ OSFIK'; Formular S.1: 'Dieses Formular wird im Rahmen der periodischen Überprüfung der Atemschutztauglichkeit ausgefüllt.'; Formular S.1: 'Bei NEIN: geht an FW-Kommando'; Formular S.1: 'Bei JA: geht in verschlossenem Umschlag, zusammen mit dem komplett ausgefüllten Fragebogen an den AS-Arzt zur Beurteilung'"
+  },
+  {
+   "form_id": 196,
+   "von_service_id": 685,
+   "kategorie": "ohne_verfahren",
+   "sammlung_name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "streng": "kein_formular",
+   "befund": "Betriebliche Meldung einer Feuerwehr an die Einsatzzentrale und das Feuerwehrinspektorat, damit ein Übungsalarm ausgelöst wird («Kommandoakten»). Austausch zwischen Feuerwehr und Behörden, kein Verfahren mit Ergebnis für eine Person oder Firma.",
+   "beleg": "Formular S.1: 'Feuerwehrinspektorat Kommandoakten'; Formular S.1: 'Geht an: EZ/VLS: ez@shpol.ch Feuerwehrinspektorat:'; Formular S.1: 'Dieses Formular muss mindestens ZWEI STUNDEN vor der Alarmierung im Besitze der EZ/VLS und den Mitarbeitern des Feuerwehrinspektorates sein.'; Online-Prüfung 2026-07-31: 'Identischer Dateiname auf Formulare-A-Z sowie Einsatz-Seite des Feuerwehrinspektorats.'"
+  },
+  {
+   "form_id": 197,
+   "von_service_id": 685,
+   "kategorie": "ohne_verfahren",
+   "sammlung_name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "streng": "kein_formular",
+   "befund": "Kontrollblatt, das die Feuerwehr für jede Atemschutzmaske selbst führt (Stand 01.03.2009); es nennt keine Empfängerin und wird nirgends eingereicht. Internes Arbeitsblatt ohne Verfahren.",
+   "beleg": "Formular S.1: 'Kontrollen: Nach jedem Gebrauch und Retablierung / Jährliche dynamische Prüfung siehe separates Blatt'; Formular S.1: 'Masken Nr. in der Wehr'; Formular S.1: 'Datum Visuelle Kontrolle Bemerkungen Visum'; Formular S.1: '01.03.2009'"
+  },
+  {
+   "form_id": 198,
+   "von_service_id": 685,
+   "kategorie": "andere_stellen",
+   "sammlung_name": "Dokumente anderer Stellen",
+   "stelle": "interkantonal",
+   "streng": "nicht_kantonal",
+   "befund": "Ärztlicher Teil der Tauglichkeitsuntersuchung nach Vorlage der Feuerwehr Koordination Schweiz (FKS), von sh.ch nur auf feukos.ch verlinkt. Die Resultate bleiben beim Arzt, das Zeugnis geht an die zuständige Stelle der Feuerwehr; keine kantonale Amtsstelle erhält oder entscheidet es.",
+   "beleg": "Formular S.1: 'Zuständiges Feuerwehrkommando'; Formular S.4: 'Der Fragebogen und die Untersuchungsresultate bleiben bei der untersuchenden Ärztin/dem untersuchenden Arzt.'; Formular S.4: 'Die ärztlichen Zeugnisse sind den zuständigen Stellen weiterzuleiten.'; Online-Prüfung 2026-07-31: 'Von Formulare A-Z verlinkt auf feukos.ch (FKS), identischer Dateiname, HTTP 200.'"
+  },
+  {
+   "form_id": 199,
+   "von_service_id": 685,
+   "kategorie": "andere_stellen",
+   "sammlung_name": "Dokumente anderer Stellen",
+   "stelle": "interkantonal",
+   "streng": "nicht_kantonal",
+   "befund": "Gesundheitsfragebogen der Feuerwehr Koordination Schweiz (FKS) für Feuerwehrangehörige zuhanden des untersuchenden Arztes, bei dem er bleibt; von sh.ch nur auf feukos.ch verlinkt. Keine kantonale Amtsstelle erhält ihn, kein kantonales Verfahren.",
+   "beleg": "Formular S.1: 'Tauglichkeitsuntersuchung für Feuerwehrleute Fragebogen für Angehörige der Feuerwehr (AdF)'; Formular S.1: 'Zuständiges Feuerwehrkommando'; Formular S.2: 'Ich ermächtige den Feuerwehrarzt, bei meinem Hausarzt bzw. behandelnden Arzt die zur Beurteilung der Feuerwehrdiensttauglichkeit nötigen medizinischen Angaben einzuholen.'; Gegenstück FKS-01 (Formular 198) S.4: 'Der Fragebogen und die Untersuchungsresultate bleiben bei der untersuchenden Ärztin/dem untersuchenden Arzt.'; Online-Prüfung 2026-07-31: 'Von Formulare A-Z verlinkt auf feukos.ch (FKS), identischer Dateiname, HTTP 200"
+  },
+  {
+   "form_id": 200,
+   "von_service_id": 200,
+   "kategorie": "ohne_verfahren",
+   "sammlung_name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "streng": "kein_formular",
+   "befund": "Internes Blatt des Feuerwehrwesens: Eine Gemeindefeuerwehr reserviert damit Übungsanlagen im Ausbildungszentrum Oberwiesen; Übungsleiter und Kommandant unterschreiben, Kosten und Haftung liegen bei der Feuerwehr. Kein Verfahren mit Ergebnis für eine Person oder Firma; DVSH und services.sh.ch führen es nicht.",
+   "beleg": "Formular S.1: '4.12.2024 Ersetzt Dokument vom 01.09.2022' | Formular S.1: 'Feuerwehr: …' | Formular S.1: 'Kosten Pauschal: Abendübung CHF 450.00 / Halbtag CHF 650.00 / ganzer Tag CHF 850.00' | Formular S.2: 'Bei Nichteinhaltung der Auflagen und bei Beschädigungen haftet die entsprechende Feuerwehr.' | Formular S.2: 'Der Übungsleiter:' … 'Der Kommandant:' | feuerwehrinspektorat.sh.ch …/Formulare-A-Z-6953962-DE.html (2026-11-30): 'Formular Reservation Ausbildungsanlagen AZO 12-24.pdf' | marken: dvsh false, live false"
+  },
+  {
+   "form_id": 201,
+   "von_service_id": 201,
+   "kategorie": "ohne_verfahren",
+   "sammlung_name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "streng": "kein_formular",
+   "befund": "Internes Blatt des Feuerwehrwesens: Eine Gemeindefeuerwehr reserviert damit die Brandsimulationsanlage des Feuerwehrinspektorats; Übungsleiter und Kommandant unterschreiben, die Kosten gehen an die Feuerwehr. Kein Verfahren mit Ergebnis für eine Person oder Firma; DVSH und services.sh.ch führen es nicht.",
+   "beleg": "Formular S.1: 'Feuerwehr: …' und '1. Übungsverantwortlicher:' | Formular S.2: 'Die Reservation muss mindestens 2 Monate im Voraus erfolgen.' | Formular S.2: 'Der Feuerwehr werden folgende Kosten verrechnet' | Formular S.2: 'Der Übungsleiter:' … 'Der Kommandant:' | feuerwehrinspektorat.sh.ch …/Formulare-A-Z-6953962-DE.html (2026-11-30): 'Formular Reservation RFS.pdf' | marken: dvsh false, live false | zum Vergleich DVSH 228 Dokumente: 'Formular 131 «Gesuch für die Anpassung einer bestehenden Tankanlage»' (öffentliches Verfahren desselben Feuerwehrinspektorats)"
+  },
+  {
+   "form_id": 202,
+   "von_service_id": 202,
+   "kategorie": "ohne_verfahren",
+   "sammlung_name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "streng": "kein_formular",
+   "befund": "Kein Verfahren für Bevölkerung oder Firmen: Feuerwehrangehörige, die das Feuerwehrinspektorat selbst an einen ausserkantonalen Kurs angemeldet hat, rechnen damit Fahrt- und Übernachtungskosten ab und geben eine Kursbeurteilung. Eine Spesenabrechnung innerhalb des Feuerwehrwesens; DVSH und services.sh.ch führen sie nicht.",
+   "beleg": "Formular S.1: 'Meldeformular für besuchte Kurse ausserkantonal (Meldeformular für Kursentschädigung)' | Formular S.1: 'Für Kursteilnehmer, die durch das Feuerwehrinspektorat angemeldet wurden!' | Formular S.1: 'Feuerwehr: …' | Formular S.1: 'Eindrücke zum Kurs (persönlicher Eindruck, Kursbeurteilung)' | Formular S.1: 'Verkehrsmittel / sonstige Auslagen:' | Formular S.1: 'Grundsätzlich sind Sammeltransporte zu organisieren und wenn möglich ist der Mannschaftstransporter der Feuerpolizei oder ein Fahrzeug einer Feuerwehr zu verwenden.' | feuerwehrinspektorat.sh.ch …/Formulare-A-Z-6953962-DE.html"
+  },
+  {
+   "form_id": 203,
+   "von_service_id": 685,
+   "kategorie": "ohne_verfahren",
+   "sammlung_name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "streng": "kein_formular",
+   "befund": "Kontrollblatt, das die Feuerwehr für jedes Flucht- und Rettungsgerät selbst führt (Kontrolle nach Gebrauch, Dichtigkeitsprüfung alle drei Monate); es nennt keine Empfängerin und wird nirgends eingereicht. Internes Arbeitsblatt ohne Verfahren.",
+   "beleg": "Formular S.1: 'K = Kontrolle und Dichtigkeitsprüfung nach jedem Gebrauch'; Formular S.1: 'D = Dichtigkeitsprüfung bei Nichtgebrauch alle 3 Monate'; Formular S.1: 'Datum Prüfanlass Flaschendruck Visuelle Kontrolle Bemerkungen Visum'"
+  },
+  {
+   "form_id": 204,
+   "von_service_id": 200,
+   "kategorie": "ohne_verfahren",
+   "sammlung_name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "streng": "kein_formular",
+   "befund": "Internes Blatt des Feuerwehrwesens: Nach der Übung meldet die Feuerwehr benutzte Anlagen und verbrauchte Lösch- und Brandmittel; das Ausbildungszentrum ergänzt den Zustand und leitet den Rapport ans Feuerwehrinspektorat. Grundlage der Abrechnung, kein Verfahren für eine Person oder Firma.",
+   "beleg": "Formular S.1: '08.03.2012 Ersetzt Dokument vom 06.11.2010' | Formular S.1: 'Feuerwehr: …' | Formular S.2: 'Abgabe des Rapports: Nach Abschluss der Übung im Briefkasten des Ausbildungszentrums einwerfen.' | Formular S.2: 'Weiterleitung an die Kantonale Feuerpolizei (Feuerwehrinspektorat), Herrenacker 9, 8200 Schaffhausen' | feuerwehrinspektorat.sh.ch …/Formulare-A-Z-6953962-DE.html (2026-11-30): 'Rapport_Oberwiesen_-Durchgefuehrte_Uebung.pdf' | marken: dvsh false, live false"
+  },
+  {
+   "form_id": 206,
+   "von_service_id": 685,
+   "kategorie": "ohne_verfahren",
+   "sammlung_name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "streng": "kein_formular",
+   "befund": "Truppüberwacherprotokoll, das während eines Atemschutzeinsatzes geführt und dem Einsatzleiter abgegeben wird (Stand 01.03.2009). Internes Einsatzprotokoll der Feuerwehr ohne Verfahren mit Ergebnis für eine Person oder Firma.",
+   "beleg": "Formular S.1: '*** Protokoll dem Einsatzleiter abgeben! ***'; Formular S.1: 'Truppüberwacher:___________________________ Unterschrift:'; Formular S.1: '01.03.2009'; Online-Prüfung 2026-07-31: 'Identischer Dateiname unter Einsätze und Formulare A-Z, PDF live abrufbar.'"
+  },
+  {
+   "form_id": 208,
+   "von_service_id": 208,
+   "kategorie": "ohne_verfahren",
+   "sammlung_name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "streng": "kein_formular",
+   "befund": "Website-Umfrage der Gebäudeversicherung (Note und Freitext) ohne Verfahren und ohne Ergebnis für die ausfüllende Person. Sie ist auf gv.sh.ch aktuell, ist aber kein Formular im strengen Sinn; DVSH und services.sh.ch führen sie nicht.",
+   "beleg": "Formular S.1: 'Um die Qualität unserer Website www.gv.sh.ch laufend verbessern zu können, sind wir auf Ihre Unterstützung angewiesen.' | Formular S.1: 'sehr gut / gut / genügend / ungenügend / schlecht' | Online-Prüfung 2026-07-31: 'Auf gv.sh.ch publiziert, identischer Dateiname, HTTP 200 application/pdf, Listeneintrag 'Feedback Website'.' | Marken: dvsh=false, live=false."
+  },
+  {
+   "form_id": 209,
+   "von_service_id": 209,
+   "kategorie": "ohne_verfahren",
+   "sammlung_name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "streng": "kein_formular",
+   "befund": "Bewerbungsformular des Kantons als Arbeitgeber: Es dient der Personalauswahl für die Polizeiausbildung, nicht einem Verwaltungsverfahren mit Bewilligung, Verfügung, Registereintrag oder Bestätigung für die Öffentlichkeit. Das DVSH modelliert keine Stellenbewerbung. Nach der strengen Definition daher kein Formular der Databank.",
+   "beleg": "Formular S.1: 'Bewerbung als Aspirant / als Aspirantin bei der Schaffhauser Polizei' | Formular S.2: 'Schulen und Ausbildungen (bitte alle Zeugniskopien ab Oberstufe beilegen)' | Online-Prüfung 2026-07-31: 'Identischer Dateiname unter Downloads der Bewerbungsseite Polizeischule.' (shpol.ch …/Schaffhauser-Polizei/Jobs/Polizeischule-6553195-DE.html) | Vorurteil 2026-11-26, Beleg: 'Volltext 26.11.: 'Bewerbung' trifft nur DVSH 206/207 (Kultur), 320/353/378 (RAV/Arbeitsamt)'"
+  },
+  {
+   "form_id": 236,
+   "von_service_id": 236,
+   "kategorie": "andere_stellen",
+   "sammlung_name": "Dokumente anderer Stellen",
+   "stelle": "privat",
+   "streng": "nicht_kantonal",
+   "befund": "Es ist eine Vereinbarung zwischen dem Arbeitnehmer und einem Arbeitgeber ohne Niederlassung in der Schweiz. Der Arbeitnehmer legt sie den Versicherungsträgern nur vor; keine kantonale Stelle entscheidet darüber. Es ist ein BSV-Dokument; svash.ch verlinkt es unter «EU-Formulare».",
+   "beleg": "Formular S.1: 'Der Arbeitgeber und der Arbeitnehmer vereinbaren hiermit, dass die Pflichten des Arbeitgebers zur Zahlung der Beiträge der sozialen Sicherheit und zur Erstattung der gesetzlich vorgeschriebenen Meldungen vom Arbeitnehmer wahrgenommen werden.', 'Der Arbeitnehmer hat diese Vereinbarung folgenden Versicherungsträgern vorzulegen: a) Der zuständigen AHV-Ausgleichskasse'; Formular S.2: 'd) Der Familienausgleichskasse des Wohnkantons'; svash.ch …/formulare-ahv-beitraege/ (2026-11-30), «EU-Formulare»: 'Vereinbarung nach Art. 21 Abs. 2 Vo (EG) Nr. 987/09 oder nach Art. 18 Abs. 2 des bila"
+  },
+  {
+   "form_id": 237,
+   "von_service_id": 237,
+   "kategorie": "ohne_verfahren",
+   "sammlung_name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "streng": "kein_formular",
+   "befund": "Mit dem Blatt bestellt man weitere Steuerformulare: Standardformulare bei der Gemeinde, Spezialformulare beim Kanton. Das ist eine Bestellung von Unterlagen, kein Verfahren mit Ergebnis wie Verfügung, Bewilligung oder Eintrag; die Formulare lassen sich laut Blatt auch herunterladen.",
+   "beleg": "Formular S.1: 'Sollten Sie weitere Formulare benötigen, so wollen Sie diese entweder mit diesem Formular bei der Steuer verwaltung Ihrer Gemeinde anfordern oder von der Homepage der Kantonalen Steuerverwaltung im Internet unter www.steuern.sh.ch > Formulare herunterladen.' · Formular S.1: 'Bei der Kantonalen Steuerverwaltung, Abt. Formulare, … können nachstehende Spezialformulare bestellt werden' · Online-Prüfung 2026-07-31: 'Unter Steuerformulare Natürliche Personen 2025 verlinkt'"
+  },
+  {
+   "form_id": 262,
+   "von_service_id": 685,
+   "kategorie": "andere_stellen",
+   "sammlung_name": "Dokumente anderer Stellen",
+   "stelle": "bund",
+   "streng": "nicht_kantonal",
+   "befund": "Vorlage der ESTV, mit der der Arbeitgeber einem in Frankreich ansässigen Arbeitnehmer beim Austritt Beschäftigungs- und Telearbeitstage bescheinigt, damit sich ein nachfolgender Arbeitgeber darauf stützen kann. Keine kantonale Stelle erhält oder entscheidet sie; die Steuerverwaltung stellt sie nur bereit.",
+   "beleg": "Formular S.1: 'AG an AN gemäss Zusatzabkommen FR_de_01-2025'; Formular S.1: 'Angaben des Arbeitnehmers im Zeitpunkt des Austritts'; Formular S.1 Fussnote 3: 'kann sich der nachfolgende Arbeitgeber ent- lastend auf den Wert der Tage abstützen'; PDF-Metadaten, Autor: '… ESTV'; Online-Prüfung 2026-09-26: 'Online-Nachprüfung sh.ch (nur Treffer übernommen)'"
+  },
+  {
+   "form_id": 265,
+   "von_service_id": 265,
+   "kategorie": "vorlagen",
+   "sammlung_name": "Vorlagen und Hilfsmittel zu einem Verfahren",
+   "bezug_service_id": 441,
+   "streng": "beilage_erfassen",
+   "befund": "Laut Wegleitung 2025 steht das Blatt «zur Berechnung» zur Verfügung; der Einschlag wird in Ziffer 15.7 der Steuererklärung geltend gemacht. Es ist damit eine Berechnungshilfe und als Beilage der Steuererklärung natürlicher Personen zu führen. Der vorgedruckte Antragssatz mit Unterschrift spricht dagegen; das kann nur die Steuerverwaltung klären.",
+   "beleg": "Wegleitung 2025 (Ziffer 8.1): 'Zur Berechnung steht auf der Homepage der Kantonalen Steuerverwaltung ein Formular zur Verfügung, dies ist zu finden unter www.steuern.sh.ch, Rubrik Formulare ➔ Antrag auf Reduktion Eigenmietwert in Härtefällen.' · Wegleitung 2025 (Ziffer 8.1): 'Ein allfälliger Abzug ist in Ziffer 15.7 zu übertragen.' · Formular S.1: 'Steuerbares Vermögen gemäss der Steuererklärung (Ziff. 37)' · Formular S.1: 'Wenn Saldo negativ = Reduktion Eigenmietwert auf 1/3 der massgebenden Einkünfte -> Übertrag in Ziffer 15.7' · Gegenbeleg Formular S.1: 'Hiermit beantrage ich / beantragen w"
+  },
+  {
+   "form_id": 298,
+   "von_service_id": 685,
+   "kategorie": "andere_stellen",
+   "sammlung_name": "Dokumente anderer Stellen",
+   "stelle": "privat",
+   "streng": "nicht_kantonal",
+   "befund": "Excel-Vorlage des Arbeitsamts, mit der Arbeitgeber in der 24-Stunden-Betreuung Arbeitszeiten und Lohn selbst erfassen und berechnen; sie bleibt zwischen Arbeitgeber und Arbeitnehmenden. Keine Behörde erhält oder entscheidet sie. Nebenbefund: Der Titel nennt nur das Erklärungsblatt.",
+   "beleg": "Formular (xlsx): 'Formular zur wöchentlichen Erfassung der Arbeitszeiten in der 24h-Betreuung im Stundenlohn (NAV HW SH)'; Formular (xlsx): 'grün markierte Felder sind Eingabefelder (alle anderen Felder sind gesperrt)'; Formular (xlsx): 'Total Std x Std-Lohn + Nacht-Std x 25% vom Std-Lohn'; Formular (xlsx): 'Unterschrift Arbeitnehmer/-in Unterschrift Arbeitgeber/-in'; Online-Prüfung 2026-09-26: 'Online-Nachprüfung sh.ch (nur Treffer übernommen)'"
+  },
+  {
+   "form_id": 301,
+   "von_service_id": 685,
+   "kategorie": "andere_stellen",
+   "sammlung_name": "Dokumente anderer Stellen",
+   "stelle": "bund",
+   "streng": "nicht_kantonal",
+   "befund": "SECO-Vorlage für das ärztliche Zeugnis im Mutterschutz; der Entscheid der Ärztin oder des Arztes geht an die Frau und ihren Arbeitgeber. Keine kantonale Amtsstelle erhält oder entscheidet es.",
+   "beleg": "Formular S.1: 'Staatssekretariat für Wirtschaft SECO'; Formular S.1: 'Entscheid geht an untersuchte Frau und deren Arbeitgeber'; Online-Prüfung 2026-07-31: 'SECO bietet Formular weiter an; Stand 02.08.2016 unveraendert, nur Relaunch-Umbenennung, keine neuere Fassung.'"
+  },
+  {
+   "form_id": 302,
+   "von_service_id": 685,
+   "kategorie": "andere_stellen",
+   "sammlung_name": "Dokumente anderer Stellen",
+   "stelle": "bund",
+   "streng": "nicht_kantonal",
+   "befund": "SECO-Checkliste, mit der Betriebe selbst prüfen, ob sie den Mutterschutz korrekt umsetzen; sie wird nirgends eingereicht. Bundesdokument ohne kantonales Verfahren.",
+   "beleg": "Formular S.1: 'Prüfen Sie mit dieser Checkliste, ob die Mutterschutzverordnung in Ihrem Betrieb korrekt umgesetzt ist.'; Formular S.1: 'Herausgeberin: SECO | Direktion für Arbeit | Arbeitsbedingungen'; Online-Prüfung 2026-07-31: 'Checkliste online, Datum 29.09.2023 und Umfang identisch mit CL_Mutterschutz_Arbeitsplatz_A4.pdf; keine neuere Version.'"
+  },
+  {
+   "form_id": 357,
+   "von_service_id": 357,
+   "kategorie": "ohne_verfahren",
+   "sammlung_name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "streng": "kein_formular",
+   "befund": "Mitteilung einer neuen Adresse der Kinder an die Schulzahnklinik zur Nachführung der Patientendaten; kein Verfahren mit Entscheid und keine belegte Meldepflicht. Die Formularseite der Klinik (szk.sh.ch) bietet es nicht an, nur eine Datei auf sh.ch ist noch abrufbar.",
+   "beleg": "Formular S.1: 'Adressenänderung'; Formular S.1: 'Bitte Namen und Vornamen mit Geburtsdaten aller Kinder angeben'; Formular S.1: 'Alte Adresse:' / 'Neue Adresse:' / 'ab wann:'; szk.sh.ch https://szk.sh.ch/: Link 'Formulare' führt auf https://szk.sh.ch/kosten/, dort nur die zwei Gesuchsformulare, kein Adressformular; Online-Prüfung 2026-09-26: 'Online-Nachprüfung sh.ch (nur Treffer übernommen)'"
+  },
+  {
+   "form_id": 380,
+   "von_service_id": 380,
+   "kategorie": "ohne_verfahren",
+   "sammlung_name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "streng": "kein_formular",
+   "befund": "Buchverkauf der Kantonsarchäologie, kein Verwaltungsverfahren. DVSH und services.sh.ch sehen die Bestellung per E-Mail mit Liefer- und Rechnungsadresse vor; die Bestellkarte ist freiwillig und nennt noch die alte Adresse archaeologie@ktsh.ch. Der DVSH-Service bleibt, die Karte entfällt.",
+   "beleg": "DVSH 282 kurz: 'Bestellen Sie Publikationen der Kantonsarchäologie Schaffhausen per E-Mail.' DVSH 282 Unterlagen: 'Liefer- und Rechnungsadresse' (Hinweis 'Muss in der E-Mail angegeben werden'). DVSH 282 Ablauf 4: 'Die Bestellung wird von uns verarbeitet und die Publikation versandt.' services.sh.ch https://services.sh.ch/de/services/buch-bei-der-kantonsarchaologie-bestellen: Aktion 'Per E-Mail erledigen'. Formular S.1: 'Senden Sie mir bitte (zuzüglich Versandkosten)' und 'Gleich online ausfüllen und einsenden an: archaeologie@ktsh.ch'."
+  },
+  {
+   "form_id": 383,
+   "von_service_id": 383,
+   "kategorie": "ohne_verfahren",
+   "sammlung_name": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+   "streng": "kein_formular",
+   "befund": "Arbeitsblatt, mit dem eine Gemeinde ihr eigenes Naturschutzinventar führt; kein Verfahren, in dem eine Person oder Firma etwas beantragt oder meldet. Zudem ist diese Ausgabe ersetzt: Online steht nur noch die Vorlage «Musterinventar_Formular_Kommunal.pdf».",
+   "beleg": "Formular S.1: 'Kanton Schaffhausen Planungs- und Naturschutzamt Naturschutz' … 'der Gemeinde' … 'Inventar der Schutzzonen und -objekte' … 'Erfasser / Bearbeiter: Stand:'; Online-Prüfung 2026-07-31 (status 'veraltet_verdacht', Seite Digitale-Naturschutzinventare-1613642): 'Alter Dateiname weg; Objektblatt-Vorlage neu als Musterinventar_Formular_Kommunal.pdf, publiziert 2023.'"
+  }
+ ],
+ "aufloesen": [
+  {
+   "service_id": 10,
+   "name": "Teilnahmeantrag für die erste Stufe des selektiven Verfahrens",
+   "befund": "Kein Service: Die Zeile ist nach einer Mustervorlage für Vergabestellen benannt und trägt nur zwei solche Muster. Ein Verfahren des Kantons mit festem Empfänger, das eine Firma mit diesen Dateien beginnt, gibt es nicht."
+  },
+  {
+   "service_id": 12,
+   "name": "Energienachweis Energiebedarf Standardlösungskombination (EN-101a)",
+   "befund": "Die Zeile ist nach einem Formular benannt, nicht nach einem Verfahren: Der Energienachweis ist Beilage zum Baugesuch (meist Gemeinderat, bei Vorhaben nach Art. 57 BauG das Baudepartement). Sie folgt dem Entscheid zum Formular: entfallen oder mit EN-104 zu einer Zeile «Energienachweis Neubau» zusammenlegen."
+  },
+  {
+   "service_id": 13,
+   "name": "Energienachweis Eigenstromerzeugung bei Neubauten (EN-104-SH)",
+   "befund": "Die Zeile ist nach einem Formular benannt, nicht nach einem Verfahren: Der Energienachweis ist Beilage zum Baugesuch (meist Gemeinderat, bei Vorhaben nach Art. 57 BauG das Baudepartement). Sie folgt dem Entscheid zum Formular: entfallen oder mit EN-101a zu einer Zeile «Energienachweis Neubau» zusammenlegen."
+  },
+  {
+   "service_id": 94,
+   "name": "Bestellformular für Gardasil® 9 (Ärzteschaft) Kantonales HPV-Impfprogramm",
+   "befund": "Keine kantonale Verfahrenszeile: das einzige Formular ist eine Impfstoffbestellung bei der Herstellerin MSD. Die Zeile entfällt mit dem Formular."
+  },
+  {
+   "service_id": 107,
+   "name": "Wahl des Krankenversicherungssystems bei Wohnsitz in Frankreich",
+   "befund": "Kein eigener Service: die Wahl des Krankenversicherungssystems bei Wohnsitz in Frankreich ist dasselbe Verfahren wie die Meldung zur KVG-Pflicht für Grenzgänger, nur mit eigenem Formular für Frankreich.",
+   "nach_service_id": 144,
+   "nach_service": "Meldung zur Krankenversicherungspflicht für GrenzgängerInnen"
+  },
+  {
+   "service_id": 109,
+   "name": "Vollmacht / Ermächtigung (Arbeitslosenkasse)",
+   "befund": "Kein eigener Service: eine Vollmacht hat kein eigenes Verfahren, sie ist Beilage in den Verfahren der Arbeitslosenkasse. Das DVSH führt zwar Vollmachten anderer Stellen als Services; hier wird sie als Beilage der Arbeitslosenentschädigung erfasst.",
+   "nach_service_id": 111,
+   "nach_service": "Antrag auf Arbeitslosenentschädigung (Formular 10000d)"
+  },
+  {
+   "service_id": 114,
+   "name": "Belastungsermächtigung Postkonto (CH-DD-Lastschrift) / Bankkonto (LSV)",
+   "befund": "Keine Leistung, nur eine freiwillige Zahlungsart für Beitragsrechnungen neben eBill und QR-Rechnung; die Zeile entfällt zusammen mit dem Formular."
+  },
+  {
+   "service_id": 116,
+   "name": "Anmeldung für TeilhaberInnen von Gesellschaften und für Erben (TH)",
+   "befund": "Kein eigener Service: Die Anmeldung für TeilhaberInnen und Erben ist das von der SVA vorgeschriebene Blatt pro Teilhaber in der Anmeldung für Selbständigerwerbende und Gesellschaften. Die Zeile geht dort auf.",
+   "nach_service_id": 115,
+   "nach_service": "Anmeldung für Selbständigerwerbende und Gesellschaften (SE)"
+  },
+  {
+   "service_id": 123,
+   "name": "Lohndeklaration 2025 – FAK (Formular bei09)",
+   "befund": "Kein eigener Service: Variante der jährlichen Lohndeklaration (Jahresabrechnung) für die Familienausgleichskasse. Das Formular wechselt zur Lohndeklaration.",
+   "nach_service_id": 122,
+   "nach_service": "Lohndeklaration 2025 (Formular bei08-2025)"
+  },
+  {
+   "service_id": 124,
+   "name": "Lohndeklaration 2020 - Sozialfonds",
+   "befund": "Kein eigener Service: Variante der jährlichen Lohndeklaration (Jahresabrechnung) für die Lohnbeiträge an den kantonalen Sozialfonds. Der Name nennt zudem das falsche Jahr «2020».",
+   "nach_service_id": 122,
+   "nach_service": "Lohndeklaration 2025 (Formular bei08-2025)"
+  },
+  {
+   "service_id": 125,
+   "name": "Lohndeklaration im vereinfachten Verfahren",
+   "befund": "Kein eigener Service: die Zeile trägt den Formularnamen. Das Verfahren ist die jährliche Lohnabrechnung der Arbeitgebenden (Jahresabrechnung), hier im vereinfachten Verfahren nach BGSA mit der Quellensteuer als zusätzlicher Angabe. Das Formular wechselt zur Lohndeklaration.",
+   "nach_service_id": 122,
+   "nach_service": "Lohndeklaration 2025 (Formular bei08-2025)"
+  },
+  {
+   "service_id": 127,
+   "name": "Lohndeklaration für Hausangestellte und Hauswartung",
+   "befund": "Kein eigener Service: Variante der jährlichen Lohndeklaration (Jahresabrechnung) für Hausdienst- und Hauswart-Arbeitgebende. Das Formular wechselt zur Lohndeklaration.",
+   "nach_service_id": 122,
+   "nach_service": "Lohndeklaration 2025 (Formular bei08-2025)"
+  },
+  {
+   "service_id": 128,
+   "name": "Anmeldung für Hauswartarbeitgeber",
+   "befund": "Kein eigener Service: Die Anmeldung für Hauswartarbeitgeber ist das Gegenstück zur Anmeldung für Hausdienstarbeitgebende (gleiche Kennzahl 21 | 19 im Kopf, gleiche Merkblätter, gemeinsame Lohndeklaration «Hausangestellte und Hauswartung»). Die Zeile geht dort auf.",
+   "nach_service_id": 117,
+   "nach_service": "Anmeldung für Hausdienstarbeitgebende (HD)"
+  },
+  {
+   "service_id": 129,
+   "name": "Korrektur Lohndeklaration",
+   "befund": "Kein eigener Service: die Korrektur oder der Nachtrag ist ein Schritt der jährlichen Lohndeklaration (Jahresabrechnung). Das Formular wechselt dorthin.",
+   "nach_service_id": 122,
+   "nach_service": "Lohndeklaration 2025 (Formular bei08-2025)"
+  },
+  {
+   "service_id": 130,
+   "name": "Monatliche Bescheinigung über Zwischenverdienst (Arbeitslosenversicherung)",
+   "befund": "Kein eigener Service: die monatliche Zwischenverdienst-Bescheinigung ist ein Pflichtblatt im Verfahren der Arbeitslosenentschädigung. Das Formular wechselt dorthin.",
+   "nach_service_id": 111,
+   "nach_service": "Antrag auf Arbeitslosenentschädigung (Formular 10000d)"
+  },
+  {
+   "service_id": 134,
+   "name": "Zahnkosten – Antrag auf Vergütung von Krankheits- und Behinderungskosten (Formular el04)",
+   "befund": "Kein eigener Service: Zahnkosten sind Krankheits- und Behinderungskosten der Ergänzungsleistungen und nur getrennt einzureichen. Das Formular wechselt zum Service der Krankheits- und Behinderungskosten.",
+   "nach_service_id": 133,
+   "nach_service": "Antrag auf Vergütung von Krankheits- und Behinderungskosten (ohne Zahnkosten, Formular el03)"
+  },
+  {
+   "service_id": 135,
+   "name": "Antrag Abrechnung von Transportkosten zur Ergänzungsleistung",
+   "befund": "Kein eigener Service: Transportkosten sind eine Kostenart der Vergütung von Krankheits- und Behinderungskosten zur EL; das Antragsformular Transportkosten ist ein Blatt dieses Verfahrens. Die Zeile geht dort auf.",
+   "nach_service_id": 133,
+   "nach_service": "Antrag auf Vergütung von Krankheits- und Behinderungskosten (ohne Zahnkosten, Formular el03)"
+  },
+  {
+   "service_id": 147,
+   "name": "Familienzulagen Anmeldung für Differenzzahlungen",
+   "befund": "Kein eigener Service: Die Differenzzahlung ist ein Familienzulagen-Anspruch bei vorrangigem Bezug anderswo. Die Zeile geht in «Anmeldung für Familienzulagen für Arbeitnehmende» auf; die SVA bietet das Formular auch bei den Selbständigen an.",
+   "nach_service_id": 138,
+   "nach_service": "Anmeldung für Familienzulagen für Arbeitnehmende"
+  },
+  {
+   "service_id": 148,
+   "name": "Austritt aus dem Unternehmen: Mutationsmeldung für Familienzulagen (Formular zul18)",
+   "befund": "Kein eigener Service: Die Austrittsmeldung ist ein Mutationsgrund der Mutationsmeldung für Arbeitnehmende, und die SVA führt das Blatt dort als «Mutationsformular Austritt». Die Zeile geht in der Mutationsmeldung auf.",
+   "nach_service_id": 146,
+   "nach_service": "Familienzulagen für Arbeitnehmende Mutationsmeldung"
+  },
+  {
+   "service_id": 150,
+   "name": "Anmeldung für Ausbildungszulagen für Kinder ab 15 Jahren",
+   "befund": "Keine eigene Leistung: Das Formular gilt nur bei schon laufendem Kinderzulagen-Bezug und meldet den Beginn einer nachobligatorischen Ausbildung, also eine Änderung im laufenden Fall. Die Zeile geht in der Mutationsmeldung für Arbeitnehmende auf; die SVA bietet das Formular auch Selbständigen und Nichterwerbstätigen an.",
+   "nach_service_id": 146,
+   "nach_service": "Familienzulagen für Arbeitnehmende Mutationsmeldung"
+  },
+  {
+   "service_id": 153,
+   "name": "Antrag auf Leistungen der öffentlichen Sozialhilfe",
+   "befund": "Sozialhilfe beantragt man bei der Wohnortgemeinde, und deren Sozialhilfebehörde entscheidet. Das Sozialamt stellt nur eine Vorlage für die Gemeinden bereit. Es gibt kein kantonales Antragsverfahren."
+  },
+  {
+   "service_id": 200,
+   "name": "Reservation von Ausbildungsanlagen im Ausbildungszentrum Oberwiesen",
+   "befund": "Kein Service für Bevölkerung oder Firmen: Gemeindefeuerwehren reservieren Übungsanlagen im Ausbildungszentrum Oberwiesen und geben danach einen Rapport ab; Kosten und Haftung liegen bei der Feuerwehr. Ein Ablauf innerhalb des Feuerwehrwesens, den das DVSH nicht modelliert."
+  },
+  {
+   "service_id": 201,
+   "name": "Reservation RFS Brandsimulationsanlage",
+   "befund": "Kein Service für Bevölkerung oder Firmen: Gemeindefeuerwehren reservieren beim Feuerwehrinspektorat die mobile Brandsimulationsanlage für eigene Übungen; die Kosten gehen an die Feuerwehr. Ein Ablauf innerhalb des Feuerwehrwesens, den das DVSH nicht modelliert; die Zeile ist nach dem Formular benannt."
+  },
+  {
+   "service_id": 202,
+   "name": "Definitive Anmeldung WinFAP",
+   "befund": "Kein Service: Die Zeile entstand aus einem einzigen Blatt (falsch «Definitive Anmeldung WinFAP» benannt), mit dem vom Feuerwehrinspektorat angemeldete Feuerwehrangehörige Kurskosten abrechnen. Ein Ablauf innerhalb des Feuerwehrwesens, weder im DVSH noch auf services.sh.ch."
+  },
+  {
+   "service_id": 208,
+   "name": "Feedback zur Website der Gebäudeversicherung",
+   "befund": "Kein Verfahren: die Zeile ist eine Website-Umfrage der Gebäudeversicherung, die als Service geführt wird. Ihr einziges Formular ist kein Formular im strengen Sinn, die Zeile entfällt mit ihm. Das DVSH modelliert für die Gebäudeversicherung keinen Service."
+  },
+  {
+   "service_id": 209,
+   "name": "Bewerbung als Aspirant/in bei der Schaffhauser Polizei",
+   "befund": "Personalauswahl des Kantons als Arbeitgeber, kein Verwaltungsverfahren mit Ergebnis für die Öffentlichkeit; das DVSH modelliert keine Stellenbewerbung. Die Zeile geht zusammen mit dem Bewerbungsformular."
+  },
+  {
+   "service_id": 236,
+   "name": "Vereinbarung nach Art. 21 Abs. 2 der Verordnung (EG) Nr. 987/2009",
+   "befund": "Es gibt kein kantonales Verfahren. Es handelt sich um eine Vereinbarung zwischen Arbeitnehmer und ausländischem Arbeitgeber nach EU-Recht, die den Versicherungsträgern nur vorgelegt wird. Die Zeile geht zusammen mit ihrem Formular."
+  },
+  {
+   "service_id": 237,
+   "name": "Bestellformular für weitere Formulare 2025",
+   "befund": "Keine kantonale Verfahrensleistung: Die Zeile beruht nur auf dem Bestellblatt für weitere Steuerformulare, die man auch herunterladen kann. Standardformulare bestellt man zudem bei der Gemeinde."
+  },
+  {
+   "service_id": 256,
+   "name": "Bescheinigung über die Nichtrückkehr an mehr als 60 Arbeitstagen",
+   "befund": "Kein eigenes Verfahren: Die Bescheinigung der Nichtrückkehrtage reicht der Arbeitgeber der für den Quellensteuerabzug zuständigen Steuerbehörde ein. Für Arbeitgeber in SH ist das ein Schritt ihrer Quellensteuerabrechnung (clever.tax Quellensteuer).",
+   "nach_service_id": 439,
+   "nach_service": "clever.tax Quellensteuer"
+  },
+  {
+   "service_id": 264,
+   "name": "Anrechnung ausländischer Quellensteuer und Steuerrückbehalt USA (DA-1)",
+   "befund": "Kein eigenes Verfahren: Der Antrag DA-1 wird zusammen mit der Steuererklärung eingereicht und ins Wertschriftenverzeichnis übertragen. Die Zeile geht im Service der Steuererklärung natürlicher Personen auf.",
+   "nach_service_id": 441,
+   "nach_service": "Download Steuersoftware für Natürliche Personen und eFiling"
+  },
+  {
+   "service_id": 265,
+   "name": "Antrag auf Reduktion Eigenmietwert in Härtefällen",
+   "befund": "Kein eigenes Verfahren: Der Einschlag auf dem Eigenmietwert wird in Ziffer 15.7 der Steuererklärung geltend gemacht; das Blatt dient laut Wegleitung der Berechnung. Die Zeile geht im Service der Steuererklärung natürlicher Personen auf.",
+   "nach_service_id": 441,
+   "nach_service": "Download Steuersoftware für Natürliche Personen und eFiling"
+  },
+  {
+   "service_id": 268,
+   "name": "Liquidationsgewinn bei Geschäftsaufgabe",
+   "befund": "Kein eigenes Verfahren: Das einzige Formular ist ein Spezialformular der Steuererklärung natürlicher Personen. Die Zeile geht im Service «Download Steuersoftware für Natürliche Personen und eFiling» auf.",
+   "nach_service_id": 441,
+   "nach_service": "Download Steuersoftware für Natürliche Personen und eFiling"
+  },
+  {
+   "service_id": 357,
+   "name": "Meldung einer Adressenänderung an die Schulzahnklinik",
+   "befund": "Keine eigene Dienstleistung: nur die Mitteilung einer neuen Adresse an die Schulzahnklinik, ohne Verfahren mit Entscheid. Die Zeile fällt mit dem Formular weg."
+  },
+  {
+   "service_id": 383,
+   "name": "Naturschutzinventar der Gemeinde: Objektblatt (Inventar der Schutzzonen und -objekte)",
+   "befund": "Kein Service: Das kommunale Naturschutzinventar ist eine Planungsaufgabe der Gemeinde, kein Verfahren für Personen oder Firmen. Die Zeile trägt nur das Objektblatt, das zudem durch eine neuere Vorlage ersetzt ist."
+  },
+  {
+   "service_id": 685,
+   "name": "Formulare ohne Service",
+   "befund": "Sammlung"
+  }
+ ],
+ "buero": [
+  {
+   "art": "service",
+   "id": 231,
+   "dienststelle": "SVA Schaffhausen",
+   "department": "Departement des Innern"
+  },
+  {
+   "art": "formular",
+   "id": 231,
+   "publisher_dienststelle": "SVA Schaffhausen"
+  },
+  {
+   "art": "formular",
+   "id": 236,
+   "publisher_dienststelle": "SVA Schaffhausen"
+  }
+ ],
+ "dvsh_vorrang": [
+  {
+   "form_id": 69,
+   "streng": "nicht_kantonal",
+   "befund": "Die Spitex gibt das Blatt monatlich mit der Pflegerestkosten-Rechnung bei der Wohnsitzgemeinde ab, die die Restkosten trägt. Keine kantonale Stelle empfängt es; das Gesundheitsamt hat es nur vorgegeben.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular, Blatt 'Abrechnung Angehörige' A2: 'Formular mit Tages-Leistungen je Klient; ausgefülltes Formular geht an Wohnsitzgemeinde'. Blatt 'read me - Erläuterung' A20: 'Dieses Formular ist von Spitex-Organisationen, die pflegende Angehörige beschäftigen, monatlich auszufüllen und mit der Pflegerestkosten-Abrechnung bei der Wohnsitzgemeinde abzugeben.' Blatt 'Abrechnung Angehörige' A4: '… bis zum"
+  },
+  {
+   "form_id": 75,
+   "streng": "nicht_kantonal",
+   "befund": "Direktbestellung von Schul-Impfstoff beim Grossisten Alloga AG per Fax oder E-Mail; keine kantonale Stelle empfängt das Blatt, und es führt zu keinem Entscheid. Der DVSH-Text nennt den Schulärztlichen Dienst als Empfänger, das Formular selbst aber Alloga.",
+   "beleg": "DVSH-Abgleich: DVSH 225 dokumente: '{\"datei\": null, \"rolle\": \"endpunkt\", \"titel\": \"Bestellformular_Schulimpfungen.pdf\", \"source_id\": 3244}'; kurz: 'Schulärztinnen und Schulärzte können über ein Bestellformular Schul-Impfstoffe bestellen. Das Formular wird ausgedruckt, ausgefüllt und per Fax eingereicht.'; ablauf s — Formular S.1: 'Bestellformular Schulimpfungen Direktbestellung bei Alloga AG, Burgdorf - E-Mail: bestellungen@alloga.ch - Fax: 058 851 46 12'. Formular S.1: 'Lieferungen erfolgen gekühlt und per Kurierdienst von Montag bis Freitag.' sh.ch https://sh.ch/CMS/Webseite/Kanton-Schaffhausen/Beh-rde/Verwaltung/Departement-des-Innern/Gesundheitsamt/Schul-rztlicher-Dienst-1494986-DE.html (Seite 'Schul-Impf"
+  },
+  {
+   "form_id": 101,
+   "streng": "service_wechseln",
+   "befund": "Standblatt für den jährlichen Treffsicherheitsnachweis nach JFK-Standard (Schaffhauser Ausgabe), Voraussetzung für den Jagdpass; DVSH und services.sh.ch verlangen das JFK-Standblatt. Der Titel in der Databank ist eine Zwischenüberschrift von Seite 1; das Blatt heisst «Treffsicherheitsnachweis – Standblatt nach JFK-Standard».",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular S.1: 'Jagd- und Fischereiverwalterkonferenz JFK … KANTON SCHAFFHAUSEN Jagd und Fischerei' und 'Warum eine Pflicht zum jährlichen Nachweis der Treffsicherheit?' | Formular S.2: 'Treffsicherheitsnachweis Standblatt nach JFK-Standard' | DVSH 115 Unterlagen: 'JFK-Standblatt' | services.sh.ch treffsicherheitsnachweis (Abzug 2026-11-26): 'Die kantonale Jagdverwaltung prüft den Nachweis und stel"
+  },
+  {
+   "form_id": 113,
+   "streng": "beilage_erfassen",
+   "befund": "Das ALV-Arztzeugnis 10015d ist eine Vorlage, die die Ärztin oder der Arzt ausfüllt. RAV und Arbeitslosenkasse verlangen ein Arztzeugnis, nicht dieses Blatt; der Antrag auf Arbeitslosenentschädigung nennt Pflichtformulare sonst mit Nummer. Daher als Beilage «Arztzeugnis» der Anmeldung RAV erfassen.",
+   "beleg": "DVSH-Abgleich: DVSH 320 «Anmeldung RAV» (service_id 645) unterlagen: 'Arztzeugnis, falls Sie arbeitsunfähig sind'. documents enthält nur Info-Dateien ('SECO_716 201 d_2023_web.pdf', '716.007.pdf', 'Flyer arbeit.swiss.pdf', 'Leitfaden Arbeitslosigkeit.pdf', 'Leistungen Arbeitssuche Ausland.pdf', 'Rechte Pflichten.p — Formular S.1: 'Gemäss Art. 28 Abs. 5 AVIG muss die versicherte Person ihre Arbeitsunfähigkeit bzw. ihre Arbeitsfähigkeit mit einem ärztlichen Zeugnis nachweisen.' | DVSH 320 Unterlagen: 'Arztzeugnis, falls Sie arbeitsunfähig sind' | Formular 10000d (Antrag auf Arbeitslosenentschädigung): 'Bitte Arztzeugnis beilegen.' – dagegen mit Nummer: 'Für jedes im Ausland wohnhafte Kind bitte das Formular «Un"
+  },
+  {
+   "form_id": 162,
+   "streng": "nicht_kantonal",
+   "befund": "Seite aus dem EU-Amtsblatt mit dem Muster der Besitzererklärung; sie gehört zum Einfuhrverfahren, das das BLV führt, und keine Schaffhauser Behörde erhält sie. DVSH nennt sie nur als freiwillige Unterlage.",
+   "beleg": "DVSH-Abgleich: DVSH 376 unterlagen: '{\"hint\": \"Erforderlich für Jungtiere bis 16 Wochen aus der EU, die das Impfprogramm noch nicht abschliessen konnten\", \"title\": \"EU-Besitzer/-innen-Erklärung für Welpen bis 16 Wochen\", \"mandatory\": false}', dazu '\"title\": \"Erklärung für nichtkommerzielle Verbringungen von jungen — Formular S.1: 'Anforderungen an Format, Layout und Sprache der Erklärungen gemäß Artikel 7 Absatz 2 Buchstabe a … der Verordnung (EU) Nr. 576/2013' / 'Amtsblatt der Europäischen Union L 178/113' | DVSH 376 Beschreibung: 'beim Bundesamt für Lebensmittelsicherheit und Veterinärwesen (BLV) eingereicht' | DVSH 376 Unterlagen: 'EU-Besitzer/-innen-Erklärung für Welpen bis 16 Wochen' (mandatory false)"
+  },
+  {
+   "form_id": 167,
+   "streng": "kein_formular",
+   "befund": "Freiwillige Anzeige Dritter ohne Meldepflicht. Laut DVSH erfährt die meldende Person aus Datenschutzgründen nichts über die Massnahmen; das Verfahren hat für sie kein Ergebnis, wie es der strenge Test verlangt. Soll eine solche Anzeige trotzdem erfasst bleiben, wäre es «behalten».",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 136 Beschreibung: 'Die Melderstatterin oder der Meldeerstatter kann aus Datenschutzgründen nicht über die Massnahmen des Veterinäramtes informiert werden.' | DVSH 136 Beschreibung: 'Meldungen können online eingegeben oder über das Meldeformular eingereicht werden.' | Formular S.1: 'Beschwerde, gegen: Name, Adresse, Erreichbarkeit' | services.sh.ch https://services.sh.ch/de/services/meldung-ub"
+  },
+  {
+   "form_id": 168,
+   "streng": "beilage_erfassen",
+   "befund": "Verlangt ist der Nachweis kynologischer Fachkenntnisse, nicht dieses Blatt: Er kann mit Kursbelegen erbracht werden, das Blatt ist nur eine Hilfestellung. Als Beilage des Listenhund-Gesuchs erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 163 Unterlagen (Hinweis): 'Kopie besuchter Hundekurse, Prüfungen, Trainingsteilnahmen etc. unbedingt beilegen. Kann auch durch separates Formular 'Nachweis kynologische Fachkenntnisse' erbracht werden.' | Gesuch Listenhund S.1: 'Nachweis über kynologische Fachkenntnisse (Formulare im Anhang bieten eine Hilfestellung, diesen Nachweis zu erbringen)'"
+  },
+  {
+   "form_id": 184,
+   "streng": "beilage_erfassen",
+   "befund": "Die Feuerpolizei bietet das Blatt als «Arbeitshilfe» an: Damit kann der Elektriker die Abnahme der Sicherheitsbeleuchtung dokumentieren und bei der Feuerpolizei einreichen. Verlangt ist die Bestätigung, nicht dieses Blatt («kann», «einfachen Bestätigung»). Als Beilage zur Übereinstimmungserklärung Brandschutz erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular S.1: 'Arbeitshilfe 03' | Formular S.1: 'Mit der Unterschrift wird bestätigt, dass die in oben genannte m Objekt installierte Sicherheitsbeleuchtung / Sicher-heitsstromversorgung die in der Brandschutzrichtlinie […] definierten Anforderungen betreffend Beleuchtungsstärke und Betriebszeit erfüllen.' | sh.ch …/Finanzdepartement/Kantonale-Feuerpolizei-2191118-DE.html (2026-11-30): 'Mit diesem"
+  },
+  {
+   "form_id": 191,
+   "streng": "nicht_kantonal",
+   "befund": "Der Kanton schreibt das Formular vor (BauV § 20sexies), eingereicht und geprüft wird es aber bei der kommunalen Baubehörde (Art. 56 BauG: Gemeinderat). Kein kantonales Amt nimmt die Meldung entgegen. Der DVSH-Service bleibt; will der Inhaber kantonal vorgeschriebene Gemeindeformulare führen, wäre es zu behalten.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular S.1: 'Bei Errichtung einer Wärmepumpe ist gemäss § 20sexies der kantonalen Verordnung zum Baugesetz (BauV) dieses Formular spätestens 30 Tage vor Baubeginn bei der örtlichen Baubehörde im Doppel (inkl. Beilagen) einzureichen.' | Formular S.2: '2. Die Gemeinde prüft die Vollständigkeit der Unterlagen und die Plausibilität der gemachten Angaben.' | BauV SHR 700.101 § 20sexies Abs. 2 (Gesetz"
+  },
+  {
+   "form_id": 257,
+   "streng": "service_wechseln",
+   "befund": "Formular 18 R ist das Deklarationsblatt für Rebbau-Einkünfte kleiner Betriebe ohne Buchhaltung: Formular 18 W schreibt es vor, es wird unterschrieben und in die Steuererklärung übertragen. Trotz des Namens «Hilfsblatt» ein verlangtes Blatt der Steuererklärung.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular 18 W S.1: 'Aufwand und Ertrag der Traubenproduktion sind mittels Hilfsblatt Rebbau (Formular 18 R) zu ermitteln.' Formular 18 R S.2: '(zu übertragen auf Ziffer 2.1 der Steuererklärung)', 'Lohnkosten (detaillierte Lohnliste beilegen)', 'Datum / Unterschrift'. DVSH 277 Unterlagen: 'Hilfsblatt Rebbau', 'Steuererklärung'. Online-Prüfung 2026-07-31: status 'aktuell', quelle 'DVSH'. Bestellform"
+  },
+  {
+   "form_id": 258,
+   "streng": "service_wechseln",
+   "befund": "Formular 18 W ermittelt das Einkommen aus Weinverkauf, wird unterschrieben und auf Formular 18 R übertragen; es gehört zum amtlichen Formularsatz Landwirtschaft der Steuererklärung. Aktuell auf sh.ch; der DVSH-Service bildet genau dieses Blatt ab.",
+   "beleg": "DVSH modelliert Zeile 642 als genau dieses Blatt Formular S.2: '3. Einkommen aus Weinverkauf (zu übertragen auf Formular 18 R Ziffer 3 d)', 'Datum Unterschrift der/des Steuerpflichtigen'. Formular 18 R S.2: 'Einkommen aus Weinverkauf (Übertrag von Formular 18W Ziffer 3)'. Bestellformular 112/25: 'können nachstehende Spezialformulare bestellt werden' … 'Hilfsblatt Rebbau mit Weinverkauf (bis max. 1 ha)'. DVSH 278 Unterlagen: 'Formular 18W'. Onlin"
+  },
+  {
+   "form_id": 266,
+   "streng": "beilage_erfassen",
+   "befund": "Vorgedruckte Arbeitgeberbestätigung über feste Arbeitszeiten als Beleg für den Verpflegungsabzug. Die Wegleitung 2025 verlangt «eine Arbeitgeberbestätigung» und nennt das Formular nur als Download, anders als bei den Geschäftsfahrten («auf dem amtlichen Formular»). Vorlage, als Beilage der Steuererklärung natürlicher Personen zu führen.",
+   "beleg": "DVSH-Abgleich: DVSH 87 unterlagen: title 'Belege für Abzüge', hint: 'Weitere Unterlagen zu weiteren Einkünften und Abzügen, z.B. Berufskosten, Schuldzinsen, Versicherungsprämien und Unterhaltsbeiträgen'. Das Blatt selbst ist nicht genannt (dokumente und formdefinitionen leer); «Arbeitszeit» nur sachfremd (u. a. D — Wegleitung 2025: 'Die Steuerpflichtigen haben in diesem Fall eine Arbeitgeberbestätigung einzureichen. Das entsprechende Formular ist unter www.steuern.sh.ch ➞ Formulare ➞ Natürliche Personen ➞ Arbeitszeitbestätigung downloadbar.' · Wegleitung 2025 zum Vergleich (Geschäftsfahrten): 'ist auf dem amtlichen Formular mit der Steuererklärung einzureichen' · Formular S.1: 'Wir bestätigen hiermit, dass …"
+  },
+  {
+   "form_id": 271,
+   "streng": "beilage_erfassen",
+   "befund": "Vorlage für eine Vertretungsvollmacht. Das Steuergesetz verlangt nur «eine schriftliche Vollmacht», nicht dieses Blatt; die Vollmacht ist eine Beilage in Steuerverfahren (Steuererklärung, Erlassgesuch) und wird dort als Beilage erfasst.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. StG (SHR 641.100) Art. 135 Abs. 2, Databank-Auszug: 'Wer jemanden in Steuersachen vertritt, braucht eine schriftliche Vollmacht.' DVSH 301 Voraussetzungen: 'Schriftliche Vollmacht erforderlich'. DVSH 301 Ablauf: 'Vertreter reicht Steuererklärung ein, erteilt Auskünfte und legt Unterlagen vor (Art. 142, 144 StG)'. Erlassgesuch S.2: 'Bitte Vollmacht beilegen!' Online-Prüfung 2026-09-26: status 'aktu"
+  },
+  {
+   "form_id": 272,
+   "streng": "beilage_erfassen",
+   "befund": "Vorlage für eine Vertretungsvollmacht, bei der die Steuerrechnungen weiter an die steuerpflichtige Person gehen. Verlangt ist nur eine schriftliche Vollmacht in beliebiger Form; als Beilage der Steuerverfahren erfassen, nicht als Formular.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 303 Voraussetzungen: 'Schriftliche Vollmacht erforderlich (Art. 135 Abs. 2 Steuergesetz)'. StG (SHR 641.100) Art. 135 Abs. 2, Databank-Auszug: 'Wer jemanden in Steuersachen vertritt, braucht eine schriftliche Vollmacht.' Formular S.1: 'Alle steuerlichen Zustellungen (mit Ausnahme der Steuerrechnungen und der Steuer- erklärungsformulare) sind an die oben genannte bevollmächtigte Person vorzune"
+  },
+  {
+   "form_id": 273,
+   "streng": "beilage_erfassen",
+   "befund": "Budgetblatt ohne Feld für Name, PID oder Unterschrift; es belegt Einkünfte und Ausgaben für ein Gesuch um Zahlungsvereinbarung. Es ist eine Budget-Vorlage, deren Angaben sich auch anders einreichen lassen, und gehört als Beilage zum Verfahren Zahlungsvereinbarung. Ob die Steuerverwaltung genau dieses Blatt verlangt, kann nur sie bestätigen.",
+   "beleg": "DVSH-Abgleich: DVSH 283 endpoint: '{\"typ\": \"eformular\", \"url\": \"https://sh.ch/CMS/get/file/a302930c-c554-4940-b4ea-fc0a5512008c\", \"titel\": \"Aktuelles Monatsbudget für Zahlungsvereinbarung\"}'; formdefinitionen titel: 'Aktuelles Monatsbudget für Zahlungsvereinbarung'; service_id 273. citygov.db form_check 273 online — Formular S.1: 'Aktuelles Monatsbudget für Zahlungsvereinbarung' · Formular S.1 (Spaltenköpfe): 'Bitte ausfüllen Beizulegen (Kopie) Leer lassen' · PDF-Formularfelder: nur Beträge, kein Feld für Name, PID oder Unterschrift · DVSH 283 Kurzbeschreibung: 'Formular zur Dokumentation des aktuellen Monatsbudgets als Grundlage für Zahlungsvereinbarungen.' · sh.ch https://sh.ch/CMS/Webseite/Kanton-Schaffhau"
+  },
+  {
+   "form_id": 274,
+   "streng": "beilage_erfassen",
+   "befund": "Vorlage für Zustellvollmacht und Zustelldomizil. Verlangt sind eine schriftliche Vollmacht und die Mitteilung des Zustelldomizils, nicht dieses Blatt; als Beilage der Steuerveranlagung erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 302 Unterlagen: 'Schriftliche Vollmacht', 'Mitteilung des Zustelldomizils'. DVSH 302 Voraussetzungen: 'Bei Auslandswohnsitz: Vertreter in der Schweiz erforderlich'. DVSH 302 Ablauf: 'Der Vertreter muss die schriftliche Vollmacht und die Mitteilung des Zustelldomizils vor der Steuerbehörde vorlegen oder einreichen.' StG (SHR 641.100) Art. 135 Abs. 2, Databank-Auszug: 'Wer jemanden in Steuersac"
+  },
+  {
+   "form_id": 279,
+   "streng": "beilage_erfassen",
+   "befund": "Excel-Vorlage, mit der ein Zweckverband sein Budget samt Bericht und Antrag der Rechnungsprüfungskommission erstellt. Eingereicht werden Budget und Bericht, nicht dieses Blatt (Budget-Vorlage). Als Beilage-Vorlage zu «Jahresbudget einreichen» erfassen; Einreicher ist eine öffentliche Körperschaft.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formularsatz Blatt T1: 'Bericht und Antrag Rechnungsprüfungskommission | xx.xx.2019'; Blatt A_RPK: 'Die Rechnungsprüfungskommission beantragt den Verbandsgemeinden / der Delegiertenversammlung, das Budget 2020 des Zweckverbands xxx entsprechend dem Antrag der Vorsteherschaft zu genehmigen.'; DVSH 272 Unterlagen: 'Budget in doppelter Ausführung' und 'Bericht und Antrag der RPK oder GPK zum Budget'"
+  },
+  {
+   "form_id": 280,
+   "streng": "beilage_erfassen",
+   "befund": "Excel-Vorlage, mit der ein Zweckverband seine Jahresrechnung samt Bericht des Rechnungsprüfungsorgans und Beschlüssen erstellt. Eingereicht werden Rechnung und Bericht, nicht dieses Blatt. Als Beilage-Vorlage zu «Jahresrechnung einreichen» erfassen; Einreicher ist eine öffentliche Körperschaft.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formularsatz Blatt T1: 'Bericht und Antrag Rechnungsprüfungsorgan | xx.xx.2022'; Blatt B_DV: 'Die Delegiertenversammlung hat die Jahresrechnung 2021 des Zweckverbands xxx am xx.xx.2022 entsprechend dem Antrag der Vorsteherschaft genehmigt.'; DVSH 273 Beschreibung: 'Bericht und Antrag der RPK oder GPK zur Jahresrechnung'; DVSH 274 Dokumente: 'Formularsatz Jahresrechnung Zweckverband.xlsx' (rolle 'i"
+  },
+  {
+   "form_id": 289,
+   "streng": "nicht_kantonal",
+   "befund": "Bundesformular des SEM: Es wird direkt an das SEM in Bern geschickt, das über die erleichterte Einbürgerung entscheidet. Der Kanton liefert nur einen Erhebungsbericht. Es ist kein Formular eines kantonalen Verfahrens.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular S.1: 'Staatssekretariat für Migration SEM … CH-3003 Bern-Wabern' | Formular (Merkblatt): 'auf dem Postweg an: Staatssekretariat für Migration (SEM), Quellenweg 6, 3003 Bern-Wabern.' | Formular: 'prüft das SEM das Gesuch und holt bei allen Kantonen, in denen Sie in den letzten fünf Jahren vor Gesuchseinreichung gewohnt haben, einen Erhebungsbericht ein' | DVSH 259 Beschreibung: 'Das Verfah"
+  },
+  {
+   "form_id": 291,
+   "streng": "nicht_kantonal",
+   "befund": "Der Vermieter teilt mit diesem vom Kanton genehmigten Formular dem Mieter die Erhöhung mit; keine kantonale Stelle nimmt es entgegen oder entscheidet darüber, die Schlichtungsstelle nur bei Anfechtung durch den Mieter. Privatrechtliche Mitteilung zwischen Vertragsparteien, kein kantonales Verfahren.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular S.1: 'Gestützt auf Art. 269d des Obligationenrechts gebe(n) ich (wir) Ihnen folgende Änderung des Mietvertra-ges bekannt'; Formular S.1: 'kann innert 30 Tagen nach Empfang bei der Kantonalen Schlichtungsstelle für Mietsachen, Vordergasse 54, 8200 Schaffhausen … angefochten werden.'; Formular S.1: 'Kanton Schaffhausen, Amt für Justiz und Gemeinden'; Formular S.2 (abgedruckter Art. 269d Abs"
+  },
+  {
+   "form_id": 304,
+   "streng": "nicht_kantonal",
+   "befund": "Private Einverständniserklärung eines Elternteils für die Auslandreise des Kindes, laut PDF-Metadaten vom ADAC erstellt; über ihren Inhalt entscheidet keine kantonale Behörde. Kantonal ist nur die Beglaubigung der Unterschrift; sie nimmt keinen Bezug zum Inhalt und verlangt kein bestimmtes Blatt.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. sh.ch https://sh.ch/CMS/Webseite/Kanton-Schaffhausen/Beh-rde/Verwaltung/Volkswirtschaftsdepartement/Grundbuchamt---Notariat/Amtliche-Beglaubigung-995187-DE.html: 'Die Unterschriftsbeglaubigung bestätigt ausschliesslich die Echtheit einer Unterschrift und nimmt keinen Bezug zum Inhalt des Schriftstückes. Das zu beglaubigende Schriftstück ist durch die Kundin / den Kunden zu erstellen.'; DVSH 381 Un"
+  },
+  {
+   "form_id": 305,
+   "streng": "nicht_kantonal",
+   "befund": "Private Bewilligung der Eltern für die Reise des Kindes mit einer Begleitperson; über ihren Inhalt entscheidet keine kantonale Behörde. Kantonal ist nur die Beglaubigung der Unterschrift; sie nimmt keinen Bezug zum Inhalt und verlangt kein bestimmtes Blatt.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. sh.ch https://sh.ch/CMS/Webseite/Kanton-Schaffhausen/Beh-rde/Verwaltung/Volkswirtschaftsdepartement/Grundbuchamt---Notariat/Amtliche-Beglaubigung-995187-DE.html: 'Die Unterschriftsbeglaubigung bestätigt ausschliesslich die Echtheit einer Unterschrift und nimmt keinen Bezug zum Inhalt des Schriftstückes. Das zu beglaubigende Schriftstück ist durch die Kundin / den Kunden zu erstellen.'; DVSH 381 Un"
+  },
+  {
+   "form_id": 313,
+   "streng": "beilage_erfassen",
+   "befund": "Musterbrief mit Platzhaltern an die Generalversammlung. Das Amt verlangt die Erklärung des Domizilhalters nur, wenn er nicht schon auf der Anmeldung unterschreibt (die AG-Anmeldung hat dafür ein Feld), und der Inhalt kann frei formuliert werden. Als Beilage der AG-Neueintragung erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular: 'An die Generalversammlung der [Firma]' und '[bitte nicht zutreffendes entfernen]'; DVSH 75 Unterlagen 'Domizilhaltererklärung (bei c/o-Domizil)': 'Erforderlich, wenn die AG ein c/o-Domizil hat und die Domizilerklärung nicht vom Domizilhalter unterzeichnet ist.'; AG-Anmeldeformular S.8 (Checkliste): 'Unterschrift Domizilhalter/Domizilhalterin (Siehe Seite 2)'; DVSH 80 Unterlagen 'Domizil"
+  },
+  {
+   "form_id": 314,
+   "streng": "beilage_erfassen",
+   "befund": "Vorlage für die Erklärung, die bei einer c/o-Adresse als Beleg nötig ist. Verlangt wird eine solche Erklärung, nicht dieses Blatt; das Anmeldeformular hat sogar ein eigenes Unterschriftsfeld für den Domizilhalter. Als Beilage der GmbH-Änderungsanmeldung erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. HRegV Art. 117 Abs. 3 (citygov.db): 'so ist mit der Anmeldung zur Eintragung eine Erklärung der Domizilhalterin oder des Domizilhalters als Beleg einzureichen.' | Anmeldeformular allgemeine Änderungen S.1: 'Unterschrift Domizilhalter/in:' | Formular S.1: 'Der/Die Unterzeichnete erklärt hiermit, der [Firma] … Domizil zu gewähren.' | DVSH 80 Beschreibung: 'Je nach Art der Änderung können zusätzliche"
+  },
+  {
+   "form_id": 319,
+   "streng": "beilage_erfassen",
+   "befund": "Musterbrief (so betitelt) mit Platzhaltern an die Gesellschaft. Das Amt verlangt eine Rücktrittserklärung als Beleg, nicht dieses Blatt. Als Beilage der Änderungsanmeldung erfassen, nicht als Formular.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Titel: 'Rücktrittserklärung Muster'; Formular: 'An [Firma]'; DVSH 71 Unterlagen 'Rücktrittserklärung': 'Erforderlich für ausscheidende Personen mit Zeichnungsberechtigung'; DVSH 80 Unterlagen 'Rücktrittserklärung': 'Erforderlich bei Rücktritt von Geschäftsführern oder zeichnungsberechtigten Personen; Mustervorlage verfügbar; im Original'"
+  },
+  {
+   "form_id": 320,
+   "streng": "beilage_erfassen",
+   "befund": "Vorlage für eine Vollmacht, nur nötig, wenn sich eine Urkundspartei vertreten lässt; laut DVSH erstellt das Handelsregisteramt die Vollmacht dann selbst. Verlangt wird eine Vollmacht, nicht dieses Blatt. Als Beilage der AG-Gründung erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 82 Beschreibung: 'Die Beurkundung mittels Vollmacht ist unter Umständen möglich. Diesfalls erstellt das Handelsregisteramt die Vollmacht, die im Original einzureichen ist.' | DVSH 82 Dokumente: 'Spezialvollmacht_Gruendung_AG_Schaffhausen.docx' | Formular S.1: 'Der/Die U nterzeichnete(n) … bestellt hiermit … in nachbezeichneter Angelegenheit zu seinem(r)/ihrem(r) Bevollmächtigten.'"
+  },
+  {
+   "form_id": 321,
+   "streng": "beilage_erfassen",
+   "befund": "Vorlage für eine Vollmacht, nur nötig, wenn sich eine Urkundspartei vertreten lässt; laut DVSH ist dann vorgängig das Handelsregisteramt zu kontaktieren. Verlangt wird eine Vollmacht, nicht dieses Blatt. Als Beilage der GmbH-Gründung erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 83 Unterlagen: 'Vollmacht' | DVSH 83 Beschreibung: 'Erfolgt die Gründung mittels Vollmachten, ist vorgängig das Handelsregisteramt zu kontaktieren.' | DVSH 83 Dokumente: 'Vollmacht mit Substitutionsbefugnis Gründung GmbH.docx' | Formular S.1: 'Der/Die U nterzeichnete(n) … bestellt hiermit … zu seinem(r)/ihrem(r) Bevollmächtigten.'"
+  },
+  {
+   "form_id": 322,
+   "streng": "beilage_erfassen",
+   "befund": "Musterbrief mit Platzhaltern an die Generalversammlung. Das Amt verlangt den Nachweis der Wahlannahme, der auch in der Urkunde oder frei formuliert erbracht werden kann. Als Beilage der Änderungsanmeldung erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular: 'An die Generalversammlung der [Firma]'; DVSH 71 Unterlagen 'Wahlannahmeerklärung': 'Erforderlich für neu gewählte Personen (Verwaltungsratsmitglieder, Geschäftsführer, Zeichnungsberechtigte, Vorstandsmitglieder, Stiftungsratsmitglieder)'; DVSH 75: 'Einzureichen, sofern die Wahlannahme nicht in der öffentlichen Urkunde festgehalten wurde.'"
+  },
+  {
+   "form_id": 323,
+   "streng": "beilage_erfassen",
+   "befund": "Musterbrief mit Platzhaltern an die Generalversammlung der Genossenschaft. Das Amt verlangt den Nachweis der Wahlannahme, nicht dieses Blatt. Als Beilage der Änderungsanmeldung erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular: 'An die Generalversammlung der [Firma]'; DVSH 71 Unterlagen 'Wahlannahmeerklärung': 'Erforderlich für neu gewählte Personen (Verwaltungsratsmitglieder, Geschäftsführer, Zeichnungsberechtigte, Vorstandsmitglieder, Stiftungsratsmitglieder)'; Online-Prüfung 2026-07-31: 'Identischer Dateiname weiterhin als Download verlinkt.'"
+  },
+  {
+   "form_id": 324,
+   "streng": "beilage_erfassen",
+   "befund": "Musterbrief mit Platzhaltern an die Gesellschafterversammlung. Das Amt braucht nur den Nachweis der Wahlannahme, der auch anders erbracht werden kann; DVSH führt das Blatt nur als Dokument, nicht unter den Unterlagen. Als Beilage der Personalmutation erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular: 'An die Gesellschafterversammlung der [Firma]'; DVSH 157 Unterlagen: nur 'Anmeldungsformular für Personalmutationen' und 'Gültige Ausweisdokumente oder Unterschriftsbeglaubigungen'; DVSH 157 Dokumente: 'Wahlannahmeerklärung GmbH.docx' (rolle 'info'); DVSH 75 Unterlagen 'Wahlannahmeerklärung der Mitglieder des Verwaltungsrats': 'Einzureichen, sofern die Wahlannahme nicht in der öffentlich"
+  },
+  {
+   "form_id": 325,
+   "streng": "beilage_erfassen",
+   "befund": "Musterbrief mit Platzhaltern an den Stiftungsrat. Das Amt verlangt den Nachweis der Wahlannahme, nicht dieses Blatt. Als Beilage der Änderungsanmeldung erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular: 'An den Stiftungsrat der [Firma]'; DVSH 71 Unterlagen 'Wahlannahmeerklärung': 'Erforderlich für neu gewählte Personen (Verwaltungsratsmitglieder, Geschäftsführer, Zeichnungsberechtigte, Vorstandsmitglieder, Stiftungsratsmitglieder)'"
+  },
+  {
+   "form_id": 326,
+   "streng": "beilage_erfassen",
+   "befund": "Musterbrief mit Platzhaltern an den Vereinsvorstand. Das Amt verlangt den Nachweis der Wahlannahme, nicht dieses Blatt. Als Beilage der Änderungsanmeldung erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular: 'An den Vorstand des Vereins [………]'; DVSH 71 Unterlagen 'Wahlannahmeerklärung': 'Erforderlich für neu gewählte Personen (Verwaltungsratsmitglieder, Geschäftsführer, Zeichnungsberechtigte, Vorstandsmitglieder, Stiftungsratsmitglieder)'"
+  },
+  {
+   "form_id": 333,
+   "streng": "nicht_kantonal",
+   "befund": "EU-Standardformular für den Versand von Hofdünger nach Deutschland. Eingereicht wird beim Regierungspräsidium Freiburg, und die Behörde des Bestimmungsstaats entscheidet. Der Kanton führt kein eigenes Verfahren, er stellt das Formular nur bereit.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular S.1: 'Standardformat gemäß Amtsblatt der EU L 171/108 ff. vom 26.06.2019'; 'ANTRAG AUF GENEHMIGUNG DES VERSANDS ... (ARTIKEL 48 DER VERORDNUNG (EG) Nr.1069/2009)'. Formular S.2: 'Entscheidung der zuständigen Behörde des Bestimmungsmitgliedstaates'; 'gemäß tierseuchenrechtlicher Genehmigung des Regierungspräsidiums Freiburg'. DVSH 409 Beschreibung: 'Das Gesuch wird beim Regierungspräsidium"
+  },
+  {
+   "form_id": 339,
+   "streng": "service_wechseln",
+   "befund": "Das PDF ist das Direktzahlungs-Meldeformular (Abteilung Direktzahlungen, IBAN, PID) mit den Feldern des E-Formulars «Bewirtschafterwechsel». Es gehört zu jenem Service, nicht zum Rebbau-Wechsel ohne DZ. Das DVSH hängt die Datei falsch an; der Dienststelle melden. Die Ausgabe nennt noch die Frist 2024.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular S.1: 'Landwirtschaftsamt Abteilung Direktzahlungen'; 'Bankverbindung: IBAN-Nr.'; 'Steuerregister-Nummer (PID-Nummer)'. Formular S.2: 'Die Ausbildung muss zum Zeitpunkt des Bewirtschafterwechsels oder spätestens bis zum 1. Mai des Beitragsjahres erfüllt sein, sofern Direktzahlungen beantragt werden.' Formular S.4: 'Inkl. Belege und Unterlagen gerne bis 30.11.2024 - spätestens jedoch bis 31"
+  },
+  {
+   "form_id": 342,
+   "streng": "beilage_erfassen",
+   "befund": "Mustervertrag zwischen Verpächter und Pächter (LPG). Das Pachtgesuch verlangt nur eine «Kopie Pachtvertrag», jeder schriftliche Vertrag genügt. Als Beilage «Pachtvertrag» des Pachtgesuchs erfassen, nicht als Formular.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular S.1: 'PACHTVERTRAG für landwirtschaftliche Feldgrundstücke basierend auf dem Bundesgesetz über die landwirtschaftliche Pacht (LPG, SR 221.213.2)'. Pachtgesuch S.2: 'Erforderliche Beilagen ... Kopie Pachtvertrag'. DVSH 129 Unterlagen: 'Pachtvertrag' mit Hinweis 'Schriftlicher Pachtvertrag zwischen Verpächter und Pächter'. DVSH 129 Ablauf: 'Der Vertrag steht gratis zur Verfügung.'; 'Ein sch"
+  },
+  {
+   "form_id": 343,
+   "streng": "nicht_kantonal",
+   "befund": "Vorlage für eine Pacht nach OR bei Flächen in der Bauzone oder unter der LPG-Mindestgrösse. Dafür gibt es keine Bewilligung des Landwirtschaftsamts, Dauer und Zins sind frei. Reiner Vertrag zwischen Privaten, über den keine kantonale Behörde entscheidet.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular S.1: 'Pachtvertrag OR für landwirtschaftlich genutzte Flächen, die vollständig in einer Bauzone nach Art. 15 RPG liegen oder deren Pachtfläche kleiner als 2'500 m2 Wies- / Ackerland oder 1'500 m2 Rebland ist'; '... die Minimalgrösse für die Unterstellung unter das Bundesgesetz über die landwirtschaftliche Pacht (LPG) nicht erreichen'. Formular S.2: 'Die Vertragsparteien sind bei der Festl"
+  },
+  {
+   "form_id": 344,
+   "streng": "beilage_erfassen",
+   "befund": "Mustervertrag SH-TG für die Rebpacht. Das Landwirtschaftsamt genehmigt nur Abweichungen (z. B. kürzere Dauer) im Pachtgesuch, das eine «Kopie Pachtvertrag» verlangt. Als Beilage «Pachtvertrag» des Pachtgesuchs erfassen, nicht als Formular.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular S.1: 'Wird eine kürzere Dauer vereinbart, gilt der Vertrag trotzdem für 6 Jahre, wenn er nicht vom zuständigen Landwirtschaftsamt (LwA) genehmigt ist (Art. 7 LPG).' Formular S.4: 'Mieterschlichtungsstelle der Gemeinde (TG) bzw. dem Friedensrichter am Ort des Pachtgegenstandes (SH)'. Pachtgesuch S.2: 'Bewilligung für eine verkürzte Pachtdauer ... Kopie Pachtvertrag'. DVSH 129 Unterlagen: '"
+  },
+  {
+   "form_id": 367,
+   "streng": "beilage_erfassen",
+   "befund": "Vorlage für Angaben, die auch formfrei geliefert werden können: Laut Wegleitung sind mehr als zwei Grundstücke «auf einem Beiblatt» aufzuführen, der Fragebogen verlangt eine «Aufstellung über weitere Grundstücke», das DVSH führt «Beiblätter für weitere Angaben» als nicht zwingende Unterlage. Als Beilage des Inventarverfahrens erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Wegleitung zum Inventarfragebogen (1. Januar 2022): 'Sind im Nachlass mehr als zwei Grundstücke vorhanden, so sind diese auf einem Beiblatt aufzuführen.' | Inventarfragebogen S.4, Ziff. 10: 'Aufstellung über weitere Grundstücke' | DVSH 253 Unterlagen: 'Beiblätter für weitere Angaben' (mandatory: false; hint: 'Für mehr als zwei Grundstücke, Nutzniessung, weitere Vermögenswerte, Schulden über Fr. 5'"
+  },
+  {
+   "form_id": 371,
+   "streng": "nicht_kantonal",
+   "befund": "Ermächtigung des Halters an eine Drittperson; sie wird beim StVA weder eingereicht noch entschieden, der DVSH-Ablauf endet mit «Formular ausfüllen». Eine Erklärung unter Privaten ohne kantonales Verfahren.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 34 Ablauf: 'Formular herunterladen', 'Formular ausdrucken', 'Formular ausfüllen' (kein Einreichungsschritt); DVSH 34 Beschreibung: 'Dazu müssen Sie ein Formular ausfüllen, das die Angaben zum Fahrzeughalter, zur Drittperson und zum Fahrzeug enthält.'; DVSH 34 kurz: 'Fahrzeughalter können eine Person zur Nutzung ihres Fahrzeugs berechtigen.'; Formular S.1: 'Ich, Unterzeichneter ermächtige hier"
+  },
+  {
+   "form_id": 397,
+   "streng": "nicht_kantonal",
+   "befund": "Der Objektschutznachweis ist Teil des Baugesuchs und geht an die Baubehörde der Standortgemeinde, die ihn prüft; zuständig für die Baubewilligung ist in der Regel der Gemeinderat. Die Abteilung Gewässer stellt nur Leitfaden und Formulare bereit. Kein Verfahren einer kantonalen Stelle.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Leitfaden Objektschutznachweis SH 2017 (PDF-S. 6): 'Die Formulare A und B „Gefahrenart\" sowie die Planbeilagen gelten als Objektschutznachweis und müssen ausgefüllt und mit dem Baugesuch eingereicht werden.' | ebd.: '1.4 Prüfung durch die Baubehörde' | sh.ch Naturgefahren-1806521: 'Bitte reichen Sie den Objektschutznachweis bei der zuständigen Baubehörde ein.' | DVSH 309: 'Die zuständige Baubehörd"
+  },
+  {
+   "form_id": 398,
+   "streng": "nicht_kantonal",
+   "befund": "Formular B Hochwasser des Objektschutznachweises; es wird mit dem Baugesuch der Baubehörde der Standortgemeinde eingereicht, die den Nachweis prüft. Die Baubewilligung erteilt in der Regel der Gemeinderat, nicht eine kantonale Stelle.",
+   "beleg": "DVSH-Abgleich: DVSH 309 unterlagen: {\"hint\": \"Spezifische Angaben zu Schutzzielen, Einwirkungen und Objektschutzmassnahmen für jede betroffene Gefahrenart (Hochwasser, Rutschungen, Steinschlag)\", \"title\": \"Formular B Gefahrenart\", \"mandatory\": true}. DVSH 309 beschreibung: 'Der Nachweis wird mit Formular A (allgem — Leitfaden Objektschutznachweis SH 2017 (PDF-S. 6): 'Die Formulare A und B „Gefahrenart\" sowie die Planbeilagen gelten als Objektschutznachweis und müssen ausgefüllt und mit dem Baugesuch eingereicht werden.' | sh.ch Naturgefahren-1806521: 'Bitte reichen Sie den Objektschutznachweis bei der zuständigen Baubehörde ein.' | DVSH 309: 'Die zuständige Baubehörde der Standortgemeinde prüft die Vollständi"
+  },
+  {
+   "form_id": 400,
+   "streng": "nicht_kantonal",
+   "befund": "Formular B Rutschungen des Objektschutznachweises; es geht mit Formular A und den Bauplänen an die Baubehörde der Standortgemeinde, die es prüft. Kein Verfahren einer kantonalen Stelle.",
+   "beleg": "DVSH-Abgleich: DVSH 310 endpoint (citygov.db submission_endpoint): {\"typ\": \"eformular\", \"url\": \"http://www.sh.ch/fileadmin/Redaktoren/Dokumente/Tiefbauamt/GK__Objektschutznachweis__Formular_B_Rutschungen.pdf\", \"titel\": \"Objektschutzmassnahmen Rutschungen (Formular B)\"} – derselbe Dateiname wie unsere Datei 'GK__Ob — DVSH 310: 'wird zusammen mit Formular A und den erforderlichen Bauplänen bei der zuständigen Baubehörde eingereicht.' | Leitfaden Objektschutznachweis SH 2017 (PDF-S. 6): '1.4 Prüfung durch die Baubehörde' | sh.ch Naturgefahren-1806521: Download 'GK__Objektschutznachweis__Formular_B_Rutschungen.pdf' | BauG Art. 56 Abs. 1: 'Zuständig für die Erteilung der Bewilligung ist mit Ausnahme der in Art. 57"
+  },
+  {
+   "form_id": 401,
+   "streng": "nicht_kantonal",
+   "befund": "Formular B Steinschlag des Objektschutznachweises; sh.ch weist an, es bei der zuständigen Baubehörde einzureichen, also beim Baugesuch der Gemeinde. Kein Verfahren einer kantonalen Stelle.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. sh.ch Naturgefahren-1806521 (Objektschutzmassnahmen Steinschlag): 'Bitte reichen Sie den Objektschutznachweis bei der zuständigen Baubehörde ein.' | Leitfaden Objektschutznachweis SH 2017 (PDF-S. 6): 'Die Formulare A und B „Gefahrenart\" sowie die Planbeilagen gelten als Objektschutznachweis und müssen ausgefüllt und mit dem Baugesuch eingereicht werden.' | DVSH 309: 'Die zuständige Baubehörde der"
+  },
+  {
+   "form_id": 419,
+   "streng": "beilage_erfassen",
+   "befund": "Allgemeine Vollmachtsvorlage, nur nötig, wenn sich eine Urkundspartei vertreten lässt; das Geschäft trägt man frei ein. Verlangt wird eine Vollmacht, nicht dieses Blatt. Als Beilage der Beurkundung von Statutenänderungen erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 70 Unterlagen: 'Vollmacht mit Substitutionsbefugnis' | DVSH 70 Voraussetzungen: 'In gewissen Fällen ist auch eine öffentliche Beurkundung mittels schriftlicher Vollmacht möglich.' | Formular S.1: 'Bezeichnung des Geschäftes: …………………………………………………………………..' | DVSH 70 Dokumente: 'Spezialvollmacht_Schaffhausen.docx'"
+  },
+  {
+   "form_id": 444,
+   "streng": "service_wechseln",
+   "befund": "Bestätigung des Arbeitgebers über die Fahrpraxis mit Lastwagen, die das StVA von Bewerbern um den Führerausweis Kategorie D verlangt und die beim StVA einzureichen ist. Steht unter der gleichnamigen DVSH-Leistung.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular S.1: 'Der Bewerber um den Führerausweis der Kategorie D hat nachzuwei sen, dass er in den der Bewerbung vorangegangenen zwei Jahren ein Fahrzeug der Kategorie C insgesamt während eines Jahres geführt hat.'; DVSH 35 Ablauf: 'Das unterzeichnete und gestempelte Formular beim Strassenverkehrs- und Schifffahrtsamt, Ernst Müller-Strasse 2, CH-8207 Schaffhausen, einreichen.'"
+  },
+  {
+   "form_id": 456,
+   "streng": "kein_formular",
+   "befund": "Bestellung amtlicher Formulare (Begleitdokumente, Tierverzeichnisse) beim Veterinäramt; das Formular ist die Bestellung selbst, das Amt liefert die Dokumente. Ergebnis ist eine Lieferung, kein Entscheid – darum nur mittlere Sicherheit.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular S.1: 'Einsenden an: Veterinäramt Schaffhausen, Mühlentalstrasse 188, 8200 Schaffhausen' | DVSH 146 Beschreibung: 'Das Veterinäramt Schaffhausen stellt verschiedene Formulare zur Verfügung, die für die Verwaltung von Tierbeständen erforderlich sind.' | DVSH 146 Ablauf 4: 'Die Bestellung wird geprüft und der Antragsteller wird zeitnah kontaktiert.' | services.sh.ch https://services.sh.ch/de"
+  },
+  {
+   "form_id": 459,
+   "streng": "nicht_kantonal",
+   "befund": "Das Formular geht an keine Behörde: Die Kündigung wird per Einschreiben der Gegenpartei mitgeteilt, und kein kantonales Amt entscheidet darüber. Der Kanton genehmigt nur die Vorlage, auf Gesuch auch ein eigenes Formular. Die Schlichtungsstelle wird erst angerufen, wenn jemand die Kündigung anficht.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular S.1: 'Absender: EINSCHREIBEN' | Formular S.1: 'gebe(n) ich (wir) Ihnen die Auflösung des Vertragsverhältnisses bekannt.' | Formular S.1: 'Die Anfechtung der Kündigung resp. das Gesuch um Erstreckung des Miet- oder Pachtverhältnisses ist innert 30 Tagen nach Empfang der Kündigung bei der kantonalen Schlichtungsstelle für Mietsachen … einzureichen.' | DVSH 249 Beschreibung: 'Die Kündigung v"
+  },
+  {
+   "form_id": 460,
+   "streng": "nicht_kantonal",
+   "befund": "Der Kanton schreibt das Formular vor (BauV § 20quater), eingereicht und geprüft wird es aber bei der kommunalen Baubehörde; zuständig ist nach Art. 56 BauG der Gemeinderat. Kein kantonales Amt nimmt es entgegen. Der DVSH-Service bleibt; will der Inhaber kantonal vorgeschriebene Gemeindeformulare führen, wäre es zu behalten.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular S.1: 'Bei Errichtung einer Solaranlage ist dieses Formular spätestens 30 Tage vor Baubeginn bei der örtlichen Baubehörde im Doppel (inkl. Beilage) einzureichen.' | BauV SHR 700.101 § 20quater Abs. 2 (Gesetze-PDF): 'Das Formular ist im Doppel 30 Tage vor Baubeginn der kommunalen Baubehörde einzureichen.' | BauG SHR 700.100 Art. 56 Abs. 1: 'Zuständig für die Erteilung der Bewilligung ist mi"
+  },
+  {
+   "form_id": 472,
+   "streng": "nicht_kantonal",
+   "befund": "Einlageblatt, das der bisherige Halter dem neuen Halter des Equiden übergibt; keine Behörde erhält es und kein kantonales Verfahren entscheidet darüber. Die Bestätigung bleibt eine Sache zwischen Privaten.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 150 Beschreibung: 'Das Formular wird vom bisherigen Halter ausgefüllt und an den neuen Halter übergeben.' | DVSH 150 Ablauf 5: 'Händigen Sie das ausgefüllte und unterzeichnete Dokument an den neuen Halter des Tieres aus.' | Formular S.1: 'Einlageblatt Bestätigung über Arzneimitteleinsatz und Tiergesundheit bei Halterwechsel'"
+  },
+  {
+   "form_id": 473,
+   "streng": "nicht_kantonal",
+   "befund": "Die Frau gibt das Verlangen ihrer Ärztin ab; es bleibt in der Krankengeschichte, und keine kantonale Behörde erhält es oder entscheidet darüber. Der Kanton stellt nur die Vorlage bereit (Ausgabe 2007, nennt 10 statt der im DVSH genannten 20 Jahre Aufbewahrung).",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 154 Ablauf: 'Machen Sie einen Termin bei Ihrer Ärztin oder Ihrem Arzt aus und geben Sie diesem oder dieser das ausgefüllte Formular.'; DVSH 154 Ablauf: 'Ab 1. Juli 2021 erfolgen die Meldungen der Schwangerschaftsabbrüche elektronisch über www.interruptio.bfs.admin.ch'; Formular S.1: 'Dieses Formular muss zusammen mit der Krankengeschichte 10 Jahre lang aufbewahrt werden.'; DVSH 154 Ablauf: 'D"
+  },
+  {
+   "form_id": 487,
+   "streng": "beilage_erfassen",
+   "befund": "Mustervollmacht, mit der eine Drittperson Betreibungsregisterauszüge entgegennehmen oder Geld abliefern darf. Sie ist kein eigenes Verfahren; eine Vollmacht kann auch ohne dieses Blatt erteilt werden, und der Betreibungsregisterauszug nennt sie nicht als Pflichtblatt. Als Beilage dort erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular: 'eine Vollmacht an … für nachfolgend aufgeführte Amtshandlungen des Betreibungsamtes 8200 Schaffhausen: - Entgegennahme von Auszügen aus dem Betreibungsregister über den/die Unterzeichnende(n) - Ablieferung von Geldern und Entgegennahme von Quittungen' | DVSH 348 beschreibung: 'Mit dieser Vollmacht können Sie eine Person Ihres Vertrauens bevollmächtigen, in Ihrem Namen Auszüge aus dem Be"
+  },
+  {
+   "form_id": 488,
+   "streng": "beilage_erfassen",
+   "befund": "Keine Eingabe mit Entscheid, sondern eine Vollmacht der vertretenen Person, die das Amt nur als Nachweis der Vertretung braucht; weder DVSH noch sh.ch verlangen genau dieses Blatt. Als Beilage erfassen – beim Betreibungsbegehren («vertreten durch»), sinngemäss auch bei Pfändung, Arrest, Retention und Verwertung.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular S.1: 'Hiermit erteilt der/die Unterzeichnende … eine Vollmacht an … für nachfolgend aufgeführte Amtshandlungen des Betreibungsamtes 8200 Schaffhausen gültig bis zum Widerruf', '- Entgegennahme von Betreibungsurkunden jeglicher Art', '- Vertretung bei Pfändungs-, Arrest- und Retentionsvollzügen', '- Vertretung bei Verwertungen'; PDF-Eigenschaften: Company 'Gemeinde Wald', Title 'Vollmacht'"
+  },
+  {
+   "form_id": 496,
+   "streng": "service_wechseln",
+   "befund": "Pflegeeltern und alle volljährigen Personen im Haushalt füllen je ein eigenes Gesuch aus, damit das Sozialamt den VOSTRA-Auszug einholen kann. Das Formular ist DVSH-Endpunkt und wird auf services.sh.ch angeboten. Inhaltlich ist es ein Pflichtblatt der Aufnahmebewilligung für ein Pflegekind.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular: '\"Gesuch um Auszug aus dem Strafregister-Informationssystem VOSTRA\" aus.' (Satz: Alle volljährigen Personen im gleichen Haushalt füllen ein eigenes Formular aus), 'Ersuchende Amtsstelle: KANTON SCHAFFHAUSEN Sozialamt'; DVSH 371 Kurzbeschreibung: 'Antrag auf Auszug aus dem Strafregister-Informationssystem VOSTRA für Leumundsabklärungen als Voraussetzung für die Aufnahme eines Pflegekindes"
+  },
+  {
+   "form_id": 499,
+   "streng": "nicht_kantonal",
+   "befund": "Bundesgesuch, das beim BLV einzureichen ist; das BLV prüft und entscheidet selbst. Keine Schaffhauser Behörde erhält oder entscheidet es, auch wenn DVSH es als Service des Veterinäramts führt.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular S.1: 'Einsenden an: infobew@blv.admin.ch oder per Post an BLV, Schwarzenburgstrasse 155, 3003 Bern' | DVSH 376 Beschreibung: 'Das ausgefüllte und unterzeichnete Formular wird zusammen mit den erforderlichen Dokumenten beim Bundesamt für Lebensmittelsicherheit und Veterinärwesen (BLV) eingereicht.' | DVSH 376 Ablauf 11: 'Das ausgefüllte und unterzeichnete Dokument wird per Post an BLV, Sch"
+  },
+  {
+   "form_id": 501,
+   "streng": "kein_formular",
+   "befund": "Online-Rechner für die Grundstückgewinnsteuer: Er berechnet nur, nichts wird bei einer Behörde eingereicht und kein Verfahren eröffnet. Er ist ein Werkzeug des Kantons selbst, also nicht «nicht kantonal», sondern kein Formular.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 91 kurz: 'Online-Rechner zur Berechnung der Grundstückgewinnsteuer für Privatpersonen im Kanton Schaffhausen.' DVSH 91 Formulardefinition: Feld 'Total Grundstückgewinnsteuer' mit hint 'CHF (Berechnungsfeld)', unterschriften []. services.sh.ch steuerrechner-grundstuckgewinn (2026-11-26): 'Mit diesem Rechner können Sie schnell und einfach Ihre voraussichtliche Steuerschuld ermitteln', Aktion 'O"
+  },
+  {
+   "form_id": 516,
+   "streng": "kein_formular",
+   "befund": "Ein freiwilliger, auch anonymer Hinweis auf Schwarzarbeit: Die meldende Person erfüllt keine Pflicht und erhält kein Ergebnis; Hinweise sind auch per Telefon oder E-Mail möglich. Die Kontrolle betrifft Dritte.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. services.sh.ch https://services.sh.ch/de/services/schwarzarbeit-melden (Abzug 2026-11-26): 'Sie können die Meldung anonym einreichen oder Ihre Kontaktdaten angeben, falls Sie Rückfragen erwarten.' | Merkblatt Schwarzarbeit (online): 'Konkrete Hinweise auf Schwarzarbeitsfälle und Fragen zum Thema Schwarzarbeit können per Telefon unter 052 632 68 30 oder via Emailadresse schwarzarbeit@sh.ch an die A"
+  },
+  {
+   "form_id": 517,
+   "streng": "nicht_in_gebrauch",
+   "befund": "Doppel des Gesuchs für Auslandurlaub: Die Zeile stammt aus der DVSH-Formulardefinition, deren Angaben (z. B. «Reiseversicherung abgeschlossen») in keinem angebotenen Formular vorkommen. Der DVSH-Endpunkt selbst führt zum PDF-Bundesformular, das schon als eigene Zeile erfasst ist.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 285 Formulardefinition: Felder 'Personalausweis-Nummer', 'Reiseversicherung abgeschlossen', abgabe_an 'Schweizerische Eidgenossenschaft' | DVSH 285 Endpunkt: url https://sh.ch/CMS/get/file/f962ffda-454a-4882-ba1f-7885ba51608e | sh.ch …/Amt-f-r-Bev-lkerungsschutz-und-Armee-17388583-DE.html (2026-11-30): /CMS/get/file/f962ffda-… = 'Formular_Gesuch_Auslandaufenthalt.pdf' | Bundesformular S.1 fra"
+  },
+  {
+   "form_id": 526,
+   "streng": "kein_formular",
+   "befund": "Die Beschwerde geht an die Aufsichtsbehörde, die sie prüft. Die meldende Person erhält kein Ergebnis; Kontakt gibt es nur auf Wunsch. Streng geprüft ist es kein Verfahren mit Ergebnis für die meldende Person. Das DVSH führt es als eigenen Service.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 333 Kurzbeschreibung: 'Melden Sie Beschwerden zu Sozialen Einrichtungen und Kinder- und Jugendheimen dem Kantonalen Sozialamt, Abteilung soziale Angebote (Aufsichtsbehörde).'; DVSH 333 Ablauf: 'Das Sozialamt prüft Ihre Beschwerde. Falls gewünscht, wird das Sozialamt mit Ihnen Kontakt aufnehmen.'; eFormular (DVSH-Formulardefinition): 'Ziel der Beschwerde', 'Ist eine Kontaktaufnahme seitens Soz"
+  },
+  {
+   "form_id": 530,
+   "streng": "kein_formular",
+   "befund": "Kostenlose Abgabe von Informationsmaterial, kein Verwaltungsverfahren: kein Entscheid, keine Pflicht, kein Anspruch wird geprüft. Das DVSH führt das Bestellformular als freiwillig und nennt als ersten Weg das Selbstausdrucken. Der DVSH-Service bleibt; das eFormular wird nicht als Formular modelliert.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 347 Unterlagen: 'Bestellformular Flyer & Broschüren', mandatory false, Hinweis 'Zur Bestellung von Flyern und Broschüren. Maximal 50 Stück pro Exemplar.' DVSH 347 Ablauf 1: 'Sie können die Flyer und Broschüren selber ausdrucken.' DVSH 347 Ablauf 2: 'Alternativ können Sie die Flyer und Broschüren via Bestellformular gratis bestellen.' services.sh.ch https://services.sh.ch/de/services/gesundhei"
+  },
+  {
+   "form_id": 540,
+   "streng": "kein_formular",
+   "befund": "Es ist ein allgemeines, gesichertes Kontaktformular (Betreff, Nachricht, Anhänge) für Beschwerden und Anliegen zur Opferhilfe-Nummer 142. Es führt zu keinem Verfahren mit einem Ergebnis für die meldende Person. Der Service bleibt als DVSH-Service bestehen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 375 Kurzbeschreibung: 'Sicheres Online-Kontaktformular zur Einreichung von Beschwerden und Anliegen zur Opferhilfe-Telefonnummer 142.'; DVSH 375 Beschreibung: 'Schicken Sie uns Ihr Feedback oder Anliegen über das Kontaktformular.'; eFormular (DVSH-Formulardefinition): 'Betreff', 'Nachricht', 'Anhänge hochladen'"
+  },
+  {
+   "form_id": 543,
+   "streng": "beilage_erfassen",
+   "befund": "Das Erfassungsblatt sagt selbst, seine Verwendung sei nicht zwingend; verlangt ist eine schriftliche Meldung mit bestimmten Angaben, die auch formlos erfolgen kann. Als Hilfsblatt zur Unterlage «Schriftliche Meldung an das Arbeitsamt» der Meldung Massenentlassung erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Erfassungsblatt (laut citygov.db dokument_urteil, BIFF8 gelesen und zweitgeprüft): 'Die Verwendung dieses Formulars ist nicht zwingend' | Merkblatt ML (710FO003_P): 'Jede beabsichtigte Massenentlassung muss dem Arbeitsamt möglichst frühzeitig schriftlich gemeldet werden, spätestens aber zum Zeitpunkt, in dem die Kündigungen ausgesprochen werden.' … 'Diese muss folgende Angaben enthalten' | DVSH 29"
+  },
+  {
+   "form_id": 552,
+   "streng": "beilage_erfassen",
+   "befund": "Vorlage für die Verzichtserklärung der Gesellschafter an die eigene Geschäftsführung. Das Amt verlangt nur den Inhalt, wahlweise auch als Protokoll der Gesellschafterversammlung. Als Beilage des Revisionsverzichts erfassen, nicht als Formular.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular: 'Der/die unterzeichnenden Gesellschafter/innen verzichten auf die eingeschränkte Revision und beauftragen die Geschäftsführung, die notwendigen Schritte zur Eintragung des Verzichts in das Handelsregister vorzunehmen.'; DVSH 78 Unterlagen: 'Kopie der Verzichtserklärungen der Aktionärinnen und Aktionäre oder das massgebliche Protokoll der Generalversammlung' (mandatory: false); KMU-Erklär"
+  },
+  {
+   "form_id": 553,
+   "streng": "beilage_erfassen",
+   "befund": "Protokollvorlage mit Platzhaltern für die eigene Generalversammlung der AG. Das Amt verlangt das Protokoll als Beleg, nicht dieses Blatt; es ist zudem nur eine Alternative zu den Verzichtserklärungen. Als Beilage des Revisionsverzichts erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular: 'PROTOKOLL über die ausserordentliche Generalversammlung der [Firma], in [Sitz]'; Formular: 'Der Verwaltungsrat muss die sich aus den den vorstehenden Beschlüssen ergebenden Änderungen zur Eintragung in das Handelsregister des Kantons Schaffhausen anmelden.'; DVSH 78 Unterlagen: 'Kopie der Verzichtserklärungen der Aktionärinnen und Aktionäre oder das massgebliche Protokoll der Generalver"
+  },
+  {
+   "form_id": 555,
+   "streng": "beilage_erfassen",
+   "befund": "Muster einer Spezialvollmacht für die Vertretung bei der Beurkundung; ihr Inhalt kann in jeder Form erteilt werden (der Text nennt sogar Grundbuchanmeldungen). Das DVSH führt keine Vollmacht unter den Unterlagen. Als Beilage der AG-Auflösung erfassen, nicht als Formular.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular: 'Der/die Bevollmächtigte ist berechtigt, vor Behörden und Privaten die erforderlichen Erklärungen und Unterschriften abzugeben, Verträge abzuschliessen , sie öffentlich beurkunden zu lassen und zur Eintragung im Grundbuch anzumelden' | DVSH 79 dokumente: 'Spezialvollmacht Auflösung AG Schaffhausen.docx' | DVSH 79 Unterlagen: 'Öffentliche Urkunde', 'Handelsregisteranmeldung', 'Wahlannahme"
+  },
+  {
+   "form_id": 556,
+   "streng": "beilage_erfassen",
+   "befund": "Mustervertrag zwischen Veräusserer und Erwerber. Das Amt braucht den Abtretungsvertrag als Beleg, nicht diese Vorlage; die Datei heisst selbst «Muster». Als Beilage der GmbH-Änderungsanmeldung erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 80 Dokumente: 'GmbH_Muster_Abtretungsvertrag_fuer_Homepage.docx' | DVSH 80 Ablauf: 'gegebenenfalls: … Abtretungsvertrag für Stammanteile' | Formular S.1: '- Veräusserer /-in - und … - Erwerber/-in - schliessen folgenden Vertrag ab'"
+  },
+  {
+   "form_id": 557,
+   "streng": "beilage_erfassen",
+   "befund": "Vorlage für das Protokoll der Gesellschafterversammlung. Beleg der Eintragung ist der Beschluss, nicht diese Vorlage; sie enthält sogar Hinweise, die vor Gebrauch zu entfernen sind. Als Beilage der GmbH-Änderungsanmeldung erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 80 Dokumente: 'Protokoll Gesellschafter (GmbH).docx' | DVSH 80 Ablauf: 'gegebenenfalls: … Protokoll der Gesellschafterversammlung' | Formular S.1: '[ zu entfernender Hinweis: Beschlussfähigkeit genau abklären]'"
+  },
+  {
+   "form_id": 558,
+   "streng": "beilage_erfassen",
+   "befund": "Vorlage für das Protokoll der Geschäftsführung über Erteilung oder Entzug von Unterschriften. Beleg ist der Beschluss, nicht diese Vorlage. Als Beilage der GmbH-Änderungsanmeldung erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 80 Dokumente: 'Protokoll Geschäftsführer (GmbH).docx' | DVSH 80 Ablauf: 'gegebenenfalls: … Protokoll der Geschäftsführer' | Formular S.1: 'Traktanden: 1. Erteilung einer Zeichnungsberechtigung'"
+  },
+  {
+   "form_id": 560,
+   "streng": "beilage_erfassen",
+   "befund": "Protokollvorlage mit Platzhaltern für die eigene Verwaltungsratssitzung. Das Amt verlangt je nach Änderung ein Protokoll als Beleg, nicht dieses Blatt. Als Beilage der Personalmutation erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular: 'PROTOKOLL über die Versammlung des Verwaltungsrates der [ FIRMA ] in [ SITZ]'; DVSH 157 Beschreibung: 'Je nach Art der Änderung können zusätzliche Unterlagen wie Protokolle von General- oder Gesellschafterversammlungen, Protokolle des Verwaltungsrates oder der Geschäftsführung jeweils im Original, eingereicht werden müssen.'; DVSH 157 Dokumente: 'Protokoll Verwaltungsrat (AG).docx' (gle"
+  },
+  {
+   "form_id": 561,
+   "streng": "beilage_erfassen",
+   "befund": "Das Amt prüft Art und Umstände der Haltung, verlangt dieses Blatt aber in keiner Unterlagenliste (Gesuch Ziff. D, DVSH, Live). Es ist eine Hilfe für Angaben, die das Verfahren prüft; als Beilage des Listenhund-Gesuchs erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. DVSH 163 Ablauf 4: 'Die kantonale Behörde prüft, ob Art und Umstände der geplanten Hundehaltung die Bewilligung rechtfertigen.' | Gesuch Listenhund S.1 'D. Diesem Gesuch sind beizulegen:' nennt Ausweis, Wohnsitzbestätigung, Auszug aus dem Zentralstrafregister, Nachweis der Haftpflichtversicherung und Nachweis über kynologische Fachkenntnisse, nicht dieses Blatt | DVSH 163 Dokumente: 'Art und Umstä"
+  },
+  {
+   "form_id": 562,
+   "streng": "beilage_erfassen",
+   "befund": "Freiwillige Bestätigung einer Drittperson, die laut eigenem Text nur einen Hinweis auf die Fachkenntnisse gibt; verlangt ist der Nachweis, nicht dieses Blatt. Als Beilage des Listenhund-Gesuchs erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular S.1: 'Dieses Formular, ausgefüllt durch eine Person, welche den Gesuchsteller gut kennt, kann einen Hinweis auf die kynologischen Fachkenntnisse des Gesuchstellers geben.' | Gesuch Listenhund S.1: '(Formulare im Anhang bieten eine Hilfestellung, diesen Nachweis zu erbringen)'"
+  },
+  {
+   "form_id": 568,
+   "streng": "beilage_erfassen",
+   "befund": "Vorlage für die Verzichtserklärung der Genossenschafter an die eigene Verwaltung. Das Amt verlangt nur den Inhalt, wahlweise auch als Versammlungsprotokoll. Als Beilage des Revisionsverzichts erfassen, nicht als Formular.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular: 'Der/die unterzeichnenden Genossenschafter/innen verzichten auf die eingeschränkte Revision und beauftragen die Verwaltung, die notwendigen Schritte zur Eintragung des Verzichts in das Handelsregister vorzunehmen.'; DVSH 78 Unterlagen: 'Kopie der Verzichtserklärungen der Aktionärinnen und Aktionäre oder das massgebliche Protokoll der Generalversammlung' (mandatory: false); KMU-Erklärung"
+  },
+  {
+   "form_id": 569,
+   "streng": "beilage_erfassen",
+   "befund": "Protokollvorlage mit Platzhaltern für die eigene Generalversammlung (Wahlen/Abwahlen). Laut DVSH kann ein Protokoll nötig sein, verlangt wird aber das Protokoll, nicht dieses Blatt. Als Beilage der Änderungsanmeldung erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular: 'PROTOKOLL über die ordentliche / ausserordentliche Generalversammlung der [Firma], in [Sitz]'; DVSH 71 Unterlagen 'Protokoll Generalversammlung': 'Kann erforderlich sein, um Beschlüsse zu dokumentieren'; DVSH 71 Dokumente: 'Protokoll Generalversammlung (AG).docx' (gleiche Datei a1b6a7ba…, rolle 'info')"
+  },
+  {
+   "form_id": 570,
+   "streng": "beilage_erfassen",
+   "befund": "Musterstatuten mit Platzhaltern für einen Verein. Das Amt verlangt bei Statutenänderungen die geänderten Statuten des Vereins, nicht diese Vorlage. Als Beilage der Änderungsanmeldung erfassen.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular: 'Unter dem Namen [ Name besteht auf unbestimmte Dauer ein Verein gemäss Art. 60 ff. des Schweizerischen Zivilgesetzbuches.'; DVSH 71 Dokumente: 'Musterstatuten SH Verein 2023.docx' (gleiche Datei 21a884d8…); DVSH 71 Unterlagen 'Statutenänderungen': 'Erforderlich bei Änderung des Vereinszwecks oder anderer Statutenbestimmungen'"
+  },
+  {
+   "form_id": 571,
+   "streng": "beilage_erfassen",
+   "befund": "Vorlage für die Verzichtserklärung der Aktionäre an den eigenen Verwaltungsrat. Das Amt verlangt nur den Inhalt, wahlweise auch als GV-Protokoll. Als Beilage des Revisionsverzichts erfassen, nicht als Formular.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular: 'Der/die unterzeichnenden Aktionär/innen verzichten auf die eingeschränkte Revision und beauftragen den Verwaltungsrat, die notwendigen Schritte zur Eintragung des Verzichts in das Handelsregister vorzunehmen.'; DVSH 78 Unterlagen: 'Kopie der Verzichtserklärungen der Aktionärinnen und Aktionäre oder das massgebliche Protokoll der Generalversammlung' (mandatory: false); Anmeldung Verzicht"
+  },
+  {
+   "form_id": 581,
+   "streng": "beilage_erfassen",
+   "befund": "Der Antrag verlangt «Angaben zur Biografie», nicht dieses Blatt; es ist eine Vorlage für diese Angaben. Es gehört deshalb als Beilage zur Kostengutsprache für Hochbegabte, nicht als eigenes Formular.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular 'Schriftlicher Antrag Kostengutsprache': 'Weitere erforderliche Unterlagen:' … 'Angaben zur Biografie'; DVSH 339 Unterlagen (einzige Pflichtunterlage): 'Antrag Kostengutsprache Leistungssport'; DVSH 339 Dokumente: 'Biografie_Kostengutsprache Leistungssport_Schutz.docx' (Rolle 'info'); Formular S.1: 'Beurteilung Kostengutsprache an Beteiligung Schulgeldbeitrag ausserkantonaler Sportschule"
+  },
+  {
+   "form_id": 598,
+   "streng": "beilage_erfassen",
+   "befund": "Formular 19 erlaubt ausdrücklich, statt Formular 19.1 eine eigene Aufstellung mit denselben Angaben einzureichen, und die Wegleitung nennt es «Hilfsformular». Das Blatt ist eine Vorlage für Angaben, die die Veranlagung verlangt, und gehört als Beilage zur Steuererklärung juristischer Personen.",
+   "beleg": "DVSH-Abgleich: DVSH 86 ablauf 3: 'Druck und Versand der Steuererklärung an die Steuerverwaltung per Post'; voraussetzungen: 'Juristische Person (Kapitalgesellschaft, Genossenschaft, Verein, Stiftung oder andere juristische Person)'. dokumente und formdefinitionen leer; Formular 19.1 nicht einzeln genannt. «Kapital — Formular 19 S.2: 'ist entweder ein Exemplar des Formulars 19.1 «Kapitalgewinn aus Beteiligung» auszufüllen oder eine eigene Aufstellung mit den entsprechenden Angaben einzureichen.' · Wegleitung Angaben über Beteiligungen 2025 (sh.ch): 'Es handelt sich um einen Übertrag vom Hilfsformular «Kapitalgewinn aus Beteiligung» (Formular 19.1, Ziffer 4.1).' · Formular 19.1 S.2: 'Das vorliegende Formular «K"
+  },
+  {
+   "form_id": 601,
+   "streng": "kein_formular",
+   "befund": "Der Antrag ist ein Hinweis an die Tripartite Kommission für ihre Kontrollplanung: Das Formular fragt keine Angaben zur einreichenden Person ab, und die Festlegung einer Fokusbranche ergibt für sie kein Ergebnis. Es gibt kein Verfahren mit Ergebnis für die Einreichenden.",
+   "beleg": "Das DVSH bietet die Datei im Modell dieses Services an. Formular S.1–3 (pypdf gelesen): Felder nur 'vorgeschlagene Fokus- / Beobachtungsbranche', 'Problemstellung', 'Problemanalyse', 'Informationsquellen', 'Systemgrenzen', 'Ziel' – keine Personalien. | Formular S.1: 'Mit dem Entscheid, eine Branche als Fokusbranche zu bezeichnen, bezweckt die kantonale TPK eine verstärkte Kontrolltätigkeit in der entsprechenden Branche.' | Formular S.3: 'Was soll konkr"
+  }
+ ],
+ "regeln": {
+  "dvsh_vorrang": "Eine Datei, die ein DVSH-Modell anbietet, verlinkt oder nennt, bleibt Formular dieses DVSH-Services, auch wo die strenge Prüfung anders urteilte; das strenge Urteil steht als Hinweis beim Formular.",
+  "ohne_dvsh": "Echte Verfahren, die das DVSH nicht modelliert, bleiben als Service mit dem Hinweis «nicht im DVSH».",
+  "kategorien": "Was zu keinem echten Verfahren gehört, steht in einer Kategorie, nie als Service."
+ }
+}

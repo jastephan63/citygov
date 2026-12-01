@@ -101,7 +101,22 @@ re-enabled (`gh repo edit … --visibility public --accept-visibility-change-con
    stays «entfallen» or «abgelöst», the page «Abgleich DVSH, SHEP & Live» lists it under «Aus der
    Databank entfernt», and an old link to it says why (`quellenabgleich.entfernt`). Replaying older
    evidence skips what `citygov/core/entfernt.py` lists, and `ingest_new.py` never takes a removed
-   file in again. A newer edition found online is taken in like any new file (download only with
+   file in again. Owner decisions of 2026-11-30/2026-12-01 — the strict review («Make sure they are
+   actually part of a service … a stricter view of what formulare are modelled», goal «greater
+   concordance with the DVSH», rule **«When in doubt, do what the DVSH does»**): every DVSH-modelled
+   service stays; a file a DVSH model offers, links or names is a Formular of that DVSH service,
+   whatever a stricter test says (the strict verdict is kept as a note, `form_einordnung` art
+   'dvsh_vorrang'); a genuine cantonal procedure DVSH does not model stays a service, marked «nicht im
+   DVSH»; a Formular alone makes no service — one sheet of a larger procedure sits under that
+   procedure, and what belongs to no procedure of the canton sits in one of three categories
+   (`service.art = 'sammlung'`, never counted): «Dokumente anderer Stellen» (with whose procedure it
+   is), «Ohne Verfahren: interne Blätter, Bestellungen und Umfragen», «Vorlagen und Hilfsmittel zu
+   einem Verfahren» (with the procedure it supports); they replaced «Formulare ohne Service». A
+   general Vollmacht is a Formular of a service, unless DVSH models it as a service (271, 272, 582,
+   583) or, like the SVA's 110 and 136, no single service exists (then its own row, as DVSH does).
+   Evidence `quellen/korrekturen/einordnung_2026-11-30.json` and `entfernt_2026-11-30.json`, applied by
+   `scripts/migrate_2026_11_30.py`; review list `docs/bereinigung_2026-11-30.md`. A new Formular is
+   placed by the same test before it gets a row of its own. A newer edition found online is taken in like any new file (download only with
    the owner's yes), never by keeping the old one. Every service and every
    Formular carries two independent marks: «DVSH» (the CURRENT DVSH harvest models it; for a
    Formular: a DVSH model offers its file in any edition, or its fields come from a DVSH form

@@ -1,7 +1,7 @@
 {
  "meta": {
-  "generated_at": "2026-11-27T22:08:05",
-  "hinweis": "Verzeichnis der Bearbeitungstätigkeiten je Formular, Struktur nach KDSG Art. 17b Abs. 2 (die Führungspflicht nach Art. 17b trifft nur Polizei, Staatsanwaltschaft und Justizvollzug; für alle anderen Stellen ist dies ein Steuerungsinstrument); «FEHLT» markiert offene Inhalte ehrlich. Erfasst sind die 513 von 513 Formularen mit modellierter Datenfeld-Schicht.",
+  "generated_at": "2026-12-01T19:55:31",
+  "hinweis": "Verzeichnis der Bearbeitungstätigkeiten je Formular, Struktur nach KDSG Art. 17b Abs. 2 (die Führungspflicht nach Art. 17b trifft nur Polizei, Staatsanwaltschaft und Justizvollzug; für alle anderen Stellen ist dies ein Steuerungsinstrument); «FEHLT» markiert offene Inhalte ehrlich. Erfasst sind die 501 von 501 Formularen mit modellierter Datenfeld-Schicht.",
   "felder": {
    "verantwortliche_stelle": "Dienststelle des Services; sonst die publizierende Dienststelle des Formulars; sonst FEHLT.",
    "datenkategorien.besonders_schuetzenswert": "Kategorien besonders schützenswerter Personendaten nach KDSG Art. 2 Abs. 1 lit. d, die das Formular erhebt (Codes: gesundheit = Gesundheit, religion_weltanschauung = Religion/Weltanschauung, politik = Politische oder gewerkschaftliche Ansichten, ethnie_herkunft = Ethnische Herkunft, genetik_biometrie = Genetik/Biometrie, strafen_verfahren = Verfolgungen und Sanktionen, sozialhilfe = Massnahmen der sozialen Hilfe).",
@@ -10,7 +10,7 @@
    "dsfa_status": "Entscheid des Kantons zur Datenschutz-Folgenabschätzung (KDSG Art. 14b); FEHLT = noch nicht entschieden, die Databank setzt keinen."
   },
   "vertrag": {
-   "version": "1.0.6",
+   "version": "1.0.7",
    "schema": "schema/citygov_verzeichnis.schema.json",
    "aenderungen": "exportvertrag.json"
   }
@@ -332,7 +332,7 @@
    "form_id": 14,
    "formular_kennung": "sh:formular:departementssekretariat-baudepartement-en-120-sh-form",
    "formular": "Energienachweis EN-120-SH: Erneuerbare Wärme beim Wärmeerzeugerersatz",
-   "verantwortliche_stelle": "Energiefachstelle",
+   "verantwortliche_stelle": "Departementssekretariat Baudepartement",
    "zweck": "Prüfung, ob beim Ersatz des Wärmeerzeugers der vorgeschriebene Anteil erneuerbarer Wärme eingehalten wird.",
    "datenkategorien": {
     "felder": 29,
@@ -7131,61 +7131,6 @@
    "dsfa_status": "FEHLT"
   },
   {
-   "form_id": 154,
-   "formular_kennung": "sh:formular:sozialamt-fragebogen-zur-kl-rung-der-rtlichen-zu-form",
-   "formular": "Fragebogen zur Klärung der örtlichen Zuständigkeit bei unklaren Zuständigkeitsfällen",
-   "verantwortliche_stelle": "Sozialamt",
-   "zweck": "Feststellung des Unterstützungswohnsitzes zur Klärung, welches Gemeinwesen für die Ausrichtung der Sozialhilfe zuständig ist.",
-   "datenkategorien": {
-    "felder": 2,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
-   },
-   "rechtsgrundlagen": {
-    "artikel": 2,
-    "aufgabe": 0,
-    "art5_offen": 0,
-    "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 2,
-    "n_offen": 0
-   },
-   "empfaenger": [
-    "Sozialhilfebehörden",
-    "beteiligte Verwaltungsbehörden"
-   ],
-   "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
-   },
-   "dsfa_status": "FEHLT"
-  },
-  {
    "form_id": 155,
    "formular_kennung": "sh:formular:sozialamt-gesuchsformular-opferhilfe-06-02-2025-form",
    "formular": "Gesuch um Opferhilfe",
@@ -7770,58 +7715,6 @@
     "offen": 0,
     "zu_ermitteln": 0,
     "n_gedeckt": 5,
-    "n_offen": 0
-   },
-   "empfaenger": "FEHLT",
-   "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
-   },
-   "dsfa_status": "FEHLT"
-  },
-  {
-   "form_id": 169,
-   "formular_kennung": "sh:formular:departementssekretariat-formular-clubmanagement-form",
-   "formular": "Kopie des Ausbildungsnachweises oder des Führungszertifikats «Club Management»",
-   "verantwortliche_stelle": "Departementssekretariat",
-   "zweck": "Prüfung des Ausbildungsabschlusses und der ehrenamtlichen Tätigkeit zur Ausrichtung des Beitrags an den Lehrgang «Club Management».",
-   "datenkategorien": {
-    "felder": 6,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
-   },
-   "rechtsgrundlagen": {
-    "artikel": 6,
-    "aufgabe": 0,
-    "art5_offen": 0,
-    "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 6,
     "n_offen": 0
    },
    "empfaenger": "FEHLT",
@@ -8552,58 +8445,6 @@
     "offen": 0,
     "zu_ermitteln": 0,
     "n_gedeckt": 12,
-    "n_offen": 0
-   },
-   "empfaenger": "FEHLT",
-   "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
-   },
-   "dsfa_status": "FEHLT"
-  },
-  {
-   "form_id": 189,
-   "formular_kennung": "sh:formular:feuerpolizei-gesuchsformular-160-zulassung-im-ei-form",
-   "formular": "Gesuchsformular 160 Zulassung im Einzelfall",
-   "verantwortliche_stelle": "Kantonale Feuerpolizei",
-   "zweck": "Beurteilung, ob eine Abweichung vom geprüften Einbau eines Bauteils mit Brandschutzanforderungen objektspezifisch zugelassen werden kann.",
-   "datenkategorien": {
-    "felder": 9,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
-   },
-   "rechtsgrundlagen": {
-    "artikel": 8,
-    "aufgabe": 1,
-    "art5_offen": 0,
-    "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 9,
     "n_offen": 0
    },
    "empfaenger": "FEHLT",
@@ -10572,7 +10413,7 @@
    "form_id": 231,
    "formular_kennung": "sh:formular:sekretariat-finanzdepartment-318183d-form",
    "formular": "Verrechnung von Nachzahlungen der AHV/IV/EO und EL",
-   "verantwortliche_stelle": "Sekretariat Finanzdepartement",
+   "verantwortliche_stelle": "SVA Schaffhausen",
    "zweck": "Prüfung, ob erbrachte Vorschussleistungen mit Nachzahlungen der AHV/IV/EO und Ergänzungsleistungen verrechnet und direkt zurückerstattet werden können.",
    "datenkategorien": {
     "felder": 13,
@@ -10587,58 +10428,6 @@
     "offen": 0,
     "zu_ermitteln": 0,
     "n_gedeckt": 13,
-    "n_offen": 0
-   },
-   "empfaenger": "FEHLT",
-   "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
-   },
-   "dsfa_status": "FEHLT"
-  },
-  {
-   "form_id": 232,
-   "formular_kennung": "sh:formular:sekretariat-finanzdepartment-antrag-zur-weiterge-form",
-   "formular": "Antrag zur Weitergeltung des schweizerischen Sozialversicherungsrechts während einer vorübergehenden Tätigkeit im Ausland",
-   "verantwortliche_stelle": "Sekretariat Finanzdepartement",
-   "zweck": "Prüfung, ob während einer vorübergehenden Erwerbstätigkeit im Ausland das schweizerische Sozialversicherungsrecht weiterhin anwendbar bleibt.",
-   "datenkategorien": {
-    "felder": 37,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
-   },
-   "rechtsgrundlagen": {
-    "artikel": 28,
-    "aufgabe": 9,
-    "art5_offen": 0,
-    "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 37,
     "n_offen": 0
    },
    "empfaenger": "FEHLT",
@@ -10730,64 +10519,10 @@
    "dsfa_status": "FEHLT"
   },
   {
-   "form_id": 235,
-   "formular_kennung": "sh:formular:sekretariat-finanzdepartment-mehrfachta-tigkeit--form",
-   "formular": "Hilfsblatt für die Bestimmung des anwendbaren Sozialversicherungsrechts bei Mehrfachtätigkeit nach VO (EG) Nr. 883/2004 und VO (EG) Nr. 987/2009",
-   "verantwortliche_stelle": "Sekretariat Finanzdepartement",
-   "zweck": "Bestimmung des anwendbaren Sozialversicherungsrechts bei Erwerbstätigkeit in mehreren Staaten nach den EU-Koordinationsverordnungen.",
-   "datenkategorien": {
-    "felder": 25,
-    "besonders_schuetzenswert": [
-     "gesundheit"
-    ],
-    "n_besonders_schuetzenswert": 5
-   },
-   "rechtsgrundlagen": {
-    "artikel": 23,
-    "aufgabe": 2,
-    "art5_offen": 0,
-    "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 25,
-    "n_offen": 0
-   },
-   "empfaenger": "FEHLT",
-   "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
-   },
-   "dsfa_status": "FEHLT"
-  },
-  {
    "form_id": 236,
    "formular_kennung": "sh:formular:sekretariat-finanzdepartment-vereinbarung-art-21-form",
    "formular": "Vereinbarung nach Artikel 21 Abs. 2 der Verordnung (EG) Nr. 987/09 zwischen Arbeitnehmer und Arbeitgeber",
-   "verantwortliche_stelle": "Sekretariat Finanzdepartement",
+   "verantwortliche_stelle": "SVA Schaffhausen",
    "zweck": "Feststellung der Vereinbarung, dass der Arbeitnehmer die Pflichten des Arbeitgebers zur Abrechnung der Sozialversicherungsbeiträge im zuständigen Staat übernimmt.",
    "datenkategorien": {
     "felder": 3,
@@ -11630,116 +11365,6 @@
     "offen": 0,
     "zu_ermitteln": 0,
     "n_gedeckt": 2,
-    "n_offen": 0
-   },
-   "empfaenger": [
-    "Steuerbehörden des Bundes und der anderen Kantone",
-    "Steuerbehörden"
-   ],
-   "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
-   },
-   "dsfa_status": "FEHLT"
-  },
-  {
-   "form_id": 252,
-   "formular_kennung": "sh:formular:steuerverwaltung-da-2-pauschale-steuerrechnung-form",
-   "formular": "Antrag auf Anrechnung ausländischer Quellensteuern für ausländische Dividenden und Zinsen, Fälligkeiten 2021 (Formular DA-2)",
-   "verantwortliche_stelle": "Steuerverwaltung",
-   "zweck": "Prüfung des Anspruchs auf Anrechnung ausländischer Quellensteuern auf Dividenden und Zinsen an die schweizerischen Einkommens- und Gewinnsteuern.",
-   "datenkategorien": {
-    "felder": 17,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
-   },
-   "rechtsgrundlagen": {
-    "artikel": 16,
-    "aufgabe": 1,
-    "art5_offen": 0,
-    "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 17,
-    "n_offen": 0
-   },
-   "empfaenger": [
-    "Steuerbehörden des Bundes und der anderen Kantone",
-    "Steuerbehörden"
-   ],
-   "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
-   },
-   "dsfa_status": "FEHLT"
-  },
-  {
-   "form_id": 253,
-   "formular_kennung": "sh:formular:steuerverwaltung-da-3-pauschale-steueranrechnung-form",
-   "formular": "Formular DA-3: Antrag auf Anrechnung ausländischer Quellensteuer für ausländische Lizenzgebühren",
-   "verantwortliche_stelle": "Steuerverwaltung",
-   "zweck": "Prüfung des Anspruchs auf Anrechnung ausländischer Quellensteuern auf Lizenzgebühren an die schweizerischen Steuern vom Einkommen bzw. Reinertrag.",
-   "datenkategorien": {
-    "felder": 14,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
-   },
-   "rechtsgrundlagen": {
-    "artikel": 14,
-    "aufgabe": 0,
-    "art5_offen": 0,
-    "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 14,
     "n_offen": 0
    },
    "empfaenger": [
@@ -13675,59 +13300,6 @@
    "dsfa_status": "FEHLT"
   },
   {
-   "form_id": 294,
-   "formular_kennung": "sh:formular:arbeitsamt-743fo007b-p-muster-einarbeitungsplan--form",
-   "formular": "Muster Einarbeitungsplan",
-   "verantwortliche_stelle": "Arbeitsamt",
-   "zweck": "Beurteilung des geplanten Einarbeitungsverlaufs für den Entscheid über die Gewährung von Einarbeitungszuschüssen der Arbeitslosenversicherung.",
-   "datenkategorien": {
-    "felder": 5,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
-   },
-   "rechtsgrundlagen": {
-    "artikel": 5,
-    "aufgabe": 0,
-    "art5_offen": 0,
-    "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 5,
-    "n_offen": 0
-   },
-   "empfaenger": [
-    "Arbeitslosenkasse",
-    "Suva",
-    "Ausgleichsstelle der Arbeitslosenversicherung"
-   ],
-   "aufbewahrung": {
-    "fristen": [
-     {
-      "duration_value": 5,
-      "duration_unit": "jahre",
-      "min_or_max": "exakt",
-      "trigger_event": "letzte_bearbeitung",
-      "disposition": null,
-      "article_no": "Art. 125",
-      "short_title": "AVIV",
-      "sr_number": "837.02"
-     },
-     {
-      "duration_value": null,
-      "duration_unit": null,
-      "min_or_max": null,
-      "trigger_event": "verlangen_betroffene_person",
-      "disposition": "vernichten",
-      "article_no": "Art. 126",
-      "short_title": "AVIV",
-      "sr_number": "837.02"
-     }
-    ],
-    "standardregime": null
-   },
-   "dsfa_status": "FEHLT"
-  },
-  {
    "form_id": 296,
    "formular_kennung": "sh:formular:arbeitsamt-baubeschrieb-form",
    "formular": "Nachweis mit Schallabsorptionskoeffizient αs (≥ 0,25)",
@@ -13939,61 +13511,6 @@
    "dsfa_status": "FEHLT"
   },
   {
-   "form_id": 303,
-   "formular_kennung": "sh:formular:arbeitsmarktliche-massnahmen-amm-2405-n-amm-fse--form",
-   "formular": "Grobkonzept Geschäftsidee",
-   "verantwortliche_stelle": "Arbeitsmarktliche Massnahmen",
-   "zweck": "Beurteilung der Tragfähigkeit einer Geschäftsidee für den Entscheid über die Förderung der selbständigen Erwerbstätigkeit durch die Arbeitslosenversicherung.",
-   "datenkategorien": {
-    "felder": 9,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
-   },
-   "rechtsgrundlagen": {
-    "artikel": 9,
-    "aufgabe": 0,
-    "art5_offen": 0,
-    "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 9,
-    "n_offen": 0
-   },
-   "empfaenger": [
-    "Arbeitslosenkasse",
-    "Suva"
-   ],
-   "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
-   },
-   "dsfa_status": "FEHLT"
-  },
-  {
    "form_id": 304,
    "formular_kennung": "sh:formular:grundbuchamt-notariat-bewilligung-f-r-ein-mit-nu-form",
    "formular": "Einverständniserklärung für ein mit nur einem Elternteil reisendes Kind",
@@ -14067,62 +13584,6 @@
     "n_offen": 0
    },
    "empfaenger": "FEHLT",
-   "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
-   },
-   "dsfa_status": "FEHLT"
-  },
-  {
-   "form_id": 306,
-   "formular_kennung": "sh:formular:grundbuchamt-notariat-bewilligung-zur-ben-tzung--form",
-   "formular": "Bewilligung zur Benutzung eines Fahrzeugs durch Drittpersonen",
-   "verantwortliche_stelle": "Strassenverkehrs- und Schifffahrtsamt",
-   "zweck": "Beglaubigter Nachweis, dass eine Drittperson das Fahrzeug des Halters in einem bestimmten Zeitraum berechtigt benutzt, insbesondere bei Auslandfahrten.",
-   "datenkategorien": {
-    "felder": 8,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
-   },
-   "rechtsgrundlagen": {
-    "artikel": 8,
-    "aufgabe": 0,
-    "art5_offen": 0,
-    "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 8,
-    "n_offen": 0
-   },
-   "empfaenger": [
-    "Zulassungsbehörden",
-    "Beschwerdeinstanzen",
-    "begutachtende Stellen"
-   ],
    "aufbewahrung": {
     "fristen": [],
     "standardregime": {
@@ -18004,58 +17465,6 @@
    "dsfa_status": "FEHLT"
   },
   {
-   "form_id": 410,
-   "formular_kennung": "sh:formular:veterinaeramt-gesuchsformular-fuer-heimtiere-aus-form",
-   "formular": "Gesuch für die Einfuhr oder Wiedereinfuhr von Hunden, Katzen oder Frettchen aus einem Tollwut-Risikoland",
-   "verantwortliche_stelle": "Veterinäramt",
-   "zweck": "Prüfung des Tollwut-Impfschutzes und der Identifikation des Tieres für die Erteilung der Einfuhrbewilligung aus einem Tollwut-Risikoland.",
-   "datenkategorien": {
-    "felder": 9,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
-   },
-   "rechtsgrundlagen": {
-    "artikel": 4,
-    "aufgabe": 5,
-    "art5_offen": 0,
-    "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 9,
-    "n_offen": 0
-   },
-   "empfaenger": "FEHLT",
-   "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
-   },
-   "dsfa_status": "FEHLT"
-  },
-  {
    "form_id": 411,
    "formular_kennung": "sh:formular:sekretariat-volkswirtschaftsdepartement-gmbh-beu-form",
    "formular": "Verbindliches Gesuch um Beurkundung: Auflösung einer Gesellschaft mit beschränkter Haftung",
@@ -18074,58 +17483,6 @@
     "offen": 0,
     "zu_ermitteln": 0,
     "n_gedeckt": 7,
-    "n_offen": 0
-   },
-   "empfaenger": "FEHLT",
-   "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
-   },
-   "dsfa_status": "FEHLT"
-  },
-  {
-   "form_id": 412,
-   "formular_kennung": "sh:formular:amt-fuer-geoinformation-grenzangaben-form",
-   "formular": "Bestellung von Grenzangaben",
-   "verantwortliche_stelle": "Amt für Geoinformation",
-   "zweck": "Ausführung des Auftrags zur Rekonstruktion und Vermarkung der bezeichneten Grenzpunkte sowie Verrechnung der Leistung.",
-   "datenkategorien": {
-    "felder": 8,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
-   },
-   "rechtsgrundlagen": {
-    "artikel": 6,
-    "aufgabe": 2,
-    "art5_offen": 0,
-    "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 8,
     "n_offen": 0
    },
    "empfaenger": "FEHLT",
@@ -21811,7 +21168,7 @@
    "formular_kennung": "sh:formular:fragebogen-zur-klarung-der-ortlichen-zustandigkeit",
    "formular": "Fragebogen zur Klärung der örtlichen Zuständigkeit",
    "verantwortliche_stelle": "Sozialamt",
-   "zweck": "FEHLT",
+   "zweck": "Feststellung des Unterstützungswohnsitzes zur Klärung, welches Gemeinwesen für die Ausrichtung der Sozialhilfe zuständig ist.",
    "datenkategorien": {
     "felder": 23,
     "besonders_schuetzenswert": [],
@@ -21827,7 +21184,10 @@
     "n_gedeckt": 0,
     "n_offen": 23
    },
-   "empfaenger": "FEHLT",
+   "empfaenger": [
+    "Sozialhilfebehörden",
+    "beteiligte Verwaltungsbehörden"
+   ],
    "aufbewahrung": {
     "fristen": [],
     "standardregime": {
@@ -21863,7 +21223,7 @@
    "formular_kennung": "sh:formular:gesuchsformular-fuer-heimtiere-aus-tollwutrisikolaendern-2016-de",
    "formular": "Gesuch für die Einfuhr oder Wiedereinfuhr von Hunden, Katzen oder Frettchen aus einem Tollwut-Risikoland",
    "verantwortliche_stelle": "Veterinäramt",
-   "zweck": "FEHLT",
+   "zweck": "Prüfung des Tollwut-Impfschutzes und der Identifikation des Tieres für die Erteilung der Einfuhrbewilligung aus einem Tollwut-Risikoland.",
    "datenkategorien": {
     "felder": 18,
     "besonders_schuetzenswert": [],

@@ -434,14 +434,16 @@ def entfernt(conn):
     da_f = {r[0] for r in conn.execute("SELECT id FROM form")}
     da_s = {r[0] for r in conn.execute("SELECT id FROM service")}
     formulare = [{"id": e["form_id"], "titel": e["titel"], "service_id": e["service_id"], "grund": e["grund"],
-                  "befund": e["befund"], "neuere_ausgabe": e.get("neuere_ausgabe"), "kennung": e.get("kennung"),
-                  "datum": e["datum"]}
+                  "befund": e["befund"], "neuere_ausgabe": e.get("neuere_ausgabe"), "behalten_als": e.get("behalten_als"),
+                  "kennung": e.get("kennung"), "datum": e["datum"]}
                  for e in sorted(E.formulare().values(), key=lambda x: x["form_id"]) if e["form_id"] not in da_f]
-    services = [{"id": e["service_id"], "name": e["name"], "grund": "ohne_formular", "befund": e["befund"],
+    services = [{"id": e["service_id"], "name": e["name"], "grund": e.get("grund") or "ohne_formular", "befund": e["befund"],
                  "formular": e.get("formular"), "kennung": e.get("kennung"), "datum": e["datum"]}
                 for e in sorted(E.services().values(), key=lambda x: x["service_id"]) if e["service_id"] not in da_s]
     return {"formulare": formulare, "services": services,
-            "gruende": {g: sum(1 for f in formulare if f["grund"] == g) for g in E.GRUENDE if any(f["grund"] == g for f in formulare)}}
+            "gruende": {g: sum(1 for f in formulare if f["grund"] == g) for g in E.GRUENDE if any(f["grund"] == g for f in formulare)},
+            "gruende_services": {g: sum(1 for x in services if x["grund"] == g) for g in E.GRUENDE_SERVICE
+                                 if any(x["grund"] == g for x in services)}}
 
 
 def marken(conn, services, forms):
@@ -488,6 +490,28 @@ def marken(conn, services, forms):
     return {"services": zaehlen([s for s in services if s.get("art") != "sammlung"]), "formulare": zaehlen(forms),
             "dvsh_weg": sum(1 for s in services if s["marken"].get("dvsh_weg")),
             "dvsh_erster_abzug": erster}
+
+
+def einordnung(conn, services, forms):
+    """The strict review of 2026-11-30 (form_einordnung, migrate_2026_11_30.py): sets fm["einordnung"]
+    on a Formular in a category (whose procedure it is / which procedure it supports, the strict verdict,
+    the reason) and on a Formular DVSH keeps under its service against the strict verdict (the note), and
+    returns the summary for #abgleich: the categories with their Formulare, the number of DVSH notes and
+    the date. Raises «no such table» when the table is missing (the export skips the layer loudly)."""
+    rows = {r[0]: {"art": r[1], "streng": r[2], "stelle": r[3], "bezug_service_id": r[4], "begruendung": r[5],
+                   "datum": r[6]}
+            for r in conn.execute("SELECT form_id, art, streng, stelle, bezug_service_id, begruendung, datum "
+                                  "FROM form_einordnung")}
+    for fm in forms:
+        if fm["id"] in rows:
+            fm["einordnung"] = rows[fm["id"]]
+    kat = [{"id": s["id"], "slug": s["slug"], "name": s["name"],
+            "n": sum(1 for f in forms if f["service_id"] == s["id"])}
+           for s in services if s.get("art") == "sammlung"]
+    return {"datum": max((v["datum"] for v in rows.values()), default=None), "kategorien": kat,
+            "dvsh_vorrang": sum(1 for v in rows.values() if v["art"] == "dvsh_vorrang"),
+            "streng_dvsh_vorrang": {k: sum(1 for v in rows.values() if v["art"] == "dvsh_vorrang" and v["streng"] == k)
+                                    for k in sorted({v["streng"] for v in rows.values() if v["art"] == "dvsh_vorrang"})}}
 
 
 def dvsh_abgleich(conn, services, forms):

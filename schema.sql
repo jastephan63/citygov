@@ -668,6 +668,19 @@ CREATE TABLE IF NOT EXISTS dvsh_abgleich (        -- why the DVSH model lacks a 
     umgesetzt       TEXT,                          -- a proposal the owner carried out (formulare_ohne_service_*.json)
     PRIMARY KEY (art, ref_id));
 
+CREATE TABLE IF NOT EXISTS form_einordnung (      -- the strict review of 2026-11-30 (migrate_2026_11_30.py from
+    form_id          INTEGER PRIMARY KEY REFERENCES form(id) ON DELETE CASCADE,  -- quellen/korrekturen/einordnung_*.json)
+    art              TEXT NOT NULL CHECK (art IN ('kategorie','dvsh_vorrang')), -- in a category (service.art 'sammlung'),
+                                                   -- or kept under its DVSH service although the strict test judged otherwise
+    streng           TEXT NOT NULL CHECK (streng IN ('behalten','service_wechseln','beilage_erfassen','kein_formular',
+                        'nicht_kantonal','nicht_in_gebrauch','entscheid_noetig')),   -- the strict verdict (second review)
+    stelle           TEXT CHECK (stelle IS NULL OR stelle IN ('bund','eu','interkantonal','anderer_kanton','gemeinde',
+                        'privat')),                -- «Dokumente anderer Stellen»: whose procedure it is
+    bezug_service_id INTEGER REFERENCES service(id),-- «Vorlagen und Hilfsmittel»: the procedure it supports
+    begruendung      TEXT NOT NULL,
+    beleg            TEXT NOT NULL,
+    datum            TEXT NOT NULL);
+
 CREATE TABLE IF NOT EXISTS form_check (            -- is the Formular still the current one online?
     form_id     INTEGER PRIMARY KEY REFERENCES form(id) ON DELETE CASCADE,   -- (load_currency.py, from
                                                    -- check_online.py output; Formulare with a file only)

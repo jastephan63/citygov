@@ -1,0 +1,752 @@
+{
+ "hinweis": "Entscheide des Inhabers vom 30.11.2026 und 01.12.2026 zur strengen Prüfung der Services und Formulare (docs/bereinigung_2026-11-30.md): Vorlagen ohne eigenes Verfahren («Just delete those documents»), nicht mehr angebotene Formulare und ihre Zeilen («delete them», «Remove them»), Duplikate («delete the duplicates»), zwei Zeilen ohne kantonales Verfahren («Remove both»). Angewendet von scripts/migrate_2026_11_30.py. Jede Zeile nennt Grund und Beleg; ein Duplikat nennt das Formular, das bleibt, eine ältere Ausgabe das mit der neueren. Die Dateien sind aus formulare/ entfernt (Git-Verlauf behält sie); ingest_new.py übernimmt keine davon wieder.",
+ "gruende": {
+  "vorlage_ohne_verfahren": "Vorlage ohne eigenes Verfahren",
+  "nicht_mehr_angeboten": "von keiner aktuellen Quelle mehr angeboten",
+  "duplikat": "dieselbe Datei ein zweites Mal",
+  "aeltere_ausgabe": "ältere Ausgabe; nur die neueste Ausgabe bleibt",
+  "kein_kantonales_verfahren": "kein Verfahren des Kantons"
+ },
+ "formulare": [
+  {
+   "form_id": 154,
+   "service_id": 632,
+   "titel": "Fragebogen zur Klärung der örtlichen Zuständigkeit bei unklaren Zuständigkeitsfällen",
+   "datei": "formulare/Fragebogen zur Klärung der örtlichen Zuständigkeit_.docx",
+   "sha256": "cec58df4dc3495d4f435c62ce3875d487d9e7bda7c32c7bea33b09c9f796f468",
+   "kennung": "sh:formular:sozialamt-fragebogen-zur-kl-rung-der-rtlichen-zu-form",
+   "grund": "duplikat",
+   "befund": "Es ist dieselbe Datei wie das Formular 498 (gleicher Hash) unter demselben Service. Inhaltlich besteht sie die Prüfung, siehe Formular 498. Die beiden Zeilen sollten zusammengeführt werden; die DVSH-Marke trägt das Formular 498.",
+   "beleg": "Entscheid des Inhabers vom 30.11.2026 (7): «delete the duplicates». Strenge Prüfung vom 30.11.2026, beurteilt und zweitgeprüft (quellen/dokumente/panel_2026-11-30/strenge_pruefung/), Urteil «behalten»: shasum -a 256 beider Dateien in citygov/formulare/: beide 'cec58df4dc3495d4f435c62ce3875d487d9e7bda7c32c7bea33b09c9f796f468'; Online-Prüfung 2026-07-31: 'Auf Seite Sozialhilfe des Sozialamts weiterhin angeboten; Dateiname exakt identisch.'; sh.ch …/Sozialamt/Sozialhilfe-1226809-DE.html (2026-11-30): Eintrag 'Fragebogen zur Klärung der örtlichen Zuständigkeit'",
+   "behalten_als": 498,
+   "felder": [
+    981,
+    982
+   ]
+  },
+  {
+   "form_id": 169,
+   "service_id": 169,
+   "titel": "Kopie des Ausbildungsnachweises oder des Führungszertifikats «Club Management»",
+   "datei": "formulare/Formular_Clubmanagement.docx",
+   "sha256": "c05c9790e174cee9e7b1353946360209c0086064be38ca83cc6e2bae1bd8fe32",
+   "kennung": "sh:formular:departementssekretariat-formular-clubmanagement-form",
+   "grund": "nicht_mehr_angeboten",
+   "befund": "Auszahlungsgesuch für die kantonale Rückerstattung des Swiss-Olympic-Lehrgangs «Club Management»; als Verfahren echt. Die Online-Prüfung fand das Formular nirgends mehr (nur eine Infografik), das DVSH kennt es nicht. Die Fachstelle Sport kann bestätigen, ob die Rückerstattung noch angeboten wird.",
+   "beleg": "Entscheid des Inhabers vom 30.11.2026 (6): «delete them». Strenge Prüfung vom 30.11.2026, beurteilt und zweitgeprüft (quellen/dokumente/panel_2026-11-30/strenge_pruefung/), Urteil «nicht_in_gebrauch»: Formular: 'AUSZAHLUNGS GESUCH Lehrgang «Club Management» von Swiss Olympic'; Formular: 'unterstützt dich der Kanton Schaffhausen nachträglich finanziell mit der Rückerstattung der Lehrgangsgebühr plus 400 Franken Pauschalentschädigung'; Online-Prüfung 2026-07-31: Status 'nicht_gefunden', 'Namenstreffer war Infografik, nicht das Formular' (Treffer 'Clubmanagement.jpg')",
+   "felder": [
+    4085,
+    4086,
+    4087,
+    4088,
+    4089,
+    4090
+   ]
+  },
+  {
+   "form_id": 189,
+   "service_id": 189,
+   "titel": "Gesuchsformular 160 Zulassung im Einzelfall",
+   "datei": "formulare/Gesuchsformular_160_Zulassung_im_Einzelfall_20200529.pdf",
+   "sha256": "b6f625a0f5404f8825ed7ddfa1fa46b18c4c24fc81d437f371135b7873bc5853",
+   "kennung": "sh:formular:feuerpolizei-gesuchsformular-160-zulassung-im-ei-form",
+   "grund": "nicht_mehr_angeboten",
+   "befund": "Die Einzelzulassung war ein echtes Verfahren der Feuerpolizei, doch kein heutiger Kanal bietet Formular 160 an: Das DVSH führt den Service seit dem Abzug vom 03.09.2026 nicht mehr, services.sh.ch nicht, und die Feuerpolizei-Seiten auf sh.ch verlinken die Datei nicht (Stand 30.11.2026).",
+   "beleg": "Entscheid des Inhabers vom 30.11.2026 (6): «delete them». Strenge Prüfung vom 30.11.2026, beurteilt und zweitgeprüft (quellen/dokumente/panel_2026-11-30/strenge_pruefung/), Urteil «nicht_in_gebrauch»: Formular S.1: 'Abweichungen sind jedoch nur mit einer von der Kantonalen Feuerpolizei vorgängig zu erteilenden, objektspezifischen und nicht voraussetzbaren Einzelzulassung möglich.' | Vorbefund 2026-11-26: 'In den Abzügen 03.09., 28.10. und 26.11. fehlt er, auch im Papierkorb und unter keinem anderen Titel.' | sh.ch …/Baulicher-Brandschutz/F-r-Planer--Spezialisten-1283933-DE.html und 27 davon verlinkte Feuerpolizei-Seiten (2026-11-30): Dateien u. a. 'Brandschutznachweis_20200710.pdf', 'Formular_150_Blitzschutzsysteme_ab_01.07.2024.pdf', 'Uebereinstimmungserklaerung.pdf', keine Datei 'Gesuchsf",
+   "felder": [
+    1317,
+    1318,
+    1319,
+    1320,
+    1321,
+    1322,
+    1323,
+    1324,
+    1325
+   ]
+  },
+  {
+   "form_id": 232,
+   "service_id": 232,
+   "titel": "Antrag zur Weitergeltung des schweizerischen Sozialversicherungsrechts während einer vorübergehenden Tätigkeit im Ausland",
+   "datei": "formulare/Antrag zur Weitergeltung 1.pdf",
+   "sha256": "cb85ca6136b330d08c6600e80e48062818797841618fc57f1bacb95d9db6f40c",
+   "kennung": "sh:formular:sekretariat-finanzdepartment-antrag-zur-weiterge-form",
+   "grund": "nicht_mehr_angeboten",
+   "befund": "Das BSV-Formular ist bei der «zuständigen AHV-Ausgleichskasse» einzureichen, nicht beim Sekretariat Finanzdepartement. Die SVA Schaffhausen wickelt Entsendungen laut svash.ch ausschliesslich über ALPS ab und tauscht keine Papierformulare mehr aus. Keine Schaffhauser Stelle braucht dieses Formular.",
+   "beleg": "Entscheid des Inhabers vom 01.12.2026: «Remove them» (nicht mehr angeboten). Strenge Prüfung vom 30.11.2026, beurteilt und zweitgeprüft (quellen/dokumente/panel_2026-11-30/strenge_pruefung/), Urteil «nicht_in_gebrauch»: Formular S.1: 'Dieses Formular muss ordnungsgemäss ausgefüllt werden und ist einzureichen bei der zuständigen AHV-Ausgleichskasse.', 'Bundesamt für Sozialversicherungen BSV'; svash.ch /online-schalter/ahveasy/ (2026-11-30): '(kurz- und langfristige Entsendungen, Entsendungsverlängerungen und Weiterversicherungen)', 'Der Datenaustausch zwischen Firma, Ausgleichskasse und BSV erfolgt ausschliesslich über ALPS,' 'in Papierform findet kein Datenaustausch mehr statt.'; svash.ch /online-schalter/formulare-merkblaetter/formulare-ahv-beitraege/ (2026-11-30), «EU-Formulare»: 'A 1 Bescheinigung über die",
+   "felder": [
+    1882,
+    1883,
+    1884,
+    1885,
+    1886,
+    1887,
+    1888,
+    1889,
+    1890,
+    1891,
+    1892,
+    1893,
+    1894,
+    1895,
+    1896,
+    1897,
+    1898,
+    1899,
+    1900,
+    1901,
+    1902,
+    1903,
+    1904,
+    1905,
+    1906,
+    1907,
+    1908,
+    1909,
+    1910,
+    1911,
+    1912,
+    1913,
+    1914,
+    1915,
+    1916,
+    1917,
+    1918
+   ]
+  },
+  {
+   "form_id": 235,
+   "service_id": 235,
+   "titel": "Hilfsblatt für die Bestimmung des anwendbaren Sozialversicherungsrechts bei Mehrfachtätigkeit nach VO (EG) Nr. 883/2004 und VO (EG) Nr. 987/2009",
+   "datei": "formulare/Mehrfachtätigkeit 1.pdf",
+   "sha256": "0d1c4177c92d10a1a0348e6e8ff76a523312bb34871c4144b6e692a23e5049d7",
+   "kennung": "sh:formular:sekretariat-finanzdepartment-mehrfachta-tigkeit--form",
+   "grund": "nicht_mehr_angeboten",
+   "befund": "Es ist ein BSV-Hilfsblatt; die Übermittlung an die «zuständige AHV-Ausgleichskasse» wird nur empfohlen. Die SVA Schaffhausen bearbeitet Mehrfachtätigkeiten laut svash.ch über ALPS und nicht mit Papierformularen. Kein Schaffhauser Verfahren verlangt dieses Blatt.",
+   "beleg": "Entscheid des Inhabers vom 01.12.2026: «Remove them» (nicht mehr angeboten). Strenge Prüfung vom 30.11.2026, beurteilt und zweitgeprüft (quellen/dokumente/panel_2026-11-30/strenge_pruefung/), Urteil «nicht_in_gebrauch»: Formular S.1: 'Hilfsblatt für die Bestimmung des anwendbaren Sozialversicherungsrechts bei Mehrfachtätigkeit', 'Es wird empfohlen, das Formular der zuständigen AHV-Ausgleichskasse für die Bestimmung des anwendbaren Sozialversicherungsrechts zu übermitteln.', 'Bundesamt für Sozialversicherungen BSV'; svash.ch /online-schalter/ahveasy/ (2026-11-30): 'Ausserdem können Fälle einer Weiterversicherung für Nichtvertragsstaaten sowie Mehrfachtätigkeiten' 'innerhalb der EU- oder EFTA-Mitgliedsstaaten mit Unterstellung in der Schweiz' 'auf einer gemeinsamen elektronischen Plattform bearbeitet werden.',",
+   "felder": [
+    1951,
+    1952,
+    1953,
+    1954,
+    1955,
+    1956,
+    1957,
+    1958,
+    1959,
+    1960,
+    1961,
+    1962,
+    1963,
+    1964,
+    1965,
+    1966,
+    1967,
+    1968,
+    1969,
+    1970,
+    1971,
+    1972,
+    1973,
+    1974,
+    1975
+   ]
+  },
+  {
+   "form_id": 252,
+   "service_id": 439,
+   "titel": "Antrag auf Anrechnung ausländischer Quellensteuern für ausländische Dividenden und Zinsen, Fälligkeiten 2021 (Formular DA-2)",
+   "datei": "formulare/DA-2 Pauschale Steuerrechnung.pdf",
+   "sha256": "dd22863e2c9cf109186a8a9c3706d4571549b3844e809a70a62d8d5841b9e72b",
+   "kennung": "sh:formular:steuerverwaltung-da-2-pauschale-steuerrechnung-form",
+   "grund": "nicht_mehr_angeboten",
+   "befund": "ESTV-Antrag auf Anrechnung ausländischer Quellensteuern, der nach eigenem Text nur für 2021 fällige Erträge gilt; diese Ausgabe ist überholt. Eine aktuelle Ausgabe gehörte zur Steuererklärung juristischer Personen, nicht zu clever.tax.",
+   "beleg": "Entscheid des Inhabers vom 01.12.2026: «Remove them» (nicht mehr angeboten). Strenge Prüfung vom 30.11.2026, beurteilt und zweitgeprüft (quellen/dokumente/panel_2026-11-30/strenge_pruefung/), Urteil «nicht_in_gebrauch»: Formular S.1: 'Formular DA-2 605.040.04d (Steuerperiode 2021)', 'Eidgenössische Steuerverwaltung ESTV'. Formular S.2: 'Dieses Formular DA-2 dient als Antrag auf Anrechnung für die im Jahre 2021 fällig gewordenen Dividenden und Zinsen.', 'Der Berechtigte hat den Antrag in dem Kanton einzureichen, in dem er am Ende der Steuerperiode 2021 seinen Sitz hatte und zwar zusammen mit der Steuererklärung und dem Wertschriftenverzeichnis.' Online-Prüfung 2026-07-31 (Verrechnungssteuer-2244244-DE.html): 'Unter 'Verrechnungssteuer 2021' gelistet, Dateiname identisch; 2021 ist neuster Jahrgang.' Databank, T",
+   "felder": [
+    2189,
+    2190,
+    2191,
+    2192,
+    2193,
+    2194,
+    2195,
+    2196,
+    2197,
+    2198,
+    2199,
+    2200,
+    2201,
+    2202,
+    2203,
+    2204,
+    2205
+   ]
+  },
+  {
+   "form_id": 253,
+   "service_id": 253,
+   "titel": "Formular DA-3: Antrag auf Anrechnung ausländischer Quellensteuer für ausländische Lizenzgebühren",
+   "datei": "formulare/DA-3 Pauschale Steueranrechnung.pdf",
+   "sha256": "3cade21ded854425c839a4d6146c6877dd35a52a166118c35de2b9e0e49650bc",
+   "kennung": "sh:formular:steuerverwaltung-da-3-pauschale-steueranrechnung-form",
+   "grund": "nicht_mehr_angeboten",
+   "befund": "ESTV-Formular DA-3 in der Ausgabe für Fälligkeiten 2021; sh.ch zeigt es nur im Abschnitt «Verrechnungssteuer 2021», einen neueren Abschnitt gibt es dort nicht. Das Verfahren besteht weiter (DA-1 2025 verweist für Lizenzgebühren auf DA-3), doch diese Ausgabe ist für aktuelle Steuerjahre überholt.",
+   "beleg": "Entscheid des Inhabers vom 01.12.2026: «Remove them» (nicht mehr angeboten). Strenge Prüfung vom 30.11.2026, beurteilt und zweitgeprüft (quellen/dokumente/panel_2026-11-30/strenge_pruefung/), Urteil «nicht_in_gebrauch»: Formular S.1: 'Formular DA-3 605.040.05d (Steuerperiode 2021)' · Formular S.1: 'Fälligkeiten 2021' · Formular S.1: 'Eidgenössische Steuerverwaltung ESTV' · Online-Prüfung 2026-07-31: 'Unter 'Verrechnungssteuer 2021' gelistet, Dateiname identisch verifiziert.' · sh.ch https://sh.ch/CMS/Webseite/Kanton-Schaffhausen/Beh-rde/Verwaltung/Finanzdepartement/Steuerverwaltung/Formulare/Verrechnungssteuer-2244244-DE.html: Abschnittstitel 'Verrechnungssteuer 2021' und 'Verrechnungssteuer 2020' (kein neuerer Abschnitt) · Formular DA-1 (Ausgabe 2025) S.2: '5. Für Lizenzgebühren ist Formular DA-3 zu verwende",
+   "felder": [
+    2206,
+    2207,
+    2208,
+    2209,
+    2210,
+    2211,
+    2212,
+    2213,
+    2214,
+    2215,
+    2216,
+    2217,
+    2218,
+    2219
+   ]
+  },
+  {
+   "form_id": 294,
+   "service_id": 294,
+   "titel": "Muster Einarbeitungsplan",
+   "datei": "formulare/743FO007b_P Muster Einarbeitungsplan Einarbeitungszuschüsse.pdf",
+   "sha256": "b0693e591c86de07db585951ab8a7f0222d7ef844573bb08e8548ea2043652d4",
+   "kennung": "sh:formular:arbeitsamt-743fo007b-p-muster-einarbeitungsplan--form",
+   "grund": "vorlage_ohne_verfahren",
+   "befund": "Ein Muster für den Einarbeitungsplan, dessen Inhalt auch in eigener Form geliefert werden kann; massgebend ist das Gesuchsformular für Einarbeitungszuschüsse, das in der Sammlung fehlt. Als Beilage «Einarbeitungsplan» des Verfahrens Einarbeitungszuschüsse erfassen.",
+   "beleg": "Entscheid des Inhabers vom 30.11.2026 (2): «Just delete those documents». Strenge Prüfung vom 30.11.2026, beurteilt und zweitgeprüft (quellen/dokumente/panel_2026-11-30/strenge_pruefung/), Urteil «beilage_erfassen»: Formular S.1: 'Muster Einarbeitungsplan' … 'Je genauer der Einarbeitungsplan ist, umso besser kann über die benötigte Dauer der ausserordentlichen Einarbeitung entschieden werden.' | Merkblatt EAZ für Arbeitgeber (743FO038a_V): 'Anhand Ihrer Angaben im Gesuchsformular werden die Dauer und die Höhe der Zuschüsse für Sie berechnet.' | sh.ch https://sh.ch/CMS/Webseite/Kanton-Schaffhausen/Beh-rde/Verwaltung/Volkswirtschaftsdepartement/Arbeitsamt/Qualifizierung--Kurse-und-Besch-ftigung-1869925-DE.html (2026-11-30): 'Hier erhalten Sie die Informationen zu den Einarbeitungszuschüssen der Arbeitslosen",
+   "felder": [
+    2745,
+    2746,
+    2747,
+    2748,
+    2749
+   ]
+  },
+  {
+   "form_id": 303,
+   "service_id": 303,
+   "titel": "Grobkonzept Geschäftsidee",
+   "datei": "formulare/2405_N AMM FSE Grobkonzept Geschäftsidee.pdf",
+   "sha256": "d92eb47491a6d707a6ab46688d44e2c3731dd38acdc8e4f67c0783ba23b50023",
+   "kennung": "sh:formular:arbeitsmarktliche-massnahmen-amm-2405-n-amm-fse--form",
+   "grund": "vorlage_ohne_verfahren",
+   "befund": "Eine Vorlage, kein notwendiges Formular: Laut sh.ch kann man statt des Grobkonzepts auch den eigenen Businessplan schicken. Es ist als Beilage des AMM-Verfahrens zur Förderung der selbständigen Erwerbstätigkeit zu erfassen, also unter dem umbenannten Service.",
+   "beleg": "Entscheid des Inhabers vom 30.11.2026 (2): «Just delete those documents». Strenge Prüfung vom 30.11.2026, beurteilt und zweitgeprüft (quellen/dokumente/panel_2026-11-30/strenge_pruefung/), Urteil «beilage_erfassen»: sh.ch …/Arbeitsamt/Qualifizierung--Kurse-und-Besch-ftigung-1808885-DE.html, Abschnitt «Förderung der selbständigen Erwerbstätigkeit» (abgerufen 2026-11-30): 'Füllen Sie das nachfolgende \"Grobkonzept Geschäftsidee\" so gut wie möglich aus und übermitteln Sie diesen per Email an amm@sh.ch Anstelle des Grobkonzeptes können Sie uns auch Ihren Businessplan zustellen.' | Formular S.1: '743FO045a_V Selbständige Erwerbstätigkeit - Fragebogen.docm' | Flyer Förderung der Selbständigkeit S.2: 'Die Anzahl der Taggelder Wird nach Prüfung des Gesuches festgelegt.'",
+   "felder": [
+    2869,
+    2870,
+    2871,
+    2872,
+    2873,
+    2874,
+    2875,
+    2876,
+    2877
+   ]
+  },
+  {
+   "form_id": 306,
+   "service_id": 371,
+   "titel": "Bewilligung zur Benutzung eines Fahrzeugs durch Drittpersonen",
+   "datei": "formulare/Bewilligung zur Benützung eines Motorfahrzeuges.pdf",
+   "sha256": "10509bf07387f0b26b254cb58194201d3e834a853e6cc981f7e8d7911368f8a9",
+   "kennung": "sh:formular:grundbuchamt-notariat-bewilligung-zur-ben-tzung--form",
+   "grund": "aeltere_ausgabe",
+   "befund": "Private Ermächtigung des Halters an eine Drittperson, die diese mitführt; keine kantonale Behörde nimmt sie entgegen oder entscheidet darüber. sh.ch zeigt sie nur als Mustervorlage auf der Seite «Amtliche Beglaubigung»; inhaltsgleich mit dem zweiten Exemplar unter derselben Leistung.",
+   "beleg": "Entscheid des Inhabers vom 30.11.2026 (7): «delete the duplicates». Strenge Prüfung vom 30.11.2026, beurteilt und zweitgeprüft (quellen/dokumente/panel_2026-11-30/strenge_pruefung/), Urteil «nicht_kantonal»: Formular S.1: 'Ich, Unterzeichneter ermächtige hiermit', 'Unterschrift des Fahrzeughalters'; sh.ch https://sh.ch/CMS/Webseite/Kanton-Schaffhausen/Beh-rde/Verwaltung/Volkswirtschaftsdepartement/Grundbuchamt---Notariat/Amtliche-Beglaubigung-995187-DE.html (Abruf 30.11.2026): 'file_name':'Bewilligung zur Benützung eines Motorfahrzeuges.pdf', 'file_description':'Mustervorlage'; Online-Prüfung 2026-07-31: 'Auf Seite Amtliche Beglaubigung publiziert, Dateiname identisch mit unserer Fassung, kein Hinweis auf neuere Version.'; Textvergleich 30.11.2026: Text identisch mit 'Bewilligung Benutzung Fahrzeu",
+   "neuere_ausgabe": 371,
+   "felder": [
+    2896,
+    2897,
+    2898,
+    2899,
+    2900,
+    2901,
+    2902,
+    2903
+   ]
+  },
+  {
+   "form_id": 410,
+   "service_id": 635,
+   "titel": "Gesuch für die Einfuhr oder Wiedereinfuhr von Hunden, Katzen oder Frettchen aus einem Tollwut-Risikoland",
+   "datei": "formulare/Gesuchsformular_fuer_Heimtiere_aus_Tollwutrisikolaendern_2016_DE.docx",
+   "sha256": "a549a028dcae0e158a2be472f2f76d55baf2fa16694afc10c7a804a886d102e2",
+   "kennung": "sh:formular:veterinaeramt-gesuchsformular-fuer-heimtiere-aus-form",
+   "grund": "duplikat",
+   "befund": "Das Gesuch geht an das BLV, das selbst über die Einfuhr entscheidet; der Kanton veröffentlicht es nur. Die Datei ist zudem byte-gleich mit dem zweiten Eintrag desselben Gesuchs.",
+   "beleg": "Entscheid des Inhabers vom 30.11.2026 (7): «delete the duplicates». Strenge Prüfung vom 30.11.2026, beurteilt und zweitgeprüft (quellen/dokumente/panel_2026-11-30/strenge_pruefung/), Urteil «nicht_kantonal»: Formular S.1: 'Einsenden an: infobew@blv.admin.ch oder per Post an BLV, Schwarzenburgstrasse 155, 3003 Bern' | DVSH 376 Beschreibung: 'Das BLV prüft das Gesuch und kontaktiert Sie zur Bestätigung oder bei Rückfragen.' | sha256 beider .docx-Dateien: a549a028dcae0e158a2be472f2f76d55baf2fa16694afc10c7a804a886d102e2",
+   "behalten_als": 499,
+   "felder": [
+    4838,
+    4839,
+    4840,
+    4841,
+    4842,
+    4843,
+    4844,
+    4845,
+    4846
+   ]
+  },
+  {
+   "form_id": 412,
+   "service_id": 412,
+   "titel": "Bestellung von Grenzangaben",
+   "datei": "formulare/Grenzangaben.pdf",
+   "sha256": "cd38206d0fb1a64075fcd29232377f4a548a32e98ad489af28c93d30d0bea2e7",
+   "kennung": "sh:formular:amt-fuer-geoinformation-grenzangaben-form",
+   "grund": "nicht_mehr_angeboten",
+   "befund": "Bestellblatt aus dem Qualitätshandbuch des AGI (Version 0.2 vom 23.03.2016). Am 30.11.2026 verlinkt keine Seite des AGI-Bereichs auf sh.ch die Datei mehr; weder DVSH noch services.sh.ch kennen eine solche Bestellung. Die Prüfung vom 26.09.2026 fand nur die Datei, keine Seite.",
+   "beleg": "Entscheid des Inhabers vom 30.11.2026 (6): «delete them». Strenge Prüfung vom 30.11.2026, beurteilt und zweitgeprüft (quellen/dokumente/panel_2026-11-30/strenge_pruefung/), Urteil «nicht_in_gebrauch»: Formular S.1: 'FO 4.3.04.docx / Version 0.2 / 23.03.2016', 'Bestellung von Grenzangaben', 'Gewünschte Rekonstruktionen', 'Diese Bestellung ist an den zuständigen Ansprechpartner zu richten.'; PDF-Eigenschaften: ManagementSystem 'Handbuch Organisation', Unterkapitel '4.3 Nachführung AV (NF)', Company 'KMVA Schaffhausen'; sh.ch https://sh.ch/CMS/Webseite/Kanton-Schaffhausen/Beh-rde/Verwaltung/Volkswirtschaftsdepartement/Amt-f-r-Geoinformation-3854-DE.html (30.11.2026) verlinkt 'AGB_AGI_Kt_SH_210824.pdf', 'AGI_510.62.pdf', 'AGI_Preisblatt_2026.pdf', 'AGI_Tarife.pdf', 'Layerdefinition_GeobauDXF.pd",
+   "felder": [
+    4854,
+    4855,
+    4856,
+    4857,
+    4858,
+    4859,
+    4860,
+    4861
+   ]
+  }
+ ],
+ "services": [
+  {
+   "service_id": 169,
+   "name": "Kopie des Ausbildungsnachweises oder des Führungszertifikats «Club Management»",
+   "kennung": "sh:service:departementssekretariat-formular-clubmanagement",
+   "grund": "ohne_formular",
+   "formular": 169,
+   "befund": "Der Service bestand nur aus Formular 169, das entfernt wird; ohne DVSH-Modell und ohne Live-Seite.",
+   "beleg": "Strenge Prüfung vom 30.11.2026 (zweitgeprüft), Urteil zur Zeile: Die Zeile ist nach einer Beilagenzeile benannt. Das Verfahren dahinter, die Rückerstattung «Club Management» der Fachstelle Sport, wird nirgends mehr angeboten und ist im DVSH nicht modelliert; ohne Formular in Gebrauch entfällt die Zeile, sofern die Fachstelle Sport das Angebot nicht bestätigt."
+  },
+  {
+   "service_id": 189,
+   "name": "Gesuchsformular 160 Zulassung im Einzelfall",
+   "kennung": "sh:service:feuerpolizei-gesuchsformular-160-zulassung-im-ei",
+   "grund": "ohne_formular",
+   "formular": 189,
+   "befund": "Der Service bestand nur aus Formular 189, das entfernt wird; ohne DVSH-Modell und ohne Live-Seite.",
+   "beleg": "Strenge Prüfung vom 30.11.2026 (zweitgeprüft), Urteil zur Zeile: Das DVSH führt die Einzelzulassung seit dem Abzug vom 03.09.2026 nicht mehr, und kein Kanal bietet Formular 160 an. Die Feuerpolizei muss beantworten, ob sie Einzelzulassungen geprüfter Bauteile noch auf Gesuch erteilt und mit welchem Formular; wenn nicht, entfällt die Zeile."
+  },
+  {
+   "service_id": 232,
+   "name": "Antrag zur Weitergeltung des schweizerischen Sozialversicherungsrechts",
+   "kennung": "sh:service:sekretariat-finanzdepartment-antrag-zur-weiterge",
+   "grund": "ohne_formular",
+   "formular": 232,
+   "befund": "Der Service bestand nur aus Formular 232, das entfernt wird; ohne DVSH-Modell und ohne Live-Seite.",
+   "beleg": "Strenge Prüfung vom 30.11.2026 (zweitgeprüft), Urteil zur Zeile: Das Sekretariat Finanzdepartement führt kein solches Verfahren. Die Zeile beruht nur auf einem BSV-Papierformular; die SVA Schaffhausen wickelt Entsendungen laut svash.ch ausschliesslich über ALPS ab. Ein kantonales Verfahren mit diesem Formular gibt es nicht."
+  },
+  {
+   "service_id": 235,
+   "name": "Bestimmung des anwendbaren Sozialversicherungsrechts bei Mehrfachtätigkeit",
+   "kennung": "sh:service:sekretariat-finanzdepartment-mehrfachta-tigkeit-",
+   "grund": "ohne_formular",
+   "formular": 235,
+   "befund": "Der Service bestand nur aus Formular 235, das entfernt wird; ohne DVSH-Modell und ohne Live-Seite.",
+   "beleg": "Strenge Prüfung vom 30.11.2026 (zweitgeprüft), Urteil zur Zeile: Das Sekretariat Finanzdepartement führt kein solches Verfahren. Die Zeile beruht nur auf einem BSV-Hilfsblatt, dessen Übermittlung bloss empfohlen wird; die SVA Schaffhausen bearbeitet Mehrfachtätigkeiten über ALPS. Ein kantonales Verfahren mit diesem Blatt gibt es nicht."
+  },
+  {
+   "service_id": 253,
+   "name": "Formular DA-3: Antrag auf Anrechnung ausländischer Quellensteuer für ausländische Lizenzgebühren",
+   "kennung": "sh:service:steuerverwaltung-da-3-pauschale-steueranrechnung",
+   "grund": "ohne_formular",
+   "formular": 253,
+   "befund": "Der Service bestand nur aus Formular 253, das entfernt wird; ohne DVSH-Modell und ohne Live-Seite.",
+   "beleg": "Strenge Prüfung vom 30.11.2026 (zweitgeprüft), Urteil zur Zeile: Die Zeile beruht nur auf dem DA-3 von 2021. Die Anrechnung ausländischer Quellensteuer auf Lizenzgebühren ist kein eigener Service, sondern wird mit der Steuererklärung beantragt; für juristische Personen gehörte sie zur Steuererklärung juristischer Personen."
+  },
+  {
+   "service_id": 294,
+   "name": "Einarbeitungsplan für Einarbeitungszuschüsse",
+   "kennung": "sh:service:arbeitsamt-743fo007b-p-muster-einarbeitungsplan-",
+   "grund": "ohne_formular",
+   "formular": 294,
+   "befund": "Der Service bestand nur aus Formular 294, das entfernt wird; ohne DVSH-Modell und ohne Live-Seite.",
+   "beleg": "Strenge Prüfung vom 30.11.2026 (zweitgeprüft), Urteil zur Zeile: Einarbeitungszuschüsse sind ein echtes Verfahren der Arbeitsmarktlichen Massnahmen mit Entscheid über Dauer und Höhe; es fehlt im DVSH. Die Zeile ist aber nach dem Muster-Einarbeitungsplan benannt und sollte «Einarbeitungszuschüsse» heissen; das Gesuchsformular fehlt in der Sammlung."
+  },
+  {
+   "service_id": 303,
+   "name": "Grobkonzept Geschäftsidee für selbständige Erwerbstätigkeit",
+   "kennung": "sh:service:arbeitsmarktliche-massnahmen-amm-2405-n-amm-fse-",
+   "grund": "ohne_formular",
+   "formular": 303,
+   "befund": "Der Service bestand nur aus Formular 303, das entfernt wird; ohne DVSH-Modell und ohne Live-Seite.",
+   "beleg": "Strenge Prüfung vom 30.11.2026 (zweitgeprüft), Urteil zur Zeile: Echtes Verfahren der AMM (Förderung der selbständigen Erwerbstätigkeit): Nach Prüfung des Gesuchs werden Taggelder für die Planungsphase festgelegt. Weder DVSH noch services.sh.ch führen es. Die Zeile ist nach der Beilage benannt, sollte «Förderung der selbständigen Erwerbstätigkeit» heissen und hat dann nur diese Beilage, kein Formular."
+  },
+  {
+   "service_id": 412,
+   "name": "Bestellung von Grenzangaben",
+   "kennung": "sh:service:amt-fuer-geoinformation-grenzangaben",
+   "grund": "ohne_formular",
+   "formular": 412,
+   "befund": "Der Service bestand nur aus Formular 412, das entfernt wird; ohne DVSH-Modell und ohne Live-Seite.",
+   "beleg": "Strenge Prüfung vom 30.11.2026 (zweitgeprüft), Urteil zur Zeile: Die Zeile beruht nur auf einem Bestellblatt von 2016, das keine aktuelle Seite mehr anbietet; weder DVSH noch services.sh.ch führen eine Bestellung von Grenzangaben. Bietet das AGI Grenzrekonstruktionen weiter öffentlich an, wäre der Service mit einer aktuellen Quelle neu zu belegen."
+  },
+  {
+   "service_id": 450,
+   "name": "Beratung und Vollzug für den landwirtschaftlichen Obst-, Gemüse- und Beerenbau",
+   "kennung": "sh:service:beratung-und-vollzug-fur-den-landwirtschaftlichen-obst-gemuse-und-beer",
+   "grund": "kein_kantonales_verfahren",
+   "befund": "Beratung, die laut Beschreibung an das BBZ Arenenberg (TG) ausgelagert ist. Kein Verfahren der SH-Verwaltung mit Ergebnis, kein Formular, in keinem aktuellen DVSH-Abzug und nicht auf services.sh.ch.",
+   "beleg": "Entscheid des Inhabers vom 01.12.2026: «Remove both». Strenge Prüfung vom 30.11.2026 (zweitgeprüft), Urteil zur Zeile: Beratung, die laut Beschreibung an das BBZ Arenenberg (TG) ausgelagert ist. Kein Verfahren der SH-Verwaltung mit Ergebnis, kein Formular, in keinem aktuellen DVSH-Abzug und nicht auf services.sh.ch."
+  },
+  {
+   "service_id": 570,
+   "name": "Eröffnung Elektronisches Patientendossier (EPD)",
+   "kennung": "sh:service:eroffnung-elektronisches-patientendossier-epd",
+   "grund": "kein_kantonales_verfahren",
+   "befund": "Keine kantonale Verfahrenszeile: das Dossier wird bei der privaten Stammgemeinschaft Sanela eröffnet; das DVSH hat den Service gelöscht, und es gibt weder Formular noch Live-Seite.",
+   "beleg": "Entscheid des Inhabers vom 01.12.2026: «Remove both». Strenge Prüfung vom 30.11.2026 (zweitgeprüft), Urteil zur Zeile: Keine kantonale Verfahrenszeile: das Dossier wird bei der privaten Stammgemeinschaft Sanela eröffnet; das DVSH hat den Service gelöscht, und es gibt weder Formular noch Live-Seite."
+  }
+ ],
+ "uebertrag": {
+  "154_498": {
+   "felder": [
+    "purpose",
+    "publisher_dienststelle"
+   ],
+   "tabellen": [
+    "form_disclosure",
+    "form_check"
+   ],
+   "inventar": true,
+   "zitate_nicht_uebernommen": [
+    {
+     "feld": "Wohnumstände / Unterkunft in Privathaushalt",
+     "zitate": "SHEG Art. 26; SHEG Art. 22"
+    },
+    {
+     "feld": "Beilage",
+     "zitate": "SHEG Art. 26"
+    }
+   ],
+   "grund": "Formular 498 hält dieselbe Datei mit einem feineren Feldmodell (23 statt 2 Felder), dessen Rechtsgrundlagen noch zu beurteilen sind (offen seit der Übernahme vom 28.10.2026). Die Zitate von 154 passen auf kein einzelnes Feld von 498; sie sind hier für jene Beurteilung festgehalten, nicht übertragen."
+  },
+  "410_499": {
+   "felder": [
+    "purpose",
+    "publisher_dienststelle"
+   ],
+   "tabellen": [
+    "form_check"
+   ],
+   "inventar": true,
+   "zitate_nicht_uebernommen": [
+    {
+     "feld": "Personalien",
+     "zitate": "Gesetz über das Halten von Hunden Art. 21; Hundeverordnung SH § 4"
+    },
+    {
+     "feld": "Nummern früherer Einfuhrbewilligungen",
+     "zitate": null
+    },
+    {
+     "feld": "Art der Einfuhr",
+     "zitate": null
+    },
+    {
+     "feld": "Grund der Einfuhr",
+     "zitate": null
+    },
+    {
+     "feld": "Tierart",
+     "zitate": "Gesetz über das Halten von Hunden Art. 21"
+    },
+    {
+     "feld": "Rasse",
+     "zitate": "Hundeverordnung SH § 3"
+    },
+    {
+     "feld": "Nummer Mikrochip/Tätowierung",
+     "zitate": "Gesetz über das Halten von Hunden Art. 21"
+    },
+    {
+     "feld": "Datum Impfung vor Blutentnahme",
+     "zitate": null
+    },
+    {
+     "feld": "Frühere Impfungen",
+     "zitate": null
+    }
+   ],
+   "grund": "Formular 499 hält dieselbe Datei mit einem feineren Feldmodell (18 statt 9 Felder), dessen Rechtsgrundlagen noch zu beurteilen sind. Die Zitate von 410 sind hier für jene Beurteilung festgehalten, nicht übertragen."
+  }
+ },
+ "begriffe_ohne_vorschlag": {
+  "hinweis": "Ein Begriffsvorschlag muss eine Bezeichnung sein, die ein Formular verwendet (validate_db). Diese acht Vorschläge standen nur auf den hier entfernten Formularen 154, 235, 252 und 253. Mit dem Vorschlag gehen die Urteile über die übrigen Bezeichnungen des Elements (begriff_label), denn sie sind am Vorschlag gemessen; sie stehen hier unter «bezeichnungen», damit eine neue Beurteilung der Benennung (run_begriffe.py) sie wieder aufnehmen kann. Bis dahin gelten die Bezeichnungen dieser Elemente als nicht beurteilt.",
+  "elemente": [
+   {
+    "ech_element_id": 173,
+    "element": "eCH-0011 typeOfHousehold",
+    "vorschlag": "Wohnumstände / Unterkunft in Privathaushalt",
+    "stand_auf": [
+     154
+    ],
+    "begruendung": "«Wohnumstände / Unterkunft in Privathaushalt» ist die einzige Bezeichnung, die direkt nach der Art des Haushalts fragt.",
+    "vorbehalt": true,
+    "herkunft": "eigen",
+    "bezeichnungen": [
+     {
+      "label": "EhepartnerIn Ja/Nein",
+      "klasse": "rolle",
+      "rolle": "EhepartnerIn"
+     },
+     {
+      "label": "GesuchstellerIn Ja/Nein",
+      "klasse": "rolle",
+      "rolle": "GesuchstellerIn"
+     },
+     {
+      "label": "Mitbewohner im Ausland",
+      "klasse": "pruefen",
+      "grund": "Fragt nach Mitbewohnern (Personen), nicht nach der Art des Haushalts.",
+      "pruefart": "zuordnung",
+      "pruefart_grund": "Fragt nach Mitbewohnern, nicht nach der Haushaltsart (typeOfHousehold)."
+     },
+     {
+      "label": "Mitbewohner in der Schweiz",
+      "klasse": "pruefen",
+      "grund": "Fragt nach Mitbewohnern (Personen), nicht nach der Art des Haushalts.",
+      "pruefart": "zuordnung",
+      "pruefart_grund": "Fragt nach Mitbewohnern, nicht nach der Haushaltsart (typeOfHousehold)."
+     },
+     {
+      "label": "Wohnen alleine im Ausland",
+      "klasse": "pruefen",
+      "grund": "Fragt nach Alleinwohnen (Haushaltsgrösse), nicht nach der Art des Haushalts.",
+      "pruefart": "zuordnung",
+      "pruefart_grund": "Fragt, ob die Person allein wohnt; typeOfHousehold kennt diese Angabe nicht."
+     },
+     {
+      "label": "Wohnen alleine in der Schweiz",
+      "klasse": "pruefen",
+      "grund": "Fragt nach Alleinwohnen (Haushaltsgrösse), nicht nach der Art des Haushalts.",
+      "pruefart": "zuordnung",
+      "pruefart_grund": "Fragt, ob die Person allein wohnt; typeOfHousehold kennt diese Angabe nicht."
+     },
+     {
+      "label": "Wohnumstände / Unterkunft in Privathaushalt",
+      "klasse": "vorschlag"
+     }
+    ]
+   },
+   {
+    "ech_element_id": 662,
+    "element": "eCH-0021 healthInsured",
+    "vorschlag": "Obligatorische Krankenversicherung (KVG)",
+    "stand_auf": [
+     235
+    ],
+    "begruendung": "Nennt klar die gesetzliche Krankenversicherung, nach deren Bestehen gefragt wird.",
+    "vorbehalt": false,
+    "herkunft": "eigen",
+    "bezeichnungen": [
+     {
+      "label": "Gesetzliche Versicherung in der Schweiz",
+      "klasse": "variante",
+      "grund": "Gleiche Angabe, anders formuliert."
+     },
+     {
+      "label": "Obligatorische Krankenversicherung (KVG)",
+      "klasse": "vorschlag"
+     },
+     {
+      "label": "Versicherung im Wohnland (Befreiung)",
+      "klasse": "rolle",
+      "rolle": "Wohnland"
+     },
+     {
+      "label": "Von obligatorischer KVG befreit",
+      "klasse": "pruefen",
+      "grund": "Zweitprüfung: Gefragt ist die Befreiung von der KVG-Versicherungspflicht. Das ist ein eigener Rechtsstatus (Befreiung auf Gesuch, z. B. bei Versicherung im Ausland) und nicht bloss die Verneinung von healthInsured, denn Befreite sind in der Regel anderweitig versichert. Eine Umbenennung in «Obligatorische Krankenversicherung (KVG)» würde zudem die Ja/Nein-Bedeutung umkehren. Die Zuordnung ist zu prüfen.",
+      "pruefart": "zuordnung",
+      "pruefart_grund": "Die Befreiung von der KVG-Pflicht ist ein eigener Rechtsstatus, nicht die Verneinung von healthInsured."
+     },
+     {
+      "label": "Wahl des Krankenversicherungssystems",
+      "klasse": "pruefen",
+      "grund": "Fragt die Wahl des Versicherungssystems (Optionsrecht), nicht ob eine Versicherung besteht.",
+      "pruefart": "zuordnung",
+      "pruefart_grund": "Fragt die Wahl des Versicherungssystems, nicht ob eine Versicherung besteht."
+     }
+    ]
+   },
+   {
+    "ech_element_id": 7270,
+    "element": "eCH-0276 taxableProfitCantonalAndMunicipalTaxes",
+    "vorschlag": "Kantons- und Gemeindesteuer",
+    "stand_auf": [
+     252
+    ],
+    "begruendung": "Einziges Label, das den Betrag selbst erfragt; die Bedeutung ergibt sich aus dem Elternfeld (satzbestimmender Reingewinn).",
+    "vorbehalt": true,
+    "herkunft": "eigen",
+    "bezeichnungen": [
+     {
+      "label": "Kantons- und Gemeindesteuer",
+      "klasse": "vorschlag"
+     },
+     {
+      "label": "Unterliegen am Sitz den Kantons- und Gemeindesteuern vom Reinertrag?",
+      "klasse": "pruefen",
+      "grund": "Ja/Nein-Frage zur Steuerpflicht, kein Gewinnbetrag.",
+      "pruefart": "zuordnung",
+      "pruefart_grund": "Ja/Nein-Frage zur Steuerpflicht, kein Gewinnbetrag."
+     }
+    ]
+   },
+   {
+    "ech_element_id": 8146,
+    "element": "eCH-0278 cantonalRegisterNumber",
+    "vorschlag": "Register-Nr.",
+    "stand_auf": [
+     252,
+     253
+    ],
+    "begruendung": "Häufigste Bezeichnung für die kantonale Registernummer.",
+    "vorbehalt": false,
+    "herkunft": "eigen",
+    "bezeichnungen": [
+     {
+      "label": "PID-Nr.",
+      "klasse": "variante",
+      "grund": "Interne Kurzbezeichnung (Personen-ID) derselben Nummer."
+     },
+     {
+      "label": "Register-Nr.",
+      "klasse": "vorschlag"
+     }
+    ]
+   },
+   {
+    "ech_element_id": 8232,
+    "element": "eCH-0278 socialAndOtherInsuranceIncome",
+    "vorschlag": "Bezogene Sozialversicherungsleistungen",
+    "stand_auf": [
+     235
+    ],
+    "begruendung": "Allgemeinstes vorhandenes Label; die anderen nennen eine bestimmte Leistung oder Versicherung.",
+    "vorbehalt": false,
+    "herkunft": "korpus",
+    "bezeichnungen": [
+     {
+      "label": "Erwerbsersatz für Alleinerziehende (EEL) bezogen",
+      "klasse": "pruefen",
+      "grund": "Zweitprüfung: Das Label ist eine Feststellung («bezogen») und fragt damit wohl nur Ja oder Nein ab, nicht den Betrag. Ein Ja/Nein ist ein anderes Datum als das Einkommen aus Versicherungen.",
+      "pruefart": "zuordnung",
+      "pruefart_grund": "Ja/Nein zum Bezug, kein Versicherungseinkommen."
+     },
+     {
+      "label": "Taggelder",
+      "klasse": "rolle",
+      "rolle": "Taggelder",
+      "grund": "Nennt die Leistungsart, wie «Taggelder Kranken-/Unfallversicherung»."
+     },
+     {
+      "label": "Taggelder Kranken-/Unfallversicherung",
+      "klasse": "rolle",
+      "rolle": "Kranken-/Unfallversicherung"
+     }
+    ]
+   },
+   {
+    "ech_element_id": 8338,
+    "element": "eCH-0278 securitiesRevenue",
+    "vorschlag": "Verbuchter Ertrag",
+    "stand_auf": [
+     252
+    ],
+    "begruendung": "Nennt den Ertrag aus Kapitalanlagen direkt.",
+    "vorbehalt": true,
+    "herkunft": "eigen",
+    "bezeichnungen": [
+     {
+      "label": "Bewegliches Vermögen (Fr.)",
+      "klasse": "rolle",
+      "rolle": "Ertrag aus beweglichem Vermögen"
+     },
+     {
+      "label": "Verbuchter Ertrag",
+      "klasse": "vorschlag"
+     }
+    ]
+   },
+   {
+    "ech_element_id": 8341,
+    "element": "eCH-0278 refundableForeignWithholdingTax",
+    "vorschlag": "Steuerrückerstattungen",
+    "stand_auf": [
+     252
+    ],
+    "begruendung": "Einziges allgemeines Label für rückforderbare Steuern; die anderen nennen eine Einkunftsart oder den nicht rückforderbaren Teil.",
+    "vorbehalt": true,
+    "herkunft": "eigen",
+    "bezeichnungen": [
+     {
+      "label": "Betrag für Anrechnung ausländischer Quellensteuer",
+      "klasse": "pruefen",
+      "grund": "Anrechnung der nicht rückforderbaren Quellensteuer, nicht die Rückforderung.",
+      "pruefart": "zuordnung",
+      "pruefart_grund": "Anrechnung der nicht rückforderbaren Quellensteuer, nicht die Rückforderung."
+     },
+     {
+      "label": "Nicht rückforderbare ausländische Steuer Fr.",
+      "klasse": "pruefen",
+      "grund": "Nicht rückforderbarer Anteil, das Gegenteil des Elements.",
+      "pruefart": "zuordnung",
+      "pruefart_grund": "Nicht rückforderbarer Anteil, das Gegenteil des Elements."
+     },
+     {
+      "label": "Rückerstattungen von Steuern auf Lizenzgebühren",
+      "klasse": "rolle",
+      "rolle": "Lizenzgebühren"
+     },
+     {
+      "label": "Steuerrückerstattungen",
+      "klasse": "vorschlag"
+     }
+    ]
+   },
+   {
+    "ech_element_id": 8348,
+    "element": "eCH-0278 accountType",
+    "vorschlag": "Kontoart (Postkonto/Bankkonto)",
+    "stand_auf": [
+     252
+    ],
+    "begruendung": "Klarer Begriff mit korrekten Auswahlwerten; «IBAN» ist keine Kontoart.",
+    "vorbehalt": true,
+    "herkunft": "eigen",
+    "bezeichnungen": [
+     {
+      "label": "Art (Bank / Post)",
+      "klasse": "variante",
+      "grund": "Kurzform derselben Angabe."
+     },
+     {
+      "label": "Kontoart (IBAN oder Postkonto)",
+      "klasse": "variante",
+      "grund": "Gleiche Angabe; der Zusatz «IBAN» ist als Kontoart ungenau."
+     },
+     {
+      "label": "Kontoart (Postkonto/Bankkonto)",
+      "klasse": "vorschlag"
+     },
+     {
+      "label": "Vergütungsart (Postkonto / Bankkonto)",
+      "klasse": "variante",
+      "grund": "Gleiche Angabe, anders formuliert."
+     }
+    ]
+   }
+  ]
+ }
+}

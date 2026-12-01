@@ -114,6 +114,7 @@ import shutil
 import sys
 
 from citygov.core.common import DB_PATH, ROOT, connect
+from citygov.core import entfernt
 from citygov.domain import register_katalog as K
 
 # the burden model of export_json.py (burden block): minutes per required input and
@@ -1079,7 +1080,8 @@ def korrekturen_lesen(conn, wurzel=None):
                 k = norm_ascii(z.get("feld"))
                 ids = sorted(r[0] for r in conn.execute("SELECT id, name, form_id FROM data_field").fetchall()
                              if norm_ascii(r[1]) == k and (ab is None or r[2] >= ab))
-                if ids != sorted(z.get("field_ids") or []):
+                # a checked field whose Formular a reviewed migration removed is gone, not mismatched
+                if ids != sorted(set(z.get("field_ids") or []) - entfernt.felder()):
                     fehler.append(f"{tag}: der Name trifft die Felder {ids}, geprüft sind {sorted(z.get('field_ids') or [])}"
                                   f" — ein namensbasiertes Urteil darf nur geprüfte Felder treffen")
                 ziele = [("data_field", i) for i in ids]
