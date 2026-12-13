@@ -1,0 +1,835 @@
+[
+ {
+  "service_id": 310,
+  "service": "Anmeldung Neueintragung einer Gesellschaft mit beschränkter Haftung (GmbH) (Beurkundung hat bereits stattgefunden)",
+  "dienststelle": "Handelsregisteramt",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 77,
+    "title": "Anmeldung Neueintragung einer Gesellschaft mit beschränkter Haftung (GmbH) (Beurkundung hat bereits stattgefunden)",
+    "unterlagen": [
+     {
+      "hint": "Vollständig ausgefülltes und unterzeichnetes Formular mit Angaben zur Firma, zum Sitz, zum Domizil, zu den Statuten, zum Stammkapital und zur Geschäftsführung",
+      "title": "Anmeldeformular Neueintragung GmbH",
+      "mandatory": true
+     },
+     {
+      "hint": "Beurkundete Gründungsurkunde der GmbH mit beglaubigten Statuten im Original.",
+      "title": "Öffentliche Urkunde der Gründung mit Statuten",
+      "mandatory": true
+     },
+     {
+      "hint": "Die beglaubigte Unterschrift aller Personen, die mit einer Zeichnungsbefugnis ins Handelsregister eingetragen werden, ist im Original einzureichen.",
+      "title": "Amtlich beglaubigte Unterschriften",
+      "mandatory": true
+     },
+     {
+      "hint": "Einzureichen ist die Kopie eines Passes, einer ID, eines ausländischen Personalausweises / Passes oder eines Ausländerausweises.",
+      "title": "Kopie eines gültigen Ausweisdokuments",
+      "mandatory": true
+     },
+     {
+      "hint": "Ausgefülltes und unterzeichnetes Formular mit Angaben zum angemeldeten Domizil im Original. Allenfalls sind zusätzlich eine Domizilhaltererklärung oder weitere Dokumente, welche die eigenen Geschäftsräume belegen, einzureichen.",
+      "title": "Erklärung betreffend Domizil",
+      "mandatory": true
+     },
+     {
+      "hint": "Bei Immobiliengesellschaften ist eine Lex-Friedrich-Erklärung im Original einzureichen. Sind ausländische Personen i.S. der Lex-Friedrich an der GmbH beteiligt, sollte vor der Gründung das Grundbuchamt des Kantons (Bewilligungsbehörde) kontaktiert werden.",
+      "title": "Lex-Friedrich-Erklärung",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 310,
+    "title": "Anmeldung an das Handelsregisteramt des Kantons Schaffhausen zur Neueintragung einer Gesellschaft mit beschränkter Haftung",
+    "datei": "formulare/Anmeldeformular Neueintragung GmbH 181031.pdf",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 448,
+      "bezeichnung": "Amtlich beglaubigte Unterschriften",
+      "source": "dvsh"
+     },
+     {
+      "id": 455,
+      "bezeichnung": "Angaben zur Domizilhalterin/zum Domizilhalter (falls c/o-Domizil)",
+      "source": "dvsh"
+     },
+     {
+      "id": 446,
+      "bezeichnung": "Anmeldeformular Neueintragung GmbH",
+      "source": "dvsh"
+     },
+     {
+      "id": 456,
+      "bezeichnung": "Bilanzen und Erfolgsrechnungen (falls KMU-Erklärung)",
+      "source": "dvsh"
+     },
+     {
+      "id": 452,
+      "bezeichnung": "Domizilhaltererklärung (falls c/o-Domizil)",
+      "source": "dvsh"
+     },
+     {
+      "id": 451,
+      "bezeichnung": "Erklärung betreffend Domizil",
+      "source": "dvsh"
+     },
+     {
+      "id": 453,
+      "bezeichnung": "KMU-Erklärung betreffend Verzicht auf Revisionsstelle",
+      "source": "dvsh"
+     },
+     {
+      "id": 450,
+      "bezeichnung": "Kopie eines gültigen Ausweisdokuments (ID oder Pass)",
+      "source": "dvsh"
+     },
+     {
+      "id": 454,
+      "bezeichnung": "Lex-Friedrich-Erklärung",
+      "source": "dvsh"
+     },
+     {
+      "id": 457,
+      "bezeichnung": "Verzichtserklärungen der Gesellschafter (falls KMU-Erklärung)",
+      "source": "dvsh"
+     },
+     {
+      "id": 447,
+      "bezeichnung": "Öffentliche Urkunde der Gründung",
+      "source": "dvsh"
+     },
+     {
+      "id": 449,
+      "bezeichnung": "Öffentliche Urkunde oder Unterschriftsbeglaubigung (Identitätsnachweis)",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 449,
+    "form_id": 310,
+    "data_field_id": null,
+    "bezeichnung": "Öffentliche Urkunde oder Unterschriftsbeglaubigung (Identitätsnachweis)",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 453,
+    "form_id": 310,
+    "data_field_id": null,
+    "bezeichnung": "KMU-Erklärung betreffend Verzicht auf Revisionsstelle",
+    "obligatorium": "unbekannt",
+    "bedingung": "Falls die GmbH die Voraussetzungen erfüllt und auf eine Revisionsstelle verzichten möchte",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 455,
+    "form_id": 310,
+    "data_field_id": null,
+    "bezeichnung": "Angaben zur Domizilhalterin/zum Domizilhalter (falls c/o-Domizil)",
+    "obligatorium": "unbekannt",
+    "bedingung": "falls c/o-Domizil",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 456,
+    "form_id": 310,
+    "data_field_id": null,
+    "bezeichnung": "Bilanzen und Erfolgsrechnungen (falls KMU-Erklärung)",
+    "obligatorium": "unbekannt",
+    "bedingung": "falls KMU-Erklärung",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 457,
+    "form_id": 310,
+    "data_field_id": null,
+    "bezeichnung": "Verzichtserklärungen der Gesellschafter (falls KMU-Erklärung)",
+    "obligatorium": "unbekannt",
+    "bedingung": "falls KMU-Erklärung",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 313,
+  "service": "Anmeldung Neueintragung AG (Beurkundung hat bereits stattgefunden)",
+  "dienststelle": "Handelsregisteramt",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 75,
+    "title": "Anmeldung Neueintragung AG (Beurkundung hat bereits stattgefunden)",
+    "unterlagen": [
+     {
+      "title": "Anmeldeformular (Neueintragung AG)",
+      "mandatory": true
+     },
+     {
+      "hint": "Die Statuten sind mit einem Beglaubigungsverbal zu versehen.",
+      "title": "Öffentliche Urkunde und Statuten",
+      "mandatory": true
+     },
+     {
+      "hint": "Die Unterschriftsbeglaubigung kann auch am Schalter des Handelsregisteramts unter Vorlage eines gültigen Ausweises erfolgen.",
+      "title": "Öffentliche Urkunde oder Unterschriftsbeglaubigung zur Identifikation natürlicher Personen. ",
+      "mandatory": true
+     },
+     {
+      "hint": "Führerausweis genügt nicht.",
+      "title": "Kopie eines gültigen Ausweisdokuments (Pass, ID, ausländischer Pass / Personalausweis oder Ausländerausweis)",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich bei Immobiliengesellschaften. Sind bei Immobiliengesellschaften ausländische Personen i.S. der Lex Friedrich an der AG beteiligt, sollte vor der Gründung das Grundbuchamt Schaffhausen (Bewilligungsbehörde) kontaktiert werden.",
+      "title": "Erklärung zum Erwerb von Grundstücken durch Personen im Ausland",
+      "mandatory": false
+     },
+     {
+      "hint": "In der Erklärung ist anzugeben, ob es sich um eigene Geschäftsräume handelt oder um ein c/o-Domizil. Eigene Geschäftsräume sind mittels Einreichung weiterer Unterlagen zu belegen (Art. 117 Abs. 4 Handelsregisterverordnung [HRegV]).",
+      "title": "Domizilerklärung"
+     },
+     {
+      "hint": "Erforderlich, wenn die AG ein c/o-Domizil hat und die Domizilerklärung nicht vom Domizilhalter unterzeichnet ist.",
+      "title": "Domizilhaltererklärung (bei c/o-Domizil)",
+      "mandatory": false
+     },
+     {
+      "hint": "Einzureichen, sofern die Wahlannahme nicht in der öffentlichen Urkunde festgehalten wurde.",
+      "title": "Wahlannahmeerklärung der Mitglieder des Verwaltungsrats"
+     },
+     {
+      "hint": "Einzureichen, sofern eine Revisionsstelle gewählt wurde.",
+      "title": "Wahlannahme der Revisionsstelle"
+     },
+     {
+      "hint": "Erforderlich, wenn nicht alle Verwaltungsratsmitglieder die Handelsregisteranmeldung unterzeichnen.",
+      "title": "VR-Protokoll betr. Konstituierung"
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 313,
+    "title": "Domizilhaltererklärung",
+    "datei": "formulare/Domizilhaltererklärung (AG).docx",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 466,
+      "bezeichnung": "Bilanz/Inventar (bei Sacheinlage)",
+      "source": "dvsh"
+     },
+     {
+      "id": 463,
+      "bezeichnung": "Einzahlungsbescheinigung gemäss Artikel 633 OR",
+      "source": "dvsh"
+     },
+     {
+      "id": 467,
+      "bezeichnung": "Gründungsbericht (bei Sacheinlage)",
+      "source": "dvsh"
+     },
+     {
+      "id": 464,
+      "bezeichnung": "Gültiger amtlicher Ausweis (Pass, Identitätskarte, ausländischer Pass oder Personalausweis)",
+      "source": "dvsh"
+     },
+     {
+      "id": 458,
+      "bezeichnung": "KMU-Erklärung betreffend Verzicht auf Revisionsstelle",
+      "source": "dvsh"
+     },
+     {
+      "id": 469,
+      "bezeichnung": "Lex-Friedrich-Erklärung",
+      "source": "dvsh"
+     },
+     {
+      "id": 471,
+      "bezeichnung": "Negativerklärung zuhanden der Urkundsperson",
+      "source": "dvsh"
+     },
+     {
+      "id": 460,
+      "bezeichnung": "Passkopien sämtlicher Gründer",
+      "source": "dvsh"
+     },
+     {
+      "id": 461,
+      "bezeichnung": "Passkopien sämtlicher zeichnungsberechtigter Personen",
+      "source": "dvsh"
+     },
+     {
+      "id": 468,
+      "bezeichnung": "Prüfungsbestätigung (bei Sacheinlage)",
+      "source": "dvsh"
+     },
+     {
+      "id": 465,
+      "bezeichnung": "Sacheinlagevertrag / Sachübernahmevertrag (falls zutreffend)",
+      "source": "dvsh"
+     },
+     {
+      "id": 472,
+      "bezeichnung": "Spezialvollmacht (falls erforderlich)",
+      "source": "dvsh"
+     },
+     {
+      "id": 462,
+      "bezeichnung": "Statuten (Kurzstatuten oder Langstatuten HRA)",
+      "source": "dvsh"
+     },
+     {
+      "id": 459,
+      "bezeichnung": "Verbindliches Gesuch um Beurkundung: Gründung einer Aktiengesellschaft (ausgefüllt und unterzeichnet)",
+      "source": "dvsh"
+     },
+     {
+      "id": 470,
+      "bezeichnung": "Wahlannahmeerklärung der Revisionsstelle",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 458,
+    "form_id": 313,
+    "data_field_id": null,
+    "bezeichnung": "KMU-Erklärung betreffend Verzicht auf Revisionsstelle",
+    "obligatorium": "unbekannt",
+    "bedingung": "Erforderlich, wenn auf Revisionsstelle verzichtet wird und KMU-Kriterien erfüllt sind",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 459,
+    "form_id": 313,
+    "data_field_id": null,
+    "bezeichnung": "Verbindliches Gesuch um Beurkundung: Gründung einer Aktiengesellschaft (ausgefüllt und unterzeichnet)",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 460,
+    "form_id": 313,
+    "data_field_id": null,
+    "bezeichnung": "Passkopien sämtlicher Gründer",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "bund",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 461,
+    "form_id": 313,
+    "data_field_id": null,
+    "bezeichnung": "Passkopien sämtlicher zeichnungsberechtigter Personen",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "bund",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 462,
+    "form_id": 313,
+    "data_field_id": null,
+    "bezeichnung": "Statuten (Kurzstatuten oder Langstatuten HRA)",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 463,
+    "form_id": 313,
+    "data_field_id": null,
+    "bezeichnung": "Einzahlungsbescheinigung gemäss Artikel 633 OR",
+    "obligatorium": "unbekannt",
+    "bedingung": "Mindestens CHF 50'000 liberiert, mindestens 3 Tage vor Beurkundung falls nachgereicht",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 464,
+    "form_id": 313,
+    "data_field_id": null,
+    "bezeichnung": "Gültiger amtlicher Ausweis (Pass, Identitätskarte, ausländischer Pass oder Personalausweis)",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "bund",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 465,
+    "form_id": 313,
+    "data_field_id": null,
+    "bezeichnung": "Sacheinlagevertrag / Sachübernahmevertrag (falls zutreffend)",
+    "obligatorium": "unbekannt",
+    "bedingung": "falls zutreffend",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 466,
+    "form_id": 313,
+    "data_field_id": null,
+    "bezeichnung": "Bilanz/Inventar (bei Sacheinlage)",
+    "obligatorium": "unbekannt",
+    "bedingung": "bei Sacheinlage",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 467,
+    "form_id": 313,
+    "data_field_id": null,
+    "bezeichnung": "Gründungsbericht (bei Sacheinlage)",
+    "obligatorium": "unbekannt",
+    "bedingung": "bei Sacheinlage",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 468,
+    "form_id": 313,
+    "data_field_id": null,
+    "bezeichnung": "Prüfungsbestätigung (bei Sacheinlage)",
+    "obligatorium": "unbekannt",
+    "bedingung": "bei Sacheinlage",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 471,
+    "form_id": 313,
+    "data_field_id": null,
+    "bezeichnung": "Negativerklärung zuhanden der Urkundsperson",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 472,
+    "form_id": 313,
+    "data_field_id": null,
+    "bezeichnung": "Spezialvollmacht (falls erforderlich)",
+    "obligatorium": "unbekannt",
+    "bedingung": "falls erforderlich",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 314,
+  "service": "Anmeldung: Allgemeine Änderungen bei einer GmbH  (insb. Abtretung von Stammanteilen)",
+  "dienststelle": "Handelsregisteramt",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 80,
+    "title": "Anmeldung: Allgemeine Änderungen bei einer GmbH  (insb. Abtretung von Stammanteilen)",
+    "unterlagen": [
+     {
+      "hint": "Ausgefüllt unterzeichnet, im Original einzureichen",
+      "title": "Anmeldeformular für Änderungen bei einer GmbH",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich bei Abtretung von Stammanteilen; Mustervorlage verfügbar; ist im Original einzureichen",
+      "title": "Abtretungsvertrag für Stammanteile",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich bei Änderungen, die einer Gesellschafterversammlung bedürfen (z.B. Abtretung von Stammanteilen); Mustervorlage verfügbar; Achtung: Im Falle der Genehmigung einer Abtretung von Stammanteilen müssen nicht die neuen Gesellschafter, sondern die bisherigen Gesellschafter der Übertragung zustimmen. Dies muss im Protokoll ersichtlich sein. Das Protokoll ist im Original einzureichen.",
+      "title": "Gesellschafterprotokoll",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich bei Änderungen der Zeichnungsberechtigung; Mustervorlage verfügbar, im Original",
+      "title": "Geschäftsführerprotokoll",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich bei Änderung des Rechtsdomizils oder des Domizilhalters; Mustervorlage verfügbar; im Original",
+      "title": "Domizilhaltererklärung",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich bei Domiziländerungen; muss von den anmeldungspflichtigen Personen unterzeichnet werden; im Original",
+      "title": "Erklärung betreffend Domizil",
+      "mandatory": false
+     },
+     {
+      "hint": "Für neue natürliche Personen (mit oder ohne Zeichnungsberechtigung): Gültiger Ausweis: Pass, ID, ausländischer Personalausweis /  Pass oder Ausländerausweis",
+      "title": "Kopie des Ausweisdokuments",
+      "mandatory": true
+     },
+     {
+      "hint": "Bei einer neuen Gesellschafterin, bei der es sich um eine juristische Person mit Sitz im Ausland handelt: Einzureichen ist ein aktueller Handelsregisterauszug im Orignal, der von der Amtsstelle zu beglaubigen ist, die den Auszug ausstellt; zusätzlich muss der Auszug alternativ mit einer Apostille oder einer Überbeglaubigung versehen werden",
+      "title": "Ausländischer Handelsregisterauszug"
+     },
+     {
+      "hint": "Die öffentliche Beurkundung kann auch durch das Handelsregisteramt Schaffhausen vorgenommen werden. Die Unterlagen sind im Original einzureichen.",
+      "title": "Öffentliche Urkunde mit beglaubigten Statuten",
+      "mandatory": true
+     },
+     {
+      "hint": "Für neue natürliche Personen; muss die Angaben nach Art. 24b HRegV enthalten; im Original",
+      "title": "Unterschriftsbegalubigung"
+     },
+     {
+      "hint": "Erforderlich bei Rücktritt von Geschäftsführern oder zeichnungsberechtigten Personen; Mustervorlage verfügbar; im Original",
+      "title": "Rücktrittserklärung",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 314,
+    "title": "Domizilhaltererklärung (GmbH)",
+    "datei": "formulare/Domizilhaltererklärung (GmbH).docx",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 474,
+      "bezeichnung": "Abtretungsvertrag für Stammanteile",
+      "source": "dvsh"
+     },
+     {
+      "id": 473,
+      "bezeichnung": "Anmeldeformular für Änderungen bei einer GmbH",
+      "source": "dvsh"
+     },
+     {
+      "id": 477,
+      "bezeichnung": "Domizilhaltererklärung",
+      "source": "dvsh"
+     },
+     {
+      "id": 478,
+      "bezeichnung": "Erklärung betreffend Domizil",
+      "source": "dvsh"
+     },
+     {
+      "id": 476,
+      "bezeichnung": "Geschäftsführerprotokoll",
+      "source": "dvsh"
+     },
+     {
+      "id": 475,
+      "bezeichnung": "Gesellschafterprotokoll",
+      "source": "dvsh"
+     },
+     {
+      "id": 479,
+      "bezeichnung": "Kopie des Ausweisdokuments",
+      "source": "dvsh"
+     },
+     {
+      "id": 481,
+      "bezeichnung": "Rücktrittserklärung",
+      "source": "dvsh"
+     },
+     {
+      "id": 480,
+      "bezeichnung": "Öffentliche Urkunde oder Unterschriftsbeglaubigung",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 480,
+    "form_id": 314,
+    "data_field_id": null,
+    "bezeichnung": "Öffentliche Urkunde oder Unterschriftsbeglaubigung",
+    "obligatorium": "unbekannt",
+    "bedingung": "Für neue natürliche Personen; muss die Angaben nach Art. 24b HRegV enthalten",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 334,
+  "service": "Gesuch für eine Bewilligung bzw. Feststellung betreffend das bäuerliche Bodenrecht",
+  "dienststelle": "Landwirtschaftsamt",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 128,
+    "title": "Gesuch für eine Bewilligung bzw. Feststellung betreffend bäuerlichem Bodenrecht",
+    "unterlagen": []
+   }
+  ],
+  "formulare": [
+   {
+    "id": 334,
+    "title": "Gesuch für eine Bewilligung bzw. Feststellung nach dem Bundesgesetz über das bäuerliche Bodenrecht (BGBB) beziehungsweise dem Bundesgesetz über die Landwirtschaft (LwG)",
+    "datei": "formulare/Gesuchsformular BGBB ab Juni 2024.pdf",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 526,
+      "bezeichnung": "Gesuchsformular BGBB",
+      "source": "dvsh"
+     },
+     {
+      "id": 528,
+      "bezeichnung": "Mitbericht der Gemeindebehörde",
+      "source": "dvsh"
+     },
+     {
+      "id": 525,
+      "bezeichnung": "Schriftliche Begründung (auf separatem Blatt)",
+      "source": "beide"
+     },
+     {
+      "id": 527,
+      "bezeichnung": "Schätzungs- und Steuerakten",
+      "source": "dvsh"
+     },
+     {
+      "id": 524,
+      "bezeichnung": "Situationsplan",
+      "source": "beide"
+     },
+     {
+      "id": 523,
+      "bezeichnung": "Verzeichnis der Vorkaufsberechtigten (bei Verkauf oder Realteilung zwingend erforderlich)",
+      "source": "beide"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 526,
+    "form_id": 334,
+    "data_field_id": null,
+    "bezeichnung": "Gesuchsformular BGBB",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 527,
+    "form_id": 334,
+    "data_field_id": null,
+    "bezeichnung": "Schätzungs- und Steuerakten",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "steuerverwaltung",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 528,
+    "form_id": 334,
+    "data_field_id": null,
+    "bezeichnung": "Mitbericht der Gemeindebehörde",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "kanton_andere",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 336,
+  "service": "Beitragsgesuch für die Pflanzung von robusten Rebsorten (PIWI)",
+  "dienststelle": "Landwirtschaftsamt",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 344,
+    "title": "Beitragsgesuch für die Pflanzung von robusten Rebsorten (PIWI)",
+    "unterlagen": []
+   }
+  ],
+  "formulare": [
+   {
+    "id": 336,
+    "title": "Beitragsgesuch für die Pflanzung von robusten Rebsorten (PIWI)",
+    "datei": "formulare/Gesuchsformular_PIWI_2025.xlsx",
+    "beilagenfelder": [
+     {
+      "id": 3168,
+      "name": "Beilagen"
+     }
+    ],
+    "alle_beilagen": [
+     {
+      "id": 540,
+      "bezeichnung": "Beilagen",
+      "source": "formular"
+     },
+     {
+      "id": 541,
+      "bezeichnung": "Offerte für die Reben",
+      "source": "dvsh"
+     },
+     {
+      "id": 544,
+      "bezeichnung": "Pachtvertrag (falls zutreffend)",
+      "source": "dvsh"
+     },
+     {
+      "id": 542,
+      "bezeichnung": "Pflanzplan mit Flächenberechnung",
+      "source": "dvsh"
+     },
+     {
+      "id": 543,
+      "bezeichnung": "Rechnung für die Reben",
+      "source": "dvsh"
+     },
+     {
+      "id": 545,
+      "bezeichnung": "Schriftliche Zustimmung des Verpächters (falls zutreffend)",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": [
+     {
+      "op": "loeschen",
+      "beilage_id": 540,
+      "bezeichnung": "Beilagen",
+      "source": null,
+      "obligatorium": null
+     }
+    ]
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 541,
+    "form_id": 336,
+    "data_field_id": null,
+    "bezeichnung": "Offerte für die Reben",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 542,
+    "form_id": 336,
+    "data_field_id": null,
+    "bezeichnung": "Pflanzplan mit Flächenberechnung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 543,
+    "form_id": 336,
+    "data_field_id": null,
+    "bezeichnung": "Rechnung für die Reben",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 544,
+    "form_id": 336,
+    "data_field_id": null,
+    "bezeichnung": "Pachtvertrag (falls zutreffend)",
+    "obligatorium": "unbekannt",
+    "bedingung": "falls zutreffend",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 545,
+    "form_id": 336,
+    "data_field_id": null,
+    "bezeichnung": "Schriftliche Zustimmung des Verpächters (falls zutreffend)",
+    "obligatorium": "unbekannt",
+    "bedingung": "falls zutreffend",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ }
+]

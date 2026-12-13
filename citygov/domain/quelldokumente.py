@@ -29,7 +29,7 @@ A Formular on the live portal (forms[].live.stand):
   service_live   the service has a live page, but this Formular is not offered there
   nicht_live     the service has no page on the live portal
 """
-import json
+import json, re
 
 SHEP_BASE = "https://shep.meetfrida.agency"
 PORTAL_BASE = "https://services.sh.ch"
@@ -449,8 +449,8 @@ def entfernt(conn):
 def marken(conn, services, forms):
     """The two marks every service and Formular carries (owner decision 2026-11-26), independent of
     each other: «DVSH» — the current DVSH harvest holds it (a service with a DVSH model row; a
-    Formular whose file, in any edition, a DVSH model offers, or whose fields were built from a DVSH
-    form definition) — and «Live» — services.sh.ch offers it (a service with a live page; a
+    Formular whose file, in any edition, a DVSH model offers — by sha256, or by its address only
+    as recorded in form_dvsh_verweis — or whose fields were built from a DVSH form definition) — and «Live» — services.sh.ch offers it (a service with a live page; a
     Formular whose file, content, edition or online form the portal offers). Sets s["marken"] /
     fm["marken"] = {"dvsh": bool, "live": bool}; a service without the DVSH mark also carries
     "dvsh_weg": the date of the harvest that removed its DVSH model, or "unbelegt" when the
@@ -463,6 +463,17 @@ def marken(conn, services, forms):
     if "data_field" in have:
         form_dvsh |= {r[0] for r in conn.execute(
             "SELECT DISTINCT form_id FROM data_field WHERE derived_by='dvsh-formdefinition'")}
+    # a DVSH model that links the Formular's file (or an older edition of it) only by its address,
+    # without sha256 — reviewed one by one (form_dvsh_verweis, migrate_2026_12_13.py). It counts only
+    # while the current harvest still holds that model and the model still names the address; a link
+    # to the model's own source material (/api/source/<id>/file) stands only in the harvest's asset
+    # manifest, so for it the model must still be there.
+    if "form_dvsh_verweis" in have and "dvsh_service" in have:
+        for r in conn.execute("SELECT v.form_id, v.url, d.* FROM form_dvsh_verweis v "
+                              "JOIN dvsh_service d ON d.dvsh_id = v.dvsh_id"):
+            text = " ".join(str(x or "") for x in tuple(r)[2:])
+            if r[1] in text or re.search(r"/api/source/\d+/file$", r[1]):
+                form_dvsh.add(r[0])
     for fm in forms:
         fm["marken"] = {"dvsh": fm["id"] in form_dvsh,
                         "live": ((fm.get("live") or {}).get("stand") in _LIVE_FORMULAR)}

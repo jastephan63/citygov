@@ -1,0 +1,558 @@
+[
+ {
+  "service_id": 414,
+  "service": "Bestellung eines Kaufvertrags für Grundstücke",
+  "dienststelle": "Grundbuchamt Notariat",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 235,
+    "title": "Bestellung Kaufvertrag für Grundstücke",
+    "unterlagen": [
+     {
+      "hint": "",
+      "title": "Vertragsparteien müssen sich ausweisen können: Gültige Ausweisdokumente (Identitätskarte/Reisepass) zum Termin mitbringen. Der Führerschein genügt nicht, um sich auszuweisen."
+     },
+     {
+      "hint": "",
+      "title": "Juristische Person und Ersterwerb im Kanton Schaffhausen: Beglaubigter HR-Auszug zum Termin mitbringen."
+     },
+     {
+      "hint": "",
+      "title": "Erwerb durch juristische Person mit Hauptzweck Immobilien: Siehe Merkblatt zu Immobiliengesellschaften, die darin aufgeführten Unterlagen sind mit der Vertragsbestellung einzureichen. Sie können im Bestellformular im Abschnitt Kaufobjekt \"Separate Aufstellung\" hinzugefügt werden."
+     },
+     {
+      "hint": "",
+      "title": "Erwerbsbewilligung des kantonalen Landwirtschaftsamtes: Für landwirtschaftliche Grundstücke über 2500 m² oder 1500 m² Rebland.",
+      "mandatory": false
+     },
+     {
+      "hint": "",
+      "title": "Verkaufpartei bei landwirtschaftlichen Grundstücken, Realteilungs- oder Zerstückelungsbewilligung des kantonalen Landwirtschaftsamtes: Siehe BGBB Art. 58 Abs. 1 + 2."
+     },
+     {
+      "hint": "Namenschuldbrief: Indossament (Übertragungsvermerk auf Rückseite) prüfen.",
+      "title": "Verkaufpartei, wenn auf dem Grundstück unbelehnter Papierschuldbrief eingetragen ist: Schuldbrief muss bei der Eigentumsübertragung im Original vorliegen. "
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 414,
+    "title": "Auftrag zur Erstellung eines Grundstückkaufvertrages",
+    "datei": "formulare/Postalische Bestellung Grundstückkaufvertrag 2019.docx",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 765,
+      "bezeichnung": "Anträge über Errichtung oder Erhöhung von Grundpfandrechten",
+      "source": "dvsh"
+     },
+     {
+      "id": 761,
+      "bezeichnung": "Elektronisches Formular 'Auftrag zur Erstellung eines Grundstückkaufvertrages'",
+      "source": "dvsh"
+     },
+     {
+      "id": 766,
+      "bezeichnung": "Erwerbsbewilligung des kantonalen Landwirtschaftsamtes",
+      "source": "dvsh"
+     },
+     {
+      "id": 763,
+      "bezeichnung": "Informationen zur Gebäudeversicherung",
+      "source": "dvsh"
+     },
+     {
+      "id": 767,
+      "bezeichnung": "Kaufvertragsformular",
+      "source": "dvsh"
+     },
+     {
+      "id": 762,
+      "bezeichnung": "Merkblätter",
+      "source": "dvsh"
+     },
+     {
+      "id": 764,
+      "bezeichnung": "Zahlungsversprechen des finanzierenden Gläubigers",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": [
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Gültige Ausweisdokumente (Identitätskarte/Reisepass)",
+      "source": "dvsh",
+      "obligatorium": "zwingend"
+     },
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Beglaubigter HR-Auszug",
+      "source": "dvsh",
+      "obligatorium": "bedingt"
+     },
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Merkblatt zu Immobiliengesellschaften, die darin aufgeführten Unterlagen",
+      "source": "dvsh",
+      "obligatorium": "bedingt"
+     },
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Realteilungs- oder Zerstückelungsbewilligung des kantonalen Landwirtschaftsamtes",
+      "source": "dvsh",
+      "obligatorium": "bedingt"
+     },
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Papierschuldbrief",
+      "source": "dvsh",
+      "obligatorium": "bedingt"
+     }
+    ]
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 761,
+    "form_id": 414,
+    "data_field_id": null,
+    "bezeichnung": "Elektronisches Formular 'Auftrag zur Erstellung eines Grundstückkaufvertrages'",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 762,
+    "form_id": 414,
+    "data_field_id": null,
+    "bezeichnung": "Merkblätter",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "kanton_andere",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 763,
+    "form_id": 414,
+    "data_field_id": null,
+    "bezeichnung": "Informationen zur Gebäudeversicherung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "kanton_andere",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 764,
+    "form_id": 414,
+    "data_field_id": null,
+    "bezeichnung": "Zahlungsversprechen des finanzierenden Gläubigers",
+    "obligatorium": "unbekannt",
+    "bedingung": "Erforderlich, wenn Fremdkapital (Hypothek) für den Erwerb benötigt wird; als Nachweis für Hypothekarablösung und/oder Kaufpreistilgung",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 765,
+    "form_id": 414,
+    "data_field_id": null,
+    "bezeichnung": "Anträge über Errichtung oder Erhöhung von Grundpfandrechten",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 767,
+    "form_id": 414,
+    "data_field_id": null,
+    "bezeichnung": "Kaufvertragsformular",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 425,
+  "service": "Voranmeldung von Kurzarbeit",
+  "dienststelle": "Arbeitsamt",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 295,
+    "title": "Voranmeldung von Kurzarbeit",
+    "unterlagen": [
+     {
+      "hint": "Einzureichen bei der zuständigen kantonalen Amtsstelle (KAST). Für die elektronische Eingabe ist ein Login zu erstellen. Alle Fragen müssen beantwortet und belegt werden. ",
+      "title": "eService-Eingabe «Voranmeldung Kurzarbeit» oder vollständiges Voranmeldeformular ",
+      "mandatory": true
+     },
+     {
+      "title": "Organigramm des Betriebs"
+     },
+     {
+      "title": "Handelsregisterauszug"
+     },
+     {
+      "title": "monatliche Umsatzzahlen der letzten vier Jahre"
+     },
+     {
+      "hint": "zum Zeitpunkt der Voranmeldung, im Vorjahr zur gleichen Zeit und in den vier Jahren davor",
+      "title": "Auftragsbestände der letzten vier Jahre"
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 425,
+    "title": "Voranmeldung von Kurzarbeit",
+    "datei": "formulare/Voranmeldung und Zustimmung KAE.pdf",
+    "beilagenfelder": [
+     {
+      "id": 4933,
+      "name": "Beantwortung der Fragen 9 bis 12 (separates Blatt)"
+     },
+     {
+      "id": 4934,
+      "name": "Organigramm des Gesamtbetriebes"
+     },
+     {
+      "id": 4935,
+      "name": "Handelsregisterauszug"
+     }
+    ],
+    "alle_beilagen": [
+     {
+      "id": 784,
+      "bezeichnung": "Antrag- und Abrechnungsformular oder eService-Eingabe «Antrag/Abrechnung Kurzarbeit»",
+      "source": "dvsh"
+     },
+     {
+      "id": 782,
+      "bezeichnung": "Antragsformular in zweifacher Ausfertigung",
+      "source": "dvsh"
+     },
+     {
+      "id": 779,
+      "bezeichnung": "Beantwortung der Fragen 9 bis 12 (separates Blatt)",
+      "source": "formular"
+     },
+     {
+      "id": 785,
+      "bezeichnung": "Betriebliche Arbeitszeitkontrolle",
+      "source": "dvsh"
+     },
+     {
+      "id": 781,
+      "bezeichnung": "Handelsregisterauszug",
+      "source": "formular"
+     },
+     {
+      "id": 780,
+      "bezeichnung": "Organigramm des Gesamtbetriebes",
+      "source": "formular"
+     },
+     {
+      "id": 783,
+      "bezeichnung": "Voranmeldeformular oder eService-Eingabe «Voranmeldung Kurzarbeit (KA)»",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": [
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "monatliche Umsatzzahlen der letzten vier Jahre",
+      "source": "dvsh",
+      "obligatorium": "unbekannt"
+     },
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Auftragsbestände der letzten vier Jahre",
+      "source": "dvsh",
+      "obligatorium": "unbekannt"
+     }
+    ]
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 782,
+    "form_id": 425,
+    "data_field_id": null,
+    "bezeichnung": "Antragsformular in zweifacher Ausfertigung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 784,
+    "form_id": 425,
+    "data_field_id": null,
+    "bezeichnung": "Antrag- und Abrechnungsformular oder eService-Eingabe «Antrag/Abrechnung Kurzarbeit»",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 785,
+    "form_id": 425,
+    "data_field_id": null,
+    "bezeichnung": "Betriebliche Arbeitszeitkontrolle",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 616,
+  "service": "Gesuch – Führerausweis im Kreditkartenformat",
+  "dienststelle": "Strassenverkehrs- und Schifffahrtsamt",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 52,
+    "title": "Gesuch – Führerausweis im Kreditkartenformat",
+    "unterlagen": [
+     {
+      "title": "Gesuchsformular (ausgefüllt und unterzeichnet)",
+      "mandatory": true
+     },
+     {
+      "hint": "Beachten Sie die Angaben unter Punkt 2 des Gesuchsformulars",
+      "title": "Erforderliche Beilagen je nach Grund des Gesuches",
+      "mandatory": true
+     }
+    ]
+   },
+   {
+    "dvsh_id": 59,
+    "title": "Gesuch – Umtausch des blauen Führerausweises in einen neuen Führerausweis im Kreditkartenformat ",
+    "unterlagen": [
+     {
+      "hint": "",
+      "title": "Blauer Führerausweis im Original",
+      "mandatory": true
+     },
+     {
+      "title": "Gesuchsformular (ausgefüllt und unterzeichnet)",
+      "mandatory": true
+     },
+     {
+      "hint": "Nicht einkleben",
+      "title": "Aktuelles farbiges Passfoto",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 464,
+    "title": "Ausstellen eines Führerausweises",
+    "datei": "formulare/ausstellen-eines-fuehrerausweises-25-p-1 (1).pdf",
+    "beilagenfelder": [
+     {
+      "id": 5291,
+      "name": "Beilagen"
+     }
+    ],
+    "alle_beilagen": [
+     {
+      "id": 897,
+      "bezeichnung": "Führerausweis",
+      "source": "formular"
+     },
+     {
+      "id": 900,
+      "bezeichnung": "Kopie Pass / ID / Ausländerausweis / Eheschein oder Familienausweis",
+      "source": "formular"
+     },
+     {
+      "id": 901,
+      "bezeichnung": "Militärischer Führerausweis",
+      "source": "dvsh"
+     },
+     {
+      "id": 898,
+      "bezeichnung": "aktuelles, farbiges Passfoto",
+      "source": "beide"
+     },
+     {
+      "id": 899,
+      "bezeichnung": "alle Fahrzeugausweise",
+      "source": "formular"
+     },
+     {
+      "id": 896,
+      "bezeichnung": "blauer Führerausweis",
+      "source": "beide"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 901,
+    "form_id": 464,
+    "data_field_id": null,
+    "bezeichnung": "Militärischer Führerausweis",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "kanton_andere",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 669,
+  "service": "Gesuch um eheschutzrichterliche Massnahmen",
+  "dienststelle": "Kantonsgericht",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 399,
+    "title": "Gesuch um eheschutzrichterliche Massnahmen",
+    "unterlagen": []
+   }
+  ],
+  "formulare": [
+   {
+    "id": 549,
+    "title": "Gesuch um eheschutzrichterliche Massnahmen",
+    "datei": "formulare/399__Formular eheschutzrichterliche Massnahmen mit Merkblatt.pdf",
+    "beilagenfelder": [
+     {
+      "id": 6646,
+      "name": "Unterlagen"
+     }
+    ],
+    "alle_beilagen": [
+     {
+      "id": 1218,
+      "bezeichnung": "Eheurkunde",
+      "source": "dvsh"
+     },
+     {
+      "id": 1219,
+      "bezeichnung": "Geburtsurkunden der Kinder",
+      "source": "dvsh"
+     },
+     {
+      "id": 1217,
+      "bezeichnung": "Identitätsnachweis",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 1217,
+    "form_id": 549,
+    "data_field_id": null,
+    "bezeichnung": "Identitätsnachweis",
+    "obligatorium": "zwingend",
+    "bedingung": null,
+    "halter": "bund",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 1218,
+    "form_id": 549,
+    "data_field_id": null,
+    "bezeichnung": "Eheurkunde",
+    "obligatorium": "zwingend",
+    "bedingung": null,
+    "halter": "kanton_andere",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 1219,
+    "form_id": 549,
+    "data_field_id": null,
+    "bezeichnung": "Geburtsurkunden der Kinder",
+    "obligatorium": "bedingt",
+    "bedingung": "Falls gemeinsame Kinder vorhanden sind",
+    "halter": "kanton_andere",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 687,
+  "service": "Ohne Verfahren: interne Blätter, Bestellungen und Umfragen",
+  "dienststelle": null,
+  "dvsh_modelle": [],
+  "formulare": [
+   {
+    "id": 380,
+    "title": "Bestellkarte für Publikationen der Archäologie",
+    "datei": "formulare/Buchbestellung.pdf",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 667,
+      "bezeichnung": "Vollständige Lieferadresse",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 667,
+    "form_id": 380,
+    "data_field_id": null,
+    "bezeichnung": "Vollständige Lieferadresse",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ }
+]

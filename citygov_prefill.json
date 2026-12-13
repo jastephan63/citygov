@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-04T08:40:54",
+  "generated_at": "2026-12-13T19:54:09",
   "hinweis": "Datenpunkt→eCH-Element-Map je Formular (Schlüssel = Formular-id) für Once-Only-Prefill: ein nach eCH-Element gekeytes Profil der einreichenden Person füllt damit die Punkte vor, die vorbefuellbar = true tragen — nur diese, nie alle Punkte, nie die Angaben einer anderen Person (Ehepartner/in, Kind, Arbeitnehmer/in …).",
   "felder": {
    "kennung": "dauerhafte Kennung des Punkts (Datenfeld oder Teilfeld, scripts/kennungen.py): ändert nie ihre Bedeutung und wird nie neu vergeben — ein Profil oder ein Abgleich speichert sie, nie die laufende Formular-id oder den Pfad «feld». meta.formular_kennung nennt die Kennung jedes Formulars (Schlüssel = Formular-id).",
@@ -16,8 +16,8 @@
    "vorbefuellbar": "true = einwohnerregister UND partei_status gesuchsteller UND nicht mehrdeutig UND nicht zeitbezug: nur diese Punkte füllt ein Profil der einreichenden Person vor (dieselbe Regel in flows.html; Zählung des Dashboards = Pflichtpunkte davon). Angaben anderer Personen erst, wenn der Kanton bestätigt, dass Beziehungen geliefert werden dürfen."
   },
   "zaehlung": {
-   "n_formulare": 496,
-   "n_formulare_gesamt": 501,
+   "n_formulare": 495,
+   "n_formulare_gesamt": 500,
    "formulare_ohne_ech_punkt": [
     208,
     445,
@@ -25,13 +25,13 @@
     522,
     530
    ],
-   "n_punkte": 8731,
-   "n_einwohnerregister": 2440,
+   "n_punkte": 8727,
+   "n_einwohnerregister": 2438,
    "n_mehrdeutig": 259,
    "n_zeitbezug": 526,
    "n_vorbefuellbar": 848,
    "partei": {
-    "andere_partei": 1311,
+    "andere_partei": 1309,
     "gesuchsteller": 880,
     "partei_offen": 249
    },
@@ -378,7 +378,6 @@
    "432": "sh:formular:departementssekretariat-zusatzf-tourneeplan-dt-form",
    "433": "sh:formular:veterinaeramt-zusatzformular-tierhaltung-in-betr-form",
    "434": "sh:formular:veterinaeramt-zusatzformular-umfang-des-betriebs-form",
-   "435": "sh:formular:arbeitsamt-zustimmung-ka-716-315-d-ausfuellbar-form",
    "439": "sh:formular:gesundheitsamt-25-pfl-fachpersonen-erhebungsform-form",
    "440": "sh:formular:fachstelle-sport-formular-gesuch-koordinationsbe-form",
    "441": "sh:formular:amt-fuer-justiz-und-gemeinden-gesuch-um-bewillig-form",
@@ -536,7 +535,7 @@
    "601": "sh:formular:antrag-an-die-kantonale-tpk-zur-festlegung-der-fokus-beobach"
   },
   "vertrag": {
-   "version": "1.1.7",
+   "version": "1.1.8",
    "schema": "schema/citygov_prefill.schema.json",
    "aenderungen": "exportvertrag.json"
   }
@@ -123153,88 +123152,6 @@
     "einwohnerregister": false,
     "partei": null,
     "partei_status": "partei_offen",
-    "zeitbezug": false,
-    "mehrdeutig": false,
-    "vorbefuellbar": false
-   }
-  ],
-  "435": [
-   {
-    "kennung": "sh:formular:arbeitsamt-zustimmung-ka-716-315-d-ausfuellbar-form:feld:1",
-    "angabe_kennung": "sh:angabe:eCH-0098:organisationName:organisationIdentificationType",
-    "feld": "Firma",
-    "feld_parent": null,
-    "standard": "eCH-0098",
-    "element": "organisationName",
-    "pflicht": true,
-    "subjekt": null,
-    "einwohnerregister": false,
-    "partei": {
-     "nr": 1,
-     "rolle": "betrieb",
-     "entitaet": "organisation"
-    },
-    "partei_status": "andere_partei",
-    "zeitbezug": false,
-    "mehrdeutig": false,
-    "vorbefuellbar": false
-   },
-   {
-    "kennung": "sh:formular:arbeitsamt-zustimmung-ka-716-315-d-ausfuellbar-form:feld:2",
-    "angabe_kennung": "sh:angabe:eCH-0108:localUnitMasterData",
-    "feld": "Betrieb / Betriebsabteilung",
-    "feld_parent": null,
-    "standard": "eCH-0108",
-    "element": "localUnitMasterData",
-    "pflicht": true,
-    "subjekt": null,
-    "einwohnerregister": false,
-    "partei": {
-     "nr": 2,
-     "rolle": "betrieb",
-     "entitaet": "organisation"
-    },
-    "partei_status": "andere_partei",
-    "zeitbezug": false,
-    "mehrdeutig": false,
-    "vorbefuellbar": false
-   },
-   {
-    "kennung": "sh:formular:arbeitsamt-zustimmung-ka-716-315-d-ausfuellbar-form:feld:5:teil:1",
-    "angabe_kennung": "sh:angabe:eCH-0044:vn:personIdentificationKeyOnlyType",
-    "feld": "Zustimmende Arbeitnehmende›AHV-Nummer",
-    "feld_parent": "Zustimmende Arbeitnehmende",
-    "standard": "eCH-0044",
-    "element": "vn",
-    "pflicht": true,
-    "subjekt": "natuerliche_person",
-    "einwohnerregister": true,
-    "partei": {
-     "nr": 3,
-     "rolle": "arbeitnehmer",
-     "entitaet": "natuerliche_person"
-    },
-    "partei_status": "andere_partei",
-    "zeitbezug": false,
-    "mehrdeutig": false,
-    "vorbefuellbar": false
-   },
-   {
-    "kennung": "sh:formular:arbeitsamt-zustimmung-ka-716-315-d-ausfuellbar-form:feld:5:teil:2",
-    "angabe_kennung": "sh:angabe:eCH-0044:officialName:personIdentificationLightType",
-    "feld": "Zustimmende Arbeitnehmende›Name und Vorname",
-    "feld_parent": "Zustimmende Arbeitnehmende",
-    "standard": "eCH-0044",
-    "element": "officialName",
-    "pflicht": true,
-    "subjekt": "natuerliche_person",
-    "einwohnerregister": true,
-    "partei": {
-     "nr": 3,
-     "rolle": "arbeitnehmer",
-     "entitaet": "natuerliche_person"
-    },
-    "partei_status": "andere_partei",
     "zeitbezug": false,
     "mehrdeutig": false,
     "vorbefuellbar": false

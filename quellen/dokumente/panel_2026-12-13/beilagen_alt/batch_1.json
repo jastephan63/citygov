@@ -1,0 +1,1429 @@
+[
+ {
+  "service_id": 32,
+  "service": "Gesuch um Exportschilder zur Überführung eines Fahrzeuges ins Ausland",
+  "dienststelle": "Strassenverkehrs- und Schifffahrtsamt",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 48,
+    "title": "Gesuch um Exportschilder zur Überführung eines Fahrzeuges ins Ausland",
+    "unterlagen": [
+     {
+      "title": "Fahrzeugausweis oder Prüfungsbericht Form. 13.20 A",
+      "mandatory": true
+     },
+     {
+      "title": "Führerausweis",
+      "mandatory": true
+     },
+     {
+      "hint": "Nur für Ausländer erforderlich",
+      "title": "Pass oder Ausländerausweis",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 32,
+    "title": "Gesuch um Erteilung eines befristeten Fahrzeugausweises",
+    "datei": "formulare/exportfahrzeug-mit-best-betriebssicherheit-25-p.pdf",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 950,
+      "bezeichnung": "Annullierter Fahrzeugausweis oder Prüfungsbericht Form. 13.20 A",
+      "source": "dvsh"
+     },
+     {
+      "id": 951,
+      "bezeichnung": "Führerausweis",
+      "source": "dvsh"
+     },
+     {
+      "id": 952,
+      "bezeichnung": "Pass oder Ausländerausweis",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 950,
+    "form_id": 32,
+    "data_field_id": null,
+    "bezeichnung": "Annullierter Fahrzeugausweis oder Prüfungsbericht Form. 13.20 A",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "kanton_andere",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 38,
+  "service": "Gesuch um Erteilung einer Ausnahmebewilligung für Fasnachtswagen",
+  "dienststelle": "Strassenverkehrs- und Schifffahrtsamt",
+  "dvsh_modelle": [],
+  "formulare": [
+   {
+    "id": 38,
+    "title": "Gesuch um Erteilung einer Ausnahmebewilligung für Fasnachtswagen",
+    "datei": "formulare/gesuch-fasnachtswagen-25-p.pdf",
+    "beilagenfelder": [
+     {
+      "id": 3403,
+      "name": "Fotos der Fahrzeuge"
+     },
+     {
+      "id": 3405,
+      "name": "Versicherungsnachweis Personenbeförderung"
+     }
+    ],
+    "alle_beilagen": [
+     {
+      "id": 978,
+      "bezeichnung": "Antragsformular für Ausnahmebewilligung für Umzüge",
+      "source": "dvsh"
+     },
+     {
+      "id": 979,
+      "bezeichnung": "Fahrzeugausweis und Kontrollschild",
+      "source": "dvsh"
+     },
+     {
+      "id": 976,
+      "bezeichnung": "Fotos der Fahrzeuge",
+      "source": "formular"
+     },
+     {
+      "id": 980,
+      "bezeichnung": "Technische Prüfungsunterlagen",
+      "source": "dvsh"
+     },
+     {
+      "id": 977,
+      "bezeichnung": "Versicherungsnachweis Personenbeförderung",
+      "source": "beide"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 978,
+    "form_id": 38,
+    "data_field_id": null,
+    "bezeichnung": "Antragsformular für Ausnahmebewilligung für Umzüge",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 979,
+    "form_id": 38,
+    "data_field_id": null,
+    "bezeichnung": "Fahrzeugausweis und Kontrollschild",
+    "obligatorium": "unbekannt",
+    "bedingung": "das Zugfahrzeug muss ordentlich immatrikuliert sein",
+    "halter": "kanton_andere",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 980,
+    "form_id": 38,
+    "data_field_id": null,
+    "bezeichnung": "Technische Prüfungsunterlagen",
+    "obligatorium": "unbekannt",
+    "bedingung": "für Fahrzeuge ohne Fahrzeugausweis/Kontrollschild oder bei Bedenken bezüglich Betriebssicherheit",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 42,
+  "service": "Gesuch-Tagesausweis für Motorfahrzeuge oder Anhänger",
+  "dienststelle": "Strassenverkehrs- und Schifffahrtsamt",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 58,
+    "title": "Gesuch-Tagesausweis für Motorfahrzeuge oder Anhänger",
+    "unterlagen": [
+     {
+      "hint": "im Original oder Kopie",
+      "title": "Fahrzeugausweis",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 42,
+    "title": "Gesuch um Erteilung eines Tagesausweises",
+    "datei": "formulare/gesuch-tagesausweis-25-p.pdf",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 993,
+      "bezeichnung": "Bestätigung der Betriebssicherheit",
+      "source": "dvsh"
+     },
+     {
+      "id": 991,
+      "bezeichnung": "Fahrzeugausweis",
+      "source": "dvsh"
+     },
+     {
+      "id": 992,
+      "bezeichnung": "Prüfungsbericht",
+      "source": "dvsh"
+     },
+     {
+      "id": 994,
+      "bezeichnung": "Versicherungsnachweis",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 992,
+    "form_id": 42,
+    "data_field_id": null,
+    "bezeichnung": "Prüfungsbericht",
+    "obligatorium": "unbekannt",
+    "bedingung": "kann von der Behörde verlangt werden",
+    "halter": "kanton_andere",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 993,
+    "form_id": 42,
+    "data_field_id": null,
+    "bezeichnung": "Bestätigung der Betriebssicherheit",
+    "obligatorium": "unbekannt",
+    "bedingung": "vom Gesuchsteller selbst oder von einer anerkannten Reparaturwerkstätte",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 994,
+    "form_id": 42,
+    "data_field_id": null,
+    "bezeichnung": "Versicherungsnachweis",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 47,
+  "service": "Verzichtserklärung auf Führerausweiskategorien",
+  "dienststelle": "Strassenverkehrs- und Schifffahrtsamt",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 68,
+    "title": "Verzichtserklärung auf Führerausweiskategorien",
+    "unterlagen": [
+     {
+      "title": "Verzichtserklärung (Vorlage)",
+      "mandatory": true
+     },
+     {
+      "hint": "",
+      "title": "Führerausweis",
+      "mandatory": false
+     },
+     {
+      "hint": "",
+      "title": "Führerausweis Schifffahrt",
+      "mandatory": false
+     },
+     {
+      "hint": "Nur bei Teilverzicht erforderlich",
+      "title": "Farbiges Passfoto ",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 47,
+    "title": "Verzichtserklärung",
+    "datei": "formulare/verzichtserklaerung-25-p.pdf",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 1006,
+      "bezeichnung": "Farbiges Passfoto",
+      "source": "dvsh"
+     },
+     {
+      "id": 1005,
+      "bezeichnung": "Formular «Antrag auf Umtausch des blauen Führerausweises»",
+      "source": "dvsh"
+     },
+     {
+      "id": 1003,
+      "bezeichnung": "Führerausweis",
+      "source": "dvsh"
+     },
+     {
+      "id": 1004,
+      "bezeichnung": "Führerausweis Schifffahrt",
+      "source": "dvsh"
+     },
+     {
+      "id": 1002,
+      "bezeichnung": "Verzichtserklärung (Vorlage)",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 1005,
+    "form_id": 47,
+    "data_field_id": null,
+    "bezeichnung": "Formular «Antrag auf Umtausch des blauen Führerausweises»",
+    "obligatorium": "unbekannt",
+    "bedingung": "je nach Kategorie erforderlich",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 104,
+  "service": "Gesuch um Ausstellung eines Austauschpasses",
+  "dienststelle": "Migrationsamt und Passbüro",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 238,
+    "title": "Gesuch um Ausstellung eines Austauschpasses",
+    "unterlagen": []
+   }
+  ],
+  "formulare": [
+   {
+    "id": 104,
+    "title": "Gesuch um Ausstellung eines Austauschpasses",
+    "datei": "formulare/Gesuch_um_Ausstellung_eines_Austauschpasses_def.pdf",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 1158,
+      "bezeichnung": "Gesuchsformular",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 1158,
+    "form_id": 104,
+    "data_field_id": null,
+    "bezeichnung": "Gesuchsformular",
+    "obligatorium": "unbekannt",
+    "bedingung": "ausgefülltes und unterzeichnetes Formular «Gesuch um Ausstellung eines Austauschpasses»",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 179,
+  "service": "Rückerstattung Wehrpflichtersatzabgabe",
+  "dienststelle": "Bevölkerungsschutz und Armee",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 106,
+    "title": "Rückerstattung Wehrpflichtersatzabgabe",
+    "unterlagen": [
+     {
+      "hint": "Vollständig ausgefüllt und unterschrieben",
+      "title": "Formular 'Wehrpflichtersatzabgabe - Antrag Rückerstattung'",
+      "mandatory": true
+     },
+     {
+      "hint": "Für AdA (Militärdienst)",
+      "title": "Dienstbüchlein",
+      "mandatory": true
+     },
+     {
+      "hint": "Für ZIVI (Zivildienst)",
+      "title": "Bestätigungsschreiben der erfüllten Dienstpflicht",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 179,
+    "title": "Wehrpflichtersatzabgabe: Antrag Rückerstattung",
+    "datei": "formulare/Antrag Rückerstattung.pdf",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 127,
+      "bezeichnung": "Bestätigungsschreiben der erfüllten Dienstpflicht",
+      "source": "dvsh"
+     },
+     {
+      "id": 126,
+      "bezeichnung": "Dienstbüchlein",
+      "source": "dvsh"
+     },
+     {
+      "id": 125,
+      "bezeichnung": "Formular 'Antrag Rückerstattung Wehrpflichtersatzabgabe'",
+      "source": "dvsh"
+     },
+     {
+      "id": 128,
+      "bezeichnung": "Schriftliches Gesuch auf Ersatzbefreiung",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 128,
+    "form_id": 179,
+    "data_field_id": null,
+    "bezeichnung": "Schriftliches Gesuch auf Ersatzbefreiung",
+    "obligatorium": "bedingt",
+    "bedingung": "bei Geltendmachung einer Ersatzbefreiung",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 185,
+  "service": "Gesuch für Bühnenfeuerwerk (Indoor - Pyrotechnik)",
+  "dienststelle": "Kantonale Feuerpolizei",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 210,
+    "title": "Gesuch für Bühnenfeuerwerk (Indoor - Pyrotechnik)",
+    "unterlagen": [
+     {
+      "hint": "",
+      "title": "Gesuch für Bühnenfeuerwerk (Indoor - Pyrotechnik)",
+      "mandatory": true
+     },
+     {
+      "title": "Kopie Ausweis für die Verwendung pyrotechnischer Gegenstände für Bühnenfeuerwerk (BF) des SBFI",
+      "mandatory": true
+     },
+     {
+      "title": "Zusatzblatt Bezeichnung der pyrotechnischen Gegenstände"
+     },
+     {
+      "hint": "",
+      "title": "Grundrissplan des Veranstaltungssaals / Zeltes mit eingezeichneten Flucht- und Rettungswegen, bezeichneten Abbrennplätzen, Zündplatz, Standort der Brandwachen und vermassten Sicherheitsabständen",
+      "mandatory": true
+     },
+     {
+      "hint": "(sofern für die Beurteilung des Gesuchs notwendig)",
+      "title": "Gebäudeschnitte, Detailpläne der Bühne, Skizzen der Aufstellung, Montage, Fotos der Abschussvorrichtungen der pyrotechnischen Gegenstände",
+      "mandatory": true
+     },
+     {
+      "title": "Kurzbeschrieb und Ablauf der Szenen mit Pyrotechnik, inkl. Aufstellung, Montage, Abschussvorrichtung der pyrotechnischen Gegenstände, deren Konfektionierung, Anzündmittel etc.",
+      "mandatory": true
+     },
+     {
+      "title": "Beschrieb der Sicherheitsvorkehrungen (z.B. Löschmittel, Brandwache, Probe der Szenen mit  Pyrotechnik, Unterbrechen von Zündfolgen, Abbrennplätze mit nicht- oder schwerbrennbarer Unterlage, Sicherheitsabstände zu brennbaren Baustoffen oder Ersatz durch nicht- oder schwerbrennbare Materialien für Bühnenbild, Dekoration, Requisiten, Kostüme etc.) ",
+      "mandatory": false
+     },
+     {
+      "hint": "(sofern für die Beurteilung des Gesuchs notwendig)",
+      "title": "Versicherungsnachweis für das Abbrennen der pyrotechnischen Gegenstände",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 185,
+    "title": "Gesuch für Bühnenfeuerwerk (Indoor - Pyrotechnik)",
+    "datei": "formulare/210__20260826_Gesuch_mit_Zusatzblatt_Buehnenfeuewerk_Indoor-Pyrotechnik.pdf",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 149,
+      "bezeichnung": "Ausgefülltes Gesuchsformular",
+      "source": "dvsh"
+     },
+     {
+      "id": 147,
+      "bezeichnung": "Beschrieb der Sicherheitsvorkehrungen (z.B. Löschmittel, Brandwache, Probe der Szenen, Sicherheitsabstände etc.)",
+      "source": "beide"
+     },
+     {
+      "id": 144,
+      "bezeichnung": "Grundrissplan mit Flucht- und Rettungswegen des Veranstaltungssaals / Zeltes mit eingetragenen, nummerierten",
+      "source": "beide"
+     },
+     {
+      "id": 142,
+      "bezeichnung": "Kopie Ausweis für die Verwendung pyrotechnischer Gegenstände für Bühnenfeuerwerk (BF) des SBFI des verantwortlichen",
+      "source": "beide"
+     },
+     {
+      "id": 146,
+      "bezeichnung": "Kurzbeschrieb und Ablauf der Szenen mit Pyrotechnik, inkl. Aufstellung, Montage, Abschussvorrichtung, Konfektionierung,",
+      "source": "beide"
+     },
+     {
+      "id": 143,
+      "bezeichnung": "Zusatzblatt Bezeichnung der pyrotechnischen Gegenstände",
+      "source": "beide"
+     },
+     {
+      "id": 145,
+      "bezeichnung": "ggf. Gebäudeschnitte, Detailpläne der Bühne, Skizzen der Aufstellung, Montage, Abschussvorrichtungen der",
+      "source": "beide"
+     },
+     {
+      "id": 148,
+      "bezeichnung": "ggf. Versicherungsnachweis für das Abbrennen der pyrotechnischen Gegenstände",
+      "source": "beide"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 149,
+    "form_id": 185,
+    "data_field_id": null,
+    "bezeichnung": "Ausgefülltes Gesuchsformular",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 188,
+  "service": "Dokumentation Blitzschutzsysteme",
+  "dienststelle": "Kantonale Feuerpolizei",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 291,
+    "title": "Anmeldung und Abnahme von Blitzschutzanlagen",
+    "unterlagen": [
+     {
+      "hint": "Vollständig ausgefüllt und unterzeichnet durch die Installationsfirma",
+      "title": "Formular 150 – Blitzschutzanlagen",
+      "mandatory": true
+     },
+     {
+      "hint": "Ohne Grundrissskizze müssen separate Pläne beigelegt werden",
+      "title": "Grundriss mit Massangaben",
+      "mandatory": false
+     },
+     {
+      "hint": "Vom Qualitätssicherungsverantwortlichen unterzeichnet, vor Inbetriebnahme erforderlich",
+      "title": "Übereinstimmungserklärung Brandschutz",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich bei Beitragsgesuchen",
+      "title": "Technischer Beschrieb der Anlage",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich bei Beitragsgesuchen",
+      "title": "Kostenvoranschlag",
+      "mandatory": false
+     },
+     {
+      "hint": "Schriftliche Bestätigung über korrekte Funktion und Montage",
+      "title": "Bestätigung der Installationsfirma",
+      "mandatory": true
+     }
+    ]
+   },
+   {
+    "dvsh_id": 316,
+    "title": "Dokumentation Blitzschutzsysteme",
+    "unterlagen": [
+     {
+      "hint": "",
+      "title": "Formular 150 «Blitzschutzsysteme»",
+      "mandatory": true
+     },
+     {
+      "hint": "",
+      "title": "Grundrissskizze oder separate Pläne des Blitzschutzsystems",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 188,
+    "title": "Formular 150 Blitzschutzsysteme (Neuausgabe 01.07.2024)",
+    "datei": "formulare/Formular_150_Blitzschutzsysteme_ab_01.07.2024.pdf",
+    "beilagenfelder": [
+     {
+      "id": 1316,
+      "name": "Grundriss mit Massangaben"
+     }
+    ],
+    "alle_beilagen": [
+     {
+      "id": 165,
+      "bezeichnung": "Grundriss mit Massangaben",
+      "source": "beide"
+     },
+     {
+      "id": 166,
+      "bezeichnung": "Skizze mit Messwerten oder Plan der Anlage",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": [
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Übereinstimmungserklärung Brandschutz",
+      "source": "dvsh",
+      "obligatorium": "zwingend"
+     },
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Kostenvoranschlag",
+      "source": "dvsh",
+      "obligatorium": "bedingt"
+     }
+    ]
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 166,
+    "form_id": 188,
+    "data_field_id": null,
+    "bezeichnung": "Skizze mit Messwerten oder Plan der Anlage",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 192,
+  "service": "Übereinstimmungserklärung Brandschutz",
+  "dienststelle": "Kantonale Feuerpolizei",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 315,
+    "title": "Übereinstimmungserklärung Brandschutz",
+    "unterlagen": [
+     {
+      "hint": "",
+      "title": "Übereinstimmungserklärung Brandschutz",
+      "mandatory": true
+     },
+     {
+      "hint": "sofern erforderlich",
+      "title": "Bemerkungen zur Übereinstimmungserklärung Brandschutz (z.B. offene Mängel mit Fristen und umgesetzter kompensatorischer Brandschutzmassnahmen)"
+     },
+     {
+      "hint": "Einreichung nur auf Verlangen der zuständigen Feuerpolizei",
+      "title": "die der Übereinstimmungserklärung Brandschutz zugrunde liegenden Dokumente"
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 192,
+    "title": "Übereinstimmungserklärung",
+    "datei": "formulare/Uebereinstimmungserklaerung.pdf",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 189,
+      "bezeichnung": "Übereinstimmungserklärung Brandschutz (Formular)",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": [
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "die der Übereinstimmungserklärung Brandschutz zugrunde liegenden Dokumente",
+      "source": "dvsh",
+      "obligatorium": "bedingt"
+     }
+    ]
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 189,
+    "form_id": 192,
+    "data_field_id": null,
+    "bezeichnung": "Übereinstimmungserklärung Brandschutz (Formular)",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 233,
+  "service": "Erlass von Verfahrenskosten",
+  "dienststelle": "Sekretariat Finanzdepartement",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 215,
+    "title": "Erlass von Verfahrenskosten",
+    "unterlagen": [
+     {
+      "hint": "Muss vollständig und wahrheitsgetreu ausgefüllt und handschriftlich unterzeichnet sein",
+      "title": "Fragebogen Erlasswesen",
+      "mandatory": true
+     },
+     {
+      "hint": "Belege für finanzielle Situation",
+      "title": "Lohnabrechnungen",
+      "mandatory": true
+     },
+     {
+      "hint": "Falls zutreffend",
+      "title": "Abrechnungen der Pensionskasse und der AHV/IV/EL/ALV",
+      "mandatory": false
+     },
+     {
+      "hint": "Falls zutreffend",
+      "title": "Bestätigung Sozialhilfebezug"
+     },
+     {
+      "hint": "Belege für finanzielle Situation",
+      "title": "Mietvertrag",
+      "mandatory": true
+     },
+     {
+      "hint": "Belege für finanzielle Situation",
+      "title": "Krankenkassen-Prämienausweis",
+      "mandatory": true
+     },
+     {
+      "hint": "Falls zutreffend",
+      "title": "Verfügung betreffend Prämienverbilligung",
+      "mandatory": false
+     },
+     {
+      "hint": "Belege für finanzielle Situation",
+      "title": "Aktuelle Bank- und Postauszüge",
+      "mandatory": true
+     },
+     {
+      "hint": "Belege für finanzielle Situation",
+      "title": "Letzte Steuererklärung und -veranlagungsverfügung",
+      "mandatory": true
+     },
+     {
+      "hint": "Belege für finanzielle Situation",
+      "title": "Schuldenverzeichnis"
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 233,
+    "title": "Fragebogen Erlasswesen",
+    "datei": "formulare/215__Fragebogen Erlasswesen.pdf",
+    "beilagenfelder": [
+     {
+      "id": 7298,
+      "name": "Entscheid (unentgeltliche Prozessführung)"
+     }
+    ],
+    "alle_beilagen": [
+     {
+      "id": 307,
+      "bezeichnung": "Aktuelle Bank- und Postauszüge",
+      "source": "beide"
+     },
+     {
+      "id": 302,
+      "bezeichnung": "Arbeitsvertrag",
+      "source": "formular"
+     },
+     {
+      "id": 306,
+      "bezeichnung": "Belege für Mobiliar- und Haftpflichtversicherung",
+      "source": "beide"
+     },
+     {
+      "id": 299,
+      "bezeichnung": "Bestätigung der Sozialhilfebehörde, sofern Sozialhilfe bezogen wird; Bedarfsberechnung",
+      "source": "beide"
+     },
+     {
+      "id": 311,
+      "bezeichnung": "Betreibungsregisterauszug",
+      "source": "dvsh"
+     },
+     {
+      "id": 310,
+      "bezeichnung": "Fragebogen Erlasswesen",
+      "source": "dvsh"
+     },
+     {
+      "id": 303,
+      "bezeichnung": "Hypothekarzins- und Nebenkostenabrechnung",
+      "source": "beide"
+     },
+     {
+      "id": 305,
+      "bezeichnung": "Krankenkassen-Prämienausweis",
+      "source": "beide"
+     },
+     {
+      "id": 300,
+      "bezeichnung": "Lohnausweis des Vorjahres, Lohnabrechnung der letzten drei Monate",
+      "source": "beide"
+     },
+     {
+      "id": 301,
+      "bezeichnung": "Mietvertrag",
+      "source": "beide"
+     },
+     {
+      "id": 304,
+      "bezeichnung": "Verfügung betreffend Prämienverbilligung",
+      "source": "beide"
+     },
+     {
+      "id": 308,
+      "bezeichnung": "letzte Steuererklärung (inkl. Wertschriftenverzeichnis) und letzte Steuerveranlagungsverfügung",
+      "source": "beide"
+     },
+     {
+      "id": 309,
+      "bezeichnung": "weitere Urkunden, welche die finanzielle Situation der gesuchstellenden Partei belegen",
+      "source": "formular"
+     }
+    ],
+    "phase1_ops_gleiches_formular": [
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Abrechnungen der Pensionskasse und der AHV/IV/EL/ALV",
+      "source": "beide",
+      "obligatorium": "bedingt"
+     },
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Schuldenverzeichnis",
+      "source": "beide",
+      "obligatorium": "unbekannt"
+     },
+     {
+      "op": "loeschen",
+      "beilage_id": 302,
+      "bezeichnung": "Arbeitsvertrag",
+      "source": null,
+      "obligatorium": null
+     },
+     {
+      "op": "loeschen",
+      "beilage_id": 309,
+      "bezeichnung": "weitere Urkunden, welche die finanzielle Situation der gesuchstellenden Partei belegen",
+      "source": null,
+      "obligatorium": null
+     }
+    ]
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 299,
+    "form_id": 233,
+    "data_field_id": null,
+    "bezeichnung": "Bestätigung der Sozialhilfebehörde, sofern Sozialhilfe bezogen wird; Bedarfsberechnung",
+    "obligatorium": "bedingt",
+    "bedingung": "sofern Sozialhilfe bezogen wird",
+    "halter": "kanton_andere",
+    "fetchable": 1,
+    "source": "beide",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 300,
+    "form_id": 233,
+    "data_field_id": null,
+    "bezeichnung": "Lohnausweis des Vorjahres, Lohnabrechnung der letzten drei Monate",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "beide",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 303,
+    "form_id": 233,
+    "data_field_id": null,
+    "bezeichnung": "Hypothekarzins- und Nebenkostenabrechnung",
+    "obligatorium": "unbekannt",
+    "bedingung": "Falls zutreffend",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "beide",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 306,
+    "form_id": 233,
+    "data_field_id": null,
+    "bezeichnung": "Belege für Mobiliar- und Haftpflichtversicherung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "beide",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 308,
+    "form_id": 233,
+    "data_field_id": null,
+    "bezeichnung": "letzte Steuererklärung (inkl. Wertschriftenverzeichnis) und letzte Steuerveranlagungsverfügung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "steuerverwaltung",
+    "fetchable": 1,
+    "source": "beide",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 311,
+    "form_id": 233,
+    "data_field_id": null,
+    "bezeichnung": "Betreibungsregisterauszug",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "betreibungsregister",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 281,
+  "service": "Gesuch um Bewilligung einer Namensänderung",
+  "dienststelle": "Amt für Justiz und Gemeinden",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 251,
+    "title": "Gesuch um Bewilligung einer Namensänderung",
+    "unterlagen": [
+     {
+      "hint": "Formular auf dem Internet verfügbar",
+      "title": "Gesuch um Bewilligung einer Namensänderung",
+      "mandatory": true
+     },
+     {
+      "title": "Kopie des Passes oder der ID-Karte",
+      "mandatory": true
+     },
+     {
+      "hint": "Ausgestellt vom Zivilstandsamt des Heimatortes",
+      "title": "Personenstandsausweis",
+      "mandatory": true
+     },
+     {
+      "hint": "z.B. Kopie des Scheidungsurteils, rechtskräftiger Beschluss der Kindesschutzbehörde (erforderlich je nach Situation)",
+      "title": "Ggf. Ausweis über die elterliche Sorge",
+      "mandatory": false
+     },
+     {
+      "hint": "Auch durch Mitunterzeichnung des Gesuchsformulars möglich ",
+      "title": "Ggf. Zustimmungserklärung der Eltern, des gesetzlichen Vertreters oder des Stiefelternteils (erforderlich je nach Situation)",
+      "mandatory": false
+     },
+     {
+      "hint": "Jugendliche über 12 Jahre (erforderlich je nach Situation)",
+      "title": "Schriftliche Stellungnahme des urteilsfähigen Kindes, falls das Gesuch nicht vom Kind selbst gestellt wird.",
+      "mandatory": false
+     },
+     {
+      "hint": "Wenn nicht erhältlich, Bekanntgabe der Adresse (erforderlich je nach Situation)",
+      "title": "Zustimmungserklärung oder Stellungnahme des anderen Elternteils",
+      "mandatory": false
+     },
+     {
+      "hint": "Welche die angeführten Gründe belegen bzw. aus denen die beantragte Namensführung hervorgeht",
+      "title": "Ggf. weitere Unterlagen",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 281,
+    "title": "Namensänderung nach Art. 30 Abs. 1 ZGB – Formular zur Einreichung eines Gesuches",
+    "datei": "formulare/Gesuch  um Namensänderung Art. 30 Abs. 1 ZGB.docx",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 346,
+      "bezeichnung": "Ausweis über die elterliche Sorge",
+      "source": "dvsh"
+     },
+     {
+      "id": 342,
+      "bezeichnung": "Gesuch um Bewilligung einer Namensänderung",
+      "source": "dvsh"
+     },
+     {
+      "id": 343,
+      "bezeichnung": "Kopie des Passes oder der ID-Karte",
+      "source": "dvsh"
+     },
+     {
+      "id": 344,
+      "bezeichnung": "Personenstandsausweis",
+      "source": "dvsh"
+     },
+     {
+      "id": 348,
+      "bezeichnung": "Schriftliche Stellungnahme des urteilsfähigen Kindes",
+      "source": "dvsh"
+     },
+     {
+      "id": 350,
+      "bezeichnung": "Weitere Unterlagen",
+      "source": "dvsh"
+     },
+     {
+      "id": 345,
+      "bezeichnung": "Wohnsitzbescheinigung",
+      "source": "dvsh"
+     },
+     {
+      "id": 347,
+      "bezeichnung": "Zustimmungserklärung des Stiefelternteils",
+      "source": "dvsh"
+     },
+     {
+      "id": 349,
+      "bezeichnung": "Zustimmungserklärung des anderen Elternteils",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": [
+     {
+      "op": "aendern",
+      "beilage_id": 347,
+      "bezeichnung": "Zustimmungserklärung der Eltern, des gesetzlichen Vertreters oder des Stiefelternteils",
+      "source": "dvsh",
+      "obligatorium": "bedingt"
+     }
+    ]
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 345,
+    "form_id": 281,
+    "data_field_id": null,
+    "bezeichnung": "Wohnsitzbescheinigung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "einwohnerregister",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 288,
+  "service": "Gesuch um ordentliche Einbürgerung",
+  "dienststelle": "Amt für Justiz und Gemeinden",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 260,
+    "title": "Gesuch um ordentliche Einbürgerung",
+    "unterlagen": [
+     {
+      "hint": "",
+      "title": "Ausgefülltes Gesuchsformular",
+      "mandatory": true
+     },
+     {
+      "title": "Formular Lebenslauf"
+     },
+     {
+      "hint": "",
+      "title": "Wohnsitzbescheinigungen (Nachweis der erforderlichen Wohnsitzdauer in der Schweiz)",
+      "mandatory": true
+     },
+     {
+      "hint": "Bei verheirateten Personen den Auszug des Ehegatten ebenfalls beilegen, selbst wenn diese oder dieser nicht in das Gesuch einbezogen ist.",
+      "title": "Betreibungsregisterauszug der letzten 5 Jahre (Minderjährige ab 16 Jahren müssen ebenfalls einen Auszug einreichen)",
+      "mandatory": true
+     },
+     {
+      "hint": "Keine Steuerausstände von provisorisch und definitiv geschuldeten Steuern",
+      "title": "Bescheinigung der Steuerverwaltung "
+     },
+     {
+      "hint": " Kein Bezug von Sozialhilfe in den letzten 3 Jahren vor Gesuchstellung, es sei denn, diese wurde vollständig zurückbezahlt.",
+      "title": " Bescheinigung der Sozialhilfebehörde "
+     },
+     {
+      "hint": "fide-Sprachtest, anerkanntes Sprachzertifikat auf Niveau A2 / B1, oder Bestätigung über mindestens 5 Jahre Besuch einer deutschsprachigen Schule, oder Ausbildungsabschluss auf Sekundarstufe II oder Tertiärstufe einer deutschsprachigen Berufsschule/Hochschule/Universtität",
+      "title": "Sprachnachweis, sofern die Muttersprache nicht Deutsch ist.",
+      "mandatory": true
+     },
+     {
+      "hint": "Anstellungsbestätigung, Handelsregisterauszug bei selbständig Erwerbenden, Nachweis über Aus- oder Weiterbildung bei Schülern und Studenten",
+      "title": "Nachweis über die Teilnahme am Wirtschaftsleben oder am Erwerb von Bildung"
+     },
+     {
+      "title": "Personen im vereinfachten Verfahren: Nachweis über die Erfüllung der oblig. Schulpflicht von mind. 8 Jahren in der Schweiz "
+     },
+     {
+      "hint": "Zustimmung zur Einbürgerung des nicht in die Einbürgerung einbezogenen sorgeberechtigten Elternteils oder der gesetzlichen Vertretung",
+      "title": "ggf. Zustimmung bei Minderjährigen oder unter Beistandschaft stehenden Personen "
+     },
+     {
+      "hint": "Personen, welche noch nicht im schweizerischen Zivilstandsregister/Personenstandsregister registriert sind, werden gebeten sich vorab beim Bürgerrechtsdienst des Kantons Schaffhausen über die erforderlichen Dokumente zu erkundigen.",
+      "title": "Zivilstandsdokumente (z.B. Familienausweis / Personenstandsausweis ausgestellt vom Zivilstandsamt in der Schweiz)"
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 288,
+    "title": "Gesuch um ordentliche Einbürgerung in der Schweiz, im Kanton Schaffhausen und in der Gemeinde",
+    "datei": "formulare/Gesuch um ordentliche Einbürgerung.docx",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 415,
+      "bezeichnung": "Beilagen gemäss § 1 der Verordnung zum Bürgerrechtsgesetz",
+      "source": "dvsh"
+     },
+     {
+      "id": 414,
+      "bezeichnung": "Formular Lebenslauf",
+      "source": "dvsh"
+     },
+     {
+      "id": 413,
+      "bezeichnung": "Gesuch um ordentliche Einbürgerung",
+      "source": "dvsh"
+     },
+     {
+      "id": 417,
+      "bezeichnung": "Referenzauskünfte",
+      "source": "dvsh"
+     },
+     {
+      "id": 416,
+      "bezeichnung": "Sprachnachweis",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": [
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Wohnsitzbescheinigungen (Nachweis der erforderlichen Wohnsitzdauer in der Schweiz)",
+      "source": "beide",
+      "obligatorium": "zwingend"
+     },
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Betreibungsregisterauszug der letzten 5 Jahre (Minderjährige ab 16 Jahren müssen ebenfalls einen Auszug einreichen)",
+      "source": "beide",
+      "obligatorium": "zwingend"
+     },
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Bescheinigung der Steuerverwaltung",
+      "source": "beide",
+      "obligatorium": "zwingend"
+     },
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Bescheinigung der Sozialhilfebehörde",
+      "source": "beide",
+      "obligatorium": "zwingend"
+     },
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Nachweis über die Teilnahme am Wirtschaftsleben oder am Erwerb von Bildung",
+      "source": "beide",
+      "obligatorium": "zwingend"
+     },
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Nachweis über die Erfüllung der oblig. Schulpflicht von mind. 8 Jahren in der Schweiz",
+      "source": "dvsh",
+      "obligatorium": "bedingt"
+     },
+     {
+      "op": "loeschen",
+      "beilage_id": 415,
+      "bezeichnung": "Beilagen gemäss § 1 der Verordnung zum Bürgerrechtsgesetz",
+      "source": null,
+      "obligatorium": null
+     },
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Zustimmung bei Minderjährigen oder unter Beistandschaft stehenden Personen",
+      "source": "beide",
+      "obligatorium": "bedingt"
+     },
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Zivilstandsdokumente (z.B. Familienausweis / Personenstandsausweis ausgestellt vom Zivilstandsamt in der Schweiz)",
+      "source": "beide",
+      "obligatorium": "zwingend"
+     }
+    ]
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 413,
+    "form_id": 288,
+    "data_field_id": null,
+    "bezeichnung": "Gesuch um ordentliche Einbürgerung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 417,
+    "form_id": 288,
+    "data_field_id": null,
+    "bezeichnung": "Referenzauskünfte",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 289,
+  "service": "Erleichterte Einbürgerung / Wiedereinbürgerung",
+  "dienststelle": "Amt für Justiz und Gemeinden",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 259,
+    "title": "Erleichterte Einbürgerung / Wiedereinbürgerung ",
+    "unterlagen": []
+   }
+  ],
+  "formulare": [
+   {
+    "id": 289,
+    "title": "Gesuch um erleichterte Einbürgerung Art. 21 Abs. 1 BüG",
+    "datei": "formulare/Gesuchsformular_Art21Abs1.pdf",
+    "beilagenfelder": [
+     {
+      "id": 4122,
+      "name": "Passfoto"
+     }
+    ],
+    "alle_beilagen": [
+     {
+      "id": 421,
+      "bezeichnung": "Erklärung betreffend Beachten der öffentlichen Sicherheit und Ordnung",
+      "source": "dvsh"
+     },
+     {
+      "id": 422,
+      "bezeichnung": "Erklärung betreffend der ehelichen Gemeinschaft",
+      "source": "dvsh"
+     },
+     {
+      "id": 423,
+      "bezeichnung": "Ermächtigung zur Einholung von Auskünften",
+      "source": "dvsh"
+     },
+     {
+      "id": 419,
+      "bezeichnung": "Gesuch um erleichterte Einbürgerung Art. 21 Abs. 1 BüG",
+      "source": "dvsh"
+     },
+     {
+      "id": 424,
+      "bezeichnung": "Information zur Staatsangehörigkeit des Herkunftslandes",
+      "source": "dvsh"
+     },
+     {
+      "id": 420,
+      "bezeichnung": "Informationsblatt zu Art. 21 Abs. 1 BüG",
+      "source": "dvsh"
+     },
+     {
+      "id": 418,
+      "bezeichnung": "passfoto",
+      "source": "formular"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 419,
+    "form_id": 289,
+    "data_field_id": null,
+    "bezeichnung": "Gesuch um erleichterte Einbürgerung Art. 21 Abs. 1 BüG",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 420,
+    "form_id": 289,
+    "data_field_id": null,
+    "bezeichnung": "Informationsblatt zu Art. 21 Abs. 1 BüG",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 421,
+    "form_id": 289,
+    "data_field_id": null,
+    "bezeichnung": "Erklärung betreffend Beachten der öffentlichen Sicherheit und Ordnung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 422,
+    "form_id": 289,
+    "data_field_id": null,
+    "bezeichnung": "Erklärung betreffend der ehelichen Gemeinschaft",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 423,
+    "form_id": 289,
+    "data_field_id": null,
+    "bezeichnung": "Ermächtigung zur Einholung von Auskünften",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 424,
+    "form_id": 289,
+    "data_field_id": null,
+    "bezeichnung": "Information zur Staatsangehörigkeit des Herkunftslandes",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ }
+]

@@ -1,0 +1,192 @@
+{
+ "key": "D151",
+ "entscheid": "(b): Formular 151 bekommt eine eigene Service-Zeile «Gesuch um Kostenübernahmegarantie (KÜG) IVSE Bereich B». Die Zeile gehört dem Sozialamt und trägt den Hinweis «nicht im DVSH». Formular 151 verlässt den Service 403 (DVSH 351, nur A/D). Die Datei bleibt unverändert, und am DVSH wird nichts geändert.",
+ "begruendung": "Das DVSH hat den Service 351 auf die Bereiche A und D für Kinder und Jugendliche zugeschnitten. Der Titel lautet «gemäss IVSE A/D», die Formulardefinition bietet ivse_bereich schon seit Fassung 1 nur mit A und D an, und die Voraussetzung heisst «Kind oder Jugendliche …». Am 14.10.2026 hat der Modellierer zudem die Voraussetzung «Für erwachsene Personen (Bereich B): Einwilligung der Person erforderlich» und den Ablaufschritt «Kostenbeteiligung (Bereich B)» aus Fassung 1 gestrichen. Bereich B steht in 351 nur noch im Satz über den Beitritt des Kantons, und dieser Satz nennt ebenso Bereich C. Er beschreibt also die Mitgliedschaft des Kantons, nicht den Umfang des Services. Auf diesen Satz allein hatte sich die strenge Prüfung vom 30.11.2026 gestützt, als sie 151 mit Sicherheit «mittel» unter 403 beliess. Formular 151 bietet nur «IVSE-Bereich B» an und gilt Erwachsenen mit Behinderung (Invalidität, Hilflosigkeitsgrad, Pflegestufe). Es verlangt die Einwilligung der erwachsenen Person (IVSE Art. 27 Abs. 3) und nennt eine andere innerkantonal zuständige Stelle als die A/D-Fassung. sh.ch bietet es eigens als «KÜG IVSE Bereich B» an. Es ist also dasselbe KÜG-Verfahren der IVSE (Art. 19, 26 f.), aber ein Fall, den das DVSH bewusst nicht modelliert. Nach der Regel des Inhabers bleibt ein solches echtes kantonales Verfahren als Service mit dem Hinweis «nicht im DVSH» stehen. Option (a) widerspräche dem heutigen DVSH-Schnitt, denn in der Formulardefinition von 351 lässt sich ein B-Gesuch gar nicht stellen. Option (c) passt nicht, weil 151 alle fünf Kriterien der strengen Prüfung erfüllt (T1–T5 «ja», so schon am 30.11.).",
+ "belege": [
+  "DVSH 351, Abzüge 28.10. und 26.11. (dvsh_service, Fassung 6 vom 14.10.2026): title «Gesuch Kostenübernahmegarantie gemäss IVSE A/D»; form_definitions ivse_bereich options [\"A\", \"D\"]; voraussetzungen «Kind oder Jugendliche mit besonderen Betreuungs- und Förderungsbedürfnissen»; kurzbeschreibung «Gesuch um Kostenübernahmegarantie (KÜG) für Kinder und Jugendliche mit besonderen Betreuungs- und Förderungsbedürfnissen …»; ablauf nur 5 Schritte, Schritt 2 neu mit «Vor der Erteilung einer Kostenübernahmegarantien für den Bereich D (Sonderschule) muss die Bewilligung durch das Erziehungsdepartement … eingeholt werden»",
+  "DVSH 351, Abzug 03.09. (../DVSH/dvsh_harvest_2026-09-03.json, services['351'].service.payload, Fassung 1 vom 08.07.2026): prerequisites[4] «Für erwachsene Personen (Bereich B): Einwilligung der Person erforderlich»; processSteps[6] «Kostenbeteiligung (Bereich B)»: «Für erwachsene invalide Personen in Wohnheimen/Tagesstätten: Person trägt Kosten teilweise/vollständig aus Einkommen und Vermögen nach Wohnkanton-Regeln …»; kurzbeschreibung «… für Personen mit besonderen Betreuungs- und Förderungsbedürfnissen …»; formDefinitions ivse_bereich schon damals [\"A\", \"D\"]. Fassungen 2–6 alle am 14.10.2026 (versions[] im Abzug 28.10.). quellen_aenderung DVSH 2026-10-28, Schlüssel 351, art geaendert: felder u. a. kurzbeschreibung, voraussetzungen, unterlagen, ablauf",
+  "DVSH 351, beschreibung (Abzug 26.11.): Bereich B steht nur im Beitrittssatz, der auch C nennt: «Der Kanton Schaffhausen ist der IVSE in den Bereichen A (stationäre Einrichtungen für Kinder und Jugendliche), B (Einrichtungen für invalide Erwachsene), C (Suchtbereich) und D (Sonderschulung) beigetreten.»",
+  "Formular 151 (textutil, formulare/2025 Gesuch um Kostenübernahmegarantie.docx, sha256 64d9e843…): «IVSE-Bereich  B» (ein einziges Ankreuzfeld); «Angebot auf Pflegeheimliste»; «Angaben zur Invalidität», «IV Grad %», «Hilflosigkeitsgrad», «Pflegestufe»; «Bestätigung und Einwilligung: Die oder der handlungsfähige Erwachsene oder die gesetzliche Vertretung bestätigen die Angaben»; «Innerkantonal zuständige Stelle des Standortkantons: Soziale Angebote, Kant. Sozialamt IVSE-Verbindungsstelle»; Kopfzeile (header2.xml) «Interkantonale Vereinbarung für soziale Einrichtungen (IVSE) Kanton Schaffhausen», Fusszeile (footer2.xml) «Version Juni 2024»",
+  "Formular 151, Auswahllisten in word/document.xml: Leistungen «Wohnen», «Wohnen mit Beschäftigung», «Geschützte Arbeit», «Beschäftigung Externe», «Beschäftigung Interne», «Integrationsarbeitsplatz», «Wohnen Intensivbetreuung», «Zusatz Intensivbetreuung»; Leistungsstufe «Stufe 0»–«Stufe 4»; Beistandschaft «Umfassende Beistandschaft», «Andere Beistandschaft» u. a.; Invalidität «IV-Rente», «AHV-Rente», «Invalid gem. ATSG/keine IV-Rente» u. a.",
+  "Formular 403 (formulare/351__Gesuch KUEG IVSE A_D.pdf, sha256 ba482dc7… = DVSH 351 submission_endpoint): «Angaben zur Einrichtung IVSE-Bereich  A   D»; «Name und Adresse Vater», «Sorgeberechtigter Elternteil», «Jugendstrafrechtliche Massnahme»; innerkantonal zuständige Stelle «Kanton Schaffhausen / Dienststelle Primar- u. Sekundarstufe I Aufsicht Sonderschulung und Therapien»; Fusszeile «Version 1.6.2015»",
+  "IVSE (law 380, SHR 850.130): Art. 2 Abs. 1 Ziff. 2 «Bereich B: Einrichtungen für erwachsene, invalide Personen oder Einheiten solcher Einrichtungen gemäss dem Bundesgesetz … (IFEG)»; Art. 26 Abs. 1 «Die Verbindungsstelle des Standortkantons holt vor der Unterbringung oder vor dem Eintritt der Person bei der Verbindungsstelle des Wohnkantons die Kostenübernahmegarantie ein»; Art. 27 Abs. 3 «Gesuche um eine Kostenübernahmegarantie zu Gunsten von erwachsenen Personen erfordern deren Einwilligung»; danach Abschnitt «3.4 Regeln für erwachsene Personen mit Behinderungen gemäss Bereich B»",
+  "form_check 151 (31.07.2026): status «aktuell», online_url sh.ch …/IVSE-Verbindungsstelle-15538450-DE.html, note «Auf Seite IVSE B als «Gesuch um Kostenübernahmegarantie (KÜG) IVSE Bereich B»; Dateiname identisch.»",
+  "Gegenbeleg, strenge Prüfung 30.11. (quellen/dokumente/panel_2026-11-30/strenge_pruefung/gruppen.json, Gruppe 21, form_id 151, Erst- und Zweitprüfung): urteil «behalten» unter 403, t1–t5 «ja», sicherheit «mittel», Begründung «Das DVSH beschreibt den KÜG-Service für die Bereiche A bis D, nur der Name nennt A/D.»; dvsh_abgleich.json F151, zweit_grund: «‹mittel› bleibt, weil Titel und Datei nur A/D nennen». Gestützt nur auf den Beitrittssatz. Formulardefinition [A, D], die Voraussetzung «Kind oder Jugendliche» und die Streichungen vom 14.10. wurden nicht gewogen",
+  "dvsh_abgleich formular 151 (Abzug 26.11.): grund dvsh_anders_geschnitten, korrekt unklar, vorschlag entscheid_noetig, ziel_service_id 403. Befund: «einen B-Service gibt es in keinem Abzug, auch nicht unter den 19 Sozialamt-Services … Ob B ein eigener Service ist, müssen Inhaber bzw. Sozialamt entscheiden.»; beleg «sha 64d9e84306a1 in keinem Abzug». dvsh_service org_id 21: 19 Services",
+  "form.dvsh_match 151 (208 Zeichen, abgeschnitten): «zuordnung (wahrscheinlich): DVSH 'Gesuch Kostenübernahmegarantie gemäss IVSE A/D' beschreibt ausdrücklich auch Bereich B (Einrichtungen für invalide Erwachsene) und das Sozialamt als IVSE-Verbindungsstelle fü». citygov/present/assets/dashboard/dashboard.js:2673 zeigt bei /konsolidiert|zuordnung/ «↳ diesem DVSH-Service zugeordnet». Der alte Vermerk wäre unter einer Zeile ohne DVSH-Modell irreführend",
+  "service_thema_grund 403 (zweitgeprueft 1): «Zweitprüfung: Die IVSE-Bereiche A und D betreffen nur Kinder und Jugendliche (Kinder- und Jugendheime, externe Sonderschulung), nicht Erwachsene (Bereich B).»",
+  "labels.DEFINITION['service'] (citygov/core/labels.py): «Ein echtes Verfahren des Kantons, das das DVSH nicht modelliert …, steht ebenfalls darin, mit dem Hinweis «nicht im DVSH».»; docs/bereinigung_2026-11-30.md: «genuine procedures DVSH does not model stay as services marked «nicht im DVSH»». Vorbilder: Service 152 (Sozialamt, in_dvsh 0, Abgleich dvsh_dienststelle_teilweise / ja / behalten) und Zeile 689 «Meldungen an die Heimaufsicht» (neu 2026-11-30)",
+  "Suche im Abzug 26.11. und in allen drei Harvest-Dateien: «Kostenübernahmegarantie» kommt nur in DVSH 351 vor. «IVSE» steht sonst nur in recht_bund von DVSH 363 und 365 (Investitionsbeiträge an IFEG-Bauten), dort als Rechtsgrundlage. portal_service, shep_service, online_formular und online_ziel enthalten weder «IVSE» noch «Kostenübernahmegarantie». «Kostenübernahme» allein trifft nur die Hospitalisations-Kostengutsprache (DVSH 205, Service 65) und DVSH 201",
+  "Owner-Auftrag 2026-12-13 (Docstring citygov/load/migrate_2026_12_13.py): «Do what you think best and makes most sense for the three formulare, Beilage and so forth»; Schritt 6 nennt «The four open points (Formulare 151, 435, 426; the Beilage of 513)»"
+ ],
+ "umsetzung": [
+  {
+   "tabelle": "service",
+   "aktion": "INSERT neue Zeile (idempotent über slug, Gate: slug noch frei oder schon art='service'; Kennung vergibt kennungen.py)",
+   "details": {
+    "slug": "sozialamt-gesuch-kueg-ivse-b",
+    "name": "Gesuch um Kostenübernahmegarantie (KÜG) IVSE Bereich B",
+    "name_alt": null,
+    "dienststelle": "Sozialamt",
+    "department": "Departement des Innern",
+    "in_dvsh": 0,
+    "art": "service",
+    "description": "Gesuch um Kostenübernahmegarantie (KÜG) nach der Interkantonalen Vereinbarung für soziale Einrichtungen (IVSE, SHR 850.130) für erwachsene Personen mit Behinderung in Einrichtungen des IVSE-Bereichs B (Wohnen, Tagesstruktur, geschützte Arbeit). Die Einrichtung füllt das Gesuch aus, die erwachsene Person oder ihre gesetzliche Vertretung bestätigt die Angaben und willigt ein (IVSE Art. 27 Abs. 3), die IVSE-Verbindungsstelle des Sozialamts (Soziale Angebote) bearbeitet es (IVSE Art. 26). Im DVSH nicht modelliert: DVSH 351 deckt nur die Bereiche A und D (Kinder und Jugendliche).",
+    "notes": "Entscheid D151 (13.12.2026): von Service 403 abgetrennt; Name wie auf der sh.ch-Seite der IVSE-Verbindungsstelle (form_check 151, 31.07.2026).",
+    "name_alt_hinweis": "Prüfung 13.12.2026: kein Name aus einer Quelle; der Tauschvorschlag steht unter «offen»."
+   }
+  },
+  {
+   "tabelle": "service_thema",
+   "aktion": "INSERT OR IGNORE zwei Themengruppen für die neue Zeile (service_id = id von slug sozialamt-gesuch-kueg-ivse-b). Nötig, sonst schlägt validate_db fehl: «services have neither a Themengruppe nor a recorded reason»",
+   "details": [
+    {
+     "service_slug": "sozialamt-gesuch-kueg-ivse-b",
+     "thema_id": 18,
+     "gruppe": "Behinderung",
+     "rang": 1
+    },
+    {
+     "service_slug": "sozialamt-gesuch-kueg-ivse-b",
+     "thema_id": 17,
+     "gruppe": "Soziale Sicherheit",
+     "rang": 2
+    }
+   ]
+  },
+  {
+   "tabelle": "service_thema_grund",
+   "aktion": "INSERT OR IGNORE Begründung (zweitgeprueft 0; höchstens 300 Zeichen wie load_themen.py und alle bestehenden Zeilen)",
+   "details": {
+    "service_slug": "sozialamt-gesuch-kueg-ivse-b",
+    "grund": "Erwachsene mit Behinderung in Einrichtungen des IVSE-Bereichs B (IVSE Art. 2 Abs. 1 Ziff. 2, IFEG). «Behinderung» zuerst, «Soziale Sicherheit» für die Finanzierung, wie bei Service 152. Nicht «Kinder und Jugendliche»: das betrifft nur die Bereiche A und D (Service 403).",
+    "zweitgeprueft": 0
+   }
+  },
+  {
+   "tabelle": "form",
+   "aktion": "UPDATE Formular 151: service_id 403 -> neue Zeile (nur WHERE id=151 AND service_id=403). dvsh_match: den veralteten, abgeschnittenen Vermerk ersetzen (Gate: vorher = heutiger Wert). Der neue Text enthält weder «zuordnung» noch «konsolidiert», damit dashboard.js nicht «↳ diesem DVSH-Service zugeordnet» anzeigt",
+   "details": {
+    "id": 151,
+    "service_id": {
+     "vorher": 403,
+     "nachher_slug": "sozialamt-gesuch-kueg-ivse-b"
+    },
+    "dvsh_match": {
+     "vorher": "zuordnung (wahrscheinlich): DVSH 'Gesuch Kostenübernahmegarantie gemäss IVSE A/D' beschreibt ausdrücklich auch Bereich B (Einrichtungen für invalide Erwachsene) und das Sozialamt als IVSE-Verbindungsstelle fü",
+     "nachher": "nicht im DVSH (Entscheid D151, 13.12.2026): KÜG für IVSE-Bereich B (erwachsene Personen mit Behinderung). DVSH 351 «Gesuch Kostenübernahmegarantie gemäss IVSE A/D» bietet nur A und D an (ivse_bereich A, D; Voraussetzung «Kind oder Jugendliche»); die Voraussetzung für Bereich B hat das DVSH am 14.10.2026 gestrichen."
+    },
+    "unveraendert": [
+     "title",
+     "slug",
+     "source_file",
+     "file_hash",
+     "publisher_dienststelle",
+     "purpose"
+    ]
+   }
+  },
+  {
+   "tabelle": "service_requirement",
+   "aktion": "UPDATE OR IGNORE (WHERE service_id=403 AND requirement_id IN Liste; Gate: data_point_key beginnt mit 'sozialamt-2025-gesuch-um-kosten-bernahmegarantie::'). Die Auto-Entwurf-Zeilen von Formular 151 folgen dem Formular, nach dem Grundsatz von migrate_2026_11_27 «Legacy rows … follow the Formular». Dieser Grundsatz galt dort nur für aufgelöste Zeilen; bei 95/96 → 689 blieben die Altzeilen am 30.11. bei 66. Kein Löschen; die Zeilen 14531–14534 von Formular 403 bleiben bei 403",
+   "details": {
+    "von_service_id": 403,
+    "nach_service_slug": "sozialamt-gesuch-kueg-ivse-b",
+    "requirement_ids": [
+     5558,
+     5559,
+     5560,
+     5561,
+     5562,
+     5563,
+     5564,
+     5565,
+     5566,
+     5567
+    ],
+    "bleiben_bei_403": [
+     14531,
+     14532,
+     14533,
+     14534
+    ],
+    "loeschen": false
+   }
+  },
+  {
+   "tabelle": "finding",
+   "aktion": "UPDATE Auto-Entwurf-Notiz von Formular 151: service_id 403 -> neue Zeile (nur WHERE id=154 AND fingerprint=… AND service_id=403). Finding 396 von Formular 403 bleibt",
+   "details": {
+    "id": 154,
+    "fingerprint": "autodraft-sozialamt-2025-gesuch-um-kosten-bernahmegarantie",
+    "service_id": {
+     "vorher": 403,
+     "nachher_slug": "sozialamt-gesuch-kueg-ivse-b"
+    },
+    "bleibt": {
+     "id": 396,
+     "service_id": 403
+    }
+   }
+  },
+  {
+   "tabelle": "dvsh_abgleich",
+   "aktion": "UPDATE (art='formular', ref_id=151): umgesetzt vermerken und ziel_service_id auf die neue Zeile setzen. Das entspricht allen bisherigen umgesetzt-Zeilen, deren Ziel gleich dem heutigen Service oder NULL ist. grund, korrekt, vorschlag, befund, beleg und abzug des Urteils vom 26.11. bleiben stehen, wie bei 95/96",
+   "details": {
+    "art": "formular",
+    "ref_id": 151,
+    "ziel_service_id": {
+     "vorher": 403,
+     "nachher_slug": "sozialamt-gesuch-kueg-ivse-b"
+    },
+    "umgesetzt": "2026-12-13: unter die neue Zeile «Gesuch um Kostenübernahmegarantie (KÜG) IVSE Bereich B» gestellt (nicht im DVSH; DVSH 351 deckt nur A/D; Entscheid D151 im Auftrag des Inhabers, «Im Zweifel wie das DVSH»)",
+    "unveraendert": [
+     "grund",
+     "korrekt",
+     "vorschlag",
+     "befund",
+     "beleg",
+     "dvsh_id",
+     "abzug"
+    ]
+   }
+  },
+  {
+   "tabelle": "dvsh_abgleich",
+   "aktion": "INSERT OR IGNORE (art='service', ref_id = id der neuen Zeile): warum die neue Zeile nicht im DVSH ist, nach dem Muster von Service 152",
+   "details": {
+    "art": "service",
+    "ref_slug": "sozialamt-gesuch-kueg-ivse-b",
+    "grund": "dvsh_dienststelle_teilweise",
+    "korrekt": "ja",
+    "vorschlag": "behalten",
+    "dvsh_id": null,
+    "ziel_service_id": null,
+    "abzug": "2026-11-26",
+    "befund": "Eine Einrichtung beantragt über die IVSE-Verbindungsstelle des Sozialamts die Kostenübernahmegarantie für eine erwachsene Person mit Behinderung (IVSE-Bereich B). Ergebnis ist die Garantie des Wohnkantons, also ein Service. Das DVSH hat das Sozialamt mit 19 Services modelliert, darunter nur den A/D-Service 351 für Kinder und Jugendliche: Die Formulardefinition bietet ivse_bereich nur mit A und D an, die Voraussetzung lautet «Kind oder Jugendliche …». Die Voraussetzung für Bereich B und den Ablaufschritt «Kostenbeteiligung (Bereich B)» aus Fassung 1 hat das DVSH am 14.10.2026 gestrichen; Bereich B steht in 351 nur noch im Satz über den Beitritt des Kantons, der auch Bereich C nennt. in_dvsh=0 stimmt.",
+    "beleg": "DVSH 351 (Abzüge 28.10., 26.11.): Titel «… gemäss IVSE A/D», form_definitions ivse_bereich [A, D], voraussetzungen «Kind oder Jugendliche …», kurzbeschreibung «… für Kinder und Jugendliche …». Abzug 03.09. (Fassung 1 vom 08.07.2026): «Für erwachsene Personen (Bereich B): Einwilligung der Person erforderlich», Ablaufschritt 6 «Kostenbeteiligung (Bereich B)», kurzbeschreibung «… für Personen …»; Fassungen 2–6 vom 14.10.2026. Formular 151: «IVSE-Bereich B», «Angaben zur Invalidität», «Bestätigung und Einwilligung», «Version Juni 2024». sh.ch IVSE-Verbindungsstelle (form_check 151, 31.07.2026): «Gesuch um Kostenübernahmegarantie (KÜG) IVSE Bereich B». IVSE Art. 2 Abs. 1 Ziff. 2, Art. 26, Art. 27 Abs. 3. «Kostenübernahmegarantie» steht in keinem anderen DVSH-Modell, weder portal_service noch shep_service enthält ein IVSE-Angebot."
+   }
+  },
+  {
+   "tabelle": "dvsh_service, dvsh_organisation, quellen_aenderung, service 403 (Zeile, Themen, Begründung), form 403, Datei formulare/2025 Gesuch um Kostenübernahmegarantie.docx",
+   "aktion": "KEINE Änderung (Gate: dvsh_abdruck vorher = nachher; DVSH 351 bleibt mit service_id 403 verknüpft; Formular 403 bleibt einziges Formular von 403; form_id-gebundene Zeilen von 151 – form_field 11, data_field 2, form_check, form_disclosure 2, form_gestaltung, formular_partei 2, datenpunkt_partei 5, partei_urteil, document 156 – folgen dem Formular ohne Änderung; Kennung sh:formular:sozialamt-2025-gesuch-um-kosten-bernahmegarantie-form bleibt aktiv)",
+   "details": {
+    "dvsh_service.351.service_id": 403,
+    "form.403.service_id": 403,
+    "service_thema.403": [
+     [
+      10,
+      1
+     ],
+     [
+      18,
+      2
+     ]
+    ],
+    "datei_unveraendert": true,
+    "sha256_151": "64d9e84306a18652e4dd77ff25af32b6ba603d8c660f45ba6a8042ec4afded78"
+   }
+  }
+ ],
+ "offen": "Was die Zweitprüfung geändert hat (der Entscheid (b) selbst hält):\na) Belege berichtigt. Der letzte Beleg war falsch: «Kostenübernahme» steht auch in DVSH 201 und 205 sowie in portal_service und shep_service (Hospitalisation, Service 65), und «IVSE» steht als Rechtsgrundlage auch in DVSH 363 und 365. Er lautet jetzt genau: «Kostenübernahmegarantie» nur in 351, «IVSE» sonst nur als Rechtsgrundlage. quellen_aenderung 351 hat nicht nur kurzbeschreibung und voraussetzungen geändert, sondern u. a. auch unterlagen und ablauf. Neu belegt ist der am 14.10. gestrichene Ablaufschritt «Kostenbeteiligung (Bereich B)» aus Fassung 1.\nb) Gegenbeleg aufgenommen. Die strenge Prüfung vom 30.11. (vom Inhaber am 01.12. angenommen) hatte 151 in Erst- und Zweitprüfung unter 403 belassen, Sicherheit «mittel», gestützt nur auf den Beitrittssatz. Der Vorschlag hatte das verschwiegen. Die Begründung erklärt jetzt, warum dieser Satz den Service nicht erweitert: Er nennt auch C. Sie ist zudem auf höchstens 6 Sätze gekürzt.\nc) service_thema_grund auf 270 Zeichen gekürzt. load_themen.py schneidet bei 300 ab, und alle bestehenden Zeilen sind höchstens 300 Zeichen lang. Die Themen sind Pflicht, sonst schlägt validate_db fehl.\nd) name_alt ohne den Zusatz «· Einrichtungen für invalide Erwachsene». In bestehenden Zeilen trennt «·» zwei frühere Namen, keine Beschreibung.\ne) Zum Vorbild für service_requirement und finding: «wie 2026-11-27/30» stimmte nicht. Altzeilen folgten dort nur bei aufgelösten Zeilen; bei 95/96 → 689 blieben sie bei 66. Der Schritt bleibt trotzdem (data_point_key nennt das Formular, nichts wird gelöscht), mit Gate auf den Schlüssel-Präfix.\nf) Begründet, warum dvsh_match ersetzt werden muss: dashboard.js zeigt bei «zuordnung» oder «konsolidiert» «↳ diesem DVSH-Service zugeordnet».\n\nWeiterhin offen (aus dem Vorschlag):\n1) Dem Sozialamt melden (DVSH-Lücke, Abschnitt 5 der Prüfliste). DVSH 351 nennt Bereich B im Beitrittssatz, modelliert die KÜG für B aber nicht, obwohl sh.ch Formular 151 anbietet. Das Amt könnte einen Service «KÜG IVSE B» anlegen oder die Beschreibung auf A/D eingrenzen. Am DVSH wird nichts geändert.\n2) Reihenfolge im Build. load_dvsh_abgleich.py baut dvsh_abgleich aus der Datei vom 26.11. neu auf. Dabei käme ziel 403 zurück, umgesetzt ginge verloren (umgesetzt() verlangt Ziel None oder das Zielformular), und die neue Service-Zeile im Abgleich fiele weg. load_themen (über run_begriffe.py) leert service_thema. Deshalb migrate_2026_12_13.py (idempotent) danach erneut laufen lassen oder die Einträge in die Evidenz aufnehmen. entscheid_schritt() steht heute auf SystemExit und muss diese Schritte noch umsetzen. Die Evidenzdatei quellen/korrekturen/abgleich_2026-12-13.json gibt es noch nicht.\n3) Kennzahlen: Services 442 → 443, ohne DVSH 80 → 81 (README-Zählung), Formulare unverändert. Per Diff von data_export.json neu ableiten und die volle build.sh-Kette laufen lassen. kennungen.py vergibt die neue Service-Kennung.\n4) Ausserhalb von D151: Die 11 Felder von 151 sind rechtlich noch nicht beurteilt (Finding 154). purpose spricht von einer «ausserkantonalen IVSE-Einrichtung», obwohl Schaffhausen Standortkanton ist; ein späterer Panel-Lauf kann das klären. Ebenfalls ausserhalb: Formulare 95/96 unter 689 tragen noch «zuordnung (wahrscheinlich): …» und zeigen damit fälschlich «diesem DVSH-Service zugeordnet». Ihre Altzeilen (Findings 98/99, 12 service_requirement) stehen noch bei 66.\n5) Name: sh.ch-Bezeichnung vom 31.07.2026. Will der Inhaber parallel zum DVSH-Titel benennen, lassen sich name und name_alt («Gesuch Kostenübernahmegarantie gemäss IVSE B») tauschen."
+}

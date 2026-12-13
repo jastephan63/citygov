@@ -1,0 +1,300 @@
+{
+ "key": "D435",
+ "entscheid": "(b) Formular 435 wird als inhaltsgleiches Duplikat entfernt. Formular 425 bleibt (behalten_als 425) und bekommt die Beilage «Zustimmung zur Kurzarbeit (Formular 716.315)» mit Quelle Formular. In 425 fehlt keine Angabe von 435. Die Entfernung gilt nur, solange die Datei von 425 die Seiten 716.315 enthält.",
+ "begruendung": "Formular 435 ist kein eigenes Blatt des Verfahrens. Es sind dieselben zwei Seiten, die die Datei von Formular 425 schon als Seiten 3–4 enthält: Text, 22 Formularfelder und deren Lage sind gleich, und jede Angabe von 435 ist bereits ein Datenfeld oder Teilfeld von 425. DVSH 295 führt das Verfahren mit einem einzigen «vollständigen Voranmeldeformular» und nennt die Zustimmung nirgends. Zwei Formularzeilen zählen dieselben Angaben doppelt, darunter AHV-Nummern natürlicher Personen. Darum wird 435 wie die Duplikate vom 30.11.2026 entfernt, geprüft über den Inhalt statt über den Hash. Eine Kategorie passt nicht: Die Zustimmung ist Voraussetzung der Anrechnung (Art. 33 Abs. 1 lit. d AVIG), und das amtliche Blatt verlangt sie. 425 bekommt die Beilage, die sein eigener Text verlangt («Zudem sind beizulegen: … Nr. 716.315»). Die Entfernung hängt an der gebündelten Datei von 425 (Ausgabe 716.300 d 05.2013). Wird diese durch eine Ausgabe ohne die Seiten 716.315 ersetzt, braucht die Zustimmung wieder ein eigenes Formular; der Beleg hält diese Bedingung fest.",
+ "belege": [
+  "pypdf, selbst geprüft: Text von formulare/Zustimmung KA_716-315-d_ausfuellbar.pdf S. 1 == formulare/Voranmeldung und Zustimmung KAE.pdf S. 3 (je 457 Zeichen), S. 2 == S. 4 (je 1129 Zeichen); beide beginnen «0716315 – 001 – 06 - 2008 716.315 d 6.2008»",
+  "AcroForm, selbst geprüft: 22 volle Feldnamen auf 435 S. 1 und auf 425 S. 3 gleich (Firma, Betrieb-Betriebsabteilung, Beginn der Kurzarbeit, Ende der Kurzarbeit, AHV-Nummer1–9, Name und Vorname1–9). Auf 425 stehen die Namen am Elternfeld, die Widgets selbst haben kein /T. /Rect gleich, MediaBox beide 595.22×842, /Rotate 90 auf 435 S. 1 und auf 425 S. 3",
+  "PDF-Metadaten: 425 Creator 'PDFsam Basic v3.3.5', ModDate 2019-02-14 (zusammengefügte Datei); 435 Title 'Microsoft Word - 716-315 d_BC.DOC', Author 'seco-sea' (Einzeldatei des SECO)",
+  "Formular 425 S. 2 (sha256 48f1ff3e…): «Zudem sind beizulegen: … Formular „Zustimmung zur Kurzarbeit“, Nr. 716.315»",
+  "form_field 425 enthält alle 22 Widgets von 435: firma-44, betrieb-betriebsabteilung-45, beginn-der-kurzarbeit-46, ende-der-kurzarbeit-47, ahv-nummer-…-48 bis -56, name-und-vorname1-57 bis name-und-vorname9-65",
+  "Zuordnung der data_field (DB, nur lesend): 4984 «Firma» → 4922 Teil 6461 «Firma und genaue Adresse» (source_widgets enthalten 'Firma'); 4985 «Betrieb / Betriebsabteilung» → 4925 (source_widgets ['Betriebsabteilung Name','Betrieb-Betriebsabteilung']); 4986 → 4928 Teil 6470 «von»; 4987 → 4928 Teil 6471 «bis»; 4988 [AHV-Nummer, Name und Vorname] → 4936 [AHV-Nummer, Name und Vorname, Unterschrift]; 6555→6480, 6556→6481. Es fehlt keine Angabe.",
+  "Rückseite 716.315 (435 S. 2 = 425 S. 4), Ziff. 1: anrechenbar nur für Arbeitnehmende, «welche ihr Einverständnis zur Kurzarbeit auf diesem Formular bestätigen». Abs. 2: bei Ausdehnung der Kurzarbeit auf weitere Personen ein zusätzliches Exemplar des Formulars. Ziff. 2: «Die Bestätigung der Arbeitnehmervertretung ersetzt die Bestätigung durch das Formular» (Silbentrennung «er-setzt» am Zeilenende aufgelöst)",
+  "data_field 4936.format ist in der DB nach 80 Zeichen abgeschnitten («… bei mehr Personen zusä»; 40 format-Werte haben genau 80 Zeichen, ein Altfehler). Der Zweck der Einzeldatei, das zusätzliche Exemplar, ist darum aus der Rückseite belegt, nicht aus diesem Feld.",
+  "dvsh_service 295 unterlagen: «eService-Eingabe «Voranmeldung Kurzarbeit» oder vollständiges Voranmeldeformular» (Pflicht), Organigramm, Handelsregisterauszug, Umsatzzahlen, Auftragsbestände; in keinem Textfeld (title, kurzbeschreibung, beschreibung, voraussetzungen, unterlagen, ablauf, documents, externe_links, sources) steht 'Zustimmung' oder '716.315'; form_definitions leer",
+  "data_field_legal_basis, selbst gezählt: 13 Zitate auf 435. 8 stehen schon beim Ziel (AVIG 36 auf 4922/4928, AVIV 52 auf 4925, AVIV 58 und AVIG 35 auf 4928, AVIG 33 und 96 auf 4936). 5 werden nicht übernommen (4984: AVIG 31, AVIV 59; 4985: AVIG 32, AVIG 36; 4988: AVIV 59), Gründe im Beleg.",
+  "form_disclosure: 435 (146, 217, 154) und 425 (141, 213, 149) nennen dieselben Empfänger mit denselben Artikeln (Arbeitslosenkasse auf_anfrage 1242, Ausgleichsstelle der ALV systematisch 2282, Suva systematisch 1276)",
+  "formular_partei 425: 1 Arbeitgeber, 5 Zustimmende Arbeitnehmende (natürliche Person, mehrere), 6 Betriebsabteilung; deckt die drei Parteien von 435 ab",
+  "dvsh_abgleich formular 435 (Abzug 26.11.2026): grund 'duplikat', korrekt 'teilweise', vorschlag 'entscheid_noetig': «Seiten 1–2 sind textgleich mit den Seiten 3–4 der Datei von Formular 425»",
+  "Strenge Prüfung 30.11.2026 (quellen/dokumente/panel_2026-11-30/strenge_pruefung/gruppen.json), Formular 425: Die sh.ch-Seite …-1297588-DE.html bietet neben 'Voranmeldung und Zustimmung KAE.pdf' auch 'Voranmeldung KAE_716-300_d_V4.2-ausfuellbar.pdf' an. Zweitprüfung: die neuere Ausgabe sei «eine Pflegefrage der Datei, kein Grund zum Streichen». Daher die Bedingung gilt_solange.",
+  "Präzedenz quellen/korrekturen/entfernt_2026-11-30.json: 154 grund 'duplikat', behalten_als 498; 410 grund 'duplikat', behalten_als 499; Inhaberentscheid «delete the duplicates». Die Regel «When in doubt, do what the DVSH does» stammt vom 30.11.2026 (docs/bereinigung_2026-11-30.md).",
+  "Gate-Test, selbst ausgeführt (nur lesend, load_verfahren.rueckfuehrbar): «Zustimmung zur Kurzarbeit (Formular 716.315)» ist für 425 mit Quelle formular, dvsh und beide = False. Die Formularquellen von 425 sind nur 'beantwortung der fragen 9 bis 12 separates blatt', 'organigramm des gesamtbetriebes', 'handelsregisterauszug'.",
+  "kennung/canonical_attribute: sh:angabe:eSH-0010:shortTimeWorkStartDate (1876) und …EndDate (1877) sind aktiv, n_instances 1, n_forms 1, nur auf 4986/4987. Nach der Entfernung werden sie «entfallen».",
+  "kennungen._abloesungen_anwenden: «if not ra or not rn or not grund: raise RuntimeError(…Grund fehlt…)». Jede Ablösung braucht ihren eigenen grund.",
+  "form_check 435: 'aktuell', sh.ch …/Kurzarbeits--und-Schlechtwetterentsch-digung-1833027-DE.html (31.07.2026): die Einzeldatei wird auf sh.ch weiter angeboten; DVSH nennt sie nicht"
+ ],
+ "umsetzung": [
+  {
+   "tabelle": "form, form_field, dvsh_service (Gate vor dem Schreiben)",
+   "aktion": "prüfen, bei Abweichung abbrechen, ohne etwas zu schreiben",
+   "details": {
+    "form_435": {
+     "service_id": 425,
+     "file_hash": "6a866705d5db007eed0ddb7b6d085b96791d1e049a9bf6b163568a3950ba7788"
+    },
+    "form_425": {
+     "service_id": 425,
+     "file_hash": "48f1ff3eed1121c2a393c223f7e7460ef6149e29ac56aeff839be34970167cf6"
+    },
+    "inhalt": "pypdf: Text 435 S.1 == 425 S.3 und 435 S.2 == 425 S.4; 22 volle Feldnamen (auf 425 am Elternfeld) und /Rect gleich, /Rotate 90 auf 435 S.1 und 425 S.3 (statt des Hash-Gates der Duplikate vom 30.11., das hier zu Recht scheitern würde)",
+    "zuordnung": {
+     "4984": "4922 Teil 6461",
+     "4985": "4925",
+     "4986": "4928 Teil 6470",
+     "4987": "4928 Teil 6471",
+     "4988": "4936",
+     "6555": "6480",
+     "6556": "6481"
+    },
+    "kein_verweis_auf_435": [
+     "online_formular.gegenstueck_form_id",
+     "portal_korrektur.richtig_form_id",
+     "dokument_urteil.form_id"
+    ],
+    "dvsh_abdruck": "dvsh_service und dvsh_organisation vorher = nachher"
+   }
+  },
+  {
+   "tabelle": "quellen/korrekturen/entfernt_2026-12-13.json (Beleg, kein DB-Schritt; von citygov.core.entfernt gelesen)",
+   "aktion": "Eintrag für Formular 435 anlegen",
+   "details": {
+    "gruende": {
+     "duplikat": "dasselbe Formular ein zweites Mal (dieselbe Datei oder dieselben Seiten in der Datei eines anderen Formulars)"
+    },
+    "formulare": [
+     {
+      "form_id": 435,
+      "service_id": 425,
+      "titel": "Zustimmung zur Kurzarbeit",
+      "datei": "formulare/Zustimmung KA_716-315-d_ausfuellbar.pdf",
+      "sha256": "6a866705d5db007eed0ddb7b6d085b96791d1e049a9bf6b163568a3950ba7788",
+      "kennung": "sh:formular:arbeitsamt-zustimmung-ka-716-315-d-ausfuellbar-form",
+      "grund": "duplikat",
+      "duplikat_art": "inhaltsgleich: Seiten 3–4 der Datei von Formular 425 (sha256 48f1ff3e…)",
+      "behalten_als": 425,
+      "felder": [
+       4984,
+       4985,
+       4986,
+       4987,
+       4988
+      ],
+      "befund": "SECO-Formular 716.315 d (6.2008). Text, 22 Felder und deren Lage sind gleich wie auf S. 3–4 der Datei von Formular 425; jede Angabe ist ein Datenfeld oder Teilfeld von 425. DVSH 295 nennt die Zustimmung nicht. Formular 425 führt sie als Beilage, die sein Text verlangt.",
+      "gilt_solange": "Die Datei von Formular 425 (Ausgabe 716.300 d 05.2013, mit PDFsam gebündelt) enthält die Seiten 716.315. Wird sie durch eine Ausgabe ohne diese Seiten ersetzt (sh.ch bietet daneben «Voranmeldung KAE_716-300_d_V4.2-ausfuellbar.pdf» an), ist dieser Eintrag zu überprüfen: Die Zustimmung braucht dann wieder ein eigenes Formular, und die Sperre von entfernt.dateien() in ingest_new.py für sha256 6a866705… ist für diesen Fall aufzuheben.",
+      "beleg": "Regel des Inhabers vom 30.11.2026: «When in doubt, do what the DVSH does» (docs/bereinigung_2026-11-30.md). Entscheid des Inhabers vom 13.12.2026: «Do what you think best and makes most sense for the three formulare, Beilage and so forth». pypdf- und Feldvergleich (siehe Gate); Formular 425 S. 2: «Zudem sind beizulegen: … Formular „Zustimmung zur Kurzarbeit“, Nr. 716.315»; DVSH 295 (Abzug 26.11.2026) ohne 'Zustimmung'/'716.315'."
+     }
+    ],
+    "uebertrag": {
+     "435_425": {
+      "felder": [],
+      "tabellen": [],
+      "inventar": true,
+      "zitate_nicht_uebernommen": [
+       {
+        "feld": "Firma (4984 → 4922)",
+        "zitate": "AVIG Art. 31 (1219); AVIV Art. 59 (2247)",
+        "grund": "4922 trägt AVIG Art. 36 und 88; Art. 31 regelt den Anspruch der Arbeitnehmenden, Art. 59 die Unterlagen, keiner nennt die Firma"
+       },
+       {
+        "feld": "Betrieb / Betriebsabteilung (4985 → 4925)",
+        "zitate": "AVIG Art. 32 (1220); AVIG Art. 36 (1224)",
+        "grund": "4925 trägt AVIV Art. 52; Art. 32 Abs. 4 ist die Delegation, die AVIV Art. 52 ausführt (bei 4924 schon zitiert), ein Kandidat für die Prüfung der Rechtsgrundlagen; Art. 36 Abs. 2 lit. a verlangt Zahlen, nicht den Namen"
+       },
+       {
+        "feld": "Zustimmende Arbeitnehmende (4988 → 4936)",
+        "zitate": "AVIV Art. 59 (2247)",
+        "grund": "4936 trägt AVIG Art. 33 (Abs. 1 lit. d) und Art. 96; Art. 59 nennt die Zustimmung nicht"
+       }
+      ],
+      "zitate_schon_beim_ziel": 8
+     }
+    },
+    "begriffe_ohne_vorschlag": {
+     "elemente": []
+    }
+   }
+  },
+  {
+   "tabelle": "beilage",
+   "aktion": "INSERT als Entscheid-Schritt mit eigenem Zitat-Gate (nicht über die allgemeine Beilagenliste: rueckfuehrbar() lehnt sie ab, weil 425 kein Beilagenfeld dafür hat)",
+   "details": {
+    "form_id": 425,
+    "data_field_id": null,
+    "bezeichnung": "Zustimmung zur Kurzarbeit (Formular 716.315)",
+    "obligatorium": "zwingend",
+    "bedingung": "ersetzbar durch die schriftliche Bestätigung der Arbeitnehmervertretung, wenn die kantonale Amtsstelle zustimmt",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "formular",
+    "last_checked": "agent (Abgleich 2026-12-13, quellen-rückgeführt)",
+    "zitat_gate": [
+     {
+      "datei": "formulare/Voranmeldung und Zustimmung KAE.pdf",
+      "sha256": "48f1ff3eed1121c2a393c223f7e7460ef6149e29ac56aeff839be34970167cf6",
+      "seite": 2,
+      "text": "Formular „Zustimmung zur Kurzarbeit“, Nr. 716.315"
+     },
+     {
+      "seite": 4,
+      "text": "kann mit Zustimmung der kantonalen Amtsstelle die Arbeitnehmervertretung",
+      "hinweis": "Leerraum und Zeilenumbruch normalisieren"
+     }
+    ]
+   }
+  },
+  {
+   "tabelle": "document",
+   "aktion": "UPDATE (durch migrate_2026_11_27b.entfernen, weil behalten_als gesetzt ist)",
+   "details": {
+    "id": 463,
+    "form_id": {
+     "vorher": 435,
+     "nachher": 425
+    },
+    "classification_note": "anhängen: ' | Duplikat; modelliert wird Formular #425 (Formular 435 entfernt am 13.12.2026)'"
+   }
+  },
+  {
+   "tabelle": "panel_review, data_subfield, data_field_legal_basis, datenpunkt_partei, formular_partei, partei_urteil, form_disclosure, form_check, form_gestaltung, form_similarity, field_mapping, form_field, dvsh_abgleich, data_field",
+   "aktion": "DELETE durch migrate_2026_11_27b.entfernen(c, e, n, datum=\"13.12.2026\"); erwartete Zeilenzahlen als Gate",
+   "details": {
+    "panel_review": 2,
+    "panel_review_zeilen": [
+     "partei:435",
+     "subjekt:4988"
+    ],
+    "data_subfield": 2,
+    "data_subfield_ids": [
+     6555,
+     6556
+    ],
+    "data_field_legal_basis": 13,
+    "datenpunkt_partei": 6,
+    "formular_partei": 3,
+    "partei_urteil": 1,
+    "form_disclosure": 3,
+    "form_disclosure_ids": [
+     146,
+     217,
+     154
+    ],
+    "form_check": 1,
+    "form_gestaltung": 1,
+    "form_similarity": 0,
+    "field_mapping": 22,
+    "form_field": 22,
+    "dvsh_abgleich": {
+     "art": "formular",
+     "ref_id": 435,
+     "zeilen": 1
+    },
+    "data_field": 5,
+    "data_field_ids": [
+     4984,
+     4985,
+     4986,
+     4987,
+     4988
+    ],
+    "ohne_zeilen": [
+     "beilage",
+     "formflow",
+     "form_outcome",
+     "rechtsmittel_verdikt",
+     "finding",
+     "retention_decision"
+    ]
+   }
+  },
+  {
+   "tabelle": "form",
+   "aktion": "DELETE",
+   "details": {
+    "id": 435,
+    "slug": "arbeitsamt-zustimmung-ka-716-315-d-ausfuellbar-form",
+    "bleibt": {
+     "id": 425,
+     "service_id": 425,
+     "aenderung": "keine ausser der neuen Beilage"
+    }
+   }
+  },
+  {
+   "tabelle": "begriff_label, begriff_vorschlag",
+   "aktion": "nichts löschen (geprüft)",
+   "details": {
+    "einheit_nur_auf_435": [
+     1424,
+     "betrieb / betriebsabteilung"
+    ],
+    "begriff_label_zeilen": 0,
+    "begriff_vorschlag_zeilen": 0,
+    "verschwindende_bezeichnungen_ohne_vorschlag": [
+     "beginn der kurzarbeit",
+     "ende der kurzarbeit",
+     "betrieb / betriebsabteilung"
+    ]
+   }
+  },
+  {
+   "tabelle": "kennung (Build-Schritt kennungen.py über quellen/kennung_abloesungen.json)",
+   "aktion": "Ablösungen eintragen, jede mit eigenem «grund» (gleiche Art); die übrigen Kennungen von 435 und zwei eSH-Angaben werden «entfallen»",
+   "details": {
+    "abloesungen": [
+     {
+      "alt": "sh:formular:arbeitsamt-zustimmung-ka-716-315-d-ausfuellbar-form",
+      "neu": "sh:formular:arbeitsamt-voranmeldung-und-zustimmung-kae-form",
+      "grund": "Entscheid vom 13.12.2026 (quellen/korrekturen/entfernt_2026-12-13.json): inhaltsgleiches Duplikat von Formular 425."
+     },
+     {
+      "alt": "sh:formular:arbeitsamt-zustimmung-ka-716-315-d-ausfuellbar-form:feld:2",
+      "neu": "sh:formular:arbeitsamt-voranmeldung-und-zustimmung-kae-form:feld:4",
+      "grund": "Entscheid vom 13.12.2026 (quellen/korrekturen/entfernt_2026-12-13.json): inhaltsgleiches Duplikat von Formular 425."
+     },
+     {
+      "alt": "sh:formular:arbeitsamt-zustimmung-ka-716-315-d-ausfuellbar-form:feld:5",
+      "neu": "sh:formular:arbeitsamt-voranmeldung-und-zustimmung-kae-form:feld:15",
+      "grund": "Entscheid vom 13.12.2026 (quellen/korrekturen/entfernt_2026-12-13.json): inhaltsgleiches Duplikat von Formular 425."
+     },
+     {
+      "alt": "sh:formular:arbeitsamt-zustimmung-ka-716-315-d-ausfuellbar-form:feld:5:teil:1",
+      "neu": "sh:formular:arbeitsamt-voranmeldung-und-zustimmung-kae-form:feld:15:teil:1",
+      "grund": "Entscheid vom 13.12.2026 (quellen/korrekturen/entfernt_2026-12-13.json): inhaltsgleiches Duplikat von Formular 425."
+     },
+     {
+      "alt": "sh:formular:arbeitsamt-zustimmung-ka-716-315-d-ausfuellbar-form:feld:5:teil:2",
+      "neu": "sh:formular:arbeitsamt-voranmeldung-und-zustimmung-kae-form:feld:15:teil:2",
+      "grund": "Entscheid vom 13.12.2026 (quellen/korrekturen/entfernt_2026-12-13.json): inhaltsgleiches Duplikat von Formular 425."
+     }
+    ],
+    "hinweis": "kennungen._abloesungen_anwenden verlangt «grund» in jedem Eintrag (sonst RuntimeError «Grund fehlt»); alt muss «entfallen», neu «aktiv» und von derselben Art sein",
+    "entfallen": [
+     "…:feld:1 (Ziel 4922 Teil 1 ist ein Teilfeld)",
+     "…:feld:3 und …:feld:4 (Ziele 4928 Teil 1/2 sind Teilfelder)",
+     "sh:angabe:eSH-0010:shortTimeWorkStartDate (canonical_attribute 1876, n_instances 1, nur Feld 4986)",
+     "sh:angabe:eSH-0010:shortTimeWorkEndDate (canonical_attribute 1877, n_instances 1, nur Feld 4987)",
+     "sh:angabe:eCH-0108:localUnitMasterData (canonical_attribute 375, nur Feld 4985; 425 führt die Angabe als Feld 4925 mit eCH-0108 name, Element 1539 — eine Ablösung wäre geraten)"
+    ],
+    "angabe_grund": "Auf 425 sind Beginn und Ende die Teilfelder 6470/6471 mit eCH-0046 dateFrom/dateTo (eSH überschattet nie eCH); eine Ablösung durch diese allgemeinen Angaben wäre geraten und unterbleibt. eSH-0010: n_live sinkt um 2, n_felder (Momentaufnahme) bleibt."
+   }
+  },
+  {
+   "tabelle": "formulare/ (Datei, kein DB-Schritt)",
+   "aktion": "git rm wie bei den Entfernungen vom 30.11.2026 (der Git-Verlauf behält die Datei; entfernt.dateien() hält ingest_new.py von ihr fern, siehe gilt_solange)",
+   "details": {
+    "datei": "formulare/Zustimmung KA_716-315-d_ausfuellbar.pdf",
+    "sha256": "6a866705d5db007eed0ddb7b6d085b96791d1e049a9bf6b163568a3950ba7788"
+   }
+  },
+  {
+   "tabelle": "requirement, service_requirement",
+   "aktion": "unverändert lassen (wie die Präzedenz: entfernen() löst nur field_mapping)",
+   "details": {
+    "requirement_nur_auf_435": 22,
+    "service_requirement_zeilen": 22,
+    "hinweis": "alte automatische Entwurfsschicht; die Databank hat schon 2241 Requirements ohne Zuordnung"
+   }
+  }
+ ],
+ "offen": "ÄNDERUNGEN DER ZWEITPRÜFUNG. Option (b) hält. Text, Felder, /Rect, Zuordnung, Zeilenzahlen und DVSH-Befund habe ich selbst nachgeprüft. Korrigiert habe ich Folgendes:\n(1) Neue Bedingung «gilt_solange» im Beleg, mit Nennung in der Begründung. Die Strenge Prüfung vom 30.11. fand auf derselben sh.ch-Seite neben der gebündelten Datei von 425 (716.300 d 05.2013) die Ausgabe «Voranmeldung KAE_716-300_d_V4.2-ausfuellbar.pdf». Ersetzt man 425 einmal durch eine Ausgabe ohne die Seiten 716.315, verschwindet die Zustimmung aus der Databank. ingest_new.py würde die Einzeldatei dann wegen entfernt.dateien() nie wieder aufnehmen. Der Vorschlag hatte diese Abhängigkeit nicht erfasst.\n(2) Kennungen: kennungen._abloesungen_anwenden bricht ab, wenn ein Eintrag keinen eigenen «grund» hat. Der Vorschlag hatte den Grund nur einmal oben stehen; jetzt hat jeder Eintrag seinen eigenen. Neu aufgeführt: Die Angabe-Kennungen sh:angabe:eSH-0010:shortTimeWorkStartDate und …EndDate (canonical_attribute 1876/1877, nur auf 435) werden «entfallen». Eine Ablösung gibt es nicht, weil sie geraten wäre. Der eSH-Entwurf eSH-0010 verliert damit zwei Elemente (n_live −2). Der Vorschlag nannte das nicht, obwohl er «nichts verloren» sagt.\n(3) Wortlaut: Art. 33 Abs. 1 lit. d AVIG macht die Zustimmung zur Voraussetzung der Anrechnung, nicht zur «Pflichtunterlage». Die Pflicht zum Blatt ergibt sich aus dem Formular selbst. Die Regel «When in doubt, do what the DVSH does» stammt vom 30.11.2026, nicht vom 13.12.; der Beleg ist entsprechend korrigiert.\n(4) Belege: 4936.format ist in der DB nach 80 Zeichen abgeschnitten (ein Altfehler, 40 Werte betroffen). Der Zweck «zusätzliches Exemplar» ist darum mit der Rückseite belegt. Das Zitat «er-setzt» habe ich aufgelöst. Ergänzt habe ich die Zitatbilanz (13 Zitate, davon 8 schon beim Ziel, 5 nicht übernommen), /Rotate 90 und dass die Feldnamen auf 425 am Elternfeld stehen.\n\nWEITER OFFEN (aus dem Vorschlag, bestätigt):\n1. migrate_2026_12_13.entscheid_schritt() bricht noch mit «noch nicht umgesetzt» ab. Nötig sind zwei Schritte: (a) entfernen() mit dem Eintrag aus entfernt_2026-12-13.json, abgesichert durch das Inhalts-Gate statt des Hash-Gates vom 30.11.; (b) die neue Beilage mit Zitat-Gate auf sha256 48f1ff3e….\n2. Die Beilage hält nicht dauerhaft. load_verfahren.py löscht «agent%»-Zeilen, und rueckfuehrbar() lehnt die Beilage ab (selbst getestet: False). Sie muss in den Input des nächsten Verfahrens-Panels, oder das Gate muss den Formulartext als Quelle lernen.\n3. AVIG Art. 32 Abs. 4 kommt als zusätzliche Grundlage für 4925 in Frage, zur Prüfung der Rechtsgrundlagen. Die Definition von 4925 nennt nur die Betriebsabteilung; auf dem Zustimmungsblatt kann im Feld auch der Betrieb stehen.\n4. DVSH-Lücke nur melden, nicht im DVSH ändern: DVSH 295 fehlt die Unterlage «Zustimmung zur Kurzarbeit» (716.315). Sie gehört in den Bericht ans Arbeitsamt bzw. die KAST.\n5. sh.ch bietet die Einzeldatei weiter an. Auf dem Dashboard steht 435 dann unter «Entfernt» mit «behalten als 425»; die Suche findet die Zustimmung über die Beilage und über Datenfeld 4936.\n6. Ausgabe von 425 klären: 716.300 d 05.2013 gegen V4.2 auf sh.ch bzw. 10040d auf arbeit.swiss (Frage 10b verlangt 2 Jahre, das DVSH 4). Wer 425 ersetzt, muss zuerst «gilt_solange» von 435 abarbeiten.\n7. Commit nur nach dem «yes» des Inhabers, Push nur auf sein Wort. Danach build.sh vollständig laufen lassen (kennungen.py, Export, Gates) und git status prüfen."
+}

@@ -34,6 +34,48 @@ ARTEN = {"bewilligung", "verfuegung", "bestaetigung", "registereintrag",
 
 
 
+def beilage_quellen(c):
+    """The sources a Beilage may trace to, per Formular: (att, txt, dvsh_txt) — att {form_id: {id of an
+    attachment field}}, txt {form_id: [normalised attachment-field names and Beilagen-checklist values]},
+    dvsh_txt {form_id: [normalised unterlagen text, one per DVSH model of the service]}. Shared with the
+    migrations that add or correct single Beilagen (the same gate as this loader)."""
+    att, txt, dvsh_txt = {}, {}, {}
+    for r in c.execute("SELECT id, form_id, name, data_type, allowed_values FROM data_field"):
+        base = txt.setdefault(r["form_id"], [])
+        if r["data_type"] == "attachment":
+            att.setdefault(r["form_id"], set()).add(r["id"])
+            base.append(norm(r["name"]))
+        if r["data_type"] in ("multiselect", "enum") and re.search(r"eilage|nterlagen", r["name"] or ""):
+            try:
+                base.extend(norm(v) for v in json.loads(r["allowed_values"] or "[]"))
+            except Exception:
+                pass
+    # every DVSH model of the service counts (a service can carry several): one unterlagen list per
+    # model (a Beilage must trace to ONE model)
+    for r in c.execute("SELECT f.id fid, dv.unterlagen FROM form f JOIN dvsh_service dv ON dv.service_id=f.service_id "
+                       "ORDER BY f.id, dv.dvsh_id"):
+        try:
+            u = json.loads(r["unterlagen"] or "[]")
+        except Exception:
+            u = []
+        dvsh_txt.setdefault(r["fid"], []).append(norm(" ".join(str(x) for x in u)))
+    return att, txt, dvsh_txt
+
+
+def rueckfuehrbar(txt, dvsh_txt, fid, bez, source):
+    """Does the Beilage «bez» of Formular fid stand in the source it names (formular / dvsh / beide)?"""
+    k = norm(bez)
+    toks = [t for t in k.split() if len(t) > 3][:4]
+
+    def hit(hay):
+        return hay and (k[:60] in hay or (toks and all(t in hay for t in toks)))
+    if source in ("formular", "beide") and hit(" ".join(txt.get(fid, []))):
+        return True
+    if source in ("dvsh", "beide") and any(hit(t) for t in dvsh_txt.get(fid, [])):
+        return True
+    return False
+
+
 def main():
     src = sys.argv[1]
     nur = {int(x) for x in sys.argv[sys.argv.index("--nur") + 1].split(",") if x.strip()} \
@@ -46,30 +88,13 @@ def main():
     c = connect(st)
     rejected = []
 
-    # source evidence per form: attachment fields, checklist values, DVSH text
-    att = {}          # form_id -> {data_field_id, ...}
-    txt = {}          # form_id -> normalised text of all form-side sources
-    for r in c.execute("SELECT id, form_id, name, data_type, allowed_values FROM data_field"):
-        base = txt.setdefault(r["form_id"], [])
-        if r["data_type"] == "attachment":
-            att.setdefault(r["form_id"], set()).add(r["id"])
-            base.append(norm(r["name"]))
-        if r["data_type"] in ("multiselect", "enum") and re.search(r"eilage|nterlagen", r["name"] or ""):
-            try:
-                base.extend(norm(v) for v in json.loads(r["allowed_values"] or "[]"))
-            except Exception:
-                pass
-    # every DVSH model of the service counts (a service can carry several): the unterlagen one
-    # list per model (a Beilage must trace to ONE model), the Entscheid texts kept apart by « | »
-    dvsh_txt, dvsh_raw, portal_raw = {}, {}, {}
-    for r in c.execute("SELECT f.id fid, dv.unterlagen, dv.title titel, dv.kurzbeschreibung, dv.ablauf "
+    # source evidence per form: attachment fields, checklist values, DVSH unterlagen (beilage_quellen),
+    # and the Entscheid texts of every DVSH model, kept apart by « | »
+    att, txt, dvsh_txt = beilage_quellen(c)
+    dvsh_raw, portal_raw = {}, {}
+    for r in c.execute("SELECT f.id fid, dv.title titel, dv.kurzbeschreibung, dv.ablauf "
                        "FROM form f JOIN dvsh_service dv ON dv.service_id=f.service_id ORDER BY f.id, dv.dvsh_id"):
         fid = r["fid"]
-        try:
-            u = json.loads(r["unterlagen"] or "[]")
-        except Exception:
-            u = []
-        dvsh_txt.setdefault(fid, []).append(norm(" ".join(str(x) for x in u)))   # one text per model
         try:
             ab = " ".join(str(x) for x in json.loads(r["ablauf"] or "[]"))
         except Exception:
@@ -93,15 +118,7 @@ def main():
                                norm(f"{r['titel']} {r['kurzbeschreibung'] or ''} {_text(r['ablauf'], ('titel', 'text'))}")).strip(" |")
 
     def traceable(fid, bez, source):
-        k = norm(bez)
-        toks = [t for t in k.split() if len(t) > 3][:4]
-        def hit(hay):
-            return hay and (k[:60] in hay or (toks and all(t in hay for t in toks)))
-        if source in ("formular", "beide") and hit(" ".join(txt.get(fid, []))):
-            return True
-        if source in ("dvsh", "beide") and any(hit(t) for t in dvsh_txt.get(fid, [])):
-            return True
-        return False
+        return rueckfuehrbar(txt, dvsh_txt, fid, bez, source)
 
     c.execute("DELETE FROM beilage WHERE last_checked LIKE 'agent%'" + scope)
     nb = 0

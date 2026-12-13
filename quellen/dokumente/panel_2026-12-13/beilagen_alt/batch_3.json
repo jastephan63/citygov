@@ -1,0 +1,1162 @@
+[
+ {
+  "service_id": 339,
+  "service": "Bewirtschafterwechsel NICHT-DZ-Betrieb",
+  "dienststelle": "Landwirtschaftsamt",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 125,
+    "title": "Bewirtschafterwechsel Rebbau NICHT-DZ-Betrieb",
+    "unterlagen": [
+     {
+      "hint": "",
+      "title": "Vollständig ausgefülltes und von beiden Bewirtschaftern unterzeichnetes Formular",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 339,
+    "title": "Meldeformular Bewirtschafterwechsel",
+    "datei": "formulare/Meldeformular Bewirtschafterwechsel.pdf",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 558,
+      "bezeichnung": "Angaben zum bisherigen Bewirtschafter",
+      "source": "dvsh"
+     },
+     {
+      "id": 559,
+      "bezeichnung": "Angaben zum neuen Bewirtschafter",
+      "source": "dvsh"
+     },
+     {
+      "id": 560,
+      "bezeichnung": "Bankverbindung",
+      "source": "dvsh"
+     },
+     {
+      "id": 555,
+      "bezeichnung": "Bestätigung SVA-Anmeldungen",
+      "source": "formular"
+     },
+     {
+      "id": 557,
+      "bezeichnung": "Betriebs-Nummer",
+      "source": "dvsh"
+     },
+     {
+      "id": 565,
+      "bezeichnung": "Betriebsführungserklärung",
+      "source": "dvsh"
+     },
+     {
+      "id": 551,
+      "bezeichnung": "Kopie Berufsbildungsnachweis (EFZ, Attest, Erstausbildung)",
+      "source": "formular"
+     },
+     {
+      "id": 553,
+      "bezeichnung": "Kopie Praxisnachweis (inkl. Lohnabrechnungen)",
+      "source": "formular"
+     },
+     {
+      "id": 556,
+      "bezeichnung": "Meldeformular Bewirtschafterwechsel",
+      "source": "dvsh"
+     },
+     {
+      "id": 552,
+      "bezeichnung": "Nachweis Ehedauer",
+      "source": "formular"
+     },
+     {
+      "id": 562,
+      "bezeichnung": "Nachweis der Ausbildung oder Berufserfahrung",
+      "source": "dvsh"
+     },
+     {
+      "id": 564,
+      "bezeichnung": "SVA-Anmeldung",
+      "source": "dvsh"
+     },
+     {
+      "id": 561,
+      "bezeichnung": "Steuerregister-Nummer (PID-Nummer)",
+      "source": "dvsh"
+     },
+     {
+      "id": 554,
+      "bezeichnung": "Unterlagen Betriebsübernahme (Pachtvertrag, Kaufvertrag, Inventarliste, Flächen)",
+      "source": "formular"
+     },
+     {
+      "id": 563,
+      "bezeichnung": "Übernahmeart",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 556,
+    "form_id": 339,
+    "data_field_id": null,
+    "bezeichnung": "Meldeformular Bewirtschafterwechsel",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 557,
+    "form_id": 339,
+    "data_field_id": null,
+    "bezeichnung": "Betriebs-Nummer",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "kanton_andere",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 558,
+    "form_id": 339,
+    "data_field_id": null,
+    "bezeichnung": "Angaben zum bisherigen Bewirtschafter",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 559,
+    "form_id": 339,
+    "data_field_id": null,
+    "bezeichnung": "Angaben zum neuen Bewirtschafter",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 560,
+    "form_id": 339,
+    "data_field_id": null,
+    "bezeichnung": "Bankverbindung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 561,
+    "form_id": 339,
+    "data_field_id": null,
+    "bezeichnung": "Steuerregister-Nummer (PID-Nummer)",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "steuerverwaltung",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 562,
+    "form_id": 339,
+    "data_field_id": null,
+    "bezeichnung": "Nachweis der Ausbildung oder Berufserfahrung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 563,
+    "form_id": 339,
+    "data_field_id": null,
+    "bezeichnung": "Übernahmeart",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 564,
+    "form_id": 339,
+    "data_field_id": null,
+    "bezeichnung": "SVA-Anmeldung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "kanton_andere",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 565,
+    "form_id": 339,
+    "data_field_id": null,
+    "bezeichnung": "Betriebsführungserklärung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 356,
+  "service": "Auflösen einer AG: Beurkundung beim Handelsregisteramt",
+  "dienststelle": "Sekretariat Volkswirtschaftsdepartement",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 79,
+    "title": "Auflösen einer AG: Beurkundung beim Handelsregisteramt",
+    "unterlagen": [
+     {
+      "hint": "Von der Urkundsperson/Notar ausgestellt",
+      "title": "Öffentliche Urkunde",
+      "mandatory": true
+     },
+     {
+      "hint": "Die Handelsregisteranmeldung wird bei einer Beurkundung durch das Handelsregisteramt vom Amt erstellt. Es ist zwingend vom Verwaltungsrat zu unterzeichnen",
+      "title": "Handelsregisteranmeldung",
+      "mandatory": true
+     },
+     {
+      "hint": "Sofern erforderlich; im Original einzureichen",
+      "title": "Wahlannahmeerklärungen der Liquidatoren",
+      "mandatory": true
+     },
+     {
+      "hint": "Nur erforderlich, sofern als Liquidationsadresse ein c/o-Domizil angemeldet wird, im Original einzureichen",
+      "title": "Domizilhaltererklärung",
+      "mandatory": false
+     },
+     {
+      "title": "Unterzeichnetes Beurkundungsgesuch",
+      "mandatory": true
+     },
+     {
+      "title": "Passkopien sämtlicher Urkundsparteien",
+      "mandatory": true
+     },
+     {
+      "hint": "Pass, ID, ausländischer Pass / Personalausweis oder Ausländerausweis. Führerausweis genügt nicht",
+      "title": "Gültiger amtlicher Ausweis",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 356,
+    "title": "Verbindliches* Gesuch um Beurkundung: Auflösung einer Aktiengesellschaft",
+    "datei": "formulare/AG Gesuch um Auflösung.pdf",
+    "beilagenfelder": [
+     {
+      "id": 4209,
+      "name": "Ausweiskopien (Pass oder ID)"
+     },
+     {
+      "id": 4210,
+      "name": "Domizilhaltererklärung"
+     }
+    ],
+    "alle_beilagen": [
+     {
+      "id": 570,
+      "bezeichnung": "Ausweiskopien (Pass oder ID)",
+      "source": "formular"
+     },
+     {
+      "id": 579,
+      "bezeichnung": "Bestätigung des Revisionsexperten",
+      "source": "dvsh"
+     },
+     {
+      "id": 571,
+      "bezeichnung": "Domizilhaltererklärung",
+      "source": "beide"
+     },
+     {
+      "id": 577,
+      "bezeichnung": "Gültiger amtlicher Ausweis",
+      "source": "dvsh"
+     },
+     {
+      "id": 573,
+      "bezeichnung": "Handelsregisteranmeldung",
+      "source": "dvsh"
+     },
+     {
+      "id": 578,
+      "bezeichnung": "Nummer, Datum und Seite des Schweizerischen Handelsamtsblattes",
+      "source": "dvsh"
+     },
+     {
+      "id": 576,
+      "bezeichnung": "Passkopien sämtlicher Urkundsparteien",
+      "source": "dvsh"
+     },
+     {
+      "id": 575,
+      "bezeichnung": "Unterzeichnetes Beurkundungsgesuch",
+      "source": "dvsh"
+     },
+     {
+      "id": 574,
+      "bezeichnung": "Wahlannahmeerklärungen der Liquidatoren",
+      "source": "dvsh"
+     },
+     {
+      "id": 572,
+      "bezeichnung": "Öffentliche Urkunde",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 578,
+    "form_id": 356,
+    "data_field_id": null,
+    "bezeichnung": "Nummer, Datum und Seite des Schweizerischen Handelsamtsblattes",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "bund",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 579,
+    "form_id": 356,
+    "data_field_id": null,
+    "bezeichnung": "Bestätigung des Revisionsexperten",
+    "obligatorium": "unbekannt",
+    "bedingung": "Erforderlich nur bei Löschungsanmeldung vor Ablauf des Sperrjahres (nach drei Monaten). Der Revisionsexperte muss bestätigen, dass die Schulden getilgt sind und",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 360,
+  "service": "Anmeldung Auflösung / Löschung Kollektivgesellschaft",
+  "dienststelle": "Handelsregisteramt",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 73,
+    "title": "Anmeldung Auflösung / Löschung Kollektivgesellschaft",
+    "unterlagen": [
+     {
+      "title": "Anmeldeformular Auflösung/Löschung Kollektivgesellschaft",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 360,
+    "title": "Anmeldung an das Handelsregisteramt des Kantons Schaffhausen – Auflösung/Löschung Kollektivgesellschaft",
+    "datei": "formulare/Anmeldeformular Auflösung, Löschung Kollektivgesellschaft.pdf",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 581,
+      "bezeichnung": "Anmeldeformular Auflösung/Löschung Kollektivgesellschaft",
+      "source": "dvsh"
+     },
+     {
+      "id": 584,
+      "bezeichnung": "Gültiges Ausweisdokument zur Vorlage",
+      "source": "dvsh"
+     },
+     {
+      "id": 583,
+      "bezeichnung": "Kopie eines gültigen Ausweisdokuments (ID oder Pass)",
+      "source": "dvsh"
+     },
+     {
+      "id": 582,
+      "bezeichnung": "Öffentliche Urkunde oder Unterschriftsbeglaubigung",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 582,
+    "form_id": 360,
+    "data_field_id": null,
+    "bezeichnung": "Öffentliche Urkunde oder Unterschriftsbeglaubigung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 583,
+    "form_id": 360,
+    "data_field_id": null,
+    "bezeichnung": "Kopie eines gültigen Ausweisdokuments (ID oder Pass)",
+    "obligatorium": "unbekannt",
+    "bedingung": "Erforderlich, wenn die Beglaubigung/Urkunde zu wenige Angaben enthält oder die Urkundsperson kein Ausweisdokument vorlegen lassen hat",
+    "halter": "bund",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 584,
+    "form_id": 360,
+    "data_field_id": null,
+    "bezeichnung": "Gültiges Ausweisdokument zur Vorlage",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "bund",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 362,
+  "service": "Anmeldung Änderungen Einzelunternehmen",
+  "dienststelle": "Handelsregisteramt",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 72,
+    "title": "Anmeldung Änderungen Einzelunternehmen",
+    "unterlagen": [
+     {
+      "title": "Anmeldeformular (unterzeichnet)",
+      "mandatory": true
+     },
+     {
+      "hint": "Muss die Angaben nach Art. 24b HRegV enthalten (für Identifikation natürlicher Personen)",
+      "title": "Unterschriftsbeglaubigung",
+      "mandatory": true
+     },
+     {
+      "hint": "Falls eine neue Person eingetragen werden soll. Nur gültige Identitätskarte, gültiger Pass, gültiger ausländischer Personalausweis oder gültiger ausländischer Pass sind zulässig.",
+      "title": "Kopie eines gültigen Ausweisdokuments (ID oder Pass)",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 362,
+    "title": "Anmeldung an das Handelsregisteramt des Kantons Schaffhausen – Änderungen bei einem Einzelunternehmen (EIU)",
+    "datei": "formulare/Anmeldeformular Änderungen Einzelunternehmen181031.pdf",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 586,
+      "bezeichnung": "Anmeldeformular (unterzeichnet)",
+      "source": "dvsh"
+     },
+     {
+      "id": 589,
+      "bezeichnung": "Erklärung Domizil (falls Domiziländerung)",
+      "source": "dvsh"
+     },
+     {
+      "id": 588,
+      "bezeichnung": "Kopie eines gültigen Ausweisdokuments (ID oder Pass)",
+      "source": "dvsh"
+     },
+     {
+      "id": 587,
+      "bezeichnung": "Öffentliche Urkunde oder Unterschriftsbeglaubigung",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 587,
+    "form_id": 362,
+    "data_field_id": null,
+    "bezeichnung": "Öffentliche Urkunde oder Unterschriftsbeglaubigung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 589,
+    "form_id": 362,
+    "data_field_id": null,
+    "bezeichnung": "Erklärung Domizil (falls Domiziländerung)",
+    "obligatorium": "unbekannt",
+    "bedingung": "Erforderlich bei Änderung des Domizils oder der Domizilhalterin/des Domizilhalters. Muss die Unterschrift aller anmeldungspflichtigen Personen tragen.",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 363,
+  "service": "Gründung einer Kollektivgesellschaft: Neueintragung",
+  "dienststelle": "Handelsregisteramt",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 84,
+    "title": "Gründung einer Kollektivgesellschaft: Neueintragung",
+    "unterlagen": [
+     {
+      "hint": "Ausgefüllt und von allen Gesellschaftern und zeichnungsberechtigten Personen unterzeichnet",
+      "title": "Handelsregisteranmeldung (Anmeldeformular Neueintragung Kollektivgesellschaft) im Original (keine Scan, keine Kopie). Werden die Unterlagen elektronisch eingereicht, müssen sie mit einer gültigen qualifizierten elektronischen Signatur versehen sein. Die Einreichung darf nur über gewisse sichere Dienste übermittelt werden (bspw. mittels IncaMail). Alle Unterlagen müssen entweder in Papierform oder elektronisch eingereicht werden.",
+      "mandatory": true
+     },
+     {
+      "title": "Erklärung betreffend Domizil (Formular)",
+      "mandatory": true
+     },
+     {
+      "hint": "Kopien gültiger Ausweisdokumente (Pass, ID., Ausländerausweis) aller Gesellschafter und zeichnungsberechtigten Personen",
+      "title": "Passkopien",
+      "mandatory": true
+     },
+     {
+      "hint": "Muss die Angaben nach Art. 24b HRegV enthalten",
+      "title": "Unterschriftsbeglaubigung",
+      "mandatory": true
+     },
+     {
+      "title": "Angabe von Firma und Sitz der Rechtseinheit",
+      "mandatory": true
+     },
+     {
+      "title": "Angabe der angemeldeten Adresse des Domizils",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich, falls kein eigenes Rechtsdomizil mit eigenem Verwaltungspersonal vorhanden ist",
+      "title": "Bei c/o-Domizil: Name und Adresse der Domizilhalterin/des Domizilhalters",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 361,
+    "title": "Anmeldung an das Handelsregisteramt des Kantons Schaffhausen: Neueintragung einer Kollektivgesellschaft (KLG)",
+    "datei": "formulare/Anmeldeformular Neueintragung KLG - Stand Juni 2022.pdf",
+    "beilagenfelder": [
+     {
+      "id": 4258,
+      "name": "Ausweiskopien"
+     }
+    ],
+    "alle_beilagen": [
+     {
+      "id": 1430,
+      "bezeichnung": "Anmeldeformular Neueintragung Kollektivgesellschaft",
+      "source": "dvsh"
+     },
+     {
+      "id": 585,
+      "bezeichnung": "Ausweiskopien",
+      "source": "beide"
+     },
+     {
+      "id": 1431,
+      "bezeichnung": "Erklärung betreffend Domizil (Formular)",
+      "source": "dvsh"
+     },
+     {
+      "id": 1432,
+      "bezeichnung": "Handelsregisteranmeldung (Original)",
+      "source": "dvsh"
+     },
+     {
+      "id": 1433,
+      "bezeichnung": "Öffentliche Urkunde oder Unterschriftsbeglaubigung",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 1433,
+    "form_id": 361,
+    "data_field_id": null,
+    "bezeichnung": "Öffentliche Urkunde oder Unterschriftsbeglaubigung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 364,
+  "service": "Bewilligung für Personalvermittlung und -verleih",
+  "dienststelle": "Arbeitsamt",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 296,
+    "title": "Bewilligung für Personalvermittlung und -verleih",
+    "unterlagen": [
+     {
+      "hint": "Schriftliches Gesuchsformular",
+      "title": "Bewilligungsgesuch",
+      "mandatory": true
+     },
+     {
+      "hint": "Der Betrieb muss im Schweizerischen Handelsregister eingetragen sein. Berufliche und gemeinnützige Organisationen, die nur vermitteln, müssen keinen Auszug einreichen.",
+      "title": "Beglaubigter Handelsregisterauszug",
+      "mandatory": true
+     },
+     {
+      "hint": "Mustervertrag zwischen Verleihbetrieb und stellensuchender Person oder eine schriftliche Erklärung des Antragstellers, falls die Vermittlung für die stellensuchende Person unentgeltlich ist. ",
+      "title": "Bei Vermittlung: Mustervertrag oder Unentgeltlichkeitserklärung"
+     },
+     {
+      "title": "Bei Tänzerinnenvermittlung: ASCO-Verträge"
+     },
+     {
+      "title": "Bei Fussballervermittlung: SFV-Reglement und SFV-Standardvertrag"
+     },
+     {
+      "title": "Bei Au-Pair-Vermittlung: Anstellungsvertrag"
+     },
+     {
+      "title": "Bei Verleih: Originalurkunde der Kaution (gem. Weisungen zu AVG, AVV und GV-AVG, S. 86)"
+     },
+     {
+      "hint": "Verleiher, die Temporärarbeit anbieten, müssen die Arbeitnehmer zwingend bei der SUVA gegen Unfall versichern. Verleiher, die ausschliesslich Leiharbeit anbieten, müssen ihre Arbeitnehmer nur bei der SUVA gegen Unfall versichern, wenn der Verleih ein wesentlicher Betriebszweck ist (konsultieren Sie bitte dazu das beiliegende Merkblatt).",
+      "title": "Bei Verleih: Nachweis der Unfallversicherung für die Arbeitnehmenden"
+     },
+     {
+      "title": "Bei Verleih: Rahmenarbeitsvertrag, Einsatzvertrag, Leih-Arbeitsvertrag, Zusatz zum Leih-Arbeitsvertrag, Verleihvertrag"
+     },
+     {
+      "title": "Bei Änderung des Firmennamens oder der neuen Rechtsform: Verträge der neuen Firma"
+     },
+     {
+      "title": "Bei Änderung des Firmennamens oder der neuen Rechtsform: Kautionsurkunde der neuen Firma"
+     },
+     {
+      "title": "Bei Änderung des Firmennamens oder der neuen Rechtsform: Handelsregisterauszug"
+     },
+     {
+      "title": "Für gemeinnützige und berufliche Organisationen, die vermitteln: Bestätigung der Gemeinnützigkeit für gemeinnützige Organisationen (ausgestellt durch die kantonale Steuerverwaltung)"
+     },
+     {
+      "title": "Für gemeinnützige und berufliche Organisationen, die vermitteln: Statuten der beruflichen Organisation oder Vertrag der Gesellschaft, in deren Namen die Vermittlungsstelle betrieben wird"
+     },
+     {
+      "title": "Beiblatt «Verantwortliche Person»"
+     },
+     {
+      "title": "Lebenslauf der verantwortlichen Person"
+     },
+     {
+      "hint": "Nachweis einer abgeschlossenen Berufslehre oder gleichwertigen Ausbildung mit mehrjähriger Berufstätigkeit, sowie entweder anerkannte Vermittler-/Verleiherausbildung oder mindestens 3-jährige Berufserfahrung",
+      "title": "Ausbildungsnachweise der verantwortlichen Person"
+     },
+     {
+      "title": "Arbeitszeugnisse und einschlägige Tätigkeitsnachweise in der Verleih- oder Vermittlungsbranche der verantwortlichen Person"
+     },
+     {
+      "title": "Kopie eines gültigen Ausweises oder der Aufenthaltsbewilligung der verantwortlichen Person"
+     },
+     {
+      "hint": "Für Erstgesuche oder bei einer neuen verantwortlichen Person sollte das Ausstellungsdatum des Dokuments nicht älter als sechs Monate sein.",
+      "title": "Strafregisterauszug der verantwortlichen Person"
+     },
+     {
+      "hint": "Dieses ist nur einzureichen, falls durch die zuständige kantonale oder kommunale Amtsstelle ein solches ausgestellt wird.",
+      "title": "Leumundszeugnis der verantwortlichen Person"
+     },
+     {
+      "title": "Betreibungsregisterauszug der verantwortlichen Person"
+     },
+     {
+      "title": "Bestätigung der Steuerbehörde betreffend Steuerschulden"
+     },
+     {
+      "hint": "Verantwortliche Person muss eingetragen sein",
+      "title": "Beglaubigter Handelsregisterauszug"
+     },
+     {
+      "hint": "Fotos und/oder ein Grundrissplan, auf denen ersichtlich ist, dass die Geschäftsräumlichkeiten den Voraussetzungen entsprechen (alleinige, vollzeitige Benutzung; Anschrift mit Firma an Büro- und Hauseingang sowie Briefkasten).",
+      "title": "Nachweis eines zweckmässigen Geschäftslokals",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 364,
+    "title": "Bewilligungsgesuch für private Arbeitsvermittlung und Personalverleih (AVG 2025)",
+    "datei": "formulare/251202_P Bewilligungsgesuch AVG 2025.docx",
+    "beilagenfelder": [
+     {
+      "id": 5405,
+      "name": "Bestätigung des Vermieters bei Wohnräumen"
+     },
+     {
+      "id": 5422,
+      "name": "Vermittlungs- und Engagementverträge"
+     },
+     {
+      "id": 5430,
+      "name": "Beglaubigter Handelsregisterauszug des Betriebs"
+     },
+     {
+      "id": 5431,
+      "name": "Mustervertrag oder Erklärung zur Unentgeltlichkeit"
+     },
+     {
+      "id": 5432,
+      "name": "ASCO-Verträge bei Tänzerinnenvermittlung"
+     },
+     {
+      "id": 5433,
+      "name": "SFV-Reglement und SFV-Standardvertrag"
+     },
+     {
+      "id": 5434,
+      "name": "Anstellungsvertrag bei Au-Pair-Vermittlung"
+     },
+     {
+      "id": 5435,
+      "name": "Originalurkunde der Kaution"
+     },
+     {
+      "id": 5436,
+      "name": "Nachweis der Unfallversicherung"
+     },
+     {
+      "id": 5437,
+      "name": "Verleih- und Arbeitsverträge"
+     },
+     {
+      "id": 5438,
+      "name": "Verträge der neuen Firma"
+     },
+     {
+      "id": 5439,
+      "name": "Kautionsurkunde der neuen Firma"
+     },
+     {
+      "id": 5440,
+      "name": "Handelsregisterauszug der neuen Firma"
+     },
+     {
+      "id": 5441,
+      "name": "Bestätigung der Gemeinnützigkeit"
+     },
+     {
+      "id": 5442,
+      "name": "Statuten oder Gesellschaftsvertrag"
+     },
+     {
+      "id": 5444,
+      "name": "Lebenslauf"
+     },
+     {
+      "id": 5445,
+      "name": "Ausbildungsnachweise"
+     },
+     {
+      "id": 5446,
+      "name": "Arbeitszeugnisse und Tätigkeitsnachweise"
+     },
+     {
+      "id": 5447,
+      "name": "Kopie Ausweis oder Aufenthaltsbewilligung"
+     },
+     {
+      "id": 5448,
+      "name": "Strafregisterauszug"
+     },
+     {
+      "id": 5449,
+      "name": "Leumundszeugnis"
+     },
+     {
+      "id": 5450,
+      "name": "Betreibungsregisterauszug"
+     },
+     {
+      "id": 5451,
+      "name": "Bestätigung der Steuerbehörde"
+     },
+     {
+      "id": 5452,
+      "name": "Handelsregisterauszug der verantwortlichen Person"
+     }
+    ],
+    "alle_beilagen": [
+     {
+      "id": 599,
+      "bezeichnung": "ASCO-Verträge bei Tänzerinnenvermittlung",
+      "source": "formular"
+     },
+     {
+      "id": 601,
+      "bezeichnung": "Anstellungsvertrag bei Au-Pair-Vermittlung",
+      "source": "formular"
+     },
+     {
+      "id": 612,
+      "bezeichnung": "Arbeitszeugnisse und Tätigkeitsnachweise",
+      "source": "formular"
+     },
+     {
+      "id": 611,
+      "bezeichnung": "Ausbildungsnachweise",
+      "source": "formular"
+     },
+     {
+      "id": 597,
+      "bezeichnung": "Beglaubigter Handelsregisterauszug des Betriebs",
+      "source": "formular"
+     },
+     {
+      "id": 608,
+      "bezeichnung": "Bestätigung der Gemeinnützigkeit",
+      "source": "formular"
+     },
+     {
+      "id": 617,
+      "bezeichnung": "Bestätigung der Steuerbehörde",
+      "source": "formular"
+     },
+     {
+      "id": 595,
+      "bezeichnung": "Bestätigung des Vermieters bei Wohnräumen",
+      "source": "formular"
+     },
+     {
+      "id": 616,
+      "bezeichnung": "Betreibungsregisterauszug",
+      "source": "formular"
+     },
+     {
+      "id": 620,
+      "bezeichnung": "Bewilligungsgesuchformular",
+      "source": "dvsh"
+     },
+     {
+      "id": 607,
+      "bezeichnung": "Handelsregisterauszug der neuen Firma",
+      "source": "formular"
+     },
+     {
+      "id": 618,
+      "bezeichnung": "Handelsregisterauszug der verantwortlichen Person",
+      "source": "formular"
+     },
+     {
+      "id": 619,
+      "bezeichnung": "Handelsregistereintrag",
+      "source": "dvsh"
+     },
+     {
+      "id": 628,
+      "bezeichnung": "Kaution (für Personalverleih)",
+      "source": "dvsh"
+     },
+     {
+      "id": 606,
+      "bezeichnung": "Kautionsurkunde der neuen Firma",
+      "source": "formular"
+     },
+     {
+      "id": 629,
+      "bezeichnung": "Kenntnisse der Verhältnisse in Zielstaaten",
+      "source": "dvsh"
+     },
+     {
+      "id": 630,
+      "bezeichnung": "Kenntnisse des schweizerischen Ausländerrechts",
+      "source": "dvsh"
+     },
+     {
+      "id": 613,
+      "bezeichnung": "Kopie Ausweis oder Aufenthaltsbewilligung",
+      "source": "formular"
+     },
+     {
+      "id": 610,
+      "bezeichnung": "Lebenslauf",
+      "source": "formular"
+     },
+     {
+      "id": 615,
+      "bezeichnung": "Leumundszeugnis",
+      "source": "formular"
+     },
+     {
+      "id": 621,
+      "bezeichnung": "Muster des Arbeitsvertrags",
+      "source": "dvsh"
+     },
+     {
+      "id": 622,
+      "bezeichnung": "Muster des Verleihvertrags",
+      "source": "dvsh"
+     },
+     {
+      "id": 598,
+      "bezeichnung": "Mustervertrag oder Erklärung zur Unentgeltlichkeit",
+      "source": "formular"
+     },
+     {
+      "id": 626,
+      "bezeichnung": "Nachweis der Schweizer Bürgerschaft oder Niederlassungsbewilligung",
+      "source": "dvsh"
+     },
+     {
+      "id": 603,
+      "bezeichnung": "Nachweis der Unfallversicherung",
+      "source": "formular"
+     },
+     {
+      "id": 624,
+      "bezeichnung": "Nachweis der fachlichen Qualifikation",
+      "source": "dvsh"
+     },
+     {
+      "id": 625,
+      "bezeichnung": "Nachweis des guten Leumunds",
+      "source": "dvsh"
+     },
+     {
+      "id": 627,
+      "bezeichnung": "Nachweis eines zweckmässigen Geschäftslokals",
+      "source": "dvsh"
+     },
+     {
+      "id": 602,
+      "bezeichnung": "Originalurkunde der Kaution",
+      "source": "formular"
+     },
+     {
+      "id": 600,
+      "bezeichnung": "SFV-Reglement und SFV-Standardvertrag",
+      "source": "formular"
+     },
+     {
+      "id": 609,
+      "bezeichnung": "Statuten oder Gesellschaftsvertrag",
+      "source": "formular"
+     },
+     {
+      "id": 614,
+      "bezeichnung": "Strafregisterauszug",
+      "source": "formular"
+     },
+     {
+      "id": 604,
+      "bezeichnung": "Verleih- und Arbeitsverträge",
+      "source": "formular"
+     },
+     {
+      "id": 596,
+      "bezeichnung": "Vermittlungs- und Engagementverträge",
+      "source": "formular"
+     },
+     {
+      "id": 623,
+      "bezeichnung": "Vermittlungsvertragsmuster",
+      "source": "dvsh"
+     },
+     {
+      "id": 605,
+      "bezeichnung": "Verträge der neuen Firma",
+      "source": "formular"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 619,
+    "form_id": 364,
+    "data_field_id": null,
+    "bezeichnung": "Handelsregistereintrag",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "handelsregister",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 620,
+    "form_id": 364,
+    "data_field_id": null,
+    "bezeichnung": "Bewilligungsgesuchformular",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 621,
+    "form_id": 364,
+    "data_field_id": null,
+    "bezeichnung": "Muster des Arbeitsvertrags",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 622,
+    "form_id": 364,
+    "data_field_id": null,
+    "bezeichnung": "Muster des Verleihvertrags",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 623,
+    "form_id": 364,
+    "data_field_id": null,
+    "bezeichnung": "Vermittlungsvertragsmuster",
+    "obligatorium": "unbekannt",
+    "bedingung": "Erforderlich, falls vom Stellensuchenden eine Einschreibgebühr oder Vermittlungsprovision verlangt wird (Art. 10a AVV)",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 624,
+    "form_id": 364,
+    "data_field_id": null,
+    "bezeichnung": "Nachweis der fachlichen Qualifikation",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 625,
+    "form_id": 364,
+    "data_field_id": null,
+    "bezeichnung": "Nachweis des guten Leumunds",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "unbekannt",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 626,
+    "form_id": 364,
+    "data_field_id": null,
+    "bezeichnung": "Nachweis der Schweizer Bürgerschaft oder Niederlassungsbewilligung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "einwohnerregister",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 628,
+    "form_id": 364,
+    "data_field_id": null,
+    "bezeichnung": "Kaution (für Personalverleih)",
+    "obligatorium": "unbekannt",
+    "bedingung": "für Personalverleih",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 629,
+    "form_id": 364,
+    "data_field_id": null,
+    "bezeichnung": "Kenntnisse der Verhältnisse in Zielstaaten",
+    "obligatorium": "unbekannt",
+    "bedingung": "Für Auslandvermittlung: Nachweis ausreichender Kenntnisse der Verhältnisse in den entsprechenden Staaten (Einreise, Erwerbstätigkeit, Arbeitsvermittlung)",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 630,
+    "form_id": 364,
+    "data_field_id": null,
+    "bezeichnung": "Kenntnisse des schweizerischen Ausländerrechts",
+    "obligatorium": "unbekannt",
+    "bedingung": "Für Ausland-Schweiz-Vermittlung erforderlich",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ }
+]

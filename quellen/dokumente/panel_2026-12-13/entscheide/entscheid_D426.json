@@ -1,0 +1,106 @@
+{
+ "key": "D426",
+ "entscheid": "(a) Formular 426 bleibt unter Service 447 «Meldeformular Tierbestand Nichtkommerzielle Tierhalter» (DVSH 109/425). Es ist der Papierweg der Registrierung der Bienenstände nach TSV Art. 18a (jährliche Meldung an das Veterinäramt). Es kommt in keine Kategorie und bekommt keine eigene Zeile.",
+ "begruendung": "Der B2-Bogen ist zwar eine Bundesvorlage (Koordinierte Landwirtschaftliche Betriebsdatenerhebung), das Verfahren liegt aber beim Kanton. Die sh.ch-Seite des Veterinäramts verlangt ihn für die jährliche Meldung aller Bienenstände an das Veterinäramt. Die TSV (Art. 18a Abs. 2) verpflichtet die Kantone, alle besetzten und unbesetzten Bienenstände mit Anzahl, Standort und Koordinaten zu erfassen, und nach § 10 Abs. 1 der Kantonalen Tierseuchenverordnung registriert das Landwirtschaftsamt alle Bestände mit Bienen. Deshalb passt «Dokumente anderer Stellen» (Verfahren nicht beim Kanton) nicht, und ebenso wenig «Ohne Verfahren» oder «Vorlagen»: Die Meldung ist Pflicht, und jeder Bienenstand erhält eine Identifikationsnummer (TSV Art. 18a Abs. 4). Wie die ESTV-Formulare 247/261 und das SECO-Formular 105 bleibt B2 bei einem kantonalen Service, so wie 22 der 23 Formulare mit grund 'dvsh_kanal_ohne_datei'. Eine eigene Zeile widerspräche dem Schnitt des DVSH: Es modelliert die Registrierung der Bienenstände einzig in 109 (und im Doppelmodell 425), mit der Voraussetzung «Haltung von Bienen (besetzte und unbesiedelte Bienenstände)» und der TSV als Bundesrecht, also genau die Pflicht, die B2 erhebt. Nach der Regel «When in doubt, do what the DVSH does» bleibt B2 deshalb der Papierweg von 447; dass DVSH 109 nur das eForm und keine Datei führt, ist eine DVSH-Lücke, die dem Amt gemeldet wird.",
+ "belege": [
+  "PDF formulare/Vorlage B2-Formular neutral.pdf (pypdf, 1 Seite, Scan Creator 'NRG MP C4504ex', CreationDate 04.05.2018): «Schweizerische Eidgenossenschaft» … «Koordinierte Landwirtschaftliche Betriebsdatenerhebung» «Erhebung Bienenstände / Bienenvölker»",
+  "PDF B2 (OCR-Text wörtlich): «Wer muss diesen Fragebogen ausfüllen? Alle Bewirtschaftet oder Bewirtschaftermnen von landwirtschafdkhen Betrieben oder Personen, die Bienenstände / Bienenvolker und / oder unbesetzte Bienenstände haben. Wanderimker müssen nur die Wlnterstandorte der Bienenstände deklarieren.»",
+  "PDF B2: «Mit der Unterschrift ermächtigen Sie die zuständige Behörde, die für den Voltzug der Massnahmen notwendigen Informationen emzuholen.» und «Für die Kontrolle (Ort, Datum, Unterschrift)». Erhoben werden Kantons-Nr. (Bienenstand Nr.), Standort, X-/Y-Koordinate, besetzt Ja/Nein, Anzahl Völker. Eine Empfängeradresse fehlt auf dem Bogen.",
+  "PDF B2, Datenschutz: «Folgende Stellen benutzen die für ihre Aufgaben notwendigen Daten: Kantonale Verwaltungen für Landwirtschaft, Statistik und Veterinärwesen, Bundesämter fiir Landwirtschaft, Statistik und Umwelt, Bundesamt für Lebensmittelsicherheit und Veterinärwesen … Tierverkehrsdatenbank.»",
+  "quellen/register/fedlex_tsv.txt (Tierseuchenverordnung SR 916.401, Stand 1. Januar 2026, fedlex, abgerufen 04.10.2026), Art. 18a «Registrierung von Tierhaltungen mit Equiden oder Hausgeflügel und von Bienenständen», Abs. 2: «Die Kantone erfassen alle besetzten und unbesetzten Bienenstände. Sie bezeichnen dazu eine Stelle, die den Namen und die Adresse des Imkers sowie die Anzahl, den Standort und die Koordinaten aller Bienenstände erhebt.»",
+  "TSV Art. 18a Abs. 3bis: «Der Imker hat der zuständigen kantonalen Stelle innert drei Arbeitstagen einen neuen Bienenstand, den Wechsel des Imkers sowie die Auflösung des Bienenstandes zu melden.» Abs. 4: «Die kantonale Stelle teilt … jedem Imker und jedem Bienenstand eine Identifikationsnummer zu.» Abs. 5: «Die kantonale Stelle übermittelt die Daten und die damit verbundenen Mutationen dem BLW elektronisch.»",
+  "sh.ch, Seite Veterinäramt (Veterin-ramt-1746848-DE.html), zitiert in quellen/dokumente/panel_2026-11-30/strenge_pruefung/gruppen.json (form_id 426, Zweitprüfung «sh.ch-Zitat auf der Seite nachgeprüft»): 'Jedes Jahr im Frühling werden alle Imker aufgefordert, ihre Bienenstände und Bienenvölker dem Veterinäramt zu melden. Die Informationen müssen ins B2-Formular eingetragen werden.' (kein lokaler Seitenabzug; das Zitat steht nur in gruppen.json)",
+  "form_check 426: status 'aktuell', online_url https://sh.ch/CMS/Webseite/Kanton-Schaffhausen/Beh-rde/Verwaltung/Departement-des-Innern/Veterin-ramt-1746848-DE.html, note «Veterinaeramt SH, 'Meldung von Bienenstaenden B2-Formular', identischer Dateiname und Dateigroesse (868687 Bytes).», checked_at 2026-07-31",
+  "Gesetze/916.431-rechtsbuch.de.pdf, Kantonale Tierseuchenverordnung § 10 Abs. 1: «Das Landwirtschaftsamt registriert alle Tierhaltungen und Bestände, in denen Klauentiere, Equiden, Hausgeflügel und Bienen gehalten sowie Aquakulturen betrieben werden, gemäss den Vorgaben der eidgenössischen Tierseuchengesetzgebung.» § 8 Abs. 2: örtliche Funktionäre sind berechtigt, «Bienenstände zu kontrollieren, Bienenproben zu erheben und Bienen zu behandeln».",
+  "dvsh_service 109 (Abzug 26.11.2026): voraussetzungen «Haltung von Bienen (besetzte und unbesiedelte Bienenstände)»; unterlagen nur [{title 'Onlineformular', hint 'Muss ausgefüllt werden zur Registrierung der Tierhaltung', mandatory true}]; documents leer; endpoint_typ 'eformular'; form_definitions abgabe_an «Kanton Schaffhausen, Landwirtschaftsamt, Mühlentalstrasse 105, CH-8200 Schaffhausen», Tierkategorie-Option «Bienen»; recht_kantonal SSR 916.431; recht_bund «Tierseuchenverordnung (TSV)»; service_id 447",
+  "dvsh_service 425 «Nichtkommerzielle Tierhaltung / Hobbytierhaltung melden» (Landwirtschaftsamt): voraussetzungen «Haltung von Bienen (alle besetzten und unbesetzten Bienenstände)», beschreibung «…müssen gemäss Tierseuchengesetzgebung ihre Tierhaltung registrieren», gleicher eForm-Endpunkt Meldeformular_Tierbestand_V1_0, service_id 447",
+  "Abfrage dvsh_service (title, kurzbeschreibung, beschreibung, voraussetzungen, unterlagen, ablauf, fristen, documents, form_definitions, externe_links, sources) auf 'Biene'/'Imker': nur 109 und 425; 'Betriebsdatenerhebung' nur als Frist in 419/421. Abfrage service, portal_service, shep_service, online_datei: nur 447 bzw. DVSH 425 nennen Bienen, keine Datei mit sha 034f6c36…",
+  "service 686 «Dokumente anderer Stellen», description: «Dokumente, deren Verfahren nicht beim Kanton Schaffhausen liegt: beim Bund, bei der EU, bei einer interkantonalen Stelle, bei der Gemeinde oder zwischen Privaten. Der Kanton veröffentlicht sie nur.» quellen/korrekturen/einordnung_2026-11-30.json, regeln: «dvsh_vorrang»: «Eine Datei, die ein DVSH-Modell anbietet, verlinkt oder nennt, bleibt Formular dieses DVSH-Services …»; «ohne_dvsh»: «Echte Verfahren, die das DVSH nicht modelliert, bleiben als Service …»",
+  "dvsh_abgleich formular 426: grund 'dvsh_kanal_ohne_datei', korrekt 'unklar', vorschlag 'entscheid_noetig', dvsh_id 109, ziel_service_id 447, umgesetzt leer: «Ob B2 der Papierkanal von 109/425 ist oder ein eigenes (Bundes-)Verfahren, kann nur das Veterinäramt bzw. Landwirtschaftsamt sagen.»",
+  "Vergleichsfälle: dvsh_abgleich 247/261 (ESTV-Quellensteuerformulare, Service 439) grund 'dvsh_kanal_ohne_datei', korrekt 'ja', vorschlag 'behalten'; einordnung_2026-11-30.json verschieben 105 (SECO-Formular) von 685 nach 111 (SVA). Keiner der drei hat eine Zeile in form_einordnung. Muster: von 23 Formular-Zeilen mit grund 'dvsh_kanal_ohne_datei' sind 22 'ja'/'behalten', 426 ist die einzige 'unklar'/'entscheid_noetig'.",
+  "Strenge Prüfung 2026-11-30 (gruppen.json, form_id 426, Erst- und Zweitprüfung): urteil 'behalten', herausgeber 'bund', empfaenger 'Veterinäramt Schaffhausen', t1–t5 alle 'ja' (t4_kantonal 'ja'), zweit_grund «Kein besser passender Service in der Liste; das Blatt speist dasselbe Bienenstand-Register wie die Registrierung.»",
+  "Sweep 2026-12-13 (arbeitsstand/dvsh_sweep_2026-12-13/sweep_dvsh_2026-12-13.csv Zeilen 1145 und 1148): 426 «entscheid_noetig»; LwG-Zitate der Felder 4937/4939 (Art. 165c, 183, 185) – «bleibt B2 bei 447, Zitate behalten»",
+  "Databank: form 426 dvsh_match heute genau 208 Zeichen (NFC), gleich dem «vorher» des Belegs; data_field 4937 (artikel: LwG Art. 165c, 183, 185), 4938 (aufgabe, ohne Zitat), 4939 (artikel: LwG Art. 165c, 183); Kennungen sh:formular:departementssekretariat-vorlage-b2-formular-neut-form und :feld:1–3 aktiv; keine Beilage; form_einordnung ohne Zeile 426"
+ ],
+ "umsetzung": [
+  {
+   "tabelle": "form",
+   "aktion": "Gate, kein Schreiben: service_id von Formular 426 bleibt 447, submission_channel bleibt 'unbekannt'",
+   "details": {
+    "form_id": 426,
+    "felder": {
+     "service_id": 447,
+     "submission_channel": "unbekannt"
+    },
+    "aenderung": "keine",
+    "zweck": "B2 bleibt Formular von Service 447 (DVSH 109/425); keine Verschiebung in Kategorie 686/687/688, keine neue Service-Zeile; der Einreichungsweg bleibt 'unbekannt', weil weder Bogen noch sh.ch-Zitat eine Adresse oder einen Kanal nennen",
+    "gate_im_code": "in pruefen() von migrate_2026_12_13.py ergänzen (heute ungeprüft)"
+   }
+  },
+  {
+   "tabelle": "form",
+   "aktion": "UPDATE dvsh_match (Abschnitt «formulare» der Belegdatei quellen/korrekturen/abgleich_2026-12-13.json, Gate vorher/nachher in pruefen())",
+   "details": {
+    "abschnitt": "formulare",
+    "id": 426,
+    "feld": "dvsh_match",
+    "vorher": "zuordnung (wahrscheinlich): DVSH 'Meldeformular Tierbestand Nichtkommerzielle Tierhalter' nennt ausdrücklich Bienen als zu registrierende Tierbestände; die Bienenstand-Deklaration passt dazu, ist aber ein eig",
+    "nachher": "zuordnung (Entscheid D426, 13.12.2026): Papierweg der jährlichen Meldung der Bienenstände und Bienenvölker an das Veterinäramt (sh.ch, Seite Veterinäramt: «Die Informationen müssen ins B2-Formular eingetragen werden.»). Der Bogen ist eine Bundesvorlage (Koordinierte Landwirtschaftliche Betriebsdatenerhebung), das Verfahren aber kantonal: Die Kantone erfassen alle Bienenstände (TSV, SR 916.401, Art. 18a Abs. 2), das Landwirtschaftsamt registriert sie (Kantonale Tierseuchenverordnung SHR 916.431 § 10 Abs. 1). DVSH 109 «Meldeformular Tierbestand Nichtkommerzielle Tierhalter» modelliert diese Registrierung (Voraussetzung «Haltung von Bienen (besetzte und unbesiedelte Bienenstände)») nur als eForm und bietet den B2-Bogen nicht an."
+   }
+  },
+  {
+   "tabelle": "dvsh_abgleich",
+   "aktion": "UPDATE umgesetzt (Abschnitt «abgleich_umgesetzt»); Urteilsspalten grund/korrekt/vorschlag unverändert lassen; Gate in pruefen() ergänzen",
+   "details": {
+    "abschnitt": "abgleich_umgesetzt",
+    "art": "formular",
+    "ref_id": 426,
+    "gate": {
+     "grund": "dvsh_kanal_ohne_datei",
+     "korrekt": "unklar",
+     "vorschlag": "entscheid_noetig",
+     "dvsh_id": 109,
+     "ziel_service_id": 447,
+     "umgesetzt": null
+    },
+    "gate_im_code": "pruefen() prüft den Abschnitt «abgleich_umgesetzt» heute nicht (nur UPDATE … WHERE umgesetzt IS NOT ?); die Prüfung dieser Werte vor dem Schreiben ergänzen",
+    "text": "2026-12-13: bei «Meldeformular Tierbestand Nichtkommerzielle Tierhalter» belassen, als Papierweg der jährlichen Bienenstand-Meldung an das Veterinäramt (Entscheid D426 nach der Regel des Inhabers «When in doubt, do what the DVSH does»; kein anderes DVSH-Modell nennt Bienen)"
+   }
+  },
+  {
+   "tabelle": "form_einordnung",
+   "aktion": "Gate, kein Schreiben: für Formular 426 keine Zeile anlegen",
+   "details": {
+    "form_id": 426,
+    "erwartet": "keine Zeile",
+    "grund": "Ein Formular, das bei seinem Service bleibt und dessen Datei das DVSH nicht anbietet, hat keine Einordnungszeile (wie 105, 247, 261); weder art 'kategorie' noch 'dvsh_vorrang' (Regel: nur für Dateien, die ein DVSH-Modell anbietet, verlinkt oder nennt) trifft zu",
+    "gate_im_code": "in pruefen() ergänzen (heute ungeprüft)"
+   }
+  },
+  {
+   "tabelle": "data_field_legal_basis",
+   "aktion": "Gate, kein Schreiben: Felder, LwG-Zitate und Kennungen von Formular 426 bleiben",
+   "details": {
+    "data_field_ids": [
+     4937,
+     4938,
+     4939
+    ],
+    "zitate": [
+     "4937: LwG Art. 165c, Art. 183, Art. 185",
+     "4939: LwG Art. 165c, Art. 183",
+     "4938: keines (basis_typ 'aufgabe')"
+    ],
+    "kennungen": [
+     "sh:formular:departementssekretariat-vorlage-b2-formular-neut-form",
+     "…:feld:1",
+     "…:feld:2",
+     "…:feld:3"
+    ],
+    "aenderung": "keine",
+    "grund": "Sweep-Punkt 447/recht/LwG 910.1: «bleibt B2 bei 447, Zitate behalten» → gehoert_rein; Felder, Zitate und Kennungen bleiben, weil das Formular nicht wandert"
+   }
+  }
+ ],
+ "offen": "Was diese Prüfung geändert hat: Entscheid (a) hält. Ich habe alles nachgeprüft: PDF, DVSH 109/425 vollständig, § 8 und § 10 SHR 916.431, gruppen.json, form_check, Sweep-Zeilen 1145/1148, die Vergleichsfälle 247/261/105 sowie das «vorher» von dvsh_match (identisch, 208 Zeichen). Geändert habe ich vier Dinge. (i) Neuer Beleg TSV Art. 18a Abs. 2/3bis/4/5 (quellen/register/fedlex_tsv.txt, wörtlich): Das Bundesrecht, das DVSH 109 selbst nennt, verlangt vom Kanton genau die Angaben des B2-Bogens. Abs. 5 erklärt auch, warum die Vorlage vom Bund stammt: Der Kanton leitet die Daten an das BLW weiter. Damit wird Option (c) zusätzlich ausgeschlossen. Die Regel «ohne_dvsh» greift nicht, weil B2 kein eigenes, unmodelliertes Verfahren ist, sondern Teil derselben Registrierung nach Art. 18a. Die Begründung lehnt jetzt auch 687/688 ausdrücklich ab und ist auf das Schema gekürzt. (ii) Der «nachher»-Text von dvsh_match nennt TSV Art. 18a Abs. 2. (iii) Sicherheit: pruefen() in citygov/load/migrate_2026_12_13.py prüft weder den Abschnitt «abgleich_umgesetzt» noch die drei Schritte «kein Schreiben». Die genannten Gates wirken also erst, wenn sie im Code ergänzt sind. (iv) In den Gate-Schritten sind jetzt auch submission_channel 'unbekannt', das Feld 4938 und die Kennungen ausdrücklich aufgeführt (kein Verlust). Weiter offen: 1) Die DVSH-Lücke in docs/abgleich_2026-12-13.md (gibt es noch nicht) dem Veterinäramt und dem Landwirtschaftsamt melden: DVSH 109/425 nennen weder den B2-Bogen noch die jährliche Frühlingsmeldung. Zudem richtet sich B2 auch an «Bewirtschafter … von landwirtschaftlichen Betrieben», die das «nichtkommerzielle» Modell nicht abdeckt. Modelliert das DVSH die Bienenmeldung später als eigenen Service, wechselt 426 dorthin. Sweep-Punkt 1145 wird damit zur dvsh_luecke, Punkt 1148 zu gehoert_rein. 2) Falle beim Neuladen: scripts/load_dvsh_abgleich.py baut dvsh_abgleich neu auf und berechnet umgesetzt nur aus formulare_ohne_service_*.json und einordnung_*.json. Die Markierung aus migrate_2026_12_13 geht verloren, wenn der Loader quellen/korrekturen/abgleich_2026-12-13.json nicht ebenfalls liest. 3) D426 nutzt die bestehenden Abschnitte «formulare» und «abgleich_umgesetzt» und braucht keinen eigenen entscheid_schritt. main() erwartet aber den Schlüssel entscheide.schritte und bricht bei jedem Eintrag ab («noch nicht umgesetzt»). Der Docstring (Schritt 6) nennt 426 noch unter den offenen Punkten; entweder den Docstring anpassen oder D426 dort nur als Text führen. 4) Die TSV ist lokal vorhanden (fedlex, Stand 1.1.2026), steht aber nicht in der Tabelle law; article 7454 (§ 10 SHR 916.431) hat keinen Text. Nach dem Einlesen (Sweep-Punkt 1146) prüfen, ob 4937/4939 zusätzlich TSV Art. 18a Abs. 2/3bis zitieren sollen. Das gehört nicht zu D426. 5) Ebenfalls nicht Teil von D426: publisher_dienststelle 'Departementssekretariat' (sh.ch-Ordnername; die Datei liegt auf der Seite des Veterinäramts) gehört zum Cluster Dienststellen. Ausserdem sagt service.notes von 447 «kein herunterladbares Formular», obwohl 426 ein PDF ist. Der gleiche Widerspruch steht bei 44 Services mit Dateien; das ist ein Systemfehler und wird hier nicht geändert. 6) Das sh.ch-Zitat («müssen ins B2-Formular») ist nur in gruppen.json festgehalten (Zweitprüfung 30.11.2026), es gibt keinen lokalen Seitenabzug. Eine Bestätigung des Veterinäramts wäre gut, ändert nach der DVSH-Regel aber die Einordnung nicht."
+}

@@ -1,0 +1,1067 @@
+[
+ {
+  "service_id": 397,
+  "service": "Nachweis Objektschutzmassnahmen",
+  "dienststelle": "Abteilung Gewässer und Materialabbau",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 309,
+    "title": "Nachweis Objektschutzmassnahmen (Formular A)",
+    "unterlagen": [
+     {
+      "hint": "Allgemeine Angaben zum Objekt, verwendete Dokumente, Beilagen und Pläne",
+      "title": "Formular A",
+      "mandatory": true
+     },
+     {
+      "hint": "Spezifische Angaben zu Schutzzielen, Einwirkungen und Objektschutzmassnahmen für jede betroffene Gefahrenart (Hochwasser, Rutschungen, Steinschlag)",
+      "title": "Formular B Gefahrenart",
+      "mandatory": true
+     },
+     {
+      "hint": "Inkl. Terraingestaltung, Ansichten, Situationen, Schnitte mit Darstellung der Einwirkungen und Schutzmassnahmen",
+      "title": "Baupläne",
+      "mandatory": true
+     },
+     {
+      "hint": "Zur Bestimmung der Gefahrenzonen und Gefahrenstufen",
+      "title": "Gefahrenkarte oder Gefahrenhinweiskarte",
+      "mandatory": true
+     },
+     {
+      "hint": "Für örtliche Intensität pro Gefahrenart und Wiederkehrperiode, falls vorhanden",
+      "title": "Intensitätskarten und technischer Bericht",
+      "mandatory": false
+     },
+     {
+      "hint": "Falls vorhanden für Hochwasser",
+      "title": "Fliesstiefen- und Fliessgeschwindigkeitskarte",
+      "mandatory": false
+     },
+     {
+      "hint": "Hinweis auf Schutzdefizite, falls vorhanden",
+      "title": "Schutzdefizitkarte",
+      "mandatory": false
+     },
+     {
+      "hint": "Hinweis auf frühere Ereignisse, falls Gefahrenkarte nicht vorhanden",
+      "title": "Ereigniskataster",
+      "mandatory": false
+     },
+     {
+      "hint": "Durch Gefahrenspezialisten, falls Gefahrenkarte oder Intensitätskarten nicht vorhanden",
+      "title": "Punktuelle Gefahrenabklärung",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich bei Rutschungen für Erfassung von Erddrücken, Wasserdrücken und Verformungen",
+      "title": "Geotechnisches Gutachten",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 397,
+    "title": "Nachweis Objektschutzmassnahmen Formular A",
+    "datei": "formulare/GK_Objektschutznachweis_Formular_A.pdf",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 696,
+      "bezeichnung": "Anderes",
+      "source": "formular"
+     },
+     {
+      "id": 694,
+      "bezeichnung": "Ansichten",
+      "source": "formular"
+     },
+     {
+      "id": 706,
+      "bezeichnung": "Baupläne",
+      "source": "dvsh"
+     },
+     {
+      "id": 698,
+      "bezeichnung": "Baupläne mit Terraingestaltung",
+      "source": "dvsh"
+     },
+     {
+      "id": 709,
+      "bezeichnung": "Baureglement",
+      "source": "dvsh"
+     },
+     {
+      "id": 702,
+      "bezeichnung": "Ereigniskataster",
+      "source": "dvsh"
+     },
+     {
+      "id": 697,
+      "bezeichnung": "Formular A (Grundlagen und allgemeine Angaben)",
+      "source": "dvsh"
+     },
+     {
+      "id": 705,
+      "bezeichnung": "Formular B Gefahrenart",
+      "source": "dvsh"
+     },
+     {
+      "id": 707,
+      "bezeichnung": "Formularblatt A",
+      "source": "dvsh"
+     },
+     {
+      "id": 708,
+      "bezeichnung": "Formularblatt B Rutschungen",
+      "source": "dvsh"
+     },
+     {
+      "id": 699,
+      "bezeichnung": "Gefahrenkarte oder Gefahrenhinweiskarte",
+      "source": "dvsh"
+     },
+     {
+      "id": 704,
+      "bezeichnung": "Geotechnisches Gutachten",
+      "source": "dvsh"
+     },
+     {
+      "id": 701,
+      "bezeichnung": "Intensitätskarten und technischer Bericht",
+      "source": "dvsh"
+     },
+     {
+      "id": 703,
+      "bezeichnung": "Punktuelle Gefahrenabklärung",
+      "source": "dvsh"
+     },
+     {
+      "id": 695,
+      "bezeichnung": "Schnitte",
+      "source": "formular"
+     },
+     {
+      "id": 693,
+      "bezeichnung": "Situation",
+      "source": "formular"
+     },
+     {
+      "id": 700,
+      "bezeichnung": "Zonenplan",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": [
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Fliesstiefen- und Fliessgeschwindigkeitskarte",
+      "source": "dvsh",
+      "obligatorium": "bedingt"
+     },
+     {
+      "op": "neu",
+      "beilage_id": null,
+      "bezeichnung": "Schutzdefizitkarte",
+      "source": "dvsh",
+      "obligatorium": "bedingt"
+     },
+     {
+      "op": "aendern",
+      "beilage_id": 696,
+      "bezeichnung": "Anderes",
+      "source": "formular",
+      "obligatorium": "fakultativ"
+     }
+    ]
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 697,
+    "form_id": 397,
+    "data_field_id": null,
+    "bezeichnung": "Formular A (Grundlagen und allgemeine Angaben)",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 700,
+    "form_id": 397,
+    "data_field_id": null,
+    "bezeichnung": "Zonenplan",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "kanton_andere",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 707,
+    "form_id": 397,
+    "data_field_id": null,
+    "bezeichnung": "Formularblatt A",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 708,
+    "form_id": 397,
+    "data_field_id": null,
+    "bezeichnung": "Formularblatt B Rutschungen",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 709,
+    "form_id": 397,
+    "data_field_id": null,
+    "bezeichnung": "Baureglement",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "kanton_andere",
+    "fetchable": 1,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 405,
+  "service": "Gesuch um Übernahme der Transportkosten bei ausserkantonalen Sonderschulungen",
+  "dienststelle": "Departementssekretariat Erziehungsdepartement",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 119,
+    "title": "Gesuch um Übernahme der Transportkosten bei ausserkantonalen Sonderschulungen",
+    "unterlagen": [
+     {
+      "hint": "Formular mit Angaben zu Absender, Schule, Eltern, Kind, Transportmittel und Begleitperson",
+      "title": "Gesuch/Kostengutsprache für den Transport bei ausserkantonaler Sonderschulung",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 405,
+    "title": "Gesuch/Kostengutsprache für den Transport bei ausserkantonaler Sonderschulung",
+    "datei": "formulare/119__Gesuch Transportkosten Sosch Kt SH 2026_ausserkant_mSchutz.docx",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 721,
+      "bezeichnung": "Gesuch/Kostengutsprache für den Transport bei ausserkantonaler Sonderschulung",
+      "source": "dvsh"
+     },
+     {
+      "id": 723,
+      "bezeichnung": "Kostengutsprache",
+      "source": "dvsh"
+     },
+     {
+      "id": 722,
+      "bezeichnung": "Nachweis der Sonderschulplatzierung",
+      "source": "dvsh"
+     },
+     {
+      "id": 724,
+      "bezeichnung": "Transportkostenbelege",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 722,
+    "form_id": 405,
+    "data_field_id": null,
+    "bezeichnung": "Nachweis der Sonderschulplatzierung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 724,
+    "form_id": 405,
+    "data_field_id": null,
+    "bezeichnung": "Transportkostenbelege",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 406,
+  "service": "Statutenänderung bei einer AG, GmbH oder Genossenschaft: Beurkundung beim Handelsregisteramt",
+  "dienststelle": "Handelsregisteramt",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 70,
+    "title": "Statutenänderung bei einer AG, GmbH oder Genossenschaft: Beurkundung beim Handelsregisteramt",
+    "unterlagen": [
+     {
+      "hint": "Formular Gesuch_um_Beurkundung_allgemein.pdf mit vollständigen Angaben zu Firma, Sitz, UID, Art des Geschäfts und Name, Geburtsdatum, Heimatort oder ausländische Staatsangehörigkeit und aktuelle Wohnadresse der Urkundsparteien. Im Hinblick auf Genossenschaften ist das Handelsregisteramt zu kontaktieren, da kein Formular vorhanden ist.",
+      "title": "Verbindliches Gesuch um Beurkundung (ausgefüllt und unterzeichnet)",
+      "mandatory": true
+     },
+     {
+      "hint": "Gültige Identitätskarte, gültiger Pass, gültiger ausländischer Personalausweis oder gültiger ausländischer Pass. Führerausweis genügt nicht.",
+      "title": "Passkopien sämtlicher Urkundsparteien",
+      "mandatory": true
+     },
+     {
+      "hint": "Kurzstatuten oder Langstatuten für eine GmbH oder AG und Statuten für eine Genossenschaft mit allen erforderlichen Angaben",
+      "title": "Ausgefüllte Musterstatuten",
+      "mandatory": true
+     },
+     {
+      "hint": "Nur erforderlich bei Kapitalerhöhungen",
+      "title": "Kapitalerhöhungsbericht",
+      "mandatory": false
+     },
+     {
+      "hint": "Nur erforderlich bei Kapitalerhöhung, welche nicht ausschliesslich mittels Bargeld liberiert wurden und bei denen das Bezugsrecht eingeschränkt wurde ",
+      "title": "Prüfungsbestätigung",
+      "mandatory": false
+     },
+     {
+      "hint": "Nur erforderlich bei Sacheinlagen. Je nach Gegenstand der Sacheinlage genügt einfache Schriftlichkeit. Im Falle der Übertragung von Grundstücken/Liegenschaften ist eine öffentliche Beurkundung erforderlich. Das zuständige Grundbuchamt ist diesbezüglich zu kontaktieren.",
+      "title": "Sacheinlagevertrag",
+      "mandatory": false
+     },
+     {
+      "hint": "Nur erforderlich in bestimmten Fällen (nicht älter als 6 Monate)",
+      "title": "Bilanz",
+      "mandatory": false
+     },
+     {
+      "hint": "Nur erforderlich bei Umwandlungen, die von den KMU-Erleichterungen Gebrauch machen.",
+      "title": "Umwandlungsplan, analoger Gründungsbericht mit Prüfungsbestätigung"
+     },
+     {
+      "hint": "Erforderlich, wenn ein c/o-Domizil bei einer Drittperson besteht (Art. 117 HRegV)",
+      "title": "Domizilhaltererklärung",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich, wenn kein Mitglied des obersten Leitungsorgans persönlich erscheinen kann oder nicht genügend gut Deutsch sprechen kann.",
+      "title": "Vollmacht mit Substitutionsbefugnis",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 318,
+    "title": "Erklärung der Urkundsparteien zuhanden der Urkundsperson (NotarIn)",
+    "datei": "formulare/Negativerklärung zuhanden der Urkundsperson.pdf",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 500,
+      "bezeichnung": "Bilanz / Inventar",
+      "source": "dvsh"
+     },
+     {
+      "id": 495,
+      "bezeichnung": "Domizilerklärung",
+      "source": "dvsh"
+     },
+     {
+      "id": 494,
+      "bezeichnung": "Einzahlungsbescheinigung der Bank",
+      "source": "dvsh"
+     },
+     {
+      "id": 503,
+      "bezeichnung": "Erklärung zum Erwerb von Grundstücken durch Personen im Ausland",
+      "source": "dvsh"
+     },
+     {
+      "id": 501,
+      "bezeichnung": "Gründungsbericht",
+      "source": "dvsh"
+     },
+     {
+      "id": 497,
+      "bezeichnung": "KMU-Erklärung betreffend Verzicht auf Revisionsstelle",
+      "source": "dvsh"
+     },
+     {
+      "id": 496,
+      "bezeichnung": "Negativerklärung zuhanden der Urkundsperson",
+      "source": "dvsh"
+     },
+     {
+      "id": 492,
+      "bezeichnung": "Passkopien aller Gründer",
+      "source": "dvsh"
+     },
+     {
+      "id": 493,
+      "bezeichnung": "Passkopien aller zeichnungsberechtigten Personen",
+      "source": "dvsh"
+     },
+     {
+      "id": 502,
+      "bezeichnung": "Prüfungsbestätigung",
+      "source": "dvsh"
+     },
+     {
+      "id": 498,
+      "bezeichnung": "Revisionsstellen-Wahlannahmeerklärung",
+      "source": "dvsh"
+     },
+     {
+      "id": 499,
+      "bezeichnung": "Sacheinlagevertrag / Sachübernahmevertrag",
+      "source": "dvsh"
+     },
+     {
+      "id": 491,
+      "bezeichnung": "Statuten (Kurzstatuten oder lange Statuten)",
+      "source": "dvsh"
+     },
+     {
+      "id": 490,
+      "bezeichnung": "Verbindliches Gesuch um Beurkundung (Formular)",
+      "source": "dvsh"
+     },
+     {
+      "id": 505,
+      "bezeichnung": "Verzichtserklärung auf Revisionsstelle (von Gesellschaftern)",
+      "source": "dvsh"
+     },
+     {
+      "id": 504,
+      "bezeichnung": "Vollmacht mit Substitutionsbefugnis",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   },
+   {
+    "id": 406,
+    "title": "Verbindliches Gesuch um Beurkundung einer handelsrechtlichen Änderung",
+    "datei": "formulare/Gesuch_um_Beurkundung_allgemein.pdf",
+    "beilagenfelder": [
+     {
+      "id": 4763,
+      "name": "Ausweiskopie der Urkundspartei/en"
+     }
+    ],
+    "alle_beilagen": [
+     {
+      "id": 728,
+      "bezeichnung": "Ausgefüllte und unterzeichnete Musterstatuten",
+      "source": "dvsh"
+     },
+     {
+      "id": 725,
+      "bezeichnung": "Ausweiskopie der Urkundspartei/en",
+      "source": "formular"
+     },
+     {
+      "id": 733,
+      "bezeichnung": "Bilanz",
+      "source": "dvsh"
+     },
+     {
+      "id": 735,
+      "bezeichnung": "Domizilhaltererklärung",
+      "source": "dvsh"
+     },
+     {
+      "id": 730,
+      "bezeichnung": "Kapitalerhöhungsbericht",
+      "source": "dvsh"
+     },
+     {
+      "id": 734,
+      "bezeichnung": "Kurzstatuten oder Langstatuten im Word-Format",
+      "source": "dvsh"
+     },
+     {
+      "id": 729,
+      "bezeichnung": "Negativerklärung zuhanden der Urkundsperson (unterzeichnet)",
+      "source": "dvsh"
+     },
+     {
+      "id": 727,
+      "bezeichnung": "Passkopien sämtlicher Urkundsparteien",
+      "source": "dvsh"
+     },
+     {
+      "id": 731,
+      "bezeichnung": "Prüfungsbestätigung",
+      "source": "dvsh"
+     },
+     {
+      "id": 732,
+      "bezeichnung": "Sacheinlage-/Sachübernahmevertrag",
+      "source": "dvsh"
+     },
+     {
+      "id": 726,
+      "bezeichnung": "Verbindliches Gesuch um Beurkundung (ausgefüllt und unterzeichnet)",
+      "source": "dvsh"
+     },
+     {
+      "id": 736,
+      "bezeichnung": "Vollmacht mit Substitutionsbefugnis",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 491,
+    "form_id": 318,
+    "data_field_id": null,
+    "bezeichnung": "Statuten (Kurzstatuten oder lange Statuten)",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 492,
+    "form_id": 318,
+    "data_field_id": null,
+    "bezeichnung": "Passkopien aller Gründer",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "bund",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 493,
+    "form_id": 318,
+    "data_field_id": null,
+    "bezeichnung": "Passkopien aller zeichnungsberechtigten Personen",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "bund",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 494,
+    "form_id": 318,
+    "data_field_id": null,
+    "bezeichnung": "Einzahlungsbescheinigung der Bank",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 495,
+    "form_id": 318,
+    "data_field_id": null,
+    "bezeichnung": "Domizilerklärung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 496,
+    "form_id": 318,
+    "data_field_id": null,
+    "bezeichnung": "Negativerklärung zuhanden der Urkundsperson",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 497,
+    "form_id": 318,
+    "data_field_id": null,
+    "bezeichnung": "KMU-Erklärung betreffend Verzicht auf Revisionsstelle",
+    "obligatorium": "unbekannt",
+    "bedingung": "Erforderlich, wenn auf Revisionsstelle verzichtet wird und Gesellschaft nicht mehr als 10 Vollstellen im Jahresdurchschnitt hat",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 498,
+    "form_id": 318,
+    "data_field_id": null,
+    "bezeichnung": "Revisionsstellen-Wahlannahmeerklärung",
+    "obligatorium": "unbekannt",
+    "bedingung": "Erforderlich, wenn eine Revisionsstelle gewählt wird",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 499,
+    "form_id": 318,
+    "data_field_id": null,
+    "bezeichnung": "Sacheinlagevertrag / Sachübernahmevertrag",
+    "obligatorium": "unbekannt",
+    "bedingung": "Erforderlich bei Sacheinlagen oder Sachübernahmen",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 500,
+    "form_id": 318,
+    "data_field_id": null,
+    "bezeichnung": "Bilanz / Inventar",
+    "obligatorium": "unbekannt",
+    "bedingung": "Erforderlich bei Sacheinlagen oder Sachübernahmen",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 503,
+    "form_id": 318,
+    "data_field_id": null,
+    "bezeichnung": "Erklärung zum Erwerb von Grundstücken durch Personen im Ausland",
+    "obligatorium": "unbekannt",
+    "bedingung": "Erforderlich, wenn Personen im Ausland beteiligt sind oder Sacheinlagen mit Grundstücken vorliegen",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 505,
+    "form_id": 318,
+    "data_field_id": null,
+    "bezeichnung": "Verzichtserklärung auf Revisionsstelle (von Gesellschaftern)",
+    "obligatorium": "unbekannt",
+    "bedingung": "Erforderlich, wenn alle Gesellschafter auf Revision verzichten",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 728,
+    "form_id": 406,
+    "data_field_id": null,
+    "bezeichnung": "Ausgefüllte und unterzeichnete Musterstatuten",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 729,
+    "form_id": 406,
+    "data_field_id": null,
+    "bezeichnung": "Negativerklärung zuhanden der Urkundsperson (unterzeichnet)",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 732,
+    "form_id": 406,
+    "data_field_id": null,
+    "bezeichnung": "Sacheinlage-/Sachübernahmevertrag",
+    "obligatorium": "unbekannt",
+    "bedingung": "Nur erforderlich bei Sacheinlagen oder Sachübernahmen",
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 734,
+    "form_id": 406,
+    "data_field_id": null,
+    "bezeichnung": "Kurzstatuten oder Langstatuten im Word-Format",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 411,
+  "service": "Auflösen einer GmbH: Beurkundung beim Handelsregisteramt",
+  "dienststelle": "Sekretariat Volkswirtschaftsdepartement",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 81,
+    "title": "Auflösen einer GmbH: Beurkundung beim Handelsregisteramt",
+    "unterlagen": [
+     {
+      "hint": "Beurkundung der Auflösung durch Urkundsperson/Notar",
+      "title": "Öffentliche Urkunde",
+      "mandatory": true
+     },
+     {
+      "hint": "Die Wahlannahme muss im Original eingereicht werden.",
+      "title": "Gegebenenfalls Wahlannahme der Liquidatoren",
+      "mandatory": true
+     },
+     {
+      "hint": "Nur erforderlich, sofern als Liquidationsadresse ein c/o-Domizil angemeldet wird",
+      "title": "Domizilhaltererklärung",
+      "mandatory": false
+     },
+     {
+      "hint": "Pass, Identitätskarte, ausländischer Pass oder Personalausweis oder Ausländerausweis. Ein Führerausweis genügt nicht.",
+      "title": "Gültiger amtlicher Ausweis",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 411,
+    "title": "Verbindliches Gesuch um Beurkundung: Auflösung einer Gesellschaft mit beschränkter Haftung",
+    "datei": "formulare/GmbH Beurkundungsgesuch um Auflösung 181031.pdf",
+    "beilagenfelder": [
+     {
+      "id": 4852,
+      "name": "Ausweiskopien"
+     },
+     {
+      "id": 4853,
+      "name": "Domizilhaltererklärung"
+     }
+    ],
+    "alle_beilagen": [
+     {
+      "id": 742,
+      "bezeichnung": "Ausweiskopien",
+      "source": "formular"
+     },
+     {
+      "id": 743,
+      "bezeichnung": "Domizilhaltererklärung",
+      "source": "beide"
+     },
+     {
+      "id": 747,
+      "bezeichnung": "Gültiger amtlicher Ausweis",
+      "source": "dvsh"
+     },
+     {
+      "id": 745,
+      "bezeichnung": "Handelsregisteranmeldung",
+      "source": "dvsh"
+     },
+     {
+      "id": 748,
+      "bezeichnung": "Passkopien sämtlicher Urkundsparteien",
+      "source": "dvsh"
+     },
+     {
+      "id": 746,
+      "bezeichnung": "Wahlannahmeerklärungen der Liquidatoren",
+      "source": "dvsh"
+     },
+     {
+      "id": 744,
+      "bezeichnung": "Öffentliche Urkunde",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 745,
+    "form_id": 411,
+    "data_field_id": null,
+    "bezeichnung": "Handelsregisteranmeldung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 746,
+    "form_id": 411,
+    "data_field_id": null,
+    "bezeichnung": "Wahlannahmeerklärungen der Liquidatoren",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 748,
+    "form_id": 411,
+    "data_field_id": null,
+    "bezeichnung": "Passkopien sämtlicher Urkundsparteien",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "bund",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ },
+ {
+  "service_id": 413,
+  "service": "Anmeldung Opting-Out / Revisionsstellenverzicht",
+  "dienststelle": "Handelsregisteramt",
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 78,
+    "title": "Anmeldung Opting-Out / Revisionsstellenverzicht",
+    "unterlagen": [
+     {
+      "hint": "Die Erklärung muss das Datum des Beginns des Geschäftsjahres enthalten, ab welchem der Verzicht gilt und von mindestens einem Mitglied des Verwaltungsrats unterzeichnet sein. ",
+      "title": "Erklärung wonach:  a. die Gesellschaft die Voraussetzungen für die Pflicht zur ordentlichen Revision nicht erfüllt; b. die Gesellschaft nicht mehr als zehn Vollzeitstellen im Jahresdurchschnitt hat; c. sämtliche Aktionärinnen und Aktionäre auf eine eingeschränkte Revision verzichtet haben.",
+      "mandatory": false
+     },
+     {
+      "title": "Kopie der von der Generalversammlung genehmigte Jahresrechnung des letzten abgelaufenen Geschäftsjahres (unterzeichnet durch ein Mitglied des obersten Verwaltungsorgans)"
+     },
+     {
+      "hint": "",
+      "title": "Kopie des Protokolls betreffend die Genehmigung der Jahresrechnung oder eines Auszugs davon",
+      "mandatory": false
+     },
+     {
+      "hint": "",
+      "title": "Gegebenenfalls Kopie des Revisionsberichts betreffend das letzte abgelaufene Geschäftsjahr",
+      "mandatory": false
+     },
+     {
+      "hint": "",
+      "title": "Kopie der Verzichtserklärungen der Aktionärinnen und Aktionäre oder das massgebliche Protokoll der Generalversammlung",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "formulare": [
+   {
+    "id": 413,
+    "title": "KMU-Erklärung Revisionsbefreiung",
+    "datei": "formulare/Handelsregisteranmeldung Verzicht auf Revision.pdf",
+    "beilagenfelder": [],
+    "alle_beilagen": [
+     {
+      "id": 750,
+      "bezeichnung": "Bilanz und Erfolgsrechnung des letzten abgeschlossenen Geschäftsjahrs (unterzeichnet von den im Sinne von Art. 961 OR mi",
+      "source": "formular"
+     },
+     {
+      "id": 756,
+      "bezeichnung": "Bilanzen der vergangenen zwei Jahre",
+      "source": "dvsh"
+     },
+     {
+      "id": 757,
+      "bezeichnung": "Erfolgsrechnungen der vergangenen zwei Jahre",
+      "source": "dvsh"
+     },
+     {
+      "id": 758,
+      "bezeichnung": "Jahresberichte",
+      "source": "dvsh"
+     },
+     {
+      "id": 753,
+      "bezeichnung": "Jahresrechnungen der vergangenen zwei Jahre inklusive Anhang",
+      "source": "dvsh"
+     },
+     {
+      "id": 760,
+      "bezeichnung": "Kopie eines gültigen Ausweisdokuments (ID oder Pass)",
+      "source": "dvsh"
+     },
+     {
+      "id": 751,
+      "bezeichnung": "Protokoll der Generalversammlung über den Verzicht durch alle Aktionäre (unterzeichnet vom Vorsitzenden und vom Protokol",
+      "source": "formular"
+     },
+     {
+      "id": 755,
+      "bezeichnung": "Protokoll der Universalversammlung mit Verzichtserklärungen sämtlicher Gesellschafterinnen und Gesellschafter",
+      "source": "dvsh"
+     },
+     {
+      "id": 752,
+      "bezeichnung": "Verzichtserklärungen aller Aktionäre",
+      "source": "formular"
+     },
+     {
+      "id": 754,
+      "bezeichnung": "Verzichtserklärungen sämtlicher Gesellschafterinnen und Gesellschafter",
+      "source": "dvsh"
+     },
+     {
+      "id": 759,
+      "bezeichnung": "Öffentliche Urkunde oder Unterschriftsbeglaubigung",
+      "source": "dvsh"
+     }
+    ],
+    "phase1_ops_gleiches_formular": []
+   }
+  ],
+  "nicht_rueckfuehrbar": [
+   {
+    "id": 753,
+    "form_id": 413,
+    "data_field_id": null,
+    "bezeichnung": "Jahresrechnungen der vergangenen zwei Jahre inklusive Anhang",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 754,
+    "form_id": 413,
+    "data_field_id": null,
+    "bezeichnung": "Verzichtserklärungen sämtlicher Gesellschafterinnen und Gesellschafter",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 755,
+    "form_id": 413,
+    "data_field_id": null,
+    "bezeichnung": "Protokoll der Universalversammlung mit Verzichtserklärungen sämtlicher Gesellschafterinnen und Gesellschafter",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 756,
+    "form_id": 413,
+    "data_field_id": null,
+    "bezeichnung": "Bilanzen der vergangenen zwei Jahre",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 757,
+    "form_id": 413,
+    "data_field_id": null,
+    "bezeichnung": "Erfolgsrechnungen der vergangenen zwei Jahre",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 758,
+    "form_id": 413,
+    "data_field_id": null,
+    "bezeichnung": "Jahresberichte",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 759,
+    "form_id": 413,
+    "data_field_id": null,
+    "bezeichnung": "Öffentliche Urkunde oder Unterschriftsbeglaubigung",
+    "obligatorium": "unbekannt",
+    "bedingung": null,
+    "halter": "privat",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   },
+   {
+    "id": 760,
+    "form_id": 413,
+    "data_field_id": null,
+    "bezeichnung": "Kopie eines gültigen Ausweisdokuments (ID oder Pass)",
+    "obligatorium": "unbekannt",
+    "bedingung": "Erforderlich, wenn die Beglaubigung/Urkunde zu wenige Angaben enthält oder die Urkundsperson kein Ausweisdokument vorlegen lassen hat",
+    "halter": "bund",
+    "fetchable": 0,
+    "source": "dvsh",
+    "last_checked": "agent (quellen-rückgeführt)"
+   }
+  ]
+ }
+]

@@ -1,0 +1,175 @@
+{
+ "fixes": {
+  "pruefpunkte": [
+   {
+    "punkt": "1. Beilagen-Wiederanwendung (beilage_ziel über id oder (Formular, früherer Wortlaut), «aendern» ohne Zeile fügt wieder ein, alter Zwilling wird gelöscht, pruefen() bricht bei fehlender Zeile nicht mehr ab)",
+    "erledigt": "teilweise",
+    "nachweis": "Code: beilage_ziel() Z. 243-258, pruefen() Z. 217-239, main() Z. 324-350. Alle Läufe auf eigenen Kopien von nachher3.db unter <arbeitskopie>, PYTHONDONTWRITEBYTECODE=1, /usr/local/bin/python3. S1, echter Loader: `load_verfahren panel_2026-10-28/verfahren --nur 544,549,559` und `panel_2026-11-03/verfahren --nur 497,585`. Danach meldet die Migration «beilage_neu 6, beilage_geaendert 1», der zweite Lauf «nichts zu tun». Inhaltlich ist der Stand gleich nachher3. Nur bei 559 tragen 3 Zeilen das last_checked des Loaders statt «Abgleich», weil load_verfahren sie jetzt selbst annimmt; das ist nur ein anderes Herkunftsetikett. S2: für alle 105 berührten Formulare die agent-Zeilen gelöscht und die Zeilen aus vorher.db unter neuen ids eingefügt (544 gelöscht, 484 neu). Ergebnis «beilage_neu 191, beilage_geaendert 82, beilage_weg 131», danach «nichts zu tun». cmp.py findet 0 Unterschiede zu nachher3, evcheck.py 0 Abweichungen vom Beleg. Gezielt nur 430 (verschobene Zwillinge 786-789: «beilage_weg 4»), nur 377 und nur 288,336,403,190,397: jedes Mal genau der Stand von nachher3, danach «nichts zu tun». S3d mit `--nur <alle 105>`: neu 188, geändert 82, danach «nichts zu tun». Ausnahme ist der volle Lauf ohne --nur (s3_voll): Dort bricht der zweite Lauf ab, weil eine id wiederverwendet wurde (siehe Befund). Frischer Lauf auf einer Kopie von vorher.db: Alle Tabellen sind gleich wie in nachher3, der zweite Lauf meldet «nichts zu tun»."
+   },
+   {
+    "punkt": "2. D435: 5 Ablösungen in quellen/kennung_abloesungen.json (45 -> 50), entfernt-hinweis, uebertrag.435_425.angaben_entfallen mit 3 Kennungen; init_register + kennungen auf der Kopie",
+    "erledigt": "ja",
+    "nachweis": "git diff: 5 Einträge angehängt, die Datei hat jetzt 50. Kopie pf/kenn/c.db (aus nachher3): `init_register` gibt «2771 kanonische Attribute, 56 Dienststellen». `kennungen_cli --datum 2026-12-13` gibt «abgelöst 50 … neu 1, entfallen 11, umgehaengt 2397, merkmal 16, abgeloest 5». Formular, feld:2, feld:5, feld:5:teil:1 und :teil:2 stehen auf 'abgeloest' mit dem Ziel in 425. feld:1, feld:3 und feld:4 sowie die 3 Angaben (eCH-0108:localUnitMasterData, eSH-0010 Start/End) stehen auf 'entfallen'. Die 2397 «umgehaengt» sind nur neue ziel_id von Angaben, weil canonical_attribute neu nummeriert wird. `--pruefen` gibt «29929 aktiv, jedes Objekt hat genau eine», validate_db ist gültig. entfernt_2026-12-13.json: uebertrag.435_425.angaben_entfallen nennt die 3 Kennungen; der hinweis sagt «Die Datei ist aus formulare/ entfernt». Die Datei liegt noch dort, bytegleich mit HEAD (sha256 6a8667…); git rm ist wie angekündigt nach der Migration geplant. Für die Reihenfolge gilt: Dasselbe kennungen auf einer Kopie von vorher.db bricht ab mit «Ablösung 45: … muss entfallen». Mit dem heutigen Arbeitsbaum scheitert ./build.sh also, bis citygov.db migriert ist."
+   },
+   {
+    "punkt": "3. form_check 251: next_check_due 2027-01-07, Gate auf die frühere Zeile, eine spätere Prüfung gewinnt",
+    "erledigt": "ja",
+    "nachweis": "nachher3: (251,'aktuell','Anmeldeformular SSL','https://sh.ch/CMS/get/file/ce338f7a-…','2026-11-26','2027-01-07'). Keine Zeile hat mehr next_check_due < checked_at. Test auf pf/fc/c.db: checked_at auf '2027-01-10 08:00:00' gesetzt, neue note. Die Migration meldet «nichts zu tun», die spätere Prüfung bleibt stehen. Dann die Zeile auf den vorher-Stand zurückgesetzt (veraltet_verdacht, '2026-07-31 09:18:20'): «check 1», danach wieder aktuell, 2026-11-26, 2027-01-07."
+   },
+   {
+    "punkt": "4. marken(): form_dvsh_verweis zählt nur, solange das Modell im Abzug steht und die url im Modelltext steht (oder ein /api/source/<id>/file-Link ist)",
+    "erledigt": "ja",
+    "nachweis": "quelldokumente.py: JOIN auf dvsh_service, dann `r[1] in text` oder die Regex /api/source/\\d+/file$. Getestet auf pf/marke/m.db: Auf nachher3 haben alle 10 Formulare dvsh=True, auf vorher.db alle False. Danach die url von DVSH 288 aus der Zeile entfernt und die Modelle 216 und 238 gelöscht: 52, 103 und 183 werden False, die übrigen bleiben True."
+   },
+   {
+    "punkt": "5. dienststellen_weg nur «Weitere Dienste», pruefen()-Gate, Docstring berichtigt",
+    "erledigt": "ja",
+    "nachweis": "Beleg: dienststellen_weg = ['Weitere Dienste']. Docstring Schritt 3 nennt «the publisher of 405» nicht mehr. Gate-Test: pruefen() auf vorher.db mit ['Weitere Dienste','Tiefbau Schaffhausen'] meldet nur «Dienststelle 'Tiefbau Schaffhausen': wird noch genannt». Keine Tabelle in nachher3 enthält den Wert 'Weitere Dienste' noch. init_register legt die Zeile nicht wieder an; nach dem Lauf stehen Friedensrichteramt/Justiz, Interkantonales Labor/DI und Planungs- und Naturschutzamt/BD."
+   },
+   {
+    "punkt": "6. Formular 336: 3 Zeilen aus der Kontrollkästchen-Liste",
+    "erledigt": "ja",
+    "nachweis": "nachher3 form_id=336 hat 7 Zeilen, alle an Feld 3168: 541, 542, 544, 545 sowie 1619 «Kopie Veranlagungsprotokoll…» (steuerverwaltung/1), 1620 «Ausbildungsnachweis» (privat/0) und 1621 «Rebbaukatasterauszug mit Markierung der zu bepflanzenden Fläche» (kanton_andere/1). Der beleg von loeschen 540 («sieben Kontrollkästchen, je eine eigene Beilage-Zeile») stimmt jetzt. Zu fetchable und Begründung der neuen Zeilen siehe Befund."
+   },
+   {
+    "punkt": "7. Formular 288: Ausländerausweis- und Passkopie",
+    "erledigt": "ja",
+    "nachweis": "nachher3: 1622 «Ausländerausweis (Kopie der Niederlassungsbewilligung C)» und 1623 «Staatsangehörigkeitsausweis (Kopie des Passes)», beide zwingend, bund, fetchable 0, source formular, wie im Urteil verlangt. Der grund von loeschen 415 behält den alten Satz «Nicht ersetzt werden …», ergänzt um «Angleichung nach der Prüfung …: … bekommen je eine eigene Zeile»."
+   },
+   {
+    "punkt": "8. Eine Regel für Zeilen, die das Formular selbst oder seine Teile nennen und die das DVSH als Unterlagen führt",
+    "erledigt": "ja",
+    "nachweis": "nachher3: 712 im DVSH-351-Wortlaut zwingend; 719 bedingt mit dem Hinweis «Falls relevant: …»; 720 «Unterschriften» zwingend; 786 «Gesuchsformular» von Formular 430 nach 377 verschoben, zwingend (Service 430 = DVSH 162); 176 trägt den vollen DVSH-312-Titel, zwingend; 697 «Formular A» zwingend. 177 und 707 sind entfernt. Gegenprobe: Kein loeschen-Eintrag trifft wortgleich einen Unterlagen-Titel aus dem aktuellen DVSH-Modell seines Service (Skript über alle 131 loeschen)."
+   },
+   {
+    "punkt": "9. Beilage 853 im Wortlaut von DVSH 228",
+    "erledigt": "ja",
+    "nachweis": "nachher3: 853 «Bei Neu- und Umbauten gemäss Baugesetz vorgeschriebenen Pläne», bedingt, Bedingung «Bei Neu- und Umbauten erforderlich», source beide, data_field_id 5176. Der DVSH-228-Titel ist derselbe ohne das führende Leerzeichen."
+   },
+   {
+    "punkt": "10. Überschrift-Beilagenfelder: Zeilen aus dem Formular nennen das einzige Beilagenfeld, 377 bleibt aussen vor",
+    "erledigt": "ja",
+    "nachweis": "Unverknüpfte Beilagenfelder in nachher3: 282, 283, 296, 332, 336, 452 und 35 je []. Nur 377 hat [4429] «Zusatzdokumente», wie angekündigt. DB-weit sind es 42 statt 47 vorher. Verknüpft: 2642:1, 2666:4, 2779:5, 3113:6, 3168:7, 5176:3, 3316:2, nur Zeilen mit source formular oder beide. Die Burden-Formel in export_json.py:1531-1533 zählt die Überschrift damit nicht mehr. Alle 40 Einträge mit data_field_id bestehen das Gate auch ohne Feld (beilage_ok mit dfid=None). Das Feld schwächt das Gate also nicht. Randnotiz: 10 grund-Texte sagen noch «Kein data_field_id …» oder «daher kein data_field_id» und haben den Nachtrag «Angleichung … über das Beilagenfeld … beigelegt» angehängt."
+   },
+   {
+    "punkt": "11. Service 690 name_alt NULL",
+    "erledigt": "ja",
+    "nachweis": "nachher3: (690, 'Gesuch um Kostenübernahmegarantie (KÜG) IVSE Bereich B', None, 'Sozialamt', 0). Im Beleg ist entscheide.schritte[0].name_alt null. entscheid_D151.json im arbeitsstand und in panel_2026-12-13 ist bytegleich, mit name_alt null; mk_beleg.py setzt None."
+   }
+  ],
+  "neue_befunde": [
+   {
+    "titel": "Wiederanwendung nach vollem load_verfahren: Der zweite Lauf bricht dauerhaft ab, weil pruefen() eine wiederverwendete id als «heute anders» liest",
+    "schwere": "gering",
+    "befund": "pruefen() Z. 220-223 meldet für loeschen/aendern einen Fehler, wenn beilage_ziel() nichts findet, die Zeile mit o['beilage_id'] aber auf demselben Formular steht (`if not r and alt and alt['form_id'] == o['vorher_form_id']`). Nach load_verfahren sind ids aber keine Identität mehr. beilage hat INTEGER PRIMARY KEY ohne AUTOINCREMENT, also vergibt SQLite nach dem Löschen der obersten Zeilen ids erneut. Ein voller load_verfahren-Lauf ist dokumentiert («without --nur EVERY agent row is replaced»). Er leert die Tabelle, weil alle Beilagen agent sind, und vergibt die ids neu ab 1. Der erste Migrationslauf stellt den Belegstand her und fügt dabei unter fortlaufenden ids ein. Eine davon fällt auf eine loeschen-id des Belegs auf demselben Formular. Ab dann bricht jeder Lauf ab, auch die, die die READMEs nach load_dvsh_abgleich.py und run_begriffe.py verlangen. Die Zusage «idempotent, again after load_verfahren.py» gilt in diesem Fall nicht. Nebenbei zeigt die Meldung bei loeschen «» statt des früheren Wortlauts (Z. 218 nimmt o['bezeichnung']).",
+    "nachweis": "Auf der eigenen Kopie <arbeitskopie> (aus nachher3): `CITYGOV_DB=…/s3_voll/c.db python3 -m citygov.load.load_verfahren quellen/dokumente/panel_2026-10-28/verfahren` gibt «190 Beilagen», ids 1-190. Danach `/usr/local/bin/python3 -m citygov.load.migrate_2026_12_13` gibt «beilage_neu 188, beilage_geaendert 82», und evcheck.py findet 0 Abweichungen vom Beleg. Der zweite Lauf gibt «ABBRUCH — nichts geschrieben: Beilage loeschen 424 (Formular 289, «»): heute «Ermächtigung zur Einholung von Auskünfte»». `SELECT id,form_id,bezeichnung,last_checked FROM beilage WHERE id=424` gibt (424, 289, 'Ermächtigung zur Einholung von Auskünften', 'agent (Abgleich 2026-12-13, …)'). Das ist die wieder eingefügte aendern-423-Zeile. Der Beleg löscht unter 424 dagegen «Information zur Staatsangehörigkeit des Herkunftslandes». Mit --nur (S1, S2, S3d) tritt der Fehler nicht auf, weil die ids dort über allen Beleg-ids bleiben.",
+    "korrektur": "citygov/load/migrate_2026_12_13.py pruefen() Z. 221-223: die id-Prüfung nicht mehr als Abbruch werten, wenn die Zeile mit dieser id eine Zeile dieser Migration ist (last_checked = HERKUNFT) oder genau das Ziel (form_id, bezeichnung) eines neu/aendern-Eintrags. Massgebend ist dann allein die Inhaltssuche von beilage_ziel(). Den Fall «nichts gefunden» behandeln wie bisher: loeschen tut nichts, aendern fügt ein. In `wo` (Z. 218) bei loeschen vorher_bezeichnung zeigen."
+   },
+   {
+    "titel": "Formular 336, neue Zeile 1621 «Rebbaukatasterauszug mit Markierung …»: fetchable=1 ohne Begründung, gegen die Korrektur des Urteils; der grund ist für alle drei neuen Zeilen derselbe",
+    "schwere": "gering",
+    "befund": "Das Urteil zu Befund «Formular 336» verlangte für den Rebbaukatasterauszug «halter kanton_andere, fetchable false (the applicant marks the area)». Der Beleg setzt fetchable true. Verlangt ist der Auszug mit der Markierung der Pflanzfläche durch die gesuchstellende Person, und diese Markierung kann der Kanton nicht selbst abrufen. Die drei neu-Einträge (1619, 1620, 1621) tragen denselben grund: «… (wie 332: Veranlagungsprotokoll steuerverwaltung, abrufbar)». Er passt nur zum Veranlagungsprotokoll. Für 1620 «Ausbildungsnachweis» (privat, nicht abrufbar) widerspricht er den eigenen Werten. Für 1621 nennt er keinen Grund für «abrufbar». fetchable wirkt weiter: Die Themengruppen-Zahl c['fetch'] (export_json.py:2093) zählt die Zeile, export_llm nennt sie «document-level once-only candidate», und build_datentresor.py:511-517 legt statt einer Kopie nur einen Prüfvermerk ab.",
+    "nachweis": "quellen/korrekturen/abgleich_2026-12-13.json, Eintrag op neu, form_id 336, «Rebbaukatasterauszug mit Markierung der zu bepflanzenden Fläche»: halter kanton_andere, fetchable true, grund «Angleichung … (wie 332: Veranlagungsprotokoll steuerverwaltung, abrufbar). Angleichung …: über das Beilagenfeld 3168 … beigelegt.». Derselbe grund steht wortgleich bei «Ausbildungsnachweis» und «Kopie Veranlagungsprotokoll…». nachher3: `SELECT id,halter,fetchable FROM beilage WHERE form_id=336 AND bezeichnung LIKE 'Rebbau%'` gibt (1621,'kanton_andere',1). Die Korrektur steht in arbeitsstand/…/phase1/pruefung_phase1.json, Lens inhalt, urteile[0].korrektur, Punkt (3).",
+    "korrektur": "In mk_beleg.py den neu-Eintrag «Rebbaukatasterauszug mit Markierung der zu bepflanzenden Fläche» auf fetchable false setzen, wie im Urteil verlangt. Wer fetchable true behalten will, braucht dafür einen eigenen Beleg. Jedem der drei Einträge einen eigenen grund geben, der seinen halter und sein fetchable trägt. Danach abgleich_2026-12-13.json neu erzeugen und die Migration auf einer frischen Kopie von vorher.db bzw. auf citygov.db anwenden."
+   }
+  ]
+ },
+ "regression": {
+  "pruefpunkte": [
+   {
+    "punkt": "Beilage-Diff vorher.db → nachher3.db über alle Spalten (id-genau und nach Formular)",
+    "erledigt": "ja",
+    "nachweis": "1393 → 1453 Zeilen: 131 entfernt, 191 neu, 82 geändert (davon 6 verschoben: 786 von 430 nach 377, 323/324 von 257 nach 258), 105 Formulare betroffen. Das deckt sich mit den Op-Zahlen im Beleg (neu 191, loeschen 131, aendern 82). Skripte: <arbeitskopie>, Ausgabe in …/<arbeitskopie> Alle DBs nur mit mode=ro geöffnet."
+   },
+   {
+    "punkt": "data_field_id zeigt nicht auf ein Beilagenfeld (attachment) desselben Formulars",
+    "erledigt": "ja",
+    "nachweis": "DB-weit 0 Treffer in nachher3. Die 37 neu verknüpften Zeilen (2642, 2666, 2779, 3113, 3168, 3316, 5176, 4319, 5099, 5205, 5499, 5607, 5620, 5671, 5672, 5782, 2456) habe ich gegen Feldname und Definition gelesen: fachlich passend, Ausnahme 2779 (siehe Befund)."
+   },
+   {
+    "punkt": "Inhaltliche Doppel auf demselben Formular (gleich nach Normalisierung, enthalten-in, Formular-Wortlaut ≙ 'beide'-Zeile)",
+    "erledigt": "ja",
+    "nachweis": "Die Paare nach Normalisierung und Enthaltensein sind verschiedene DVSH-Posten (192: 189/1434; 285: 379/380; 450: 818/820; 503: 1536/1537). Neu gefunden: 413 (750≙753, 751/752≙754) und 257 (319 «Belege» neben 320 und 1471). Beides steht in den Befunden. Die Prüfung, ob der Beleg einer 'beide'-Zeile eine andere Formular-Zeile desselben Formulars zitiert, trifft nur bei 413."
+   },
+   {
+    "punkt": "UNIQUE(form_id, bezeichnung) bei verschobenen Zeilen und bei erneuter Anwendung (Fix 1)",
+    "erledigt": "ja",
+    "nachweis": "Keine Kollision in nachher3. Im Beleg gibt es keine doppelten Ziel-Schlüssel und keine doppelten vorher-Schlüssel. Kein Zwillings-Delete trifft eine Zielzeile. Simulation auf eigener Kopie …/<arbeitskopie> Alle 1453 agent-Zeilen gelöscht, die 1393 vorher-Zeilen unter neuen ids wieder eingefügt (wie ein voller load_verfahren-Lauf), dann die Migration mit CITYGOV_DB=sim.db erneut angewendet. Ergebnis: neu 191, geändert 82, weg 131, Beilage-Inhalt identisch mit nachher3 (0 Abweichungen in 1453 Zeilen)."
+   },
+   {
+    "punkt": "Obligatorium gegen DVSH-Flag desselben Titels (alle berührten Zeilen, Titel gleich oder enthalten)",
+    "erledigt": "teilweise",
+    "nachweis": "Kein Fall true→unbekannt/fakultativ, keiner false→zwingend/unbekannt, kein 'bedingt' ohne Bedingung. true→bedingt ist durch Titel oder Hinweis gedeckt (z.B. 283, 35, 411, 450, 452, 518, 559) oder durch ein Bündel-Modell (56/DVSH 265). 1467: Die Bedingung steht im Titel. 480/481 (Impfausweis) nehme ich hin: Das Formular selbst schreibt «In diesem Fall keinen Impfausweis beilegen», ebenso die Felddefinition. Abweichend: 259 (1521–1523), Bedingung nur aus StG/Wegleitung, siehe Befund."
+   },
+   {
+    "punkt": "Wortlaut wörtlich im DVSH-Modell des Services bzw. im Formulartext",
+    "erledigt": "ja",
+    "nachweis": "Alle 273 neuen und geänderten Zeilen sind wörtlich belegt: dvsh/beide als Teilstring eines Titels oder Hinweises eines Modells des Services, formular zusammenhängend in migrate_2026_12_13.datei_text. 0 Fehlschläge. Dass 480 «Unterschriftsbegalubigung» falsch geschrieben ist, steht so im DVSH 80 (wörtlich übernommen)."
+   },
+   {
+    "punkt": "Formular ohne jede Beilage, obwohl Text oder DVSH-Modell Unterlagen verlangt",
+    "erledigt": "ja",
+    "nachweis": "Alle Zeilen verloren haben 104 (DVSH 238 ohne Unterlagen; das Formular wird beim Termin vorgelegt, in Ordnung), 380 (Lieferadresse ist kein Dokument, in Ordnung) und 549 (Defekt, siehe Befund)."
+   },
+   {
+    "punkt": "DVSH-Posten, deren einzige passende Zeile die Migration entfernt hat (DB-weit)",
+    "erledigt": "ja",
+    "nachweis": "8 Treffer. Statuten 462/491 und Jahresrechnungen 753 tragen jetzt den Wortlaut des Modells ihres eigenen Services. Formularblatt A/B Rutschungen sind Selbstverweise (697/705). Referenzauskünfte hat der Sweep als «kein Dokument» beurteilt. Bleibt Zonenplan (DVSH 308, Pflicht): Defekt, siehe Befund."
+   },
+   {
+    "punkt": "Export: Beilagen-Anzahl in burden.attachments je Formular über export_json.build() auf Kopien",
+    "erledigt": "ja",
+    "nachweis": "build() lief auf …/<arbeitskopie> und n3.db (geöffnet mit mode=ro, nichts ins Repo geschrieben). burden.attachments = Zahl der Beilage-Zeilen bei 282 (8), 283 (13), 296 (5), 332 (6), 336 (7), 452 (4), 35 (4). 377 = 8, also 7 Zeilen plus das unverknüpfte Feld 4429 (so gewollt). 549 fällt von 4 auf 1, die Beilagen von 3 auf 0. Unverknüpfte Beilagenfelder DB-weit gehen von 47 auf 42."
+   },
+   {
+    "punkt": "Randbedingungen: DVSH-Harvest unverändert, Ausgangskopie gleich Repo",
+    "erledigt": "ja",
+    "nachweis": "Der Hash über dvsh_service und dvsh_organisation ist in vorher.db und nachher3.db gleich. Der Inhalts-Hash von beilage, form, data_field, service und dvsh_service in citygov.db (mode=ro) ist gleich dem von vorher.db."
+   }
+  ],
+  "neue_befunde": [
+   {
+    "titel": "Formular 549 hat nach der Migration keine einzige Beilage, obwohl sein Merkblatt 14 Unterlagen verlangt",
+    "schwere": "fehler",
+    "befund": "Die Migration löscht 1217–1219. Das ist richtig, denn DVSH 399 führt seit dem Abzug vom 26.11. keine Unterlagen mehr. Sie fügt aber keine der Unterlagen ein, die die Formulardatei selbst verlangt («Im Weiteren sind folgende Unterlagen mit der Einreichung des Gesuchs im Doppel beizulegen:», 14 Spiegelstriche). Der Beleg zu 1217 zitiert diese Liste sogar, zieht daraus aber keine Folgerung. Formular 549 steht jetzt ohne Beilage-Zeile da. Übrig bleibt nur das Sammelfeld 6646 «Unterlagen», dessen Definition die Dokumente aufzählt. Die Service-Seite zeigt für ein Gesuch, das 14 Unterlagen im Doppel verlangt, keine Beilagen. Die Bürgerlast fällt von 4 auf 1. Genau das ist der Fall der Lens: ein Formular ohne jede Zeile, obwohl sein Text Dokumente verlangt.",
+    "nachweis": "Auf nachher3.db (mode=ro): select count(*) from beilage where form_id=549 → 0. In vorher waren es 3 (1217, 1218, 1219). formular_text(c,549) enthält: «sind folgende Unterlagen mit der Einreichung des Gesuchs im Doppel beizulegen: - Lohnausweis über Ihre Lohnbezüge der letzten 2 Jahre - Lohnabrechnungen der letzten 3 Monate - Arbeitsvertrag, ev. Spesenreglement … - Bankkontoauszüge - Unterlagen über die grösseren Schuldenpositionen … - allenfalls weitere Angaben über Ihre Vermögenssituation». export_json.build() auf ro-Kopien: forms[549].burden.attachments 4 → 1, len(beilagen) 3 → 0. Das Gate der Migration selbst lässt die Posten durch: migrate_2026_12_13.im_formular(c,549,'Lohnausweis über Ihre Lohnbezüge der letzten 2 Jahre') ist True, ebenso für «Lohnabrechnungen der letzten 3 Monate», «Arbeitsvertrag, ev. Spesenreglement», «Mietvertrag bzw. aktuelle Mietzinserhöhungen», «Bankkontoauszüge».",
+    "korrektur": "Neben den drei loeschen-Ops 'neu'-Ops für die 14 Posten der Merkblatt-Liste anlegen: Quelle formular, Wortlaut wörtlich, data_field_id 6646 als Sammelfeld. Obligatorium nach Wortlaut: zwingend für die unbedingten Posten, bedingt für «Ev.», «gegebenenfalls» und «allenfalls». halter je Dokument (z.B. steuerverwaltung für die Steuerveranlagungen). Alternativ 549 ausdrücklich als offenen Folgepunkt im Beleg festhalten."
+   },
+   {
+    "titel": "Zonenplan verschwindet ganz aus der Databank, obwohl DVSH 308 ihn als Pflichtunterlage führt (Beilage 700 gelöscht, nirgends ersetzt)",
+    "schwere": "fehler",
+    "befund": "loeschen 700 an Formular 397 begründet sich nur mit DVSH 309 («nennt den Zonenplan nicht mehr»). Formular 397 (Formular A) ist aber das geteilte Blatt der Objektschutz-Modelle. Der Sweep hat den Pflicht-Zonenplan von DVSH 308 (Service 648, Formular 401) gerade deshalb als «gleich_nur_anders_benannt — nichts; die Beilage liegt beim geteilten Formular A (397)» beurteilt. Den Zonenplan von DVSH 310 (Service 649, Formular 400) hat er ebenso beurteilt (harmonisiert, vorher databank_korrigieren). Diese Urteile ohne Massnahme stützen sich auf Zeile 700, und genau diese löscht die Migration. Weder bei 401 noch bei 400 kommt eine Zeile dazu. Den gleichen Fall Baureglement trägt dieselbe Migration weiter (709 an 397 gelöscht, 1618 an 400 neu). An 401 fügt sie die beiden fakultativen Karten von DVSH 308 ein (1583, 1584), den Pflicht-Zonenplan aber nicht, obwohl ihn das Panel im Batch 5 sah. Nach der Migration nennt keine Beilage-Zeile mehr einen Zonenplan. Formular 401 führt nur noch zwei «falls vorhanden»-Karten, die Liste sieht also aus, als sei nichts Pflicht. Der nächste Sweep meldet den Zonenplan als echten Unterschied.",
+    "nachweis": "vorher.db: select id,form_id from beilage where bezeichnung like '%Zonenplan%' → (700, 397). In nachher3.db: keine Zeile. dvsh_service 308 (service_id 648; Formular 401): {\"title\":\"Zonenplan\",\"mandatory\":true,\"hint\":\"Zeigt Gefahrenzonen und Baureglement-Bestimmungen\"}. dvsh_service 310 (649; Formular 400): Zonenplan mandatory false. arbeitsstand/dvsh_sweep_2026-12-13/sweep_dvsh_2026-12-13.csv: «648;…;Zonenplan;anders_geschnitten;gleich_nur_anders_benannt;\"nichts; die Beilage liegt beim geteilten Formular A (397)…\"» und «649;…;Zonenplan;…;gleich_nur_anders_benannt;nichts;…;ja;databank_korrigieren». Der grund von loeschen 700 nennt nur DVSH 309. phase1/beilagen/batch_5.json zeigt dem Panel DVSH 308 «Zonenplan» mandatory true. nachher3, Formular 401: nur 1583 und 1584 (beide bedingt).",
+    "korrektur": "700 nicht ersatzlos löschen, sondern wie 709 → 1618 weitertragen: aendern 700 → form_id 401 «Zonenplan», zwingend (DVSH 308 true, der Hinweis beschreibt nur den Inhalt), source dvsh, halter kanton_andere, fetchable 1, grund mit DVSH 308. Dazu neu «Zonenplan» an 400, fakultativ (DVSH 310 false). Wer 700 an 397 lieber stehen lässt, solange der Abgleich geteilte Blätter mitzählt, braucht ein dokumentiertes Urteil. Beides zugleich geht nicht: löschen und das Sweep-Urteil darauf stützen."
+   },
+   {
+    "titel": "Formular 413: Beilage 1 und 2 des Formulars stehen nach der Migration doppelt da, mit widersprüchlichem Obligatorium",
+    "schwere": "gering",
+    "befund": "Die Migration benennt 753 und 754 in den Wortlaut von DVSH 78 um und setzt source 'beide' ausdrücklich, weil «das Formular verlangt dasselbe Dokument … als Beilage 1» bzw. «dieselben Dokumente als Beilage 2». 755–757 löscht sie als «Doppel von Beilage 753/754». Ihr eigener Beleg vermerkt «die Fassung aus dem Formular steht in Beilage 750». Trotzdem bleiben 750 (Beilage 1 im Formular-Wortlaut) sowie 751 und 752 (die zwei Alternativen von Beilage 2) stehen. Damit stehen dieselben Dokumente zweimal mit verschiedenem Obligatorium da: 753 zwingend neben 750 unbekannt, 754 fakultativ neben 751 und 752 unbekannt. burden.attachments ist 6, die Formularliste hat aber 2 Posten (dazu die bedingte Urkunde 759).",
+    "nachweis": "nachher3: select id,bezeichnung,source,obligatorium from beilage where form_id=413 → 750 formular unbekannt «Bilanz und Erfolgsrechnung des letzten abgeschlossenen Geschäftsjahrs…», 751 formular unbekannt «Protokoll der Generalversammlung über den Verzicht…», 752 formular unbekannt «Verzichtserklärungen aller Aktionäre», 753 beide zwingend «Kopie der von der Generalversammlung genehmigte Jahresrechnung…», 754 beide fakultativ «Kopie der Verzichtserklärungen … oder das massgebliche Protokoll der Generalversammlung», 759. Formulartext 413: «Beilagen: 1. Bilanz und Erfolgsrechnung … 2. Protokoll der Generalversammlung … oder Verzichtserklärungen aller Aktionäre.» Beleg: grund 753/754 und grund 756/757 («Mit der neuen Bezeichnung wäre die Zeile ein Doppel von Beilage 753 … (die Fassung aus dem Formular steht in Beilage 750). Es bleibt Beilage 753»).",
+    "korrektur": "Die eigene Doppel-Regel der Migration auch hier anwenden: loeschen 750, weil 753 mit source beide es abdeckt. loeschen 751 und 752, weil 754 dasselbe Entweder-oder im DVSH-Wortlaut ist. Alternativ 750–752 behalten und 753/754 wieder auf source dvsh setzen. Nicht beides."
+   },
+   {
+    "titel": "Formular 259: Kassenbuch, Inventare und Belege als «bedingt» erfasst, obwohl DVSH 276 sie ohne Bedingung als Pflicht führt",
+    "schwere": "gering",
+    "befund": "Die neuen Zeilen 1521, 1522 und 1523 haben in DVSH 276 mandatory true. Weder Titel noch Hinweis nennen eine Bedingung: Kassenbuch und Inventare haben keinen Hinweis, der Hinweis bei Belege nennt eine Aufbewahrungsfrist. Die Bedingung «aufzubewahren und auf Verlangen der Veranlagungsbehörde vorzuweisen» stammt aus StG Art. 144 und der Wegleitung 18.21, nicht aus dem DVSH. Formular 259 nennt die drei Unterlagen gar nicht. Sonst gilt in dieser Migration durchgehend: DVSH true ohne Bedingung → zwingend (323/324 «DVSH-Pflicht ohne Bedingung → zwingend», 1471, 1458, 1495, 1617). Die Eigentümerregel lautet «When in doubt, do what the DVSH does». Die drei Zeilen weichen davon ab, ohne dass ein Eigentümerentscheid vorliegt.",
+    "nachweis": "dvsh_service 276 unterlagen: {\"title\":\"Kassenbuch\",\"mandatory\":true}, {\"title\":\"Inventare\",\"mandatory\":true}, {\"title\":\"Belege\",\"mandatory\":true,\"hint\":\"müssen während zehn Jahren aufbewahrt werden\"}. nachher3: beilage 1521/1522/1523 obligatorium 'bedingt'. Der grund im Beleg stützt sich auf «StG Art. 144 Abs. 2 (und laut Befund Wegleitung 18.21)».",
+    "korrektur": "1521–1523 auf zwingend setzen, bedingung NULL; den Aufbewahrungshinweis höchstens als Notiz. Oder die Abweichung vom DVSH-Flag als Entscheid im Beleg festhalten (entscheide)."
+   },
+   {
+    "titel": "Bürgerlast: Die freie Zeile «weitere/sonstige Unterlagen» zählt bei 377 und 378 als Beilage, bei 296 nicht (Feld 2779 ist keine Überschrift)",
+    "schwere": "gering",
+    "befund": "Fix 10 verknüpft die fünf Zeilen von 296 mit Feld 2779, als wäre es die Überschrift. 2779 ist aber laut source_widgets «Beilagen › weitere Unterlagen» (Definition «Beizulegende weitere Unterlagen zum Antrag»), also die freie Zeile unter «Beilagen: -für Planeingabe … -weitere Unterlagen :». Das ist dieselbe Art Feld wie 4429 an 377 (source_widgets «sonstige Zusatzdokumente, nämlich»). Dieses bleibt mit genau dieser Begründung unverknüpft und zählt deshalb +1. 4432 an 378 behält sogar eine eigene Zeile (666, fakultativ). Der ursprüngliche grund zu loeschen 445 sagte selbst: «Feld 2779 bleibt ohne Beilage». Folge: Dieselbe freie Zeile zählt bei 377 und 378 als Beilage, bei 296 nicht. Nach der Regel von 377 läge 296 bei 6 statt 5.",
+    "nachweis": "data_field 2779: name «Beilagen», source_widgets [\"Beilagen › weitere Unterlagen\"], 5 Zeilen verknüpft (1435–1439). data_field 4429: source_widgets [\"sonstige Zusatzdokumente, nämlich\"], unverknüpft. 4432 ist über 666 verknüpft. export_json.build() auf ro-Kopie: 296 attachments 5 (= 5 Zeilen), 377 attachments 8 (= 7 Zeilen + 4429), 378 attachments 3.",
+    "korrektur": "Eine Regel für freie Zeilen der Art «weitere/sonstige Unterlagen»: entweder bei 296 data_field_id NULL lassen, damit 2779 wie 4429 als +1 zählt, oder jede freie Zeile als eigene fakultative Beilage führen wie 666 an 378. Dann bekäme 377 «sonstige Zusatzdokumente» über 4429 zurück."
+   },
+   {
+    "titel": "Formular 257: Die generische Beilage 319 «Belege» bleibt neben den beiden Belegen aus DVSH 277 stehen; dieselbe DVSH-276-Zeile entsteht zusätzlich neu an 259",
+    "schwere": "gering",
+    "befund": "DVSH 277, das einzige Modell von Service 257, führt «Belege für Einnahmen», «Belege für Ausgaben», «Hilfsblatt Rebbau» und «Steuererklärung», aber kein blosses «Belege». Der Posten «Belege» gehört zu DVSH 276 (Service 643, Formular 259); dort fügt ihn die Migration als 1523 neu ein. Die übrigen Reste des alten 257-Bündels verschiebt sie (323 und 324 nach 258, grund «Rest der alten Bündelung von Service 257») und ergänzt 1471 «Belege für Einnahmen». 319 «Belege» (halter unbekannt) lässt sie an 257 stehen, ohne Op und ohne Begründung. Formular 257 führt die Belege jetzt dreifach (319 allgemein, 320 Ausgaben, 1471 Einnahmen), und derselbe DVSH-276-Posten steht an zwei Formularen. Das Loader-Gate merkt das nicht: Der Token «belege» steckt in «belege fur einnahmen».",
+    "nachweis": "nachher3, beilage form_id=257: 318, 319 «Belege» (dvsh, unbekannt), 320 «Belege für Ausgaben», 321, 322, 1471 «Belege für Einnahmen». form_id=259: 1523 «Belege». dvsh_service 277 unterlagen: 4 Titel, kein blosses «Belege». dvsh_service 276: {\"title\":\"Belege\",\"mandatory\":true,…}. Im Formulartext 257 steht kein «Beleg». Im Beleg gibt es keine Op für Beilage 319.",
+    "korrektur": "loeschen 319 mit grund: DVSH 277 nennt nur die beiden bestimmten Belege, die jetzt beide als Zeile stehen. Der blosse Posten gehört zu DVSH 276 und steht an 259 als 1523."
+   }
+  ]
+ }
+}

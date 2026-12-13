@@ -1,0 +1,1699 @@
+[
+ {
+  "service_id": 56,
+  "service_name": "Beantragung von Konzessionen und Bewilligungen zur Gewässernutzung",
+  "formulare": [
+   {
+    "id": 56,
+    "title": "Gesuch um Erteilung einer Konzession / Bewilligung zur Nutzung von Grundwasser, Oberflächenwasser oder Drainage",
+    "source_file": "formulare/GN_Gesuch_Bewilligungen_zur_Gewaessernutzung_2024.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [],
+    "beilagen": [
+     {
+      "id": 1042,
+      "bezeichnung": "Situationsplan",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": null
+     },
+     {
+      "id": 1043,
+      "bezeichnung": "Baupläne",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": null
+     },
+     {
+      "id": 1044,
+      "bezeichnung": "Anlagenbeschreibung",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": null
+     },
+     {
+      "id": 1045,
+      "bezeichnung": "Deklaration zur Pumpenleistung",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": null
+     },
+     {
+      "id": 1046,
+      "bezeichnung": "Deklaration zur Wasseruhr",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": null
+     },
+     {
+      "id": 1047,
+      "bezeichnung": "Zustimmung des Grundeigentümers",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": null
+     }
+    ]
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 223,
+    "title": "Gesuch um Erteilung einer Bewilligung für den Bezug von Oberflächenwasser zur Bewässerung",
+    "unterlagen": [
+     {
+      "hint": "Beilage zum Gesuch",
+      "title": "Situationsplan",
+      "mandatory": false
+     },
+     {
+      "hint": "Beilage zum Gesuch",
+      "title": "Baupläne",
+      "mandatory": false
+     },
+     {
+      "hint": "Beilage zum Gesuch",
+      "title": "Anlagenbeschreibung",
+      "mandatory": false
+     },
+     {
+      "hint": "Beilage zum Gesuch",
+      "title": "Deklaration zur Pumpenleistung",
+      "mandatory": false
+     },
+     {
+      "hint": "Beilage zum Gesuch",
+      "title": "Deklaration zur Wasseruhr",
+      "mandatory": false
+     },
+     {
+      "hint": "Beilage zum Gesuch",
+      "title": "Zustimmung des Grundeigentümers",
+      "mandatory": false
+     }
+    ]
+   },
+   {
+    "dvsh_id": 265,
+    "title": "Erhebungsblatt / Bewilligung für die thermische Nutzung von Grundwasser",
+    "unterlagen": [
+     {
+      "hint": "Einzureichen beim kantonalen Tiefbauamt, Abteilung Gewässer",
+      "title": "Sondiergesuch mit Machbarkeitsstudie",
+      "mandatory": true
+     },
+     {
+      "hint": "Abklärung von Mächtigkeit des Grundwasserleiters, Durchlässigkeit des Untergrunds, Temperatur, Flurabstand, Fliessrichtung, Fliessgeschwindigkeit und Chemismus des Grundwassers",
+      "title": "Hydrogeologische Untersuchung",
+      "mandatory": true
+     },
+     {
+      "hint": "Einzureichen bei der Gemeinde",
+      "title": "Projekt und Bau- und Konzessionsgesuch",
+      "mandatory": true
+     },
+     {
+      "hint": "Berechnung der Ausbreitung von Temperaturfeldern, erforderliche Distanz zwischen Entnahmebrunnen und Rückgabeanlage, mögliche Entnahmemenge und Leistung der Anlage",
+      "title": "Nachweis der Machbarkeit",
+      "mandatory": true
+     },
+     {
+      "hint": "Messungen der vorhandenen Grundwassertemperatur in den Entnahmebrunnen und bei Bedarf Temperaturmessungen im Abströmbereich zur Überwachung",
+      "title": "Temperaturmessungen",
+      "mandatory": true
+     },
+     {
+      "title": "Situationsplan",
+      "mandatory": false
+     },
+     {
+      "title": "Baupläne",
+      "mandatory": false
+     },
+     {
+      "title": "Anlagenbeschreibung",
+      "mandatory": false
+     },
+     {
+      "title": "Deklaration zur Pumpenleistung",
+      "mandatory": false
+     },
+     {
+      "title": "Deklaration zur Wasseruhr",
+      "mandatory": false
+     },
+     {
+      "title": "Zustimmung des Grundeigentümers",
+      "mandatory": false
+     }
+    ]
+   },
+   {
+    "dvsh_id": 306,
+    "title": "Gesuch um Erteilung einer Bewilligung zur Nutzung von Wasser als Trink- oder Brauchwasser",
+    "unterlagen": []
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Hydrogeologische Untersuchung",
+    "wo": "DVSH 265 verlangt eine hydrogeologische Untersuchung; Formular 56 führt sie nicht als Beilage.",
+    "ursache": "anders_geschnitten",
+    "ursache_text": "DVSH 265 beschreibt das ganze Konzessionsverfahren der thermischen Grundwassernutzung; die Beilagen von 56 stammen nur aus dem Gesuchsformular.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Hydrogeologische Untersuchung' bei Formular 56 erfassen (Quelle DVSH, obligatorium 'bedingt': nur thermische Grundwassernutzung).",
+    "beleg": "DVSH 265 unterlagen: 'Hydrogeologische Untersuchung' (pflicht), hinweis 'Abklärung von Mächtigkeit des Grundwasserleiters, Durchlässigkeit des Untergrunds, …'; DVSH 265 ablauf 4: 'Gesuchsteller führt Sondierung und hydrogeologische Untersuchung mit Nachweis der Machbarkeit durch'",
+    "zweit_grund": "Ablauf 4→5 zeigt: Ergebnis liegt dem Bau- und Konzessionsgesuch bei; als bedingte Beilage richtig."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Nachweis der Machbarkeit",
+    "wo": "DVSH 265 verlangt einen Nachweis der Machbarkeit; Formular 56 führt ihn nicht als Beilage.",
+    "ursache": "anders_geschnitten",
+    "ursache_text": "DVSH 265 beschreibt das ganze Konzessionsverfahren der thermischen Grundwassernutzung; die Beilagen von 56 stammen nur aus dem Gesuchsformular.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Nachweis der Machbarkeit' bei Formular 56 erfassen (Quelle DVSH, obligatorium 'bedingt': nur thermische Grundwassernutzung).",
+    "beleg": "DVSH 265 unterlagen: 'Nachweis der Machbarkeit' (pflicht), hinweis 'Berechnung der Ausbreitung von Temperaturfeldern, erforderliche Distanz zwischen Entnahmebrunnen und Rückgabeanlage, …'",
+    "zweit_grund": "Echte Unterlage des Konzessionsgesuchs laut DVSH-Ablauf; Bedingung präzisiert."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Temperaturmessungen",
+    "wo": "DVSH 265 verlangt Temperaturmessungen; Formular 56 führt sie nicht als Beilage.",
+    "ursache": "anders_geschnitten",
+    "ursache_text": "DVSH 265 deckt auch Messpflichten der thermischen Grundwassernutzung ab; die Beilagen von 56 stammen nur aus dem Gesuchsformular. Teils Betriebsüberwachung.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Temperaturmessungen' bei Formular 56 erfassen (Quelle DVSH, obligatorium 'bedingt': thermische Grundwassernutzung); mit dem Amt klären, ob vor oder nach Bewilligung.",
+    "beleg": "DVSH 265 unterlagen: 'Temperaturmessungen' (pflicht), hinweis 'Messungen der vorhandenen Grundwassertemperatur in den Entnahmebrunnen und bei Bedarf Temperaturmessungen im Abströmbereich zur Überwachung'",
+    "zweit_grund": "Hinweis geprüft: Messung des Ist-Zustands gehört zum Gesuch, Abströmmessung zur Überwachung; Rückfrage beim Amt bleibt sinnvoll."
+   }
+  ]
+ },
+ {
+  "service_id": 190,
+  "service_name": "Inhouse-Funkversorgung für Einsatzkräfte",
+  "formulare": [
+   {
+    "id": 190,
+    "title": "Merkblatt Inhouse-Funkversorgung für Einsatzkräfte",
+    "source_file": "formulare/312__Inhouse Funkversorgung für Einsatzkräfte.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [],
+    "beilagen": [
+     {
+      "id": 176,
+      "bezeichnung": "Prüfformular (von der Feuerwehr unterzeichnet)",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "kanton_andere",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 177,
+      "bezeichnung": "Nachweis der Funkverbindung",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "kanton_andere",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     }
+    ]
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 312,
+    "title": "Inhouse-Funkversorgung für Einsatzkräfte",
+    "unterlagen": [
+     {
+      "hint": "Bestätigung der Feuerwehr über die Funkverbindung im Gebäude, mit Angaben zu Gebäudeversicherungsnummer, Grundbuchnummer, Gebäudeadresse, Gebäudeeigentümer/in, anwesenden Personen und Prüfresultat",
+      "title": "Prüfformular Nachweis der Funkverbindung (von der Feuerwehr unterzeichnet)",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Prüfformular Nachweis der Funkverbindung (von der Feuerwehr unterzeichnet)",
+    "wo": "DVSH 312 nennt eine Unterlage; die Databank hat sie in zwei Beilagen (176, 177) zerlegt, keine trägt den DVSH-Namen.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Die DVSH-Unterlage ist das Prüfformular auf der letzten Seite von Formular 190; die Databank hat den einen DVSH-Titel in zwei Beilagen aufgeteilt.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilagen 176 'Prüfformular (von der Feuerwehr unterzeichnet)' und 177 'Nachweis der Funkverbindung' zu einer Beilage mit dem DVSH-Wortlaut zusammenführen.",
+    "beleg": "DVSH 312 unterlagen: 'Prüfformular Nachweis der Funkverbindung (von der Feuerwehr unterzeichnet)'; Formular 190 S. 7: 'bezeugt das Resultat unterschriftlich auf dem Prüfformular'; S. 8: 'Unterschriften: Vertretung Gebäudeeigentümer/in Vertretung Feuerwehrkommando'",
+    "zweit_grund": "Bestätigt: Formular 190 enthält das Prüfformular (S. 8); DVSH 312 hat nur diese eine Unterlage und ist seit 2026-09-03 unverändert, die Aufteilung stammt aus der Databank."
+   }
+  ]
+ },
+ {
+  "service_id": 233,
+  "service_name": "Erlass von Verfahrenskosten",
+  "formulare": [
+   {
+    "id": 233,
+    "title": "Fragebogen Erlasswesen",
+    "source_file": "formulare/215__Fragebogen Erlasswesen.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [
+     {
+      "id": 7298,
+      "name": "Entscheid (unentgeltliche Prozessführung)",
+      "definition": "Entscheid über die verlangte unentgeltliche Prozessführung, beizulegen wenn diese im Verfahren verlangt wurde."
+     }
+    ],
+    "beilagen": [
+     {
+      "id": 299,
+      "bezeichnung": "Bestätigung der Sozialhilfebehörde, sofern Sozialhilfe bezogen wird; Bedarfsberechnung",
+      "obligatorium": "bedingt",
+      "bedingung": "sofern Sozialhilfe bezogen wird",
+      "halter": "kanton_andere",
+      "fetchable": 1,
+      "source": "beide",
+      "data_field_id": null
+     },
+     {
+      "id": 300,
+      "bezeichnung": "Lohnausweis des Vorjahres, Lohnabrechnung der letzten drei Monate",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": null
+     },
+     {
+      "id": 301,
+      "bezeichnung": "Mietvertrag",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": null
+     },
+     {
+      "id": 302,
+      "bezeichnung": "Arbeitsvertrag",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "formular",
+      "data_field_id": null
+     },
+     {
+      "id": 303,
+      "bezeichnung": "Hypothekarzins- und Nebenkostenabrechnung",
+      "obligatorium": "unbekannt",
+      "bedingung": "Falls zutreffend",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": null
+     },
+     {
+      "id": 304,
+      "bezeichnung": "Verfügung betreffend Prämienverbilligung",
+      "obligatorium": "unbekannt",
+      "bedingung": "Falls zutreffend",
+      "halter": "kanton_andere",
+      "fetchable": 1,
+      "source": "beide",
+      "data_field_id": null
+     },
+     {
+      "id": 305,
+      "bezeichnung": "Krankenkassen-Prämienausweis",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": null
+     },
+     {
+      "id": 306,
+      "bezeichnung": "Belege für Mobiliar- und Haftpflichtversicherung",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": null
+     },
+     {
+      "id": 307,
+      "bezeichnung": "Aktuelle Bank- und Postauszüge",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": null
+     },
+     {
+      "id": 308,
+      "bezeichnung": "letzte Steuererklärung (inkl. Wertschriftenverzeichnis) und letzte Steuerveranlagungsverfügung",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "steuerverwaltung",
+      "fetchable": 1,
+      "source": "beide",
+      "data_field_id": null
+     },
+     {
+      "id": 309,
+      "bezeichnung": "weitere Urkunden, welche die finanzielle Situation der gesuchstellenden Partei belegen",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "formular",
+      "data_field_id": null
+     },
+     {
+      "id": 310,
+      "bezeichnung": "Fragebogen Erlasswesen",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 311,
+      "bezeichnung": "Betreibungsregisterauszug",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "betreibungsregister",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     }
+    ]
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 215,
+    "title": "Erlass von Verfahrenskosten",
+    "unterlagen": [
+     {
+      "hint": "Muss vollständig und wahrheitsgetreu ausgefüllt und handschriftlich unterzeichnet sein",
+      "title": "Fragebogen Erlasswesen",
+      "mandatory": true
+     },
+     {
+      "hint": "Belege für finanzielle Situation",
+      "title": "Lohnabrechnungen",
+      "mandatory": true
+     },
+     {
+      "hint": "Falls zutreffend",
+      "title": "Abrechnungen der Pensionskasse und der AHV/IV/EL/ALV",
+      "mandatory": false
+     },
+     {
+      "hint": "Falls zutreffend",
+      "title": "Bestätigung Sozialhilfebezug"
+     },
+     {
+      "hint": "Belege für finanzielle Situation",
+      "title": "Mietvertrag",
+      "mandatory": true
+     },
+     {
+      "hint": "Belege für finanzielle Situation",
+      "title": "Krankenkassen-Prämienausweis",
+      "mandatory": true
+     },
+     {
+      "hint": "Falls zutreffend",
+      "title": "Verfügung betreffend Prämienverbilligung",
+      "mandatory": false
+     },
+     {
+      "hint": "Belege für finanzielle Situation",
+      "title": "Aktuelle Bank- und Postauszüge",
+      "mandatory": true
+     },
+     {
+      "hint": "Belege für finanzielle Situation",
+      "title": "Letzte Steuererklärung und -veranlagungsverfügung",
+      "mandatory": true
+     },
+     {
+      "hint": "Belege für finanzielle Situation",
+      "title": "Schuldenverzeichnis"
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Abrechnungen der Pensionskasse und der AHV/IV/EL/ALV",
+    "wo": "Keine Beilage für AHV/IV/EL/ALV-Abrechnungen, obwohl DVSH und die aktuelle Formularausgabe sie nennen.",
+    "ursache": "aus_formular_abgeleitet",
+    "ursache_text": "Beilagen wurden aus der Juni-2026-Ausgabe (sha 43c1c…) extrahiert; die heute verknüpfte Ausgabe 518bb… listet 'Abrechnung der AHV/IV/EL/ALV'.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Abrechnung der AHV/IV/EL/ALV' bei Formular 233 erfassen (Quelle beide, bedingt: falls zutreffend); Pensionskasse nennt nur DVSH.",
+    "beleg": "Formular 233 (518bb…) Beilagen: 'Abrechnung der AHV/IV/EL/ALV'; DVSH 215 unterlagen: 'Abrechnungen der Pensionskasse und der AHV/IV/EL/ALV' (Falls zutreffend)",
+    "zweit_grund": "Aktuelle Datei 518bb… listet 'Abrechnung der AHV/IV/EL/ALV'; für Formular 233 ist keine solche Beilage erfasst – Lücke echt."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Schuldenverzeichnis",
+    "wo": "Keine Beilage 'Schuldenverzeichnis', obwohl DVSH und die aktuelle Formularausgabe es verlangen.",
+    "ursache": "aus_formular_abgeleitet",
+    "ursache_text": "Beilagen stammen aus der älteren Ausgabe (sha 43c1c…) ohne Schuldenverzeichnis; die verknüpfte Ausgabe 518bb… listet es.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Schuldenverzeichnis' bei Formular 233 erfassen (Quelle beide).",
+    "beleg": "Formular 233 (518bb…) Beilagen: 'Schuldenverzeichnis'; DVSH 215 unterlagen: 'Schuldenverzeichnis'",
+    "zweit_grund": "Aktuelle Datei listet 'Schuldenverzeichnis', DVSH ebenso; keine Beilage erfasst – Lücke echt."
+   },
+   {
+    "typ": "beilage_nicht_in_dvsh_unterlagen",
+    "ref": "Arbeitsvertrag",
+    "wo": "Beilage 'Arbeitsvertrag' fehlt in den Unterlagen von DVSH 215.",
+    "ursache": "aus_formular_abgeleitet",
+    "ursache_text": "Stammt aus der älteren Ausgabe (sha 43c1c…, forms/…/Fragebogen Erlasswesen.pdf); die verknüpfte Ausgabe 518bb… verlangt keinen Arbeitsvertrag mehr.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 302 'Arbeitsvertrag' bei Formular 233 streichen; Beilagenliste aus der aktuellen Datei 518bb… neu erfassen.",
+    "beleg": "forms/…/Fragebogen Erlasswesen.pdf (43c1c…) Beilagen: 'Arbeitsvertrag'; formulare/215__Fragebogen Erlasswesen.pdf (518bb…): Beilagenliste ohne Arbeitsvertrag",
+    "zweit_grund": "Alte Ausgabe 43c1c… nennt 'Arbeitsvertrag', die verknüpfte 518bb… und DVSH nicht; streichen folgt DVSH und aktueller Datei."
+   },
+   {
+    "typ": "beilage_nicht_in_dvsh_unterlagen",
+    "ref": "weitere Urkunden, welche die finanzielle Situation der gesuchstellenden Partei belegen",
+    "wo": "Sammelbeilage 'weitere Urkunden …' fehlt in den Unterlagen von DVSH 215.",
+    "ursache": "aus_formular_abgeleitet",
+    "ursache_text": "Nur in der älteren Ausgabe (sha 43c1c…); die verknüpfte Ausgabe 518bb… hat statt dessen freie Leerzeilen, keine solche Beilage.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 309 bei Formular 233 streichen (nur ältere Ausgabe); Beilagenliste aus der aktuellen Datei neu erfassen.",
+    "beleg": "forms/…/Fragebogen Erlasswesen.pdf (43c1c…): 'weitere Urkunden, welche die finanzielle Situation der gesuchstellenden Partei belegen:'; aktuelle Ausgabe 518bb…: fehlt",
+    "zweit_grund": "Nur in der alten Ausgabe; die aktuelle Datei hat leere Zeilen statt dieser Sammelbeilage, DVSH nennt sie nicht."
+   }
+  ]
+ },
+ {
+  "service_id": 287,
+  "service_name": "Adoption Pflegekind (volljährig)",
+  "formulare": [
+   {
+    "id": 287,
+    "title": "Gesuch um gemeinschaftliche Adoption unseres volljährigen Pflegekindes",
+    "source_file": "formulare/Gesuch um gemeinschaftliche Adoption volljähriges Pflegekind.docx",
+    "file_type": "word",
+    "attachment_fields": [],
+    "beilagen": [
+     {
+      "id": 401,
+      "bezeichnung": "Begründung der gesuchstellenden Personen",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 402,
+      "bezeichnung": "Familienausweis der gesuchstellenden Personen",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "kanton_andere",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 403,
+      "bezeichnung": "Personenstandsausweis der zu adoptierenden Person",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "kanton_andere",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 404,
+      "bezeichnung": "Wohnsitzbescheinigungen während der Minderjährigkeit",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "einwohnerregister",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 405,
+      "bezeichnung": "Aktuelle Wohnsitzbescheinigungen",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "einwohnerregister",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 406,
+      "bezeichnung": "Stellungnahme allfälliger Kinder der gesuchstellenden Personen",
+      "obligatorium": "unbekannt",
+      "bedingung": "Zur Adoption, sofern diese das 12. Altersjahr zurückgelegt haben",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 407,
+      "bezeichnung": "Stellungnahme allfälliger Ehegatten/eingetragene Partnerin/Partner der zu adoptierenden Person",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 408,
+      "bezeichnung": "Stellungnahme allfälliger Nachkommen der zu adoptierenden Person",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 409,
+      "bezeichnung": "Stellungnahme der leiblichen Eltern",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 410,
+      "bezeichnung": "Zustimmung der zu adoptierenden Person",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 411,
+      "bezeichnung": "Zustimmung zum beantragten Familiennamen",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 412,
+      "bezeichnung": "Schriftliches Gesuch zur Weiterführung des bisherigen Familiennamens",
+      "obligatorium": "unbekannt",
+      "bedingung": "Wenn die zu adoptierende Person den bisherigen Familiennamen weiterführen möchte, mit Begründung",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     }
+    ]
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 242,
+    "title": "Adoption Pflegekind (volljährig)",
+    "unterlagen": [
+     {
+      "hint": "Weshalb eine Adoption gewünscht wird mit ausführlicher Beschreibung der Eltern-Kind-Beziehung",
+      "title": "Begründung der gesuchstellenden Personen",
+      "mandatory": true
+     },
+     {
+      "hint": "Original, nicht älter als 6 Monate; erhältlich beim für den Heimatort zuständigen Zivilstandsamt",
+      "title": "Ausweis über den registrierten Familienstand der gesuchstellenden Personen und der zu adoptierenden Person",
+      "mandatory": true
+     },
+     {
+      "hint": "Der gesuchstellenden Personen und der zu adoptierenden Person, woraus hervorgeht, dass während der Minderjährigkeit mindestens ein 1-jähriges Pflegeverhältnis (Hausgemeinschaft) bestanden hat. Originale, nicht älter als 6 Monate; erhältlich bei der Einwohnerkontrolle der letzten Wohnsitzgemeinde während der Minderjährigkeit des Pflegekindes",
+      "title": "Wohnsitzbescheinigungen während der Minderjährigkeit",
+      "mandatory": true
+     },
+     {
+      "hint": "Der gesuchstellenden Personen und der zu adoptierenden Person. Originale, nicht älter als 6 Monate",
+      "title": "Aktuelle Wohnsitzbescheinigungen",
+      "mandatory": true
+     },
+     {
+      "hint": "Zur Adoption, sofern diese das 12. Altersjahr zurückgelegt haben",
+      "title": "Stellungnahme allfälliger Kinder der gesuchstellenden Personen",
+      "mandatory": false
+     },
+     {
+      "hint": "Zur Adoption",
+      "title": "Stellungnahme allfälliger Ehegatten/eingetragene Partnerin/Partner der zu adoptierenden Person",
+      "mandatory": false
+     },
+     {
+      "hint": "Zur Adoption, sofern diese das 12. Altersjahr zurückgelegt haben",
+      "title": "Stellungnahme allfälliger Nachkommen der zu adoptierenden Person",
+      "mandatory": false
+     },
+     {
+      "hint": "Zur Adoption oder die letztbekannte Adresse, wenn deren Einstellung zur Adoption aussteht",
+      "title": "Stellungnahme der leiblichen Eltern",
+      "mandatory": true
+     },
+     {
+      "hint": "Durch Mitunterzeichnung des Gesuchsformulars UND schriftliche Meinungsäusserung",
+      "title": "Zustimmung der zu adoptierenden Person",
+      "mandatory": true
+     },
+     {
+      "hint": "Durch Unterzeichnung der beantragten Namensführung durch die zu adoptierende Person",
+      "title": "Zustimmung zum beantragten Familiennamen",
+      "mandatory": true
+     },
+     {
+      "hint": "Wenn die zu adoptierende Person den bisherigen Familiennamen weiterführen möchte, mit Begründung",
+      "title": "Schriftliches Gesuch zur Weiterführung des bisherigen Familiennamens",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Ausweis über den registrierten Familienstand der gesuchstellenden Personen und der zu adoptierenden Person",
+    "wo": "DVSH 242 fasst einen Zivilstandsausweis für alle Beteiligten zusammen; die Databank führt zwei Beilagen (Familien- und Personenstandsausweis).",
+    "ursache": "sonstiges",
+    "ursache_text": "Beilagen 402/403 (Quelle 'dvsh') tragen die Begriffe 'Familienausweis'/'Personenstandsausweis' wie die Merkblätter der Adoptionsdienste; DVSH 242 nennt einen anders benannten Ausweis.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilagen 402 und 403 durch eine Beilage mit DVSH-Titel ersetzen: 'Ausweis über den registrierten Familienstand der gesuchstellenden Personen und der zu adoptierenden Person'.",
+    "beleg": "beilage 402: 'Familienausweis der gesuchstellenden Personen'; 403: 'Personenstandsausweis der zu adoptierenden Person'; DVSH 242 unterlagen: 'Ausweis über den registrierten Familienstand der gesuchstellenden Personen und der zu adoptierenden Person'; bj_zivilstand.txt nennt die drei Urkunden getrennt",
+    "zweit_grund": "Bestätigt: laut BJ sind Familien-/Personenstandsausweis und 'Ausweis über den registrierten Familienstand' verschiedene Urkunden; DVSH-first, also ein DVSH-Titel statt 402/403."
+   }
+  ]
+ },
+ {
+  "service_id": 403,
+  "service_name": "Gesuch Kostenübernahmegarantie gemäss IVSE A/D",
+  "formulare": [
+   {
+    "id": 151,
+    "title": "Gesuch um Kostenübernahmegarantie (KÜG)",
+    "source_file": "formulare/2025 Gesuch um Kostenübernahmegarantie.docx",
+    "file_type": "word",
+    "attachment_fields": [],
+    "beilagen": []
+   },
+   {
+    "id": 403,
+    "title": "Gesuch um Kostenübernahmegarantie (KÜG)",
+    "source_file": "formulare/351__Gesuch KUEG IVSE A_D.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [],
+    "beilagen": [
+     {
+      "id": 712,
+      "bezeichnung": "Gesuch um Kostenübernahmegarantie (KÜG) - Formular",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 713,
+      "bezeichnung": "Angaben zur Person",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 714,
+      "bezeichnung": "Angaben zur Einrichtung",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 715,
+      "bezeichnung": "Angaben zur zuweisenden Behörde",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 716,
+      "bezeichnung": "Aufenthaltsdaten",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 717,
+      "bezeichnung": "Leistungsabgeltungsdaten",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 718,
+      "bezeichnung": "Angaben zu Vormund/Beistand",
+      "obligatorium": "unbekannt",
+      "bedingung": "Falls vorhanden: Name, Adresse, Kontaktdaten",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 719,
+      "bezeichnung": "Angaben zu Eltern",
+      "obligatorium": "unbekannt",
+      "bedingung": "Falls relevant: Name, Adresse, Sorgeberechtigung, Entzug von Aufenthaltsbestimmungsrecht",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 720,
+      "bezeichnung": "Unterschriften",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     }
+    ]
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 351,
+    "title": "Gesuch Kostenübernahmegarantie gemäss IVSE A/D",
+    "unterlagen": [
+     {
+      "hint": "Vollständig ausgefülltes Formular mit allen erforderlichen Angaben zur Person, Einrichtung, zuweisenden Behörde und Leistungsabgeltung",
+      "title": "Gesuch um Kostenübernahmegarantie (KÜG) - Formular",
+      "mandatory": true
+     },
+     {
+      "hint": "Falls relevant: Name, Adresse, Sorgeberechtigung, Entzug von Aufenthaltsbestimmungsrecht",
+      "title": "Angaben zu Eltern",
+      "mandatory": false
+     },
+     {
+      "hint": "Unterschrift Einrichtung, innerkantonal zuständige Stelle des Standortkantons, Verbindungsstelle IVSE des Standortkantons",
+      "title": "Unterschriften",
+      "mandatory": true
+     },
+     {
+      "title": "Kostenübernahmegarantie der zuständigen Sozialhilfebehörde (gemäss Wohnsitz der Eltern)"
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Kostenübernahmegarantie der zuständigen Sozialhilfebehörde (gemäss Wohnsitz der Eltern)",
+    "wo": "DVSH 351 nennt die KÜG der zuständigen Sozialhilfebehörde als Unterlage, Formular 403 hat keine solche Beilage.",
+    "ursache": "dvsh_geaendert",
+    "ursache_text": "DVSH ersetzte zwischen den Abzügen 03.09. und 28.10.2026 seine Unterlagen ('Aufenthaltsdaten' u. a., als Beilagen übernommen) und ergänzte diese KÜG; die Databank zog nicht nach.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Kostenübernahmegarantie der zuständigen Sozialhilfebehörde (gemäss Wohnsitz der Eltern)' bei Formular 403 erfassen (Quelle DVSH); veraltete DVSH-Beilagen prüfen",
+    "beleg": "DVSH 351 unterlagen (Abzüge 28.10. und 26.11.): 'Kostenübernahmegarantie der zuständigen Sozialhilfebehörde (gemäss Wohnsitz der Eltern)' (pflicht null); Abzug 03.09.: noch 'Aufenthaltsdaten', 'Leistungsabgeltungsdaten'",
+    "zweit_grund": "Abzüge geprüft: 03.09. neun Abschnitts-Unterlagen, ab 28.10. die KÜG der Sozialhilfebehörde. Urteil bleibt, Zeitpunkt präzisiert."
+   }
+  ]
+ },
+ {
+  "service_id": 513,
+  "service_name": "Jährliche Datenerhebung für Selbständige Pflegefachpersonen",
+  "formulare": [
+   {
+    "id": 439,
+    "title": "Selbständige Pflegefachpersonen, jährliche Datenerhebung",
+    "source_file": "formulare/25 Pfl.Fachpersonen Erhebungsformular.xlsx",
+    "file_type": "excel",
+    "attachment_fields": [],
+    "beilagen": []
+   },
+   {
+    "id": 559,
+    "title": "Spitex-Kennzahlenset",
+    "source_file": "formulare/202__Spitex Kennzahlenset 2025 V2.xlsx",
+    "file_type": "excel",
+    "attachment_fields": [
+     {
+      "id": 6858,
+      "name": "Kostenrechnung in CSV-Format",
+      "definition": "Eigene Kostenrechnung der Spitex-Organisation als CSV-Datei, die zusätzlich zu Formular D2 beizulegen oder zuzustellen ist."
+     }
+    ],
+    "beilagen": [
+     {
+      "id": 1285,
+      "bezeichnung": "Kostenrechnung in CSV-Format",
+      "obligatorium": "bedingt",
+      "bedingung": "nur für Spitexbetriebe mit eigener Kostenrechnung (Formular D2: «Bitte zusätzlich Kostenrechnung in CSV-Format beilegen/zustellen.»); nach Formular D1 ist die eigene Kostenrechnung teils ab Rechnungsjahr 2027 Pflicht",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": null
+     }
+    ]
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 202,
+    "title": "Kantonale Spitex-Erhebung Kanton Schaffhausen",
+    "unterlagen": [
+     {
+      "hint": "Formular ist auf der Internetseite des Gesundheitsamtes hinterlegt oder kann angefordert werden",
+      "title": "Erhebungsformular kantonale Spitex-Statistik",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich für Spitex-Organisationen und selbständige Pflegefachpersonen mit Erfassungspflicht",
+      "title": "BFS Spitex Erhebung",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich für alle Spitex-Organisationen und selbständige Pflegefachpersonen",
+      "title": "Spitex Kennzahlenset",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich für alle Spitex-Organisationen mit Standort im Kanton Schaffhausen",
+      "title": "Berichtsformular Ausbildungsoffensive",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich für alle Spitex-Organisationen",
+      "title": "Jahresrechnung (Bilanz und Erfolgsrechnung der Gesamtunternehmung)",
+      "mandatory": true
+     },
+     {
+      "title": "Leistungsstatistik",
+      "mandatory": true
+     },
+     {
+      "title": "Kostenrechnung",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich auf Anfrage des Gesundheitsamtes",
+      "title": "Revisionsbericht",
+      "mandatory": true
+     }
+    ]
+   },
+   {
+    "dvsh_id": 203,
+    "title": "Jährliche Datenerhebung für Selbständige Pflegefachpersonen",
+    "unterlagen": [
+     {
+      "hint": "Das Formular ist über Start verfügbar",
+      "title": "Leistungsdaten gemäss Formular",
+      "mandatory": true
+     },
+     {
+      "hint": "Ausgefüllt mit den Leistungsdaten des Vorjahres",
+      "title": "Erhebungsformular kantonale Spitex-Statistik",
+      "mandatory": true
+     },
+     {
+      "hint": "Excel-Formular mit wichtigen Kennzahlen aus Rechnungswesen und Leistungsdaten. Erforderlich für alle Spitex-Organisationen und selbstständigen Pflegefachpersonen mit KLV-Stunden. Formular ab Mitte Dezember auf Webseite des Gesundheitsamtes verfügbar.",
+      "title": "Kantonales Kennzahlenset",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich für selbstständige Pflegefachpersonen mit mehr als 250 KLV-Stunden",
+      "title": "BFS Spitex-Statistik",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich für selbstständige Pflegefachpersonen mit mehr als 250 KLV-Stunden. Erstmalig für Leistungsjahr 2027 im Jahr 2028 einzureichen.",
+      "title": "Kostenrechnung (KORE)",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "BFS Spitex Erhebung",
+    "wo": "DVSH 202 verlangt die BFS-Spitex-Erhebung; die Databank führt dazu keine Beilage.",
+    "ursache": "anders_geschnitten",
+    "ursache_text": "DVSH führt die Bundesmeldung ans BFS als Unterlage der kantonalen Erhebung; das Panel 2026-10-28 liess sie bewusst weg (eigene Bundesmeldung, keine Beilage).",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Nach DVSH-Vorrang Beilage 'BFS Spitex-Statistik' (bedingt: mit Erfassungspflicht bzw. > 250 KLV-Stunden) bei Formular 439 erfassen, Quelle DVSH 202/203",
+    "beleg": "DVSH 202 unterlagen: 'BFS Spitex Erhebung', hinweis 'Erforderlich für Spitex-Organisationen und selbständige Pflegefachpersonen mit Erfassungspflicht', pflicht true; Panel 2026-10-28 (Formular 559, zweit): '«BFS Spitex Erhebung» / «BFS Spitex-Statistik» (federal filing)' … 'not enclosures'",
+    "zweit_grund": "Ursache berichtigt: nicht vergessen, sondern im Panel 2026-10-28 bewusst ausgeschlossen. Nach «When in doubt, do what the DVSH does» trotzdem erfassen."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Berichtsformular Ausbildungsoffensive",
+    "wo": "DVSH 202 verlangt das Berichtsformular Ausbildungsoffensive; die Databank führt die Spitex-Ausgabe nur als document 78 bei Formular 74 (Service 74).",
+    "ursache": "anders_geschnitten",
+    "ursache_text": "DVSH bindet den Ausbildungsoffensive-Bericht der Spitex in 202 ein; die Databank führt ihn als eigenes Verfahren 74 (Spitäler-Datei, Spitex-Ausgabe als document 78).",
+    "urteil": "entscheid_noetig",
+    "vorschlag": "Mit offenem Punkt F74 (Abgleich 26.11.) entscheiden: Spitex-Ausgabe (document 78) als Formular zu 513 nehmen oder als Beilage 'Berichtsformular Ausbildungsoffensive' bei 513 erfassen",
+    "beleg": "DVSH 202 unterlagen: 'Berichtsformular Ausbildungsoffensive', hinweis 'Erforderlich für alle Spitex-Organisationen mit Standort im Kanton Schaffhausen'; document 78 'Ausbildungsoffensive Berichtsformular Spitex.xlsx' → form 74; dvsh_abgleich F74: 'Die Spitex-Ausgabe ist damit im DVSH einem anderen Service zugeordnet.', vorschlag 'entscheid_noetig'",
+    "zweit_grund": "Erstbefund «nie erfasst» falsch: die Spitex-Ausgabe liegt als document 78 bei Formular 74, ihre Zuordnung ist seit dem Abgleich 26.11. als entscheid_noetig offen."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Jahresrechnung (Bilanz und Erfolgsrechnung der Gesamtunternehmung)",
+    "wo": "DVSH 202 verlangt die Jahresrechnung; die Databank führt keine Beilage dazu, obwohl das Panel 2026-10-28 sie bei Formular 559 beschloss.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Im Panel 2026-10-28 (Zweitprüfung) als DVSH-Beilage von Formular 559 beschlossen (beilagen_2026-10-28.json), in citygov.db fehlt sie; der heutige Beleg-Gate liesse sie zu.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Jahresrechnung (Bilanz und Erfolgsrechnung der Gesamtunternehmung)' (bedingt: nur Spitex-Organisationen) bei Formular 559 aus beilagen_2026-10-28.json nachladen",
+    "beleg": "beilagen_2026-10-28.json: form_id 559, 'Jahresrechnung (Bilanz und Erfolgsrechnung der Gesamtunternehmung)', bedingt, source dvsh; beilage-Tabelle 559: nur 'Kostenrechnung in CSV-Format'; AbPV § 27 Abs. 1 lit. a: 'Jahresrechnung (Bilanz und Erfolgsrechnung)'",
+    "zweit_grund": "Richtiges Formular ist 559, wo das Panel 2026-10-28 die Beilage schon geprüft und beschlossen hat. Sie ging beim Laden verloren, war also nicht «nie übernommen»."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Leistungsstatistik",
+    "wo": "DVSH 202 verlangt eine Leistungsstatistik; die Databank führt keine Beilage dazu, obwohl das Panel 2026-10-28 sie bei Formular 559 beschloss.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Im Panel 2026-10-28 (Zweitprüfung) als zwingende DVSH-Beilage von Formular 559 beschlossen (beilagen_2026-10-28.json), in citygov.db fehlt sie; der Beleg-Gate liesse sie zu.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Leistungsstatistik' (zwingend) bei Formular 559 aus beilagen_2026-10-28.json nachladen, Quelle DVSH 202",
+    "beleg": "beilagen_2026-10-28.json: form_id 559, 'Leistungsstatistik', zwingend, source dvsh; DVSH 202 unterlagen: 'Leistungsstatistik', pflicht true; AbPV § 27 Abs. 1 lit. b: 'Statistik der erbrachten Leistungen'",
+    "zweit_grund": "Formular 559 statt 439, wie vom Panel 2026-10-28 beschlossen; die Prüfung «fällt mit BFS-Statistik zusammen?» ist dort schon erledigt."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Revisionsbericht",
+    "wo": "DVSH 202 verlangt auf Anfrage einen Revisionsbericht; die Databank führt keine Beilage dazu, obwohl das Panel 2026-10-28 sie bei Formular 559 beschloss.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Im Panel 2026-10-28 (Zweitprüfung) als DVSH-Beilage von Formular 559 beschlossen (beilagen_2026-10-28.json), in citygov.db fehlt sie; der Beleg-Gate liesse sie zu.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Revisionsbericht' (bedingt: nur auf Anfrage des Gesundheitsamts) bei Formular 559 aus beilagen_2026-10-28.json nachladen, Quelle DVSH 202",
+    "beleg": "beilagen_2026-10-28.json: form_id 559, 'Revisionsbericht', bedingt 'nur auf Anfrage des Gesundheitsamtes', source dvsh; AbPV § 27 Abs. 1 lit. e: 'Revisionsbericht (nur private Organisationen)'",
+    "zweit_grund": "Formular 559 statt 439, wie vom Panel 2026-10-28 beschlossen; Ursache ist ein Ladeverlust, nicht eine nie gemachte Übernahme."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "BFS Spitex-Statistik",
+    "wo": "DVSH 203 verlangt die BFS-Spitex-Statistik (über 250 KLV-Stunden); die Databank führt keine Beilage dazu.",
+    "ursache": "anders_geschnitten",
+    "ursache_text": "Gleiche Bundesmeldung wie bei DVSH 202; das Panel 2026-10-28 schloss sie bewusst als eigene BFS-Lieferung aus, DVSH führt sie als Unterlage.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Dieselbe eine Beilage 'BFS Spitex-Statistik' wie bei DVSH 202 (Formular 439, Quelle DVSH 202/203, bedingt: > 250 KLV-Stunden); keine zweite Zeile",
+    "beleg": "DVSH 203 unterlagen: 'BFS Spitex-Statistik', hinweis 'Erforderlich für selbstständige Pflegefachpersonen mit mehr als 250 KLV-Stunden', pflicht false; Panel 2026-10-28 (559, zweit): '«BFS Spitex Erhebung» / «BFS Spitex-Statistik» (federal filing)'",
+    "zweit_grund": "Ursache wie bei DVSH 202 berichtigt (bewusster Ausschluss, nicht vergessen); DVSH-Vorrang gilt, aber nur eine Beilagenzeile für beide Modelle."
+   }
+  ]
+ },
+ {
+  "service_id": 532,
+  "service_name": "Abrechnung der Transportkosten zur Sonderschulung",
+  "formulare": [
+   {
+    "id": 471,
+    "title": "Abrechnung Sonderschulung",
+    "source_file": "formulare/118__Abrechnungsformular Sonderschulung_FormInternet2024.docx",
+    "file_type": "word",
+    "attachment_fields": [
+     {
+      "id": 5499,
+      "name": "Belege der Fahrkosten",
+      "definition": "Beilagen: Belege der Fahrkosten; bei Logopädischer Frühförderung zusätzlich Kinderdatenblatt LFS, bei Heilpädagogischer Früherziehung die ärztliche Empfehlung."
+     }
+    ],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 118,
+    "title": "Abrechnung der Transportkosten zur Sonderschulung",
+    "unterlagen": [
+     {
+      "title": "Abrechnungsformular Transportkosten zu ausserkantonaler Sonderschule",
+      "mandatory": true
+     },
+     {
+      "hint": "Quittungen, Rechnungen oder andere Nachweise der entstandenen Transportkosten",
+      "title": "Belege der Fahrkosten",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Belege der Fahrkosten",
+    "wo": "Formular 471 hat keine Beilage 'Belege der Fahrkosten', nur ein gleichnamiges Feld.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Das Formular nennt 'Beilagen: Belege der Fahrkosten'; erfasst wurde nur Feld 5499, keine Beilage.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Belege der Fahrkosten' bei Formular 471 erfassen (zwingend, Quelle beide).",
+    "beleg": "Formular 471: 'Beilagen: Belege der Fahrkosten' und 'Abrechnung mit Beilagen bitte an oben stehende Adresse einreichen.'",
+    "zweit_grund": "Formulartext 'Beilagen: Belege der Fahrkosten' verifiziert; keine Beilage erfasst."
+   }
+  ]
+ },
+ {
+  "service_id": 573,
+  "service_name": "Lohn - Forderungseingabe im Konkurs",
+  "formulare": [
+   {
+    "id": 482,
+    "title": "Lohn-Forderungseingabe im Konkurs",
+    "source_file": "formulare/335__Lohnforderung.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 335,
+    "title": "Lohn - Forderungseingabe im Konkurs",
+    "unterlagen": [
+     {
+      "title": "Ausgefülltes und unterzeichnetes Formular Lohn-Forderungseingabe",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich nur wenn effektive Spesen geltend gemacht werden",
+      "title": "Belege für effektive Spesen (Benzin, Mahlzeiten etc.)",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Belege für effektive Spesen (Benzin, Mahlzeiten etc.)",
+    "wo": "DVSH verlangt bedingt Spesenbelege; bei Formular 482 fehlt die Beilage.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Die DVSH-Unterlagen wurden für Formular 482 nicht als Beilagen übernommen; das Formular fragt Spesen in 'Pauschalspesen'/'Sonstige Spesen' ab.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Belege für effektive Spesen' bei Formular 482 erfassen (bedingt: nur wenn effektive Spesen geltend gemacht werden; Quelle DVSH).",
+    "beleg": "DVSH 335 unterlagen: 'Belege für effektive Spesen (Benzin, Mahlzeiten etc.)' ('Erforderlich nur wenn effektive Spesen geltend gemacht werden'); Formular 482 Feld 'Sonstige Spesen'",
+    "zweit_grund": "beilage-Tabelle hat keine Zeile für 482. Feld 5637 'Sonstige Spesen' (Hinweis *5) ist in der DB vorhanden; echte bedingte Unterlage."
+   }
+  ]
+ },
+ {
+  "service_id": 587,
+  "service_name": "Schlichtungsgesuch",
+  "formulare": [
+   {
+    "id": 492,
+    "title": "Schlichtungsgesuch nach Art. 202 ZPO",
+    "source_file": "formulare/356__Schlichtungsgesuch_form.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [
+     {
+      "id": 5751,
+      "name": "Beilagedokumente",
+      "definition": "Die beigelegten Dokumente in je einem Exemplar für die Schlichtungsbehörde und jede Gegenpartei."
+     }
+    ],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 356,
+    "title": "Schlichtungsgesuch",
+    "unterlagen": [
+     {
+      "hint": "Formular mit Angaben zu beiden Parteien, Rechtsbegehren und Streitgegenstand",
+      "title": "Schlichtungsgesuch",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich, wenn eine Partei durch einen Vertreter vertreten wird",
+      "title": "Vollmacht (falls Vertreter)",
+      "mandatory": false
+     },
+     {
+      "hint": "Unterstützende Dokumente zum Streitgegenstand",
+      "title": "Rechnungen / Mahnungen",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Vollmacht (falls Vertreter)",
+    "wo": "Die DVSH-Unterlage 'Vollmacht (falls Vertreter)' ist bei Formular 492 nicht als Beilage erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 492 verlangt die Vollmacht selbst (Auswahl 'Vollmacht klagende Partei'), doch für Formular 492 wurde nie eine Beilage erfasst.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Vollmacht' (bedingt: bei Vertretung) bei Formular 492 erfassen, Quelle beide (DVSH 356; Feld 5750 'Vollmacht klagende Partei').",
+    "beleg": "Formular 492 Feld 5750 'Beilagen' Auswahl: 'Vollmacht klagende Partei'; Feld 5741: 'bei Vertretung ist eine Vollmacht beizulegen'; beilage-Tabelle: 0 Zeilen für Formular 492",
+    "zweit_grund": "Geprüft: beilage-Tabelle hat für 492 keine Zeile, Feld 5750 nennt die Vollmacht wörtlich."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Rechnungen / Mahnungen",
+    "wo": "Die DVSH-Unterlage 'Rechnungen / Mahnungen' ist bei Formular 492 nicht als Beilage erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 492 nennt 'Rechnungen / Mahnungen' wörtlich als Beilage, aber für Formular 492 wurde nie eine Beilage erfasst.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Rechnungen / Mahnungen' (freiwillig) bei Formular 492 erfassen, Quelle beide; dabei auch 'Zahlungsbefehl / Betreibung' aus Feld 5750 erfassen (Quelle Formular).",
+    "beleg": "Formular 492 Feld 5750 Auswahl: 'Zahlungsbefehl / Betreibung', 'Vollmacht klagende Partei', 'Rechnungen / Mahnungen', 'Weitere Beilagen'; DVSH 356 unterlagen: 'Rechnungen / Mahnungen' (pflicht: nein)",
+    "zweit_grund": "Urteil bestätigt; ergänzt um die weitere Formular-Beilage 'Zahlungsbefehl / Betreibung', die beim Nachtrag gleich mit zu erfassen ist."
+   }
+  ]
+ },
+ {
+  "service_id": 588,
+  "service_name": "Schlichtungsgesuch - Arbeitsrechtliche Streitigkeiten",
+  "formulare": [
+   {
+    "id": 493,
+    "title": "Schlichtungsgesuch nach Art. 202 ZPO (Arbeitsrecht)",
+    "source_file": "formulare/357__Schlichtungsgesuch_Arbeitsrecht_form.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [
+     {
+      "id": 5773,
+      "name": "Beilagedokumente",
+      "definition": "Die beigelegten Dokumente in je einem Exemplar für die Schlichtungsbehörde und jede Gegenpartei."
+     }
+    ],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 357,
+    "title": "Schlichtungsgesuch - Arbeitsrechtliche Streitigkeiten",
+    "unterlagen": [
+     {
+      "hint": "Schriftlicher Arbeitsvertrag oder Anstellungsbestätigung",
+      "title": "Arbeitsvertrag",
+      "mandatory": false
+     },
+     {
+      "hint": "Alle relevanten Lohnabrechnungen zur Dokumentation der Forderungen",
+      "title": "Lohnabrechnungen",
+      "mandatory": false
+     },
+     {
+      "hint": "Falls geltend gemacht",
+      "title": "Spesen-, Überstunden- und Provisionsabrechnungen",
+      "mandatory": false
+     },
+     {
+      "hint": "Kopie der Kündigung oder des Kündigungsschreibens",
+      "title": "Kündigungsschreiben",
+      "mandatory": false
+     },
+     {
+      "hint": "Relevante E-Mails, Briefe oder andere Schriftstücke zwischen den Parteien",
+      "title": "Korrespondenz",
+      "mandatory": false
+     },
+     {
+      "hint": "Zeugnisse, Arbeitsbestätigungen, Provisionsabrechnungen oder andere relevante Dokumente",
+      "title": "Weitere Beilagen",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Arbeitsvertrag",
+    "wo": "Die DVSH-Unterlage 'Arbeitsvertrag' ist bei Formular 493 nicht als Beilage erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 493 nennt 'Arbeitsvertrag' als Beilage (Feld 5772), doch für Formular 493 wurde nie eine Beilage erfasst.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Arbeitsvertrag' (freiwillig) bei Formular 493 erfassen, Quelle beide (DVSH 357; Feld 5772 'Arbeitsvertrag').",
+    "beleg": "Formular 493 Feld 5772 'Beilagen' Auswahl: 'Arbeitsvertrag'; DVSH 357 unterlagen: 'Arbeitsvertrag' (pflicht: nein); beilage-Tabelle: 0 Zeilen für 493",
+    "zweit_grund": "Geprüft: Auswahl in Feld 5772 wortgleich, beilage-Tabelle für 493 leer."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Lohnabrechnungen",
+    "wo": "Die DVSH-Unterlage 'Lohnabrechnungen' ist bei Formular 493 nicht als Beilage erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 493 nennt 'Lohnabrechnungen' als Beilage (Feld 5772), doch für Formular 493 wurde nie eine Beilage erfasst.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Lohnabrechnungen' (freiwillig) bei Formular 493 erfassen, Quelle beide (DVSH 357; Feld 5772 'Lohnabrechnungen').",
+    "beleg": "Formular 493 Feld 5772 'Beilagen' Auswahl: 'Lohnabrechnungen'; DVSH 357 unterlagen: 'Lohnabrechnungen' (pflicht: nein); beilage-Tabelle: 0 Zeilen für 493",
+    "zweit_grund": "Geprüft: Auswahl in Feld 5772 wortgleich, beilage-Tabelle für 493 leer."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Spesen-, Überstunden- und Provisionsabrechnungen",
+    "wo": "Die DVSH-Unterlage 'Spesen-, Überstunden- und Provisionsabrechnungen' ist bei Formular 493 nicht als Beilage erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 493 nennt 'Spesen-, Überstunden- und Provisionsabrechnungen' als Beilage (Feld 5772), doch für Formular 493 wurde nie eine Beilage erfasst.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Spesen-, Überstunden- und Provisionsabrechnungen' (bedingt: falls geltend gemacht) bei Formular 493 erfassen, Quelle beide (DVSH 357; Feld 5772).",
+    "beleg": "Formular 493 Feld 5772 Auswahl: 'Spesen-, Überstunden- und Provisionsabrechnungen'; DVSH 357 unterlagen: gleichlautend, Hinweis 'Falls geltend gemacht' (pflicht: nein); beilage-Tabelle: 0 Zeilen für 493",
+    "zweit_grund": "Geprüft: Auswahl wortgleich, beilage-Tabelle für 493 leer."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Kündigungsschreiben",
+    "wo": "Die DVSH-Unterlage 'Kündigungsschreiben' ist bei Formular 493 nicht als Beilage erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 493 nennt 'Kündigung' als Beilage (Feld 5772), doch für Formular 493 wurde nie eine Beilage erfasst.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Kündigungsschreiben' (bedingt: bei Kündigung) bei Formular 493 erfassen, Quelle beide (DVSH 357; Feld 5772 'Kündigung').",
+    "beleg": "Formular 493 Feld 5772 Auswahl: 'Kündigung'; DVSH 357 unterlagen: 'Kündigungsschreiben' – 'Kopie der Kündigung oder des Kündigungsschreibens' (pflicht: nein); beilage-Tabelle: 0 Zeilen für 493",
+    "zweit_grund": "Gleiches Dokument (Kündigung = Kündigungsschreiben); fehlt nur, weil bei 493 keine Beilagen erfasst sind."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Korrespondenz",
+    "wo": "Die DVSH-Unterlage 'Korrespondenz' ist bei Formular 493 nicht als Beilage erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 493 nennt 'Korrespondenz' als Beilage (Feld 5772), doch für Formular 493 wurde nie eine Beilage erfasst.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Korrespondenz' (freiwillig) bei Formular 493 erfassen, Quelle beide (DVSH 357; Feld 5772 'Korrespondenz').",
+    "beleg": "Formular 493 Feld 5772 Auswahl: 'Korrespondenz'; DVSH 357 unterlagen: 'Korrespondenz' (pflicht: nein); beilage-Tabelle: 0 Zeilen für 493",
+    "zweit_grund": "Geprüft: Auswahl wortgleich, beilage-Tabelle für 493 leer."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Weitere Beilagen",
+    "wo": "Die DVSH-Unterlage 'Weitere Beilagen' ist bei Formular 493 nicht als Beilage erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 493 nennt 'Weitere Beilagen' als Beilage (Feld 5772), doch für Formular 493 wurde nie eine Beilage erfasst.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Weitere Beilagen' (freiwillig, Sammelposten) bei Formular 493 erfassen, Quelle beide (DVSH 357; Feld 5772 'Weitere Beilagen').",
+    "beleg": "Formular 493 Feld 5772 Auswahl: 'Weitere Beilagen'; DVSH 357 unterlagen: 'Weitere Beilagen' – 'Zeugnisse, Arbeitsbestätigungen, Provisionsabrechnungen oder andere relevante Dokumente' (pflicht: nein)",
+    "zweit_grund": "Sammelposten, aber DVSH und Formular führen ihn beide; DVSH-first spricht fürs Erfassen. Sicherheit mittel passt."
+   }
+  ]
+ },
+ {
+  "service_id": 612,
+  "service_name": "Meldeverfahren Solaranlagen",
+  "formulare": [
+   {
+    "id": 460,
+    "title": "Meldeformular Solaranlagen (620109 Baugesuch, Anzeigeverfahren)",
+    "source_file": "formulare/Meldeformular-Solaranlagen_SH_2023.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [],
+    "beilagen": [
+     {
+      "id": 882,
+      "bezeichnung": "Situationsplan mit eingezeichneter Solaranlage",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": null
+     },
+     {
+      "id": 883,
+      "bezeichnung": "Weitere Beilage (Freitext)",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "formular",
+      "data_field_id": null
+     },
+     {
+      "id": 884,
+      "bezeichnung": "Meldeformular Solaranlagen",
+      "obligatorium": "unbekannt",
+      "bedingung": "Erforderlich für bewilligungsfreie Anlagen; muss 30 Tage vor Baubeginn eingereicht werden",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 885,
+      "bezeichnung": "Projektierungsunterlagen",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 886,
+      "bezeichnung": "Baugesuch",
+      "obligatorium": "unbekannt",
+      "bedingung": "Erforderlich nur für bewilligungspflichtige Anlagen (nicht genügend angepasste Anlagen oder Anlagen auf Kultur-/Naturdenkmälern)",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 887,
+      "bezeichnung": "Umgebungsgestaltungsplan",
+      "obligatorium": "unbekannt",
+      "bedingung": "Kann erforderlich sein bei Neubauten oder Umbauten mit wesentlichen Auswirkungen auf die Umgebung in empfindlichen Gebieten oder Ortsbildschutzzonen",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     }
+    ]
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 359,
+    "title": "Meldeverfahren Solaranlagen",
+    "unterlagen": [
+     {
+      "hint": "Erforderlich für bewilligungsfreie Anlagen; muss 30 Tage vor Baubeginn eingereicht werden",
+      "title": "Meldeformular Solaranlagen",
+      "mandatory": true
+     },
+     {
+      "hint": "Muss dem Meldeformular beigefügt werden; zeigt die Lage der Solaranlage auf dem Gebäude",
+      "title": "Situationsplan mit eingezeichneter Solaranlage",
+      "mandatory": true
+     },
+     {
+      "hint": "Technische Pläne und Spezifikationen der geplanten Solaranlage (Anlagetyp, Grösse, Ausrichtung, Neigung, Materialien)",
+      "title": "Projektierungsunterlagen",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich nur für bewilligungspflichtige Anlagen (nicht genügend angepasste Anlagen oder Anlagen auf Kultur-/Naturdenkmälern)",
+      "title": "Baugesuch",
+      "mandatory": false
+     },
+     {
+      "hint": "Kann erforderlich sein bei Neubauten oder Umbauten mit wesentlichen Auswirkungen auf die Umgebung in empfindlichen Gebieten oder Ortsbildschutzzonen",
+      "title": "Umgebungsgestaltungsplan",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "beilage_nicht_in_dvsh_unterlagen",
+    "ref": "Weitere Beilage (Freitext)",
+    "wo": "Bei Formular 460 steht eine Beilage 'Weitere Beilage (Freitext)', die kein bestimmtes Dokument ist.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Ein freies Ankreuz- und Textfeld des Formulars wurde als Beilage erfasst; es benennt kein Dokument, das DVSH auflisten könnte.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 883 'Weitere Beilage (Freitext)' bei Formular 460 streichen; die freie Angabe bleibt als Feld 5242 'Weitere Beilage' erfasst.",
+    "beleg": "Formular 460 Beilage: 'Weitere Beilage (Freitext)' (source formular); Feld 5241 source_widgets: 'Check Beilage frei'; Feld 5242: 'Bezeichnung einer zusätzlichen, frei einzutragenden Beilage'",
+    "zweit_grund": "Bestätigt: Feld 5241 Wert 'Weitere Beilage (Freitext)' mit Widget 'Check Beilage frei' – ein Platzhalter, kein bestimmtes Dokument."
+   }
+  ]
+ },
+ {
+  "service_id": 632,
+  "service_name": "Fragebogen zur Klärung der örtlichen Zuständigkeit",
+  "formulare": [
+   {
+    "id": 498,
+    "title": "Fragebogen zur Klärung der örtlichen Zuständigkeit",
+    "source_file": "formulare/373__Fragebogen zur Klärung der örtlichen Zuständigkeit_.docx",
+    "file_type": "word",
+    "attachment_fields": [
+     {
+      "id": 5847,
+      "name": "Beilagen",
+      "definition": "Sofern vorhanden: Kontoauszüge der letzten sechs Monate, Kopie Sozialversicherungsausweis, Kopie Pass oder Identitätskarte, Krankenkassenpolice, Kopien weiterer Urkunden (Gerichtsbeschlüsse, Heimatschein, Familienbuch etc.), weitere Unterlagen."
+     }
+    ],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 373,
+    "title": "Fragebogen zur Klärung der örtlichen Zuständigkeit",
+    "unterlagen": [
+     {
+      "hint": "Vollständig ausgefüllt und unterzeichnet",
+      "title": "Fragebogen zur Klärung der örtlichen Zuständigkeit",
+      "mandatory": true
+     },
+     {
+      "hint": "Falls vorhanden (z.B. Auszug aus dem Einwohnerregister)",
+      "title": "Nachweis der letzten polizeilichen Anmeldung",
+      "mandatory": false
+     },
+     {
+      "hint": "Für aktuelle und frühere Unterkunftsorte, falls vorhanden",
+      "title": "Mietvertrag oder Unterkunftsvereinbarung",
+      "mandatory": false
+     },
+     {
+      "hint": "Aktueller oder letzter Versicherungsnachweis",
+      "title": "Krankenkassenversicherungsnachweis",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Nachweis der letzten polizeilichen Anmeldung",
+    "wo": "DVSH nennt fakultativ einen Nachweis der letzten Anmeldung; Formular 498 fragt nur die Adresse, keine Beilage ist erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "DVSH-Unterlagen des Zugangs 2026-10-28 nicht als Beilagen übernommen; Formular 498 fragt die Adresse (Feld 5825) und nennt keinen Nachweis.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Nachweis der letzten polizeilichen Anmeldung' bei Formular 498 erfassen (fakultativ, falls vorhanden; Quelle DVSH; halter einwohnerregister).",
+    "beleg": "DVSH 373 unterlagen: 'Nachweis der letzten polizeilichen Anmeldung' – 'Falls vorhanden (z.B. Auszug aus dem Einwohnerregister)'; Formular 498: Anmeldung 'ist keine Voraussetzung' des Unterstützungswohnsitzes",
+    "zweit_grund": "Das Formular fragt nur die Adresse; die fakultative DVSH-Unterlage fehlt als Beilage."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Mietvertrag oder Unterkunftsvereinbarung",
+    "wo": "DVSH nennt fakultativ Mietvertrag oder Unterkunftsvereinbarung; keine Beilage ist erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "DVSH-Unterlagen des Zugangs 2026-10-28 nicht als Beilagen übernommen; Formular 498 fragt nur, ob ein Untermietvertrag besteht (Feld 5836).",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Mietvertrag oder Unterkunftsvereinbarung' bei Formular 498 erfassen (fakultativ, Quelle DVSH, Bezug Feld 5836).",
+    "beleg": "DVSH 373 unterlagen: 'Mietvertrag oder Unterkunftsvereinbarung' – 'Für aktuelle und frühere Unterkunftsorte, falls vorhanden'; Feld 5836 Subfeld 'Schriftlicher oder mündlicher Untermietvertrag'",
+    "zweit_grund": "Das Formular fragt nur nach dem Untermietvertrag (Subfeld); die fakultative DVSH-Unterlage fehlt als Beilage."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Krankenkassenversicherungsnachweis",
+    "wo": "DVSH nennt einen Krankenkassennachweis; Formular 498 nennt dafür «Krankenkassenpolice», doch die Databank hat keine Beilage erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Die Beilagenliste von Formular 498 (Kontoauszüge, Sozialversicherungsausweis, Pass/ID, Krankenkassenpolice, Urkunden) wurde nicht erfasst; 0 Beilagen.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilagen von Formular 498 erfassen: Krankenkassenpolice (= DVSH-Nachweis, Quelle beide), Kontoauszüge 6 Monate, Sozialversicherungsausweis, Pass/ID, weitere Urkunden (fakultativ).",
+    "beleg": "Formular 498: 'Beilage (sofern vorhanden): … - Krankenkassenpolice …'; DVSH 373: 'Krankenkassenversicherungsnachweis'; beilage: 0 Einträge für 498",
+    "zweit_grund": "Beilagenliste des Original-Formulars 498 geprüft (6 Positionen 'sofern vorhanden'); beilage für 498 leer. Krankenkassenpolice = DVSH-Nachweis."
+   }
+  ]
+ },
+ {
+  "service_id": 649,
+  "service_name": "Objektschutzmassnahmen Rutschungen (Formular B)",
+  "formulare": [
+   {
+    "id": 400,
+    "title": "Nachweis Objektschutzmassnahmen Formular B – Rutschungen",
+    "source_file": "formulare/GK__Objektschutznachweis__Formular_B_Rutschungen.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 310,
+    "title": "Objektschutzmassnahmen Rutschungen (Formular B)",
+    "unterlagen": [
+     {
+      "hint": "Allgemeine Angaben zum Objekt, verwendete Dokumente, Beilagen und Pläne",
+      "title": "Formularblatt A",
+      "mandatory": true
+     },
+     {
+      "hint": "Spezifische Angaben zu Schutzzielen, Einwirkungen und Objektschutzmassnahmen für Rutschungen",
+      "title": "Formularblatt B Rutschungen",
+      "mandatory": true
+     },
+     {
+      "hint": "Inkl. Terraingestaltung, Ansichten, Situationen, Schnitte mit Darstellung der Einwirkungen und Schutzmassnahmen",
+      "title": "Baupläne",
+      "mandatory": true
+     },
+     {
+      "hint": "Zur Bestimmung der Gefahrenzonen und Gefahrenstufen",
+      "title": "Gefahrenkarte oder Gefahrenhinweiskarte",
+      "mandatory": true
+     },
+     {
+      "hint": "Für örtliche Intensitäten pro Gefahrenart und Wiederkehrperiode",
+      "title": "Intensitätskarten und technischer Bericht",
+      "mandatory": false
+     },
+     {
+      "hint": "Zur Bestimmung der Gefahrenzonen",
+      "title": "Zonenplan",
+      "mandatory": false
+     },
+     {
+      "hint": "Bestimmungen zum Bauen in Gefahrenzonen",
+      "title": "Baureglement",
+      "mandatory": false
+     },
+     {
+      "hint": "Hinweis auf frühere Ereignisse, erforderlich bei fehlenden Gefahrenkarten",
+      "title": "Ereigniskataster",
+      "mandatory": false
+     },
+     {
+      "hint": "Durch Gefahrenspezialisten, erforderlich bei fehlenden oder beschränkten Gefahrengrundlagen",
+      "title": "Punktuelle Gefahrenabklärung",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich bei Rutschungen für Erfassung von Erddrücken, Wasserdrücken und Verformungen",
+      "title": "Geotechnisches Gutachten",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Baupläne",
+    "wo": "DVSH 310 nennt 'Baupläne' als Unterlage; Formular 400 hat keine Beilagen, die Angabe liegt nur bei Formular 397.",
+    "ursache": "anders_geschnitten",
+    "ursache_text": "DVSH 310 hält keine Datei für Formular B; die Unterlagen von DVSH 310 wurden darum bei Formular 397 (Formular A, Service 397) erfasst, nicht bei Formular 400.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Baupläne' bei Formular 400 erfassen (Quelle DVSH 310, zwingend); die aus DVSH 310 stammenden Einträge bei Formular 397 prüfen",
+    "beleg": "DVSH 310 unterlagen: 'Baupläne' (pflicht true); Beilagen Formular 397: 'Baupläne' (source dvsh); Formular 400 beilagen: []",
+    "zweit_grund": "Geprüft: Formular 397 trägt die Unterlagen von DVSH 308, 309 und 310 vermischt (z.B. 'Formularblatt B Rutschungen'); Erfassen bei Formular 400 folgt DVSH 310."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Baureglement",
+    "wo": "DVSH 310 nennt 'Baureglement' als Unterlage; Formular 400 hat keine Beilagen, die Angabe liegt nur bei Formular 397.",
+    "ursache": "anders_geschnitten",
+    "ursache_text": "DVSH 310 hält keine Datei für Formular B; die Unterlagen von DVSH 310 wurden darum bei Formular 397 (Formular A, Service 397) erfasst, nicht bei Formular 400.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Baureglement' bei Formular 400 erfassen (Quelle DVSH 310, fakultativ); die aus DVSH 310 stammenden Einträge bei Formular 397 prüfen",
+    "beleg": "DVSH 310 unterlagen: 'Baureglement' (pflicht false); Beilagen Formular 397: 'Baureglement' (source dvsh); Formular 400 beilagen: []",
+    "zweit_grund": "'Baureglement' nennt nur DVSH 310 (nicht 308/309); es liegt fälschlich bei Formular 397. Erfassen bei 400 richtig."
+   }
+  ]
+ },
+ {
+  "service_id": 664,
+  "service_name": "Anmeldung zur Eintragung eines Eigentumsvorbehalts ohne Konsumkredit",
+  "formulare": [],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 394,
+    "title": "Anmeldung zur Eintragung eines Eigentumsvorbehalts ohne Konsumkredit",
+    "unterlagen": [
+     {
+      "hint": "Mit vollständigen Angaben zu Gläubiger, Schuldner und Sache",
+      "title": "Schriftliche Anmeldung",
+      "mandatory": true
+     },
+     {
+      "hint": "z.B. Kaufvertrag mit Vorbehaltklausel oder ähnliches Dokument",
+      "title": "Nachweis des Eigentumsvorbehalts",
+      "mandatory": true
+     },
+     {
+      "hint": "Genaue Beschreibung der betroffenen Sache(n)",
+      "title": "Identifikation der Fahrnisse",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Schriftliche Anmeldung",
+    "wo": "DVSH verlangt die schriftliche Anmeldung (das Formular); die Databank hat für Service 664 kein Formular erfasst.",
+    "ursache": "kein_formular",
+    "ursache_text": "DVSH 394 verlinkt als Einreichung eine sh.ch-Datei ('Anmelden'); sie wurde nie geholt, weil der Abzug nur documents[] las.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "DVSH-Endpunktdatei sh.ch/CMS/get/file/d24227fb-… holen, prüfen und als Formular von Service 664 erfassen; die Unterlage ist dann das Formular selbst.",
+    "beleg": "DVSH 394 submission_endpoint: {'url': 'https://sh.ch/CMS/get/file/d24227fb-a28e-4a76-bdf4-6121df1a6098', 'titel': 'Anmelden'}; strenge Prüfung 2026-11-30: 'in der Databank noch ohne Formular, obwohl DVSH eine Datei auf sh.ch als Eingang nennt'",
+    "zweit_grund": "Endpunkt und Zitat aus gruppen.json der strengen Prüfung bestätigt; DVSH-verlinkte Datei = Formular des Service."
+   }
+  ]
+ }
+]

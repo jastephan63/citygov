@@ -681,6 +681,17 @@ CREATE TABLE IF NOT EXISTS form_einordnung (      -- the strict review of 2026-1
     beleg            TEXT NOT NULL,
     datum            TEXT NOT NULL);
 
+CREATE TABLE IF NOT EXISTS form_dvsh_verweis (    -- a DVSH model links the Formular's file only by its address,
+    form_id     INTEGER PRIMARY KEY REFERENCES form(id) ON DELETE CASCADE,  -- without sha256 (migrate_2026_12_13.py
+    dvsh_id     INTEGER NOT NULL,                  -- from quellen/korrekturen/abgleich_2026-12-13.json); gives the
+    url         TEXT NOT NULL,                     -- Formular the DVSH mark (quelldokumente.marken)
+    art         TEXT NOT NULL CHECK (art IN ('byte_gleich','titel_gleich','aeltere_ausgabe')),
+                                                   -- byte_gleich: the bytes behind the address = form.file_hash;
+                                                   -- titel_gleich: the linked title = the printed title;
+                                                   -- aeltere_ausgabe: the address names an older edition of it
+    beleg       TEXT NOT NULL,
+    datum       TEXT NOT NULL);
+
 CREATE TABLE IF NOT EXISTS form_check (            -- is the Formular still the current one online?
     form_id     INTEGER PRIMARY KEY REFERENCES form(id) ON DELETE CASCADE,   -- (load_currency.py, from
                                                    -- check_online.py output; Formulare with a file only)

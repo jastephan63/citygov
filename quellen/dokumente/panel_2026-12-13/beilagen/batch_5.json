@@ -1,0 +1,1604 @@
+[
+ {
+  "service_id": 171,
+  "service_name": "Förderbeiträge von Kanton und Stadt Schaffhausen für Kulturschaffende",
+  "formulare": [
+   {
+    "id": 171,
+    "title": "Förderbeiträge (Vergabe 2026) – Anmeldeblatt",
+    "source_file": "formulare/Formular Förderbeiträge 2026.docx",
+    "file_type": "word",
+    "attachment_fields": [
+     {
+      "id": 4095,
+      "name": "Lebenslauf",
+      "definition": "Lebenslauf der bewerbenden Person als Beilage zum Anmeldeblatt."
+     },
+     {
+      "id": 4096,
+      "name": "Dokumentation der bisherigen kulturellen/künstlerischen Tätigkeit",
+      "definition": "Dokumentation der bisherigen kulturellen oder künstlerischen Tätigkeit, tabellarisch oder als Fliesstext, inkl. allfälliger Links."
+     },
+     {
+      "id": 4097,
+      "name": "Konkreter Antrag und ausführliche Projektbeschreibung",
+      "definition": "Konkreter Antrag mit ausführlicher Beschreibung des geplanten Projekts."
+     },
+     {
+      "id": 4098,
+      "name": "Budget und Finanzierungsplan",
+      "definition": "Budget und Finanzierungsplan des Projekts."
+     }
+    ],
+    "beilagen": [
+     {
+      "id": 112,
+      "bezeichnung": "Lebenslauf",
+      "obligatorium": "zwingend",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": 4095
+     },
+     {
+      "id": 113,
+      "bezeichnung": "Dokumentation bisheriger Tätigkeit",
+      "obligatorium": "zwingend",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": 4096
+     },
+     {
+      "id": 114,
+      "bezeichnung": "Konkreter Antrag und ausführliche Projektbeschreibung",
+      "obligatorium": "zwingend",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": 4097
+     },
+     {
+      "id": 115,
+      "bezeichnung": "Budget und Finanzierungsplan",
+      "obligatorium": "zwingend",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": 4098
+     },
+     {
+      "id": 116,
+      "bezeichnung": "Ausgefülltes Formular Förderbeiträge 2026",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 117,
+      "bezeichnung": "Für Film: ausgearbeitetes visuelles Konzept",
+      "obligatorium": "bedingt",
+      "bedingung": "für Film",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 118,
+      "bezeichnung": "Für Tanz und Theater: Nachweis oder Letter of Intent eines Aufführungsortes",
+      "obligatorium": "bedingt",
+      "bedingung": "für Tanz und Theater",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 119,
+      "bezeichnung": "Bankverbindung (Name/Adresse) und IBAN-Nummer",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 120,
+      "bezeichnung": "Kontaktadresse/Telefon (bei Abwesenheit)",
+      "obligatorium": "bedingt",
+      "bedingung": "bei Abwesenheit",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     }
+    ]
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 207,
+    "title": "Förderbeiträge von Kanton und Stadt Schaffhausen für Kulturschaffende",
+    "unterlagen": [
+     {
+      "title": "Ausgefülltes Formular Förderbeiträge 2026",
+      "mandatory": true
+     },
+     {
+      "hint": "Als Anhang einzureichen",
+      "title": "Lebenslauf",
+      "mandatory": true
+     },
+     {
+      "hint": "Tabellarische Form oder Fliesstext; Aufnahmen, Bildmaterialien, Medienberichte, Portfolio, Publikationen, Video-/Audiodateien, Texte, Partituren etc. können eingereicht werden (via Links auf Upload-Plattformen oder SwissTransfer)",
+      "title": "Dokumentation der bisherigen kulturellen/künstlerischen Tätigkeit",
+      "mandatory": true
+     },
+     {
+      "title": "Konkreter Antrag und ausführliche Projektbeschreibung",
+      "mandatory": true
+     },
+     {
+      "title": "Budget und Finanzierungsplan",
+      "mandatory": true
+     },
+     {
+      "title": "Angabe zur Höhe des erwarteten Förderbeitrags",
+      "mandatory": true
+     },
+     {
+      "title": "Für Film: ausgearbeitetes visuelles Konzept",
+      "mandatory": false
+     },
+     {
+      "title": "Für Tanz und Theater: Nachweis oder Letter of Intent eines Aufführungsortes",
+      "mandatory": false
+     },
+     {
+      "title": "Bankverbindung (Name/Adresse) und IBAN-Nummer",
+      "mandatory": true
+     },
+     {
+      "title": "Kontaktadresse/Telefon (bei Abwesenheit)",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Angabe zur Höhe des erwarteten Förderbeitrags",
+    "wo": "Die Angabe zur Höhe des Förderbeitrags ist in der Databank nur Feld 4099, keine Beilage.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Das Formular listet sie unter 'Erforderliche Dokumente' als Anhang wie Lebenslauf und Budget, die als Beilagen erfasst sind; nur diese fehlt.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Angabe zur Höhe des erwarteten Förderbeitrags' bei Formular 171 erfassen (zwingend, Quelle beide).",
+    "beleg": "Formular 171: 'Reichen Sie folgende Unterlagen als Anhang … ein' … 'Angabe zur Höhe des erwarteten Förderbeitrags'; DVSH 207 unterlagen: pflicht true",
+    "zweit_grund": "Formular verlangt die Angabe als Anhang; Feld 4099 ist als money erfasst, eine Eingabezeile gibt es nicht. Sicherheit auf hoch."
+   }
+  ]
+ },
+ {
+  "service_id": 188,
+  "service_name": "Dokumentation Blitzschutzsysteme",
+  "formulare": [
+   {
+    "id": 188,
+    "title": "Formular 150 Blitzschutzsysteme (Neuausgabe 01.07.2024)",
+    "source_file": "formulare/Formular_150_Blitzschutzsysteme_ab_01.07.2024.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [
+     {
+      "id": 1316,
+      "name": "Grundriss mit Massangaben",
+      "definition": "Grundrissskizze mit Massangaben und Messwerten der Erdungspunkte oder separat beigelegte Pläne."
+     }
+    ],
+    "beilagen": [
+     {
+      "id": 165,
+      "bezeichnung": "Grundriss mit Massangaben",
+      "obligatorium": "zwingend",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": 1316
+     },
+     {
+      "id": 166,
+      "bezeichnung": "Skizze mit Messwerten oder Plan der Anlage",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     }
+    ]
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 291,
+    "title": "Anmeldung und Abnahme von Blitzschutzanlagen",
+    "unterlagen": [
+     {
+      "hint": "Vollständig ausgefüllt und unterzeichnet durch die Installationsfirma",
+      "title": "Formular 150 – Blitzschutzanlagen",
+      "mandatory": true
+     },
+     {
+      "hint": "Ohne Grundrissskizze müssen separate Pläne beigelegt werden",
+      "title": "Grundriss mit Massangaben",
+      "mandatory": false
+     },
+     {
+      "hint": "Vom Qualitätssicherungsverantwortlichen unterzeichnet, vor Inbetriebnahme erforderlich",
+      "title": "Übereinstimmungserklärung Brandschutz",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich bei Beitragsgesuchen",
+      "title": "Technischer Beschrieb der Anlage",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich bei Beitragsgesuchen",
+      "title": "Kostenvoranschlag",
+      "mandatory": false
+     },
+     {
+      "hint": "Schriftliche Bestätigung über korrekte Funktion und Montage",
+      "title": "Bestätigung der Installationsfirma",
+      "mandatory": true
+     }
+    ]
+   },
+   {
+    "dvsh_id": 316,
+    "title": "Dokumentation Blitzschutzsysteme",
+    "unterlagen": [
+     {
+      "hint": "",
+      "title": "Formular 150 «Blitzschutzsysteme»",
+      "mandatory": true
+     },
+     {
+      "hint": "",
+      "title": "Grundrissskizze oder separate Pläne des Blitzschutzsystems",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Übereinstimmungserklärung Brandschutz",
+    "wo": "DVSH 291 verlangt die Übereinstimmungserklärung Brandschutz; keine Beilage von Formular 188 trägt sie.",
+    "ursache": "anders_geschnitten",
+    "ursache_text": "Nur DVSH 291 (Ausgabe 2017) verlangt sie vor Inbetriebnahme; Formular 150 und DVSH 316 nennen sie nicht, darum fehlt die Beilage.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Übereinstimmungserklärung Brandschutz' bei Formular 188 erfassen (Quelle DVSH, bedingt: vor Inbetriebnahme, § 5a Abs. 2 BSV; Vorlage = Formular 192).",
+    "beleg": "DVSH 291 unterlagen: 'Übereinstimmungserklärung Brandschutz' – 'Vom Qualitätssicherungsverantwortlichen unterzeichnet, vor Inbetriebnahme erforderlich'; BSV § 5a Abs. 2: '… ist der zuständigen Feuerpolizei die … Übereinstimmungserklärung Brandschutz abzugeben'",
+    "zweit_grund": "Bestätigt nach DVSH-first: DVSH 291 verlangt sie, § 5a Abs. 2 BSV stützt sie; DVSH 316 schweigt dazu, widerspricht aber nicht."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Kostenvoranschlag",
+    "wo": "DVSH 291 nennt einen Kostenvoranschlag für Beitragsgesuche; Formular 150 kennt kein Beitragsgesuch.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Wie beim technischen Beschrieb: § 51 BSV betrifft Beiträge an Feuerwehren; für Blitzschutzanlagen gibt es nach Aufhebung der §§ 47–49 BSV kein Beitragsverfahren mehr.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Kostenvoranschlag' bei Formular 188 als bedingte Beilage erfassen (Quelle DVSH 291: erforderlich bei Beitragsgesuchen).",
+    "beleg": "DVSH 291 unterlagen: 'Kostenvoranschlag' – 'Erforderlich bei Beitragsgesuchen'; DVSH 291 ablauf 3: '… mit detailliertem Kostenvoranschlag … (§ 51 Abs. 1b BSV)'; BSV '5.3 Beiträge an die Feuerwehren § 50 Berechtigung'",
+    "zweit_grund": "Bestätigt aus demselben Grund wie beim technischen Beschrieb; ein Beitragsgesuch gehört ohnehin nicht als Beilage zu Formular 150."
+   }
+  ]
+ },
+ {
+  "service_id": 283,
+  "service_name": "Elektronisch überwachter Hausarrest (Electronic Monitoring)",
+  "formulare": [
+   {
+    "id": 283,
+    "title": "Gesuch Strafverbüssung mit E Monitoring",
+    "source_file": "formulare/Gesuch Strafverbüssung mit E-Monitoring.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [
+     {
+      "id": 2666,
+      "name": "Beilagen",
+      "definition": "Die einzureichenden Nachweise wie Arbeitsvertrag/Ausbildungsbestätigung, Aufenthaltsrecht sowie Nachweis über eine ständige Unterkunft."
+     }
+    ],
+    "beilagen": [
+     {
+      "id": 360,
+      "bezeichnung": "Beilagen",
+      "obligatorium": "zwingend",
+      "bedingung": null,
+      "halter": "unbekannt",
+      "fetchable": 0,
+      "source": "formular",
+      "data_field_id": 2666
+     },
+     {
+      "id": 361,
+      "bezeichnung": "Ausgefülltes Gesuchsformular",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 362,
+      "bezeichnung": "Arbeitsvertrag oder Ausbildungsbestätigung",
+      "obligatorium": "unbekannt",
+      "bedingung": "Für Angestellte: Arbeits-/Ausbildungsort und -zeiten; für Personen in Ausbildung",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 363,
+      "bezeichnung": "Aktuelle Lohnabrechnung",
+      "obligatorium": "unbekannt",
+      "bedingung": "Für Angestellte",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 364,
+      "bezeichnung": "Nachweis Selbstständigkeit",
+      "obligatorium": "unbekannt",
+      "bedingung": "Für Selbstständig Erwerbende (AHV Quartalsabrechnung, Sozialversicherungsausweis)",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 365,
+      "bezeichnung": "Nachweis gültigen Aufenthaltsrechts in der Schweiz",
+      "obligatorium": "unbekannt",
+      "bedingung": "Erforderlich für ausländische Staatsangehörige",
+      "halter": "bund",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 366,
+      "bezeichnung": "Arbeits-/Ausbildungsberechtigung in der Schweiz",
+      "obligatorium": "unbekannt",
+      "bedingung": "Erforderlich für ausländische Staatsangehörige",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 367,
+      "bezeichnung": "Nachweis über ständige Unterkunft",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 368,
+      "bezeichnung": "Bestätigung der Unterkunft mit Festnetzanschluss oder Mobilfunkempfang",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 369,
+      "bezeichnung": "Nachweis Mobil- oder Festnetzanschluss",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 370,
+      "bezeichnung": "Nachweis über bezahlte Telefonkosten der letzten zwei Monate",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 371,
+      "bezeichnung": "Nachweis einer Privathaftpflichtversicherung",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 372,
+      "bezeichnung": "Einverständnis der (volljährigen) Personen, die in derselben Wohnung leben",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 373,
+      "bezeichnung": "Strafbefehl, Bussenverfügung oder Urteil",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "kanton_andere",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     }
+    ]
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 255,
+    "title": "Elektronisch überwachter Hausarrest (Electronic Monitoring)",
+    "unterlagen": [
+     {
+      "title": "Ausgefülltes Gesuchsformular",
+      "mandatory": true
+     },
+     {
+      "hint": "Für Angestellte: Arbeits-/Ausbildungsort und -zeiten; für Personen in Ausbildung",
+      "title": "Arbeitsvertrag oder Ausbildungsbestätigung",
+      "mandatory": true
+     },
+     {
+      "hint": "Für Angestellte",
+      "title": "Aktuelle Lohnabrechnung",
+      "mandatory": true
+     },
+     {
+      "hint": "Für Selbstständig Erwerbende (AHV Quartalsabrechnung, Sozialversicherungsausweis)",
+      "title": "Nachweis Selbstständigkeit",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich für ausländische Staatsangehörige",
+      "title": "Nachweis gültigen Aufenthaltsrechts in der Schweiz",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich für ausländische Staatsangehörige",
+      "title": "Arbeits-/Ausbildungsberechtigung in der Schweiz",
+      "mandatory": true
+     },
+     {
+      "hint": "Mietvertrag, Eigentumsurkunde oder Wohnsitzbestätigung",
+      "title": "Nachweis über ständige Unterkunft",
+      "mandatory": true
+     },
+     {
+      "title": "Bestätigung der Unterkunft mit Festnetzanschluss oder Mobilfunkempfang",
+      "mandatory": true
+     },
+     {
+      "title": "Nachweis Mobil- oder Festnetzanschluss",
+      "mandatory": true
+     },
+     {
+      "title": "Nachweis über bezahlte Telefonkosten der letzten zwei Monate",
+      "mandatory": true
+     },
+     {
+      "title": "Nachweis einer Privathaftpflichtversicherung",
+      "mandatory": true
+     },
+     {
+      "title": "Einverständnis der (volljährigen) Personen, die in derselben Wohnung leben",
+      "mandatory": true
+     },
+     {
+      "title": "Strafbefehl, Bussenverfügung oder Urteil",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "beilage_nicht_in_dvsh_unterlagen",
+    "ref": "Beilagen",
+    "wo": "Die Formular-Beilage 'Beilagen' fasst die im Formular genannten Mindestbeilagen nur zusammen.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Sammelvermerk als eigene Beilage extrahiert; die einzeln genannten Beilagen sind bereits als DVSH-Beilagen erfasst.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 360 'Beilagen' entfernen; Beilagen 362, 365, 366, 367 auf Quelle 'beide' setzen (im Formular als Mindestbeilagen genannt).",
+    "beleg": "Formular 283: 'Ich reiche mit vorliegendem Gesuch mindestens folgende Beilagen ein: Arbeitsvertrag oder Ausbildungsbestätigung … Nachweis über eine ständige Unterkunft …'",
+    "zweit_grund": "Formulartext gelesen: genau vier Mindestbeilagen, je einer DVSH-Beilage (362, 365, 366, 367) zuzuordnen."
+   }
+  ]
+ },
+ {
+  "service_id": 333,
+  "service_name": "Genehmigung des Versands tierischer Nebenprodukte in andere Mitgliedstaaten",
+  "formulare": [
+   {
+    "id": 333,
+    "title": "Antrag auf Genehmigung des Versands von tierischen Nebenprodukten und von ihren Folgeprodukten in einen anderen Mitgliedstaat (Artikel 48 der Verordnung (EG) Nr. 1069/2009)",
+    "source_file": "formulare/Gesuch_Hofdüngerverbingung_ab2024.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 409,
+    "title": "Hofdüngerverbringung nach Deutschland beantragen",
+    "unterlagen": [
+     {
+      "hint": "Alle rot umrandeten Felder sind Pflichtfelder. Pro Tierart ein separates Gesuch erforderlich.",
+      "title": "Gesuchsformular",
+      "mandatory": true
+     },
+     {
+      "hint": "Muss klar zeigen, wo sich die Parzellen befinden",
+      "title": "Flächenverzeichnis (Parzellenverzeichnis)",
+      "mandatory": true
+     },
+     {
+      "hint": "Betriebsspezifische Hofdüngergehalte müssen angegeben werden. Bei Fremdhofdünger: TVD-Nummer des Ursprungsbetriebs angeben.",
+      "title": "Anhang mit Anschrift und Hofdüngergehaltsberechnung (Nährstoffdeklaration)",
+      "mandatory": true
+     },
+     {
+      "hint": "Optional, um betriebsspezifische Gehälte geltend zu machen. Nicht älter als ein Jahr. Von anerkanntem Labor gemäss Laborliste des deutschen LTZ oder anerkanntem Schweizer Labor.",
+      "title": "Nährstoffanalyse",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Flächenverzeichnis (Parzellenverzeichnis)",
+    "wo": "Die DVSH-Pflichtunterlage fehlt als Beilage von Formular 333.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Das Formular verweist selbst auf das 'Parzellenverzeichnis im Anhang', es wurde aber keine Beilage erfasst.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Flächenverzeichnis (Parzellenverzeichnis)' bei Formular 333 erfassen (zwingend, Quelle beide).",
+    "beleg": "Formular 333: 'Siehe Parzellenverzeichnis im Anhang'; DVSH 409 unterlagen: 'Flächenverzeichnis (Parzellenverzeichnis)' (pflicht)",
+    "zweit_grund": "PDF-Text enthält 'Siehe Parzellenverzeichnis im Anhang' und 'Details zu Flächen im Anhang'; Formular 333 hat keine Beilage."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Anhang mit Anschrift und Hofdüngergehaltsberechnung (Nährstoffdeklaration)",
+    "wo": "Die DVSH-Pflichtunterlage fehlt als Beilage von Formular 333.",
+    "ursache": "databank_fehler",
+    "ursache_text": "DVSH verlangt den Anhang mit Hofdüngergehalten; das Formular nennt nur 'Details zu Flächen im Anhang'. DVSH-Unterlagen wurden nicht als Beilagen übernommen.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Anhang mit Anschrift und Hofdüngergehaltsberechnung (Nährstoffdeklaration)' bei Formular 333 erfassen (zwingend, Quelle DVSH).",
+    "beleg": "DVSH 409 unterlagen: 'Anhang mit Anschrift und Hofdüngergehaltsberechnung (Nährstoffdeklaration)' (pflicht); Formular 333: 'Details zu Flächen im Anhang'",
+    "zweit_grund": "Das Formular nennt keine Nährstoffdeklaration; echte DVSH-Pflichtunterlage, Quelle DVSH richtig."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Nährstoffanalyse",
+    "wo": "Die optionale DVSH-Unterlage fehlt als Beilage von Formular 333.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Das Formular nennt sie nicht; DVSH führt sie als freiwilligen Nachweis betriebsspezifischer Gehalte. DVSH-Unterlagen wurden nicht als Beilagen übernommen.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Nährstoffanalyse' bei Formular 333 erfassen (fakultativ, Quelle DVSH).",
+    "beleg": "DVSH 409 unterlagen: 'Nährstoffanalyse', hinweis 'Optional, um betriebsspezifische Gehälte geltend zu machen. Nicht älter als ein Jahr. …'",
+    "zweit_grund": "DVSH-Hinweis wörtlich bestätigt; fakultativ entspricht pflicht false."
+   }
+  ]
+ },
+ {
+  "service_id": 378,
+  "service_name": "Bewilligung für die gewerbsmässige Huf- und Klauenpflege",
+  "formulare": [
+   {
+    "id": 378,
+    "title": "Bewilligungsgesuch für die gewerbsmässige Klauenpflege für Rinder bzw. die Hufpflege für Equiden",
+    "source_file": "formulare/Bewilligungsgesuch Huf-Klauenpflege SH 18-11.docx",
+    "file_type": "word",
+    "attachment_fields": [
+     {
+      "id": 4432,
+      "name": "Sonstige Zusatzdokumente",
+      "definition": "Bezeichnung weiterer dem Gesuch beigelegter Zusatzdokumente."
+     }
+    ],
+    "beilagen": [
+     {
+      "id": 666,
+      "bezeichnung": "Sonstige Zusatzdokumente",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "formular",
+      "data_field_id": 4432
+     }
+    ]
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 152,
+    "title": "Bewilligung für die gewerbsmässige Huf- und Klauenpflege",
+    "unterlagen": []
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "beilage_nicht_in_dvsh_unterlagen",
+    "ref": "Sonstige Zusatzdokumente",
+    "wo": "Formular 378 führt nur die Beilage 'Sonstige Zusatzdokumente', DVSH 152 nennt gar keine Unterlagen.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Extraktion unvollständig: Das Formular verlangt in Ziff. 5.2/8 Ausbildungsbelege und die Kopie einer ausserkantonalen Bewilligung; erfasst sind nur 3 Felder und 1 Beilage.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilagen 'Ausbildungsbeleg(e)' und 'Bisherige Bewilligung eines anderen Kantons (Kopie)' (bedingt, Quelle Formular) bei 378 erfassen; 'Sonstige Zusatzdokumente' auf fakultativ; DVSH-Lücke melden",
+    "beleg": "Formular 378 Ziff. 8 Zusatzdokumente: 'Ausbildungsbeleg(e)', 'Bisherige Bewilligung eines anderen Kantons (Kopie)', 'sonstige Zusatzdokumente, nämlich:'; Ziff. 5.2: 'bitte Ausbildungsbelege beilegen'; DVSH 152 unterlagen: []",
+    "zweit_grund": "Urteil bestätigt; Vorschlag ergänzt: Die Sammel-Beilage ist eine freiwillige Auswahl (fakultativ, nicht 'unbekannt'), die zwei konkreten Belege sind bedingt."
+   }
+  ]
+ },
+ {
+  "service_id": 414,
+  "service_name": "Bestellung eines Kaufvertrags für Grundstücke",
+  "formulare": [
+   {
+    "id": 414,
+    "title": "Auftrag zur Erstellung eines Grundstückkaufvertrages",
+    "source_file": "formulare/Postalische Bestellung Grundstückkaufvertrag 2019.docx",
+    "file_type": "word",
+    "attachment_fields": [],
+    "beilagen": [
+     {
+      "id": 761,
+      "bezeichnung": "Elektronisches Formular 'Auftrag zur Erstellung eines Grundstückkaufvertrages'",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 762,
+      "bezeichnung": "Merkblätter",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "kanton_andere",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 763,
+      "bezeichnung": "Informationen zur Gebäudeversicherung",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "kanton_andere",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 764,
+      "bezeichnung": "Zahlungsversprechen des finanzierenden Gläubigers",
+      "obligatorium": "unbekannt",
+      "bedingung": "Erforderlich, wenn Fremdkapital (Hypothek) für den Erwerb benötigt wird; als Nachweis für Hypothekarablösung und/oder Kaufpreistilgung",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 765,
+      "bezeichnung": "Anträge über Errichtung oder Erhöhung von Grundpfandrechten",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 766,
+      "bezeichnung": "Erwerbsbewilligung des kantonalen Landwirtschaftsamtes",
+      "obligatorium": "unbekannt",
+      "bedingung": "Erforderlich bei Erwerb von landwirtschaftlichen Grundstücken in der Landwirtschaftszone (ausser Kleingrundstücke unter 1'500 m² Rebland oder 2'500 m² anderem L",
+      "halter": "kanton_andere",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 767,
+      "bezeichnung": "Kaufvertragsformular",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     }
+    ]
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 235,
+    "title": "Bestellung Kaufvertrag für Grundstücke",
+    "unterlagen": [
+     {
+      "hint": "",
+      "title": "Vertragsparteien müssen sich ausweisen können: Gültige Ausweisdokumente (Identitätskarte/Reisepass) zum Termin mitbringen. Der Führerschein genügt nicht, um sich auszuweisen."
+     },
+     {
+      "hint": "",
+      "title": "Juristische Person und Ersterwerb im Kanton Schaffhausen: Beglaubigter HR-Auszug zum Termin mitbringen."
+     },
+     {
+      "hint": "",
+      "title": "Erwerb durch juristische Person mit Hauptzweck Immobilien: Siehe Merkblatt zu Immobiliengesellschaften, die darin aufgeführten Unterlagen sind mit der Vertragsbestellung einzureichen. Sie können im Bestellformular im Abschnitt Kaufobjekt \"Separate Aufstellung\" hinzugefügt werden."
+     },
+     {
+      "hint": "",
+      "title": "Erwerbsbewilligung des kantonalen Landwirtschaftsamtes: Für landwirtschaftliche Grundstücke über 2500 m² oder 1500 m² Rebland.",
+      "mandatory": false
+     },
+     {
+      "hint": "",
+      "title": "Verkaufpartei bei landwirtschaftlichen Grundstücken, Realteilungs- oder Zerstückelungsbewilligung des kantonalen Landwirtschaftsamtes: Siehe BGBB Art. 58 Abs. 1 + 2."
+     },
+     {
+      "hint": "Namenschuldbrief: Indossament (Übertragungsvermerk auf Rückseite) prüfen.",
+      "title": "Verkaufpartei, wenn auf dem Grundstück unbelehnter Papierschuldbrief eingetragen ist: Schuldbrief muss bei der Eigentumsübertragung im Original vorliegen. "
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Vertragsparteien müssen sich ausweisen können: Gültige Ausweisdokumente (Identitätskarte/Reisepass) zum Termin mitbringen. Der Führerschein genügt nicht, um sich auszuweisen.",
+    "wo": "DVSH verlangt gültige Ausweise der Vertragsparteien zum Termin; keine Beilage von Formular 414 nennt sie.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Die DVSH-Unterlagenliste wurde nie als Beilagen übernommen; die DVSH-Beilagen bei Formular 414 stammen aus Ablauf-Texten (Zahlungsversprechen, Grundpfandrechte).",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Gültiger Ausweis (Identitätskarte/Reisepass) der Vertragsparteien' bei Formular 414 erfassen (Quelle DVSH, zwingend, Bedingung: zum Beurkundungstermin).",
+    "beleg": "DVSH 235 unterlagen: 'Gültige Ausweisdokumente (Identitätskarte/Reisepass) zum Termin mitbringen'; schon im Harvest 03.09. enthalten; Formular 414 Beilagen: kein Ausweis",
+    "zweit_grund": "Bestätigt im Harvest 03.09. (andere Formulierung) und 26.11.; keine Beilage von 414 nennt einen Ausweis."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Juristische Person und Ersterwerb im Kanton Schaffhausen: Beglaubigter HR-Auszug zum Termin mitbringen.",
+    "wo": "DVSH verlangt bei juristischen Personen einen beglaubigten HR-Auszug; keine Beilage von Formular 414 nennt ihn.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Die DVSH-Unterlagenliste wurde nie als Beilagen übernommen; die DVSH-Beilagen bei Formular 414 stammen aus Ablauf-Texten (Zahlungsversprechen, Grundpfandrechte).",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Beglaubigter Handelsregisterauszug' bei Formular 414 erfassen (Quelle DVSH, bedingt: juristische Person, Ersterwerb im Kanton; halter handelsregister).",
+    "beleg": "DVSH 235 unterlagen: 'Juristische Person und Ersterwerb im Kanton Schaffhausen: Beglaubigter HR-Auszug zum Termin mitbringen.'; schon im Harvest 03.09. enthalten",
+    "zweit_grund": "Bestätigt: Unterlage schon am 03.09. ('Juristische Person, Ersterwerb …'); bei Formular 414 keine HR-Auszug-Beilage."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Erwerb durch juristische Person mit Hauptzweck Immobilien: Siehe Merkblatt zu Immobiliengesellschaften, die darin aufgeführten Unterlagen sind mit der Vertragsbestellung einzureichen. Sie können im Bestellformular im Abschnitt Kaufobjekt \"Separate Aufstellung\" hinzugefügt werden.",
+    "wo": "DVSH verlangt bei Immobiliengesellschaften die Unterlagen gemäss Merkblatt; die Databank führt keine davon.",
+    "ursache": "dvsh_geaendert",
+    "ursache_text": "Am 03.09. nannte DVSH dafür Aktienverzeichnis, Bilanz und Erfolgsrechnung, am 26.11. nur noch den Verweis aufs Merkblatt; übernommen wurde keine Fassung.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Unterlagen gemäss Merkblatt Immobiliengesellschaften' bei Formular 414 erfassen (Quelle DVSH, bedingt: juristische Person mit Hauptzweck Immobilien).",
+    "beleg": "DVSH 235 unterlagen 26.11.: 'Siehe Merkblatt zu Immobiliengesellschaften, die darin aufgeführten Unterlagen sind mit der Vertragsbestellung einzureichen'; Harvest 03.09.: 'Aktienverzeichnis … letzte Bilanz und die Erfolgsrechnung'",
+    "zweit_grund": "Bestätigt: 03.09. konkrete Liste (Aktienverzeichnis, Bilanz, Erfolgsrechnung), seit 28.10. nur Merkblatt-Verweis; keine Fassung übernommen."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Verkaufpartei bei landwirtschaftlichen Grundstücken, Realteilungs- oder Zerstückelungsbewilligung des kantonalen Landwirtschaftsamtes: Siehe BGBB Art. 58 Abs. 1 + 2.",
+    "wo": "DVSH verlangt beim Verkauf landwirtschaftlicher Grundstücke eine Realteilungs-/Zerstückelungsbewilligung; die Databank führt sie nicht.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Schon am 03.09. als DVSH-Unterlage genannt, aber nicht übernommen; bei Formular 414 steht nur die Erwerbsbewilligung.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Realteilungs- oder Zerstückelungsbewilligung des Landwirtschaftsamtes' bei Formular 414 erfassen (Quelle DVSH, bedingt: Verkauf landwirtschaftlicher Grundstücke; halter kanton_andere).",
+    "beleg": "DVSH 235 unterlagen: 'Realteilungs- oder Zerstückelungsbewilligung des kantonalen Landwirtschaftsamtes: Siehe BGBB Art. 58 Abs. 1 + 2.'; Harvest 03.09.: 'Realteilungs- oder Zerstückelungsbewilligung des kantonalen Landwirtschaftsamt'",
+    "zweit_grund": "Bestätigt: schon am 03.09. als Unterlage genannt; bei 414 nur die Erwerbsbewilligung erfasst."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Verkaufpartei, wenn auf dem Grundstück unbelehnter Papierschuldbrief eingetragen ist: Schuldbrief muss bei der Eigentumsübertragung im Original vorliegen. ",
+    "wo": "DVSH verlangt bei unbelehntem Papierschuldbrief das Original; die Databank führt es nicht.",
+    "ursache": "dvsh_geaendert",
+    "ursache_text": "Die Unterlage fehlt im DVSH-Harvest vom 03.09. und kam später hinzu; die Beilagen von Formular 414 sind älter.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Papierschuldbrief im Original' bei Formular 414 erfassen (Quelle DVSH, bedingt: unbelehnter Papierschuldbrief eingetragen; bei der Eigentumsübertragung).",
+    "beleg": "DVSH 235 unterlagen 26.11.: 'Schuldbrief muss bei der Eigentumsübertragung im Original vorliegen.'; Harvest 03.09.: keine Schuldbrief-Unterlage",
+    "zweit_grund": "Bestätigt: fehlt im Harvest 03.09., steht ab 28.10. in den requiredDocuments."
+   }
+  ]
+ },
+ {
+  "service_id": 456,
+  "service_name": "Aufrechterhaltung der Niederlassungsbewilligung",
+  "formulare": [
+   {
+    "id": 585,
+    "title": "Gesuch um Aufrechterhaltung der Niederlassungsbewilligung",
+    "source_file": "formulare/167__Ges_Aufrechterh_ausfuellbar.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [
+     {
+      "id": 7376,
+      "name": "Belege (Gründe der Aufrechterhaltung der Niederlassungsbewilligung)",
+      "definition": "Nachweis zum angekreuzten Grund, den das Formular als beiliegend verlangt: Belege zum Militärdienst, Immatrikulationsbestätigung bzw. Bescheinigung der Lehranstalt, Arbeitsvertrag, Arztzeugnis oder bei anderen Gründen ein separates Schreiben mit detaillierter Darlegung und allfälligen Belegen."
+     },
+     {
+      "id": 7383,
+      "name": "Beilagen",
+      "definition": "Die im Merkblatt Aufrechterhaltung genannten Beilagen, die zusammen mit dem Gesuchsformular beim Migrationsamt und Passbüro einzureichen sind."
+     }
+    ],
+    "beilagen": [
+     {
+      "id": 1382,
+      "bezeichnung": "im Merkblatt Aufrechterhaltung genannten Beilagen",
+      "obligatorium": "zwingend",
+      "bedingung": null,
+      "halter": "unbekannt",
+      "fetchable": 0,
+      "source": "formular",
+      "data_field_id": 7383
+     },
+     {
+      "id": 1383,
+      "bezeichnung": "Belege",
+      "obligatorium": "bedingt",
+      "bedingung": "bei Grund Militärdienst",
+      "halter": "unbekannt",
+      "fetchable": 0,
+      "source": "formular",
+      "data_field_id": null
+     }
+    ]
+   },
+   {
+    "id": 586,
+    "title": "Erklärung betreffend Pensionskassengelder",
+    "source_file": "formulare/167__Aufrechterhaltung_Verpflerk_PKbeit_ausfuellbar.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 167,
+    "title": "Aufrechterhaltung der Niederlassungsbewilligung",
+    "unterlagen": []
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "beilage_nicht_in_dvsh_unterlagen",
+    "ref": "im Merkblatt Aufrechterhaltung genannten Beilagen",
+    "wo": "Formular 585 verlangt die im Merkblatt genannten Beilagen; die Databank führt das als pauschale Beilage, DVSH 167 nennt keine Unterlagen.",
+    "ursache": "formular_verlangt_anderes",
+    "ursache_text": "Formular verweist pauschal aufs Merkblatt; das Hilfsblatt liegt lokal vor und nennt konkret Kopie des Ausländerausweises und die PK-Erklärung (Formular 586).",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 1382 bei 585 ersetzen durch 'Kopie des Ausländerausweises' (zwingend, Quelle Hilfsblatt) und Verweis auf Formular 586; ans Amt melden: DVSH 167 ohne Unterlagen.",
+    "beleg": "Formular 585: 'zusammen mit den im Merkblatt Aufrechterhaltung genannten Beilagen'; Hilfsblatt (SHEP/live-2026-11-26/online/dateien/08.bin): 'unter Beilage einer Kopie des Ausländerausweises sowie mit dem dafür vorgesehenen Gesuchsformular'",
+    "zweit_grund": "Erster Richter hielt das Merkblatt für nicht vorhanden; es liegt lokal (08.bin) vor und nennt die Beilagen. Die Platzhalter-Beilage ist zu konkretisieren."
+   },
+   {
+    "typ": "beilage_nicht_in_dvsh_unterlagen",
+    "ref": "Belege",
+    "wo": "Formular 585 verlangt je nach Grund Belege; die Databank erfasst nur 'Belege' bei Militärdienst, DVSH 167 nennt keine Unterlagen.",
+    "ursache": "formular_verlangt_anderes",
+    "ursache_text": "Das Formular nennt Belege je Grund (Militärdienst, Immatrikulation, Arbeitsvertrag, Arztzeugnis, andere Gründe); DVSH hat keine Unterlagen, die Databank nur einen Teil.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Bei 585 bedingte Beilagen ergänzen: Immatrikulationsbestätigung/Bescheinigung der Lehranstalt, Arbeitsvertrag, Arztzeugnis, Belege zu anderen Gründen; ans Amt melden.",
+    "beleg": "Formular 585: 'Militärdienst (Belege liegen bei)', '(Immatrikulationsbestätigung, Bescheinigung der Lehranstalt liegt bei)', '(Arbeitsvertrag liegt bei)', '(Arztzeugnis liegt bei)'; Beilage 1383 'Belege', bedingung 'bei Grund Militärdienst'",
+    "zweit_grund": "Vorschlag ändert das Dashboard (drei fehlende bedingte Beilagen), also nicht dvsh_luecke, sondern databank_korrigieren; Meldung ans Amt bleibt."
+   }
+  ]
+ },
+ {
+  "service_id": 517,
+  "service_name": "Eintrag der Ziffer 178 «Halterwechsel verboten» im Fahrzeugausweis",
+  "formulare": [
+   {
+    "id": 468,
+    "title": "Antrag für den Eintrag der Ziffer 178 im Fahrzeugausweis «Halterwechsel verboten»",
+    "source_file": "formulare/33__Ziffer_178_Eintrag.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 33,
+    "title": "Eintrag der Ziffer 178 «Halterwechsel verboten» im Fahrzeugausweis",
+    "unterlagen": [
+     {
+      "title": "Fahrzeugausweis oder Prüfbericht 13.20 A",
+      "mandatory": true
+     },
+     {
+      "hint": "Ausgefülltes Antragsformular",
+      "title": ""
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Fahrzeugausweis oder Prüfbericht 13.20 A",
+    "wo": "DVSH 33 verlangt zwingend 'Fahrzeugausweis oder Prüfbericht 13.20 A'; Formular 468 hat keine Beilage.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Die DVSH-Unterlagen wurden bei Formular 468, anders als bei 44, 45, 47 und 48, nicht als Beilage übernommen.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Fahrzeugausweis oder Prüfbericht 13.20 A' bei Formular 468 erfassen (zwingend, Quelle DVSH, halter kanton_andere).",
+    "beleg": "DVSH 33 unterlagen: {'title': 'Fahrzeugausweis oder Prüfbericht 13.20 A', 'mandatory': true}; DVSH 33 ablauf: 'Legen Sie dem Formular den Fahrzeugausweis oder Prüfbericht 13.20 A bei.'; beilage: keine Zeile für form_id 468",
+    "zweit_grund": "DVSH 33 'Fahrzeugausweis oder Prüfbericht 13.20 A' (mandatory true), keine Beilage zu Formular 468. Unbelegte Aussage zum asa-Formulartext entfernt."
+   }
+  ]
+ },
+ {
+  "service_id": 569,
+  "service_name": "Einwilligung: Impf-Angebote für Schülerinnen und Schüler der Oberstufe",
+  "formulare": [
+   {
+    "id": 481,
+    "title": "Impf-Angebote für Schülerinnen und Schüler der Oberstufe (Einwilligung der Eltern)",
+    "source_file": "formulare/323__Einwilligung Eltern Oberstufe-2.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [
+     {
+      "id": 5620,
+      "name": "Impfausweis",
+      "definition": "Impfausweis des Kindes; nur beizulegen, wenn eine Impfung gewünscht wird (wird nach Abschluss der Impfungen zurückgegeben)."
+     }
+    ],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 323,
+    "title": "Einwilligung: Impf-Angebote für Schülerinnen und Schüler der Oberstufe",
+    "unterlagen": [
+     {
+      "hint": "Muss unterschrieben sein (nicht mit Bleistift) und von den Erziehungsberechtigten eingereicht werden",
+      "title": "Einwilligungsformular",
+      "mandatory": true
+     },
+     {
+      "hint": "Muss abgegeben werden. Falls kein Impfausweis vorhanden ist, kann ein neuer erstellt werden; die Schulärztin entscheidet dann individuell, welche Impfungen notwendig sind",
+      "title": "Impfausweis des Kindes",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Impfausweis des Kindes",
+    "wo": "Formular 481 hat keine Beilage 'Impfausweis', nur ein Feld.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 481 verlangt den Impfausweis als Beilage, wenn geimpft werden soll; erfasst ist nur Feld 'Impfausweis', keine Beilage.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Impfausweis des Kindes' bei Formular 481 erfassen (bedingt: wenn Impfung gewünscht; Quelle beide; halter privat).",
+    "beleg": "Formular 481: 'Wenn Sie eine Impfung wünschen, legen Sie den Impfausweis Ihres Kindes bei.'; Feld 5620 'Impfausweis' (attachment)",
+    "zweit_grund": "Formulartext verifiziert; nur Feld 5620 (attachment), keine Beilage."
+   }
+  ]
+ },
+ {
+  "service_id": 572,
+  "service_name": "Forderungseingabe im Konkurs",
+  "formulare": [
+   {
+    "id": 527,
+    "title": "Forderungseingabe im Konkurs",
+    "source_file": null,
+    "file_type": "eformular",
+    "attachment_fields": [],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 334,
+    "title": "Forderungseingabe im Konkurs",
+    "unterlagen": [
+     {
+      "title": "Vollständig ausgefülltes und unterzeichnetes Formular Forderungseingabe",
+      "mandatory": true
+     },
+     {
+      "hint": "z.B. Rechnungen, Verträge, Korrespondenz",
+      "title": "Beweismittel zur Forderung",
+      "mandatory": true
+     },
+     {
+      "hint": "müssen im Original beigefügt werden",
+      "title": "Verlustscheine",
+      "mandatory": false
+     },
+     {
+      "hint": "Zahlungen an das Betreibungsamt müssen belegt werden",
+      "title": "Belege für Betreibungskosten",
+      "mandatory": false
+     },
+     {
+      "hint": "Retentionsrecht, Schuldbriefe etc. müssen angegeben und belegt werden",
+      "title": "Dokumentation von Pfandrechten",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Beweismittel zur Forderung",
+    "wo": "DVSH verlangt Beweismittel; bei Formular 527 ist keine Beilage erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Beilagen von Formular 527 nie erfasst, obwohl schon das Feld 'Beweismittel (sind beizulegen)' sie verlangt.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Beweismittel zur Forderung' bei Formular 527 erfassen (zwingend, Quelle beide).",
+    "beleg": "DVSH 334 unterlagen: 'Beweismittel zur Forderung' (pflicht, 'z.B. Rechnungen, Verträge, Korrespondenz'); Formular 527 Feld: 'Beweismittel (sind beizulegen)'",
+    "zweit_grund": "beilage-Tabelle hat keine Zeile für 527. Keines der 21 eFormulare in DVSH-Services hat eine DVSH-Beilage: Die Lücke betrifft alle eFormulare."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Verlustscheine",
+    "wo": "DVSH nennt Verlustscheine im Original; bei Formular 527 fehlt die Beilage.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Die DVSH-Unterlagen wurden für Formular 527 nicht als Beilagen übernommen (sonst 738 Beilagen mit Quelle DVSH); das eFormular selbst fragt nicht danach.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Verlustscheine (im Original)' bei Formular 527 erfassen (bedingt, Quelle DVSH).",
+    "beleg": "DVSH 334 unterlagen: 'Verlustscheine' (pflicht false, 'müssen im Original beigefügt werden'); beilage-Tabelle: keine Zeile für Formular 527",
+    "zweit_grund": "In der DB geprüft: 738 Beilagen mit Quelle dvsh, keine für 527, kein Verlustschein-Feld in 527. Echte Unterlage, als Beilage erfassen."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Belege für Betreibungskosten",
+    "wo": "DVSH verlangt Belege für Betreibungskosten; bei Formular 527 fehlt die Beilage.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Beilage nicht erfasst, obwohl das Feld 'Betreibungskosten in CHF (müssen belegt werden)' den Beleg verlangt.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Belege für Betreibungskosten' bei Formular 527 erfassen (bedingt, Quelle beide).",
+    "beleg": "DVSH 334 unterlagen: 'Belege für Betreibungskosten' ('Zahlungen an das Betreibungsamt müssen belegt werden'); Formular 527 Feld: 'Betreibungskosten in CHF (müssen belegt werden)'",
+    "zweit_grund": "Feld 6290 'Betreibungskosten in CHF (müssen belegt werden)' in der DB geprüft; Quelle 'beide' ist richtig."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Dokumentation von Pfandrechten",
+    "wo": "DVSH verlangt Belege zu Pfandrechten; bei Formular 527 fehlt die Beilage.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Die DVSH-Unterlage wurde nicht übernommen; das Formular fragt im Feld 'Pfandrechte' nur die Angabe ab, DVSH verlangt auch den Beleg.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Dokumentation von Pfandrechten' bei Formular 527 erfassen (bedingt, Quelle DVSH).",
+    "beleg": "DVSH 334 unterlagen: 'Dokumentation von Pfandrechten' ('Retentionsrecht, Schuldbriefe etc. müssen angegeben und belegt werden'); Formular 527 Feld: 'Pfandrechte'",
+    "zweit_grund": "Feld 6294 'Pfandrechte' hat keine Definition und keinen Hinweis auf einen Beleg. Der Beleg kommt also nur aus DVSH."
+   }
+  ]
+ },
+ {
+  "service_id": 604,
+  "service_name": "Gesuch zum Bau, Umbau oder die Erweiterung einer Tankanlage oder eines Fasslagers",
+  "formulare": [
+   {
+    "id": 452,
+    "title": "Gesuchsformular 130 – Tankanlagen / Fasslager (gemäss GSchG und kantonaler GSchVV)",
+    "source_file": "formulare/228__130 Gesuch Tankanlagen_2018_inkl_Meldepflicht.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [
+     {
+      "id": 5176,
+      "name": "Notwendige Unterlagen",
+      "definition": "Beizulegende Pläne gemäss Baugesetz bzw. Grundriss und Schnitt der betroffenen Räume sowie Situationsplan der Liegenschaft."
+     }
+    ],
+    "beilagen": [
+     {
+      "id": 851,
+      "bezeichnung": "Notwendige Unterlagen",
+      "obligatorium": "zwingend",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "formular",
+      "data_field_id": 5176
+     },
+     {
+      "id": 852,
+      "bezeichnung": "Gesuchsformular in 3-facher Ausführung",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 853,
+      "bezeichnung": "Pläne gemäss Baugesetz",
+      "obligatorium": "unbekannt",
+      "bedingung": "Bei Neu- und Umbauten erforderlich",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 854,
+      "bezeichnung": "Grundriss- und Schnittplan",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 855,
+      "bezeichnung": "Situationsplan der Liegenschaft",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     }
+    ]
+   },
+   {
+    "id": 572,
+    "title": "Gesuch für die Anpassung einer bestehenden Tankanlage (Gesuchsformular 131)",
+    "source_file": "formulare/228__131_Gesuch_Anpassung_bestehend_Tankanlage.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [
+     {
+      "id": 7050,
+      "name": "Detailbeschrieb mit Skizzen von Grundriss und Schnitt",
+      "definition": "Beizulegender Detailbeschrieb mit Skizzen von Grundriss und Schnitt, wenn das Erstellen eines Schutzbauwerks oder einer Auffangwanne angekreuzt ist."
+     }
+    ],
+    "beilagen": [
+     {
+      "id": 1362,
+      "bezeichnung": "Detailbeschrieb mit Skizzen von Grundriss und Schnitt",
+      "obligatorium": "bedingt",
+      "bedingung": "Bei Erstellen eines Schutzbauwerks oder Auffangwanne (Schutzbauwerk -> armierter Beton)",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "formular",
+      "data_field_id": null
+     },
+     {
+      "id": 1363,
+      "bezeichnung": "Grundriss- und Schnittplan",
+      "obligatorium": "zwingend",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 1364,
+      "bezeichnung": "Situationsplan der Liegenschaft",
+      "obligatorium": "zwingend",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 1365,
+      "bezeichnung": "Bei Neu- und Umbauten gemäss Baugesetz vorgeschriebenen Pläne",
+      "obligatorium": "bedingt",
+      "bedingung": "Bei Neu- und Umbauten",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     }
+    ]
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 228,
+    "title": "Gesuch zum Bau, Umbau oder die Erweiterung einer Tankanlage oder eines Fasslagers",
+    "unterlagen": [
+     {
+      "hint": "oder als PDF per Mail",
+      "title": "Gesuchsformular in 3-facher Ausführung",
+      "mandatory": true
+     },
+     {
+      "hint": "",
+      "title": " Bei Neu- und Umbauten gemäss Baugesetz vorgeschriebenen Pläne",
+      "mandatory": true
+     },
+     {
+      "hint": "Bei bestehenden Räumen: der direkt betroffenen und angrenzenden Räumlichkeiten",
+      "title": "Grundriss- und Schnittplan",
+      "mandatory": true
+     },
+     {
+      "hint": "",
+      "title": "Situationsplan der Liegenschaft",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "beilage_nicht_in_dvsh_unterlagen",
+    "ref": "Notwendige Unterlagen",
+    "wo": "Beilage 851 «Notwendige Unterlagen» von Formular 452 (Formular 130) steht in keiner DVSH-Unterlage.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Die Überschrift «Notwendige Unterlagen» von Formular 130 wurde als Beilage erfasst; die darunter genannten Pläne sind schon als DVSH-Beilagen 853–855 vorhanden.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 851 'Notwendige Unterlagen' streichen; Beilagen 853, 854, 855 auf Quelle 'beide' setzen (Formular 130 nennt sie ebenfalls).",
+    "beleg": "Formular 130: 'Notwendige Unterlagen: Bei Neu- und Umbauten die gemäss Baugesetz vorgeschriebenen Pläne. Bei bestehenden Räumen Grundriss und Schnitt … ferner ein Situationsplan der Liegenschaft.'",
+    "zweit_grund": "Bestätigt: 851 ist die Sammelüberschrift des Formulars; die drei genannten Pläne stehen schon als Beilagen 853–855."
+   }
+  ]
+ },
+ {
+  "service_id": 635,
+  "service_name": "Gesuchsformular für Heimtiereinfuhr aus Tollwutrisikoland",
+  "formulare": [
+   {
+    "id": 162,
+    "title": "Anforderungen an Format, Layout und Sprache der Erklärungen",
+    "source_file": "formulare/EU-Erklärung Welpe  Tollwut.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [],
+    "beilagen": []
+   },
+   {
+    "id": 499,
+    "title": "Gesuch für die Einfuhr oder Wiedereinfuhr von Hunden, Katzen oder Frettchen aus einem Tollwut-Risikoland",
+    "source_file": "formulare/376__Gesuchsformular_fuer_Heimtiere_aus_Tollwutrisikolaendern_2016_DE.docx",
+    "file_type": "word",
+    "attachment_fields": [
+     {
+      "id": 5865,
+      "name": "Belege",
+      "definition": "Erforderliche Unterlagen: Nachweis Mikrochip mit Nummer und Implantationsdatum, Nachweis der Tollwutimpfung(en), Bericht eines EU-anerkannten Labors zur Antikörper-Titerbestimmung, ggf. Schweizer Heimtierpass und bei kupierten Hunden das kantonale Attest."
+     }
+    ],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 376,
+    "title": "Gesuchsformular für Heimtiereinfuhr aus Tollwutrisikoland",
+    "unterlagen": [
+     {
+      "title": "Gesuchsformular",
+      "mandatory": true
+     },
+     {
+      "hint": "Oder Tätowierung, falls vor 3. Juli 2011 gemacht",
+      "title": "Nachweis Mikrochip mit Nummer und Datum der Implantation",
+      "mandatory": true
+     },
+     {
+      "title": "Nachweis der Tollwutimpfung(en)",
+      "mandatory": true
+     },
+     {
+      "hint": "Blutentnahme frühestens 30 Tage nach Impfung",
+      "title": "Bericht eines EU-anerkannten Labors (Antikörper-Titerbestimmung)",
+      "mandatory": true
+     },
+     {
+      "hint": "Falls vorhanden und die Bewilligung dort eingetragen werden soll",
+      "title": "Schweizer Heimtierpass",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich, wenn das Tier die in der Schweiz nötigen Anforderungen nicht erfüllt oder zum ersten Mal in die Schweiz einreist. Muss von der Behörde im Exportland ausgestellt sein.",
+      "title": "Veterinärbescheinigung",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich für Jungtiere bis 16 Wochen aus der EU, die das Impfprogramm noch nicht abschliessen konnten",
+      "title": "EU-Besitzer/-innen-Erklärung für Welpen bis 16 Wochen",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich für Jungtiere bis 16 Wochen aus Drittstaaten mit geringem Tollwutrisiko, die das Impfprogramm noch nicht abschliessen konnten",
+      "title": "Erklärung für nichtkommerzielle Verbringungen von jungen Heimtieren",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich, wenn das Tier aus medizinischen Gründen nicht gegen Tollwut geimpft werden kann",
+      "title": "Ausnahmebewilligung",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich, wenn eine ermächtigte Person das Tier befördern soll und die Besitzerin/der Besitzer nicht zur gleichen Zeit reist",
+      "title": "Schriftliche Einwilligung der Besitzerin oder des Besitzers",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Nachweis Mikrochip mit Nummer und Datum der Implantation",
+    "wo": "Die DVSH-Unterlage 'Nachweis Mikrochip mit Nummer und Datum der Implantation' fehlt als Beilage von Formular 499.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 499 nennt das Dokument im Anlagefeld 'Belege' (Feld 5865), es wurde aber keine Beilage erfasst; Formular 499 hat gar keine Beilagen.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Nachweis Mikrochip mit Nummer und Datum der Implantation' bei Formular 499 erfassen (zwingend, Quelle beide).",
+    "beleg": "data_field 5865 'Belege': 'Nachweis Mikrochip mit Nummer und Implantationsdatum'; DVSH 376 unterlagen: 'Nachweis Mikrochip mit Nummer und Datum der Implantation'; beilage: keine Zeile für Formular 499",
+    "zweit_grund": "Per sqlite bestätigt: Feld 5865 nennt den Nachweis, Tabelle beilage hat für 499 keine Zeile."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Nachweis der Tollwutimpfung(en)",
+    "wo": "Die DVSH-Unterlage 'Nachweis der Tollwutimpfung(en)' fehlt als Beilage von Formular 499.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 499 nennt das Dokument im Anlagefeld 'Belege' (Feld 5865), es wurde aber keine Beilage erfasst; Formular 499 hat gar keine Beilagen.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Nachweis der Tollwutimpfung(en)' bei Formular 499 erfassen (zwingend, Quelle beide).",
+    "beleg": "data_field 5865 'Belege': 'Nachweis der Tollwutimpfung(en)'; DVSH 376 unterlagen: 'Nachweis der Tollwutimpfung(en)'; beilage: keine Zeile für Formular 499",
+    "zweit_grund": "Feld 5865 und fehlende Beilage-Zeile per sqlite bestätigt."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Bericht eines EU-anerkannten Labors (Antikörper-Titerbestimmung)",
+    "wo": "Die DVSH-Unterlage 'Bericht eines EU-anerkannten Labors (Antikörper-Titerbestimmung)' fehlt als Beilage von Formular 499.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 499 nennt das Dokument im Anlagefeld 'Belege' (Feld 5865), es wurde aber keine Beilage erfasst; Formular 499 hat gar keine Beilagen.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Bericht eines EU-anerkannten Labors (Antikörper-Titerbestimmung)' bei Formular 499 erfassen (zwingend, Quelle beide).",
+    "beleg": "data_field 5865 'Belege': 'Bericht eines EU-anerkannten Labors zur Antikörper-Titerbestimmung'; DVSH 376 unterlagen: 'Bericht eines EU-anerkannten Labors (Antikörper-Titerbestimmung)'; beilage: keine Zeile für Formular 499",
+    "zweit_grund": "Feld 5865 und fehlende Beilage-Zeile per sqlite bestätigt."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Schweizer Heimtierpass",
+    "wo": "Die DVSH-Unterlage 'Schweizer Heimtierpass' fehlt als Beilage von Formular 499.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 499 nennt das Dokument im Anlagefeld 'Belege' (Feld 5865), es wurde aber keine Beilage erfasst; Formular 499 hat gar keine Beilagen.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Schweizer Heimtierpass' bei Formular 499 erfassen (fakultativ, Quelle beide).",
+    "beleg": "data_field 5865 'Belege': 'ggf. Schweizer Heimtierpass'; DVSH 376 unterlagen: 'Schweizer Heimtierpass'; beilage: keine Zeile für Formular 499",
+    "zweit_grund": "Feld 5865 ('ggf. Schweizer Heimtierpass') und DVSH-pflicht false passen zu fakultativ."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Veterinärbescheinigung",
+    "wo": "Die DVSH-Unterlage 'Veterinärbescheinigung' fehlt als Beilage.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 499 nennt sie nicht; die DVSH-Unterlagen von 376 wurden, anders als bei DVSH 128/129, nicht als Beilagen (Quelle dvsh) übernommen.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Veterinärbescheinigung' bei Formular 499 erfassen (bedingt, Quelle DVSH, Bedingung aus dem DVSH-Hinweis).",
+    "beleg": "DVSH 376 unterlagen: 'Veterinärbescheinigung', hinweis 'Erforderlich, wenn das Tier die in der Schweiz nötigen Anforderungen nicht erfüllt oder zum ersten Mal in die Schweiz einreist. …'",
+    "zweit_grund": "Bestätigt: Formulare 334/335 tragen DVSH-Unterlagen als Beilagen (Quelle dvsh/beide), 499 keine einzige."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Erklärung für nichtkommerzielle Verbringungen von jungen Heimtieren",
+    "wo": "Die DVSH-Unterlage 'Erklärung für nichtkommerzielle Verbringungen von jungen Heimtieren' fehlt als Beilage.",
+    "ursache": "databank_fehler",
+    "ursache_text": "DVSH-Unterlagen von 376 nicht übernommen. Formular 162 (Muster 2013) gilt laut Überschrift auch für Art. 11 Abs. 2 Bst. a (Drittstaaten), DVSH führt diese Erklärung aber getrennt.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Erklärung für nichtkommerzielle Verbringungen von jungen Heimtieren' bei Formular 499 erfassen (bedingt, Quelle DVSH, Bedingung aus dem DVSH-Hinweis).",
+    "beleg": "DVSH 376 unterlagen: 'Erklärung für nichtkommerzielle Verbringungen von jungen Heimtieren', hinweis 'Erforderlich für Jungtiere bis 16 Wochen aus Drittstaaten mit geringem Tollwutrisiko, …'; Formular 162: '… gemäß Artikel 7 Absatz 2 Buchstabe a, Artikel 11 Absatz 2 Buchstabe a …'",
+    "zweit_grund": "Urteil bleibt (DVSH führt die Erklärung getrennt, im Zweifel DVSH); Ursache ergänzt: Formular 162 deckt laut Überschrift auch Art. 11 Abs. 2 Bst. a ab. Sicherheit mittel."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Ausnahmebewilligung",
+    "wo": "Die DVSH-Unterlage 'Ausnahmebewilligung' fehlt als Beilage.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 499 nennt sie nicht; die DVSH-Unterlagen von 376 wurden, anders als bei DVSH 128/129, nicht als Beilagen (Quelle dvsh) übernommen.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Ausnahmebewilligung' bei Formular 499 erfassen (bedingt, Quelle DVSH, Bedingung aus dem DVSH-Hinweis).",
+    "beleg": "DVSH 376 unterlagen: 'Ausnahmebewilligung', hinweis 'Erforderlich, wenn das Tier aus medizinischen Gründen nicht gegen Tollwut geimpft werden kann'",
+    "zweit_grund": "Echte bedingte Unterlage, in der Databank nicht erfasst; Vorgehen wie bei 334/335."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Schriftliche Einwilligung der Besitzerin oder des Besitzers",
+    "wo": "Die DVSH-Unterlage 'Schriftliche Einwilligung der Besitzerin oder des Besitzers' fehlt als Beilage.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 499 nennt sie nicht; die DVSH-Unterlagen von 376 wurden, anders als bei DVSH 128/129, nicht als Beilagen (Quelle dvsh) übernommen.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Schriftliche Einwilligung der Besitzerin oder des Besitzers' bei Formular 499 erfassen (bedingt, Quelle DVSH, Bedingung aus dem DVSH-Hinweis).",
+    "beleg": "DVSH 376 unterlagen: 'Schriftliche Einwilligung der Besitzerin oder des Besitzers', hinweis 'Erforderlich, wenn eine ermächtigte Person das Tier befördern soll …'",
+    "zweit_grund": "Echte bedingte Unterlage, in der Databank nicht erfasst; Vorgehen wie bei 334/335."
+   }
+  ]
+ },
+ {
+  "service_id": 648,
+  "service_name": "Objektschutzmassnahmen Steinschlag (Formular B)",
+  "formulare": [
+   {
+    "id": 401,
+    "title": "Nachweis Objektschutzmassnahmen Formular B Steinschlag",
+    "source_file": "formulare/GK__Objektschutznachweis__Formular_B_Steinschlag.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 308,
+    "title": "Objektschutzmassnahmen Steinschlag (Formular B)",
+    "unterlagen": [
+     {
+      "title": "Formular A (Grundlagen und allgemeine Angaben)",
+      "mandatory": true
+     },
+     {
+      "title": "Formular B für jede betroffene Gefahrenart (Hochwasser, Rutschungen, Steinschlag)",
+      "mandatory": true
+     },
+     {
+      "title": "Baupläne mit Terraingestaltung",
+      "mandatory": true
+     },
+     {
+      "hint": "Zeigt Gefahrenzonen und Gefahrenstufen",
+      "title": "Gefahrenkarte oder Gefahrenhinweiskarte",
+      "mandatory": true
+     },
+     {
+      "hint": "Zeigt Gefahrenzonen und Baureglement-Bestimmungen",
+      "title": "Zonenplan",
+      "mandatory": true
+     },
+     {
+      "hint": "Falls vorhanden: zeigen örtliche Intensitäten pro Gefahrenart und Wiederkehrperiode",
+      "title": "Intensitätskarten und technischer Bericht",
+      "mandatory": false
+     },
+     {
+      "hint": "Für Hochwasser, falls vorhanden",
+      "title": "Fliesstiefen- und Fliessgeschwindigkeitskarte",
+      "mandatory": false
+     },
+     {
+      "hint": "Hinweis auf Schutzdefizite, falls vorhanden",
+      "title": "Schutzdefizitkarte",
+      "mandatory": false
+     },
+     {
+      "hint": "Hinweis auf frühere Ereignisse",
+      "title": "Ereigniskataster",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich, falls Gefahrenkarten oder Intensitätskarten nicht vorhanden oder unvollständig",
+      "title": "Punktuelle Gefahrenabklärung",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich bei Rutschungen für Erfassung von Erddrücken, Wasserdrücken und Verformungen",
+      "title": "Geotechnisches Gutachten",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Fliesstiefen- und Fliessgeschwindigkeitskarte",
+    "wo": "DVSH 308 nennt die Fliesstiefen- und Fliessgeschwindigkeitskarte (fakultativ); weder Formular 401 noch das geteilte Formular A (397) führt sie.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Die übrigen Unterlagen von DVSH 308 stehen wortgleich als Beilage bei 397; diese fehlt, obwohl DVSH 308 sie schon im Abzug 2026-09-03 führte.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Fliesstiefen- und Fliessgeschwindigkeitskarte' bei Formular 397 erfassen (Quelle DVSH, bedingt: falls vorhanden, für Hochwasser); deckt 308 und 309.",
+    "beleg": "DVSH 308 unterlagen: 'Fliesstiefen- und Fliessgeschwindigkeitskarte' – 'Für Hochwasser, falls vorhanden', pflicht false; beilage form 397/401: kein Eintrag; dvsh_harvest_2026-09-03: bei 308 bereits gelistet.",
+    "zweit_grund": "Bestätigt; Abzug 2026-09-03 geprüft: DVSH 308 führte die Karte schon damals, also eine Lücke der Databank, keine DVSH-Änderung."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Schutzdefizitkarte",
+    "wo": "DVSH 308 nennt die Schutzdefizitkarte (fakultativ); weder Formular 401 noch das geteilte Formular A (397) führt sie.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Die übrigen Unterlagen von DVSH 308 stehen wortgleich als Beilage bei 397; diese fehlt, obwohl DVSH 308 sie schon im Abzug 2026-09-03 führte.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Schutzdefizitkarte' bei Formular 397 erfassen (Quelle DVSH, bedingt: falls vorhanden); deckt 308 und 309.",
+    "beleg": "DVSH 308 unterlagen: 'Schutzdefizitkarte' – 'Hinweis auf Schutzdefizite, falls vorhanden', pflicht false; beilage form 397/401: kein Eintrag; dvsh_harvest_2026-09-03: bei 308 bereits gelistet; Feld 4698 'Verwendete Grundlagen' Wert: 'Schutzdefizitkarte'.",
+    "zweit_grund": "Bestätigt; Abzug 2026-09-03 geprüft: DVSH 308 führte die Karte schon damals, also eine Lücke der Databank, keine DVSH-Änderung."
+   }
+  ]
+ },
+ {
+  "service_id": 660,
+  "service_name": "Rechtsöffnungsbegehren",
+  "formulare": [],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 390,
+    "title": "Rechtsöffnungsbegehren",
+    "unterlagen": [
+     {
+      "hint": "Mit Angaben zu Name, Vorname, Adresse, Grund, Sachverhalt und Begründung",
+      "title": "Ausgefülltes Formular Rechtsöffnungsbegehren",
+      "mandatory": true
+     },
+     {
+      "hint": "Das Begehren muss vom Gesuchsteller unterzeichnet sein",
+      "title": "Unterschrift des Gesuchstellers",
+      "mandatory": true
+     },
+     {
+      "hint": "Relevante Dokumente oder Nachweise zum Sachverhalt können beigefügt werden",
+      "title": "Beilagen",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Ausgefülltes Formular Rechtsöffnungsbegehren",
+    "wo": "DVSH verlangt das ausgefüllte Formular; die Databank hat für Service 660 kein Formular erfasst.",
+    "ursache": "kein_formular",
+    "ursache_text": "DVSH 390 verlinkt als Einreichung eine sh.ch-Datei ('Rechtsöffnungsbegehren einreichen'); der Abzug las nur documents[], die Endpunktdatei wurde nie erfasst.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "DVSH-Endpunktdatei sh.ch/CMS/get/file/4b86b9f2-… holen, prüfen und als Formular von Service 660 erfassen; die Unterlage ist dann das Formular selbst.",
+    "beleg": "DVSH 390 submission_endpoint: {'url': 'https://sh.ch/CMS/get/file/4b86b9f2-e552-43e6-9ad5-f93565a00572', 'titel': 'Rechtsöffnungsbegehren einreichen'}; documents: leer; Pack 660 formulare: []",
+    "zweit_grund": "Nach Owner-Regel zählt eine vom DVSH verlinkte Datei als Formular des Service; sie fehlt. Inhalt der Datei lokal nicht prüfbar, daher mittel."
+   }
+  ]
+ }
+]

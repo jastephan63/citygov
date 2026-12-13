@@ -1,7 +1,7 @@
 {
  "meta": {
-  "generated_at": "2026-12-04T08:40:54",
-  "hinweis": "Verzeichnis der Bearbeitungstätigkeiten je Formular, Struktur nach KDSG Art. 17b Abs. 2 (die Führungspflicht nach Art. 17b trifft nur Polizei, Staatsanwaltschaft und Justizvollzug; für alle anderen Stellen ist dies ein Steuerungsinstrument); «FEHLT» markiert offene Inhalte ehrlich. Erfasst sind die 501 von 501 Formularen mit modellierter Datenfeld-Schicht.",
+  "generated_at": "2026-12-13T19:54:09",
+  "hinweis": "Verzeichnis der Bearbeitungstätigkeiten je Formular, Struktur nach KDSG Art. 17b Abs. 2 (die Führungspflicht nach Art. 17b trifft nur Polizei, Staatsanwaltschaft und Justizvollzug; für alle anderen Stellen ist dies ein Steuerungsinstrument); «FEHLT» markiert offene Inhalte ehrlich. Erfasst sind die 500 von 500 Formularen mit modellierter Datenfeld-Schicht.",
   "felder": {
    "verantwortliche_stelle": "Dienststelle des Services; sonst die publizierende Dienststelle des Formulars; sonst FEHLT.",
    "datenkategorien.besonders_schuetzenswert": "Kategorien besonders schützenswerter Personendaten nach KDSG Art. 2 Abs. 1 lit. d, die das Formular erhebt (Codes: gesundheit = Gesundheit, religion_weltanschauung = Religion/Weltanschauung, politik = Politische oder gewerkschaftliche Ansichten, ethnie_herkunft = Ethnische Herkunft, genetik_biometrie = Genetik/Biometrie, strafen_verfahren = Verfolgungen und Sanktionen, sozialhilfe = Massnahmen der sozialen Hilfe).",
@@ -10,7 +10,7 @@
    "dsfa_status": "Entscheid des Kantons zur Datenschutz-Folgenabschätzung (KDSG Art. 14b); FEHLT = noch nicht entschieden, die Databank setzt keinen."
   },
   "vertrag": {
-   "version": "1.0.7",
+   "version": "1.0.8",
    "schema": "schema/citygov_verzeichnis.schema.json",
    "aenderungen": "exportvertrag.json"
   }
@@ -2052,7 +2052,7 @@
    "form_id": 50,
    "formular_kennung": "sh:formular:tiefbau-schaffhausen-bgw-gesuch-bauten-im-grundw-form",
    "formular": "Gesuch: Ausnahmebewilligung für Bauten unter den mittleren Grundwasserspiegel und temporäre Grundwasserabsenkungen im Gewässerschutzbereich Au",
-   "verantwortliche_stelle": "Tiefbau Schaffhausen",
+   "verantwortliche_stelle": "Abteilung Gewässer und Materialabbau",
    "zweck": "Beurteilung der Auswirkungen des Bauvorhabens auf das Grundwasser für die gewässerschutzrechtliche Ausnahmebewilligung im Gewässerschutzbereich Au.",
    "datenkategorien": {
     "felder": 16,
@@ -2104,7 +2104,7 @@
    "form_id": 51,
    "formular_kennung": "sh:formular:tiefbau-schaffhausen-bgw-gesuch-querung-gewaesse-form",
    "formular": "Gesuch: Ausnahmebewilligung für die Querung eines Gewässers",
-   "verantwortliche_stelle": "Tiefbau Schaffhausen",
+   "verantwortliche_stelle": "Abteilung Gewässer und Materialabbau",
    "zweck": "Beurteilung von Bauverfahren und Leitungsführung für die gewässerschutzrechtliche Bewilligung der Gewässerquerung.",
    "datenkategorien": {
     "felder": 16,
@@ -2156,7 +2156,7 @@
    "form_id": 52,
    "formular_kennung": "sh:formular:tiefbau-schaffhausen-ew-gesuch-bewilligung-fuer--form",
    "formular": "Gesuch um Erteilung einer Bewilligung für den Entzug von Wärme mittels Erdsonden, Erdkörben, Erdkollektoren",
-   "verantwortliche_stelle": "Tiefbau Schaffhausen",
+   "verantwortliche_stelle": "Abteilung Gewässer und Materialabbau",
    "zweck": "Prüfung von Standort und Anlagetechnik für die gewässerschutzrechtliche Bewilligung des Wärmeentzugs aus dem Untergrund.",
    "datenkategorien": {
     "felder": 23,
@@ -2208,7 +2208,7 @@
    "form_id": 53,
    "formular_kennung": "sh:formular:tiefbau-schaffhausen-ew-vorabklaerung-erdsonden--form",
    "formular": "Vorabklärung für den Entzug von Wärme mittels Erdsonden",
-   "verantwortliche_stelle": "Tiefbau Schaffhausen",
+   "verantwortliche_stelle": "Abteilung Gewässer und Materialabbau",
    "zweck": "Abklärung, ob am vorgesehenen Standort Erdwärmesonden gewässerschutzrechtlich und baulich zulässig sind.",
    "datenkategorien": {
     "felder": 7,
@@ -2260,7 +2260,7 @@
    "form_id": 54,
    "formular_kennung": "sh:formular:tiefbau-schaffhausen-ew-vorabklaerung-koerbe-kol-form",
    "formular": "Vorabklärung für den Entzug von Wärme mittels Erdkörben oder Erdkollektoren",
-   "verantwortliche_stelle": "Tiefbau Schaffhausen",
+   "verantwortliche_stelle": "Abteilung Gewässer und Materialabbau",
    "zweck": "Abklärung, ob am vorgesehenen Standort Erdkörbe oder Erdkollektoren zur Wärmenutzung zulässig sind.",
    "datenkategorien": {
     "felder": 7,
@@ -2312,7 +2312,7 @@
    "form_id": 55,
    "formular_kennung": "sh:formular:tiefbau-schaffhausen-gn-erhebungsblatt-bewaesser-form",
    "formular": "Bezug von Oberflächenwasser zur Bewässerung",
-   "verantwortliche_stelle": "Tiefbau Schaffhausen",
+   "verantwortliche_stelle": "Abteilung Gewässer und Materialabbau",
    "zweck": "Erhebung der jährlich bezogenen Wassermenge zur Kontrolle der Bewilligung und zur Verrechnung der Gebühren.",
    "datenkategorien": {
     "felder": 9,
@@ -2364,7 +2364,7 @@
    "form_id": 56,
    "formular_kennung": "sh:formular:tiefbau-schaffhausen-gn-gesuch-bewilligungen-zur-form",
    "formular": "Gesuch um Erteilung einer Konzession / Bewilligung zur Nutzung von Grundwasser, Oberflächenwasser oder Drainage",
-   "verantwortliche_stelle": "Tiefbau Schaffhausen",
+   "verantwortliche_stelle": "Abteilung Gewässer und Materialabbau",
    "zweck": "Beurteilung von Nutzungszweck, Entnahmemenge und Anlage für die Erteilung der Konzession bzw. Bewilligung zur Gewässernutzung.",
    "datenkategorien": {
     "felder": 21,
@@ -2416,7 +2416,7 @@
    "form_id": 62,
    "formular_kennung": "sh:formular:bewilligungen-antragsformular-bab-inkl-selbstdek-form",
    "formular": "Antragsformular für eine Berufsausübungsbewilligung",
-   "verantwortliche_stelle": "Bewilligungen",
+   "verantwortliche_stelle": "Gesundheitsamt",
    "zweck": "Prüfung der persönlichen und fachlichen Voraussetzungen für die Erteilung der Berufsausübungsbewilligung im Gesundheitswesen.",
    "datenkategorien": {
     "felder": 38,
@@ -2470,7 +2470,7 @@
    "form_id": 63,
    "formular_kennung": "sh:formular:bewilligungen-formular-kompetenz-bertragung-gmbh-form",
    "formular": "Bestätigung der Kompetenzübertragung an die fachliche Leitung von Institutionen des Gesundheitswesens im Sinne von Art. 19 Gesundheitsgesetz (SHR 810.100)",
-   "verantwortliche_stelle": "Bewilligungen",
+   "verantwortliche_stelle": "Gesundheitsamt",
    "zweck": "Feststellung der verantwortlichen fachlichen Leitung der Institution des Gesundheitswesens gemäss Art. 19 Gesundheitsgesetz.",
    "datenkategorien": {
     "felder": 3,
@@ -2521,7 +2521,7 @@
    "form_id": 64,
    "formular_kennung": "sh:formular:gesundheitsamt-2014-abrechnungsformular-form",
    "formular": "Abrechnungsformular Schulärztlicher Dienst",
-   "verantwortliche_stelle": "Gesundheitsamt",
+   "verantwortliche_stelle": "Schulärztlicher Dienst",
    "zweck": "Berechnung und Auszahlung der Entschädigung für schulärztliche Tätigkeiten und öffentliche Impfungen nach Ablauf des Schuljahres.",
    "datenkategorien": {
     "felder": 8,
@@ -2728,7 +2728,7 @@
    "form_id": 68,
    "formular_kennung": "sh:formular:gesundheitsamt-2025-hpv-formular-impf-meldungen-form",
    "formular": "Erfassungsformular für HPV-Impfungen",
-   "verantwortliche_stelle": "Gesundheitsamt",
+   "verantwortliche_stelle": "Kantonsärztlicher Dienst",
    "zweck": "Jährliche Erfassung der verimpften HPV-Dosen zur Überwachung und Abrechnung des kantonalen HPV-Impfprogramms.",
    "datenkategorien": {
     "felder": 6,
@@ -3040,7 +3040,7 @@
   {
    "form_id": 74,
    "formular_kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form",
-   "formular": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe",
+   "formular": "Ausbildungsoffensive: Berichtsformular Ausbildungskapazitäten und -leistung Spitäler",
    "verantwortliche_stelle": "Gesundheitsamt",
    "zweck": "Prüfung der erbrachten Ausbildungsleistungen in den Pflegeberufen zur Beurteilung des Verzichts auf die Erhebung der Ersatzabgabe.",
    "datenkategorien": {
@@ -3093,7 +3093,7 @@
    "form_id": 75,
    "formular_kennung": "sh:formular:gesundheitsamt-bestellformular-impfstoffe-2022-form",
    "formular": "Bestellformular Schulimpfungen – Direktbestellung bei Alloga AG, Burgdorf",
-   "verantwortliche_stelle": "Gesundheitsamt",
+   "verantwortliche_stelle": "Schulärztlicher Dienst",
    "zweck": "Abwicklung der Impfstoffbestellungen für Schulimpfungen und Sicherstellung der termingerechten Lieferung an die Schularztpraxen.",
    "datenkategorien": {
     "felder": 3,
@@ -3145,7 +3145,7 @@
    "form_id": 77,
    "formular_kennung": "sh:formular:gesundheitsamt-formular-untersuchungsbest-tigung-form",
    "formular": "Untersuchungsbestätigung für die ärztliche Eintrittsuntersuchung",
-   "verantwortliche_stelle": "Gesundheitsamt",
+   "verantwortliche_stelle": "Schulärztlicher Dienst",
    "zweck": "Kontrolle der durchgeführten ärztlichen Eintrittsuntersuchung von Kindern beim Eintritt in den Kindergarten.",
    "datenkategorien": {
     "felder": 4,
@@ -7446,7 +7446,7 @@
   {
    "form_id": 162,
    "formular_kennung": "sh:formular:veterinaeramt-eu-erkl-rung-welpe-tollwut-form",
-   "formular": "Anforderungen an Format, Layout und Sprache der Erklärungen",
+   "formular": "EU-Besitzer/-innen-Erklärung für Welpen bis 16 Wochen",
    "verantwortliche_stelle": "Veterinäramt",
    "zweck": "Sicherstellung, dass Erklärungen formal korrekt erstellt sind und dem gekennzeichneten Tier sowie dessen Ausweis eindeutig zugeordnet werden können.",
    "datenkategorien": {
@@ -13303,7 +13303,7 @@
    "form_id": 296,
    "formular_kennung": "sh:formular:arbeitsamt-baubeschrieb-form",
    "formular": "Nachweis mit Schallabsorptionskoeffizient αs (≥ 0,25)",
-   "verantwortliche_stelle": "Arbeitsamt",
+   "verantwortliche_stelle": "Arbeitsinspektorat Eichamt",
    "zweck": "Prüfung von Bau- und Einrichtungsprojekten eines Betriebs auf Einhaltung der Vorschriften zu Gesundheitsschutz und Arbeitssicherheit im Plangenehmigungsverfahren.",
    "datenkategorien": {
     "felder": 18,
@@ -14658,7 +14658,7 @@
    "form_id": 327,
    "formular_kennung": "sh:formular:landwirtschaftsamt-anmeldung-kompetenzliste-neop-form",
    "formular": "Anmeldung für die Kompetenzliste: Professionelle Bekämpfung von invasiven Neophyten",
-   "verantwortliche_stelle": "Landwirtschaftsamt",
+   "verantwortliche_stelle": "Interkantonales Labor",
    "zweck": "Beurteilung der Fachkompetenz und Erfahrung von Anbietenden für die Aufnahme in die kantonale Kompetenzliste zur Neophytenbekämpfung.",
    "datenkategorien": {
     "felder": 6,
@@ -14768,7 +14768,7 @@
    "form_id": 330,
    "formular_kennung": "sh:formular:landwirtschaftsamt-gesuch-bek-mpfung-invasiver-n-form",
    "formular": "Gesuch Bekämpfung invasiver Neophyten",
-   "verantwortliche_stelle": "Landwirtschaftsamt",
+   "verantwortliche_stelle": "Interkantonales Labor",
    "zweck": "Beurteilung des Neophytenbestands, des Arbeitsaufwands und der Bekämpfungsmethode für den Entscheid über kantonale Beiträge an die Bekämpfung.",
    "datenkategorien": {
     "felder": 11,
@@ -15095,7 +15095,7 @@
    "form_id": 336,
    "formular_kennung": "sh:formular:landwirtschaftsamt-gesuchsformular-piwi-2025-form",
    "formular": "Beitragsgesuch für die Pflanzung von robusten Rebsorten (PIWI)",
-   "verantwortliche_stelle": "Landwirtschaftsamt",
+   "verantwortliche_stelle": "Strukturverbesserung",
    "zweck": "Prüfung der betrieblichen und persönlichen Voraussetzungen für die Ausrichtung von Beiträgen an die Pflanzung robuster pilzwiderstandsfähiger Rebsorten.",
    "datenkategorien": {
     "felder": 11,
@@ -15737,7 +15737,7 @@
    "form_id": 352,
    "formular_kennung": "sh:formular:sekretariat-volkswirtschaftsdepartement-meldefor-form",
    "formular": "Meldeformular für Lebensmittelbetriebe, Permanent-Make up und Tätowier-Studios",
-   "verantwortliche_stelle": "Sekretariat Volkswirtschaftsdepartement",
+   "verantwortliche_stelle": "Interkantonales Labor",
    "zweck": "Registrierung der meldepflichtigen Betriebe zur Planung und Durchführung der amtlichen Lebensmittel- und Hygienekontrollen.",
    "datenkategorien": {
     "felder": 14,
@@ -15786,7 +15786,7 @@
    "form_id": 356,
    "formular_kennung": "sh:formular:sekretariat-volkswirtschaftsdepartement-ag-gesuc-form",
    "formular": "Verbindliches* Gesuch um Beurkundung: Auflösung einer Aktiengesellschaft",
-   "verantwortliche_stelle": "Sekretariat Volkswirtschaftsdepartement",
+   "verantwortliche_stelle": "Handelsregisteramt",
    "zweck": "Vorbereitung der öffentlichen Beurkundung des Auflösungsbeschlusses und Prüfung von Identität und Vertretungsbefugnis der Urkundsparteien.",
    "datenkategorien": {
     "felder": 7,
@@ -16468,7 +16468,7 @@
    "form_id": 373,
    "formular_kennung": "sh:formular:departementssekretariat-bewilligungsg-handel-dt-form",
    "formular": "Bewilligungsgesuch für den Handel mit Tieren",
-   "verantwortliche_stelle": "Departementssekretariat",
+   "verantwortliche_stelle": "Veterinäramt",
    "zweck": "Prüfung der fachlichen und betrieblichen Voraussetzungen für die Erteilung der Bewilligung zum gewerbsmässigen Handel mit Tieren.",
    "datenkategorien": {
     "felder": 21,
@@ -16520,7 +16520,7 @@
    "form_id": 374,
    "formular_kennung": "sh:formular:departementssekretariat-bewilligungsg-tournee-dt-form",
    "formular": "Bewilligungsgesuch für Tourneen von Zirkussen mit Wildtieren",
-   "verantwortliche_stelle": "Departementssekretariat",
+   "verantwortliche_stelle": "Veterinäramt",
    "zweck": "Prüfung der tiergerechten Haltung und Betreuung der Wildtiere an den Gastspielorten für die Bewilligung der Zirkustournee.",
    "datenkategorien": {
     "felder": 18,
@@ -16572,7 +16572,7 @@
    "form_id": 375,
    "formular_kennung": "sh:formular:departementssekretariat-bewilligungsg-werbung-dt-form",
    "formular": "Bewilligungsgesuch für die Werbung mit Tieren",
-   "verantwortliche_stelle": "Departementssekretariat",
+   "verantwortliche_stelle": "Veterinäramt",
    "zweck": "Prüfung des tiergerechten Einsatzes, der Betreuung und des Transports der Tiere für die Bewilligung des Werbeanlasses.",
    "datenkategorien": {
     "felder": 15,
@@ -16624,7 +16624,7 @@
    "form_id": 376,
    "formular_kennung": "sh:formular:departementssekretariat-bewilligungsgesuch-ausst-form",
    "formular": "Gesuch betreffend Ausstellung mit Tieren, die nicht verkauft werden",
-   "verantwortliche_stelle": "Departementssekretariat",
+   "verantwortliche_stelle": "Veterinäramt",
    "zweck": "Beurteilung der geplanten Tierausstellung hinsichtlich Tierschutz und Tiergesundheit für die Erteilung der Bewilligung.",
    "datenkategorien": {
     "felder": 8,
@@ -16676,7 +16676,7 @@
    "form_id": 377,
    "formular_kennung": "sh:formular:veterinaeramt-bewilligungsgesuch-betreuungpflege-form",
    "formular": "Bewilligungsgesuch für die Betreuung, Pflege, Zucht und Haltung von Heimtieren und Nutzhunden",
-   "verantwortliche_stelle": "Departementssekretariat",
+   "verantwortliche_stelle": "Veterinäramt",
    "zweck": "Prüfung von Sachkunde und Einrichtungen für die Bewilligung der gewerbsmässigen Betreuung, Pflege, Zucht und Haltung von Heimtieren und Nutzhunden.",
    "datenkategorien": {
     "felder": 10,
@@ -16939,7 +16939,7 @@
    "form_id": 393,
    "formular_kennung": "sh:formular:departementssekretariat-formular-g-ausfuehrungsb-form",
    "formular": "Formular G: Ausführungsbestätigung zu Energieverbrauchsanalyse für Grossverbraucher im Kanton Schaffhausen",
-   "verantwortliche_stelle": "Departementssekretariat",
+   "verantwortliche_stelle": "Energiefachstelle",
    "zweck": "Kontrolle der Umsetzung der vereinbarten Effizienzmassnahmen aus der Energieverbrauchsanalyse bei Grossverbrauchern.",
    "datenkategorien": {
     "felder": 10,
@@ -17251,7 +17251,7 @@
    "form_id": 402,
    "formular_kennung": "sh:formular:tiefbau-schaffhausen-gn-erhebungsblatt-heiz-kueh-form",
    "formular": "Wasserbezug zur thermischen Nutzung",
-   "verantwortliche_stelle": "Tiefbau Schaffhausen",
+   "verantwortliche_stelle": "Abteilung Gewässer und Materialabbau",
    "zweck": "Kontrolle der konzessionierten Wasserentnahmemengen zur thermischen Nutzung anhand der gemeldeten Zählerablesungen.",
    "datenkategorien": {
     "felder": 7,
@@ -17362,7 +17362,7 @@
    "form_id": 405,
    "formular_kennung": "sh:formular:departementssekretariat-erziehungsdepartement-ge-form",
    "formular": "Gesuch/Kostengutsprache für den Transport bei ausserkantonaler Sonderschulung",
-   "verantwortliche_stelle": "Departementssekretariat Erziehungsdepartement",
+   "verantwortliche_stelle": "Aufsicht Sonderschulung und Therapien",
    "zweck": "Prüfung des Anspruchs auf Vergütung der Transportkosten von Kindern, die eine ausserkantonale Sonderschule besuchen.",
    "datenkategorien": {
     "felder": 10,
@@ -17468,7 +17468,7 @@
    "form_id": 411,
    "formular_kennung": "sh:formular:sekretariat-volkswirtschaftsdepartement-gmbh-beu-form",
    "formular": "Verbindliches Gesuch um Beurkundung: Auflösung einer Gesellschaft mit beschränkter Haftung",
-   "verantwortliche_stelle": "Sekretariat Volkswirtschaftsdepartement",
+   "verantwortliche_stelle": "Handelsregisteramt",
    "zweck": "Vorbereitung der öffentlichen Beurkundung der GmbH-Auflösung und Prüfung der Angaben zu Liquidator und Liquidationsdomizil.",
    "datenkategorien": {
     "felder": 7,
@@ -17771,7 +17771,7 @@
    "form_id": 425,
    "formular_kennung": "sh:formular:arbeitsamt-voranmeldung-und-zustimmung-kae-form",
    "formular": "Voranmeldung von Kurzarbeit",
-   "verantwortliche_stelle": "Arbeitsamt",
+   "verantwortliche_stelle": "Kantonale Amtsstelle KAST",
    "zweck": "Prüfung der Anspruchsvoraussetzungen für Kurzarbeitsentschädigung vor Beginn des angemeldeten Arbeitsausfalls.",
    "datenkategorien": {
     "felder": 15,
@@ -17980,7 +17980,7 @@
    "form_id": 430,
    "formular_kennung": "sh:formular:departementssekretariat-zusatzf-personenblatt-dt-form",
    "formular": "Zusatzformular Personenblatt",
-   "verantwortliche_stelle": "Departementssekretariat",
+   "verantwortliche_stelle": "Veterinäramt",
    "zweck": "Prüfung der Qualifikation und des Umfangs des Tierbetreuungspersonals im Bewilligungsverfahren für Tierhaltungsbetriebe.",
    "datenkategorien": {
     "felder": 7,
@@ -18084,7 +18084,7 @@
    "form_id": 432,
    "formular_kennung": "sh:formular:departementssekretariat-zusatzf-tourneeplan-dt-form",
    "formular": "Zusatzformular Tourneeplan",
-   "verantwortliche_stelle": "Departementssekretariat",
+   "verantwortliche_stelle": "Veterinäramt",
    "zweck": "Kontrolle der geplanten Gastspielorte für die tierschutzrechtliche Aufsicht über mobile Tierhaltungen.",
    "datenkategorien": {
     "felder": 1,
@@ -18136,7 +18136,7 @@
    "form_id": 433,
    "formular_kennung": "sh:formular:veterinaeramt-zusatzformular-tierhaltung-in-betr-form",
    "formular": "Zusatzformular „Tierhaltung“ in Betrieben zur Betreuung, Pflege, Zucht und Haltung von Heimtieren und Nutzhunden",
-   "verantwortliche_stelle": "Departementssekretariat",
+   "verantwortliche_stelle": "Veterinäramt",
    "zweck": "Erfassung weiterer Gehegetypen zur tierschutzrechtlichen Beurteilung der Zuchtstätte im Bewilligungsverfahren.",
    "datenkategorien": {
     "felder": 4,
@@ -18188,7 +18188,7 @@
    "form_id": 434,
    "formular_kennung": "sh:formular:veterinaeramt-zusatzformular-umfang-des-betriebs-form",
    "formular": "Zusatzformular „Umfang des Betriebs, bzw. der Zucht von Heimtieren und Nutzhunden“",
-   "verantwortliche_stelle": "Departementssekretariat",
+   "verantwortliche_stelle": "Veterinäramt",
    "zweck": "Beurteilung der Gewerbsmässigkeit und des Umfangs der Zucht von Heimtieren und Nutzhunden im tierschutzrechtlichen Bewilligungsverfahren.",
    "datenkategorien": {
     "felder": 3,
@@ -18233,59 +18233,6 @@
       ]
      ]
     }
-   },
-   "dsfa_status": "FEHLT"
-  },
-  {
-   "form_id": 435,
-   "formular_kennung": "sh:formular:arbeitsamt-zustimmung-ka-716-315-d-ausfuellbar-form",
-   "formular": "Zustimmung zur Kurzarbeit",
-   "verantwortliche_stelle": "Arbeitsamt",
-   "zweck": "Nachweis der Zustimmung der betroffenen Arbeitnehmenden als Anspruchsvoraussetzung für die Kurzarbeitsentschädigung.",
-   "datenkategorien": {
-    "felder": 5,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
-   },
-   "rechtsgrundlagen": {
-    "artikel": 5,
-    "aufgabe": 0,
-    "art5_offen": 0,
-    "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 5,
-    "n_offen": 0
-   },
-   "empfaenger": [
-    "Arbeitslosenkasse",
-    "Suva",
-    "Ausgleichsstelle der Arbeitslosenversicherung"
-   ],
-   "aufbewahrung": {
-    "fristen": [
-     {
-      "duration_value": 5,
-      "duration_unit": "jahre",
-      "min_or_max": "exakt",
-      "trigger_event": "letzte_bearbeitung",
-      "disposition": null,
-      "article_no": "Art. 125",
-      "short_title": "AVIV",
-      "sr_number": "837.02"
-     },
-     {
-      "duration_value": null,
-      "duration_unit": null,
-      "min_or_max": null,
-      "trigger_event": "verlangen_betroffene_person",
-      "disposition": "vernichten",
-      "article_no": "Art. 126",
-      "short_title": "AVIV",
-      "sr_number": "837.02"
-     }
-    ],
-    "standardregime": null
    },
    "dsfa_status": "FEHLT"
   },
@@ -20593,7 +20540,7 @@
    "form_id": 487,
    "formular_kennung": "sh:formular:vollmacht-fuer-auszuege-und-geld",
    "formular": "Vollmacht für die Entgegennahme von Betreibungsregisterauszügen und Geldern",
-   "verantwortliche_stelle": "Weitere Dienste",
+   "verantwortliche_stelle": "Betreibungs- und Konkursamt",
    "zweck": "FEHLT",
    "datenkategorien": {
     "felder": 4,
@@ -20853,7 +20800,7 @@
    "form_id": 492,
    "formular_kennung": "sh:formular:schlichtungsgesuch-form",
    "formular": "Schlichtungsgesuch nach Art. 202 ZPO",
-   "verantwortliche_stelle": "Weitere Dienste",
+   "verantwortliche_stelle": "Friedensrichteramt",
    "zweck": "FEHLT",
    "datenkategorien": {
     "felder": 18,
@@ -20905,7 +20852,7 @@
    "form_id": 493,
    "formular_kennung": "sh:formular:schlichtungsgesuch-arbeitsrecht-form",
    "formular": "Schlichtungsgesuch nach Art. 202 ZPO (Arbeitsrecht)",
-   "verantwortliche_stelle": "Weitere Dienste",
+   "verantwortliche_stelle": "Friedensrichteramt",
    "zweck": "FEHLT",
    "datenkategorien": {
     "felder": 22,
@@ -22891,7 +22838,7 @@
    "form_id": 531,
    "formular_kennung": "sh:formular:elektronische-eingaben-an-das-friedensrichteramt-schaffhausen",
    "formular": "Elektronische Eingaben an das Friedensrichteramt Schaffhausen",
-   "verantwortliche_stelle": "Betreibungs- und Konkursamt",
+   "verantwortliche_stelle": "Friedensrichteramt",
    "zweck": "FEHLT",
    "datenkategorien": {
     "felder": 23,
@@ -24141,7 +24088,7 @@
    "form_id": 555,
    "formular_kennung": "sh:formular:vollmacht-zur-auflosung-einer-aktiengesellschaft",
    "formular": "Vollmacht zur Auflösung einer Aktiengesellschaft",
-   "verantwortliche_stelle": "Sekretariat Volkswirtschaftsdepartement",
+   "verantwortliche_stelle": "Handelsregisteramt",
    "zweck": "Prüfung der Vertretungsbefugnis der bevollmächtigten Person für die öffentliche Beurkundung der Auflösung der Aktiengesellschaft, die Wahl der Liquidatorin oder des Liquidators, den Entzug von Zeichnungsberechtigungen und das Liquidationsdomizil.",
    "datenkategorien": {
     "felder": 8,

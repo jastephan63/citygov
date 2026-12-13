@@ -1,0 +1,1578 @@
+[
+ {
+  "service_id": 65,
+  "service_name": "Gesuch um Kostengutsprache bei einer ausserkantonalen Hospitalisation",
+  "formulare": [
+   {
+    "id": 65,
+    "title": "Formular Kostengutsprachegesuch",
+    "source_file": "formulare/2021 Formular Kostengutsprachegesuch.docx",
+    "file_type": "word",
+    "attachment_fields": [],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 205,
+    "title": "Gesuch um Kostengutsprache bei einer ausserkantonalen Hospitalisation",
+    "unterlagen": [
+     {
+      "title": "Grenzgängerausweis"
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Grenzgängerausweis",
+    "wo": "DVSH nennt den Grenzgängerausweis als Unterlage; Formular 65 verlangt ihn nicht, keine Beilage ist erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "DVSH-Unterlage (ohne Pflichtangabe) nicht als Beilage übernommen; sie gilt für Grenzgänger (DVSH-Voraussetzung, vgl. KVG Art. 41 Abs. 2bis lit. a).",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Grenzgängerausweis' bei Formular 65 erfassen (bedingt: nur bei Grenzgängerinnen/Grenzgängern, Quelle DVSH).",
+    "beleg": "DVSH 205 unterlagen: 'Grenzgängerausweis' (ohne mandatory); voraussetzungen: '… im Kanton Schaffhausen wohnhaft oder Arbeitnehmer (Grenzgänger)'; beilage: 0 Einträge für 65",
+    "zweit_grund": "DVSH 205 nennt den Ausweis ohne Pflichtangabe, die Voraussetzung nennt Grenzgänger; KVG Art. 41 Abs. 2bis lit. a geprüft. Die bedingte Beilage fehlt."
+   }
+  ]
+ },
+ {
+  "service_id": 257,
+  "service_name": "Hilfsblatt für die Steuererklärung: Rebbau für Kleinbetriebe bis max. 1ha - 18R",
+  "formulare": [
+   {
+    "id": 257,
+    "title": "Hilfsblatt Rebbau zur Steuererklärung für Kleinbetriebe bis max. 1 ha (Formular 18 R)",
+    "source_file": "formulare/Hilfsblatt_Rebbau_18R.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [],
+    "beilagen": [
+     {
+      "id": 318,
+      "bezeichnung": "Formular 18W",
+      "obligatorium": "unbekannt",
+      "bedingung": "für Übertrag des Einkommens aus Weinverkauf Ziffer 3",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 319,
+      "bezeichnung": "Belege",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "unbekannt",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 320,
+      "bezeichnung": "Belege für Ausgaben",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 321,
+      "bezeichnung": "Hilfsblatt Rebbau",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 322,
+      "bezeichnung": "Steuererklärung",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "steuerverwaltung",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 323,
+      "bezeichnung": "Dokumentation der Weinverkäufe",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 324,
+      "bezeichnung": "Belege für Betriebsausgaben",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     }
+    ]
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 277,
+    "title": "Hilfsblatt für die Steuererklärung: Rebbau für Kleinbetriebe bis max. 1ha - 18R",
+    "unterlagen": [
+     {
+      "hint": "Rechnungen, Verkaufsbelege, Lieferscheine für Trauben, Wein oder andere Produkte aus dem Rebbau",
+      "title": "Belege für Einnahmen",
+      "mandatory": true
+     },
+     {
+      "hint": "Rechnungen und Quittungen für Dünger, Pflanzenschutzmittel, Arbeitslöhne, Maschinen, Reparaturen, Versicherungen und andere Betriebskosten",
+      "title": "Belege für Ausgaben",
+      "mandatory": true
+     },
+     {
+      "hint": "Das offizielle Formular zur Erfassung der Rebbau-Einkünfte",
+      "title": "Hilfsblatt Rebbau",
+      "mandatory": true
+     },
+     {
+      "hint": "Die vollständig ausgefüllte Steuererklärung des Kantons Schaffhausen",
+      "title": "Steuererklärung",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Belege für Einnahmen",
+    "wo": "DVSH 277 verlangt «Belege für Einnahmen»; bei Formular 257 fehlt sie, dafür hängen dort Unterlagen von DVSH 278 (18W).",
+    "ursache": "databank_fehler",
+    "ursache_text": "Die Beilagen kamen, als Zeile 257 noch DVSH 277 und 278 bündelte; nach der Teilung 2026-09-27 blieben 18W-Unterlagen bei Formular 257, 'Belege für Einnahmen' fehlt.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Belege für Einnahmen' (zwingend) bei Formular 257 erfassen, Quelle DVSH 277; 'Dokumentation der Weinverkäufe' und 'Belege für Betriebsausgaben' (DVSH 278) zu Formular 258",
+    "beleg": "DVSH 277 unterlagen: 'Belege für Einnahmen', pflicht true; DVSH 278 (Zeile 642) unterlagen: 'Dokumentation der Weinverkäufe', 'Belege für Betriebsausgaben', 'Formular 18W'; Formular 258: keine Beilage; dvsh_aufteilung_2026-09-27: 257 behält 277, 278 neu",
+    "zweit_grund": "Ursache präzisiert: die abweichenden 'dvsh'-Beilagen stammen aus DVSH 278 (vor der Teilung 09-27). 'Formular 18W' bleibt, da 18R dessen Ziffer 3 überträgt."
+   }
+  ]
+ },
+ {
+  "service_id": 285,
+  "service_name": "Adoption Stiefkind (volljährig)",
+  "formulare": [
+   {
+    "id": 285,
+    "title": "Gesuch um Adoption meines volljährigen Stiefkindes",
+    "source_file": "formulare/Gesuch um Adoption volljähriges Stiefkind.docx",
+    "file_type": "word",
+    "attachment_fields": [],
+    "beilagen": [
+     {
+      "id": 375,
+      "bezeichnung": "Begründung der gesuchstellenden Person, weshalb eine Adoption gewünscht wird mit ausführlicher Beschreibung der Eltern-K",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 376,
+      "bezeichnung": "Identitätskarte der gesuchstellenden Person (Kopie)",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "bund",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 377,
+      "bezeichnung": "Familienausweis der gesuchstellenden Person (Original, nicht älter als 6 Monate)",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "kanton_andere",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 378,
+      "bezeichnung": "Personenstandsausweis der zu adoptierenden Person (Original, nicht älter als 6 Monate)",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "kanton_andere",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 379,
+      "bezeichnung": "Wohnsitzbescheinigungen der gesuchstellenden Person und der zu adoptierenden Person, woraus hervorgeht, dass während der",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "einwohnerregister",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 380,
+      "bezeichnung": "Aktuelle Wohnsitzbescheinigungen der gesuchstellenden Person und der zu adoptierenden Person (Originale, nicht älter als",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "einwohnerregister",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 381,
+      "bezeichnung": "Stellungnahme allfälliger Kinder der gesuchstellenden Person zur Adoption, sofern diese das 12. Altersjahr zurückgelegt",
+      "obligatorium": "unbekannt",
+      "bedingung": "sofern diese das 12. Altersjahr zurückgelegt haben",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 382,
+      "bezeichnung": "Stellungnahme allfälliger Ehegatten/eingetragene Partnerin/Partner der zu adoptierenden Person zur Adoption",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 383,
+      "bezeichnung": "Stellungnahme allfälliger Nachkommen der zu adoptierenden Person zur Adoption",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 384,
+      "bezeichnung": "Stellungnahme der leiblichen Eltern zur Adoption oder die letztbekannte Adresse, wenn deren Einstellung zur Adoption aus",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 385,
+      "bezeichnung": "Zustimmung der zu adoptierenden Person durch Mitunterzeichnung des Gesuchsformulars UND schriftliche Meinungsäusserung",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 386,
+      "bezeichnung": "Zustimmung der zu adoptierenden Person zum beantragten Familiennamen (Name des Adoptierenden) durch Unterzeichnung der b",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 387,
+      "bezeichnung": "Zustimmung(en) des Ehegatten und allfälliger minderjähriger Kinder (ab 12 Jahren) zum beantragten Familiennamen der zu a",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 388,
+      "bezeichnung": "Wenn die zu adoptierende Person den bisherigen Familiennamen weiterführen möchte, schriftliches Gesuch mit Begründung",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     }
+    ]
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 244,
+    "title": "Adoption Stiefkind (volljährig)",
+    "unterlagen": [
+     {
+      "title": "Begründung der gesuchstellenden Person, weshalb eine Adoption gewünscht wird mit ausführlicher Beschreibung der Eltern-Kind-Beziehung",
+      "mandatory": true
+     },
+     {
+      "title": "Identitätskarte oder Pass der gesuchstellenden Person (Kopie)",
+      "mandatory": true
+     },
+     {
+      "hint": "Erhältlich beim für den Heimatort zuständigen Zivilstandsamt",
+      "title": "Ausweis über den registrierten Familienstand der adoptierenden Person (Original, nicht älter als 6 Monate)",
+      "mandatory": true
+     },
+     {
+      "hint": "Erhältlich beim für den Heimatort zuständigen Zivilstandsamt",
+      "title": "Ausweis über den registrierten Familienstand der zu adoptierenden Person (Original, nicht älter als 6 Monate)",
+      "mandatory": true
+     },
+     {
+      "hint": "Erhältlich bei der Einwohnerkontrolle der letzten Wohnsitzgemeinde während der Minderjährigkeit des Kindes",
+      "title": "Wohnsitzbescheinigungen der gesuchstellenden Person und der zu adoptierenden Person, woraus hervorgeht, dass während der Minderjährigkeit mindestens ein 1-jähriges Pflegeverhältnis (Hausgemeinschaft) zwischen Pflegekind und adoptierender Person bestanden hat (Originale, nicht älter als 6 Monate)",
+      "mandatory": true
+     },
+     {
+      "title": "Aktuelle Wohnsitzbescheinigungen der gesuchstellenden Person und der zu adoptierenden Person (Originale, nicht älter als 6 Monate)",
+      "mandatory": true
+     },
+     {
+      "title": "Stellungnahme allfälliger Kinder der gesuchstellenden Person zur Adoption, sofern diese das 12. Altersjahr zurückgelegt haben",
+      "mandatory": false
+     },
+     {
+      "title": "Stellungnahme allfälliger Ehegatten/eingetragene Partnerin/Partner der zu adoptierenden Person zur Adoption",
+      "mandatory": false
+     },
+     {
+      "title": "Stellungnahme allfälliger Nachkommen der zu adoptierenden Person zur Adoption",
+      "mandatory": false
+     },
+     {
+      "title": "Stellungnahme der leiblichen Eltern zur Adoption oder die letztbekannte Adresse, wenn deren Einstellung zur Adoption aussteht",
+      "mandatory": true
+     },
+     {
+      "title": "Zustimmung der zu adoptierenden Person durch Mitunterzeichnung des Gesuchsformulars UND schriftliche Meinungsäusserung",
+      "mandatory": true
+     },
+     {
+      "title": "Zustimmung der zu adoptierenden Person zum beantragten Familiennamen (Name des Adoptierenden) durch Unterzeichnung der beantragten Namensführung auf dem Gesuchsformular",
+      "mandatory": true
+     },
+     {
+      "title": "Zustimmung(en) des Ehegatten und allfälliger minderjähriger Kinder (ab 12 Jahren) zum beantragten Familiennamen der zu adoptierenden Person (Name des Adoptierenden)",
+      "mandatory": false
+     },
+     {
+      "title": "Wenn die zu adoptierende Person den bisherigen Familiennamen weiterführen möchte, schriftliches Gesuch mit Begründung",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Begründung der gesuchstellenden Person, weshalb eine Adoption gewünscht wird mit ausführlicher Beschreibung der Eltern-Kind-Beziehung",
+    "wo": "Beilage 375 trägt den DVSH-Titel nur bis Zeichen 120 ('…Beschreibung der Eltern-K'), daher kein exakter Treffer.",
+    "ursache": "databank_fehler",
+    "ursache_text": "citygov/load/load_verfahren.py Z. 110 kürzt bezeichnung auf 120 Zeichen ([:120]); der DVSH-Titel ist länger, daher kein exakter Namenstreffer.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 375 mit vollem DVSH-Titel speichern; Kürzung [:120] in citygov/load/load_verfahren.py aufheben.",
+    "beleg": "beilage 375 (Formular 285) endet auf '…Beschreibung der Eltern-K'; DVSH 244 unterlagen: 'Begründung der gesuchstellenden Person, weshalb eine Adoptio…' (volle Länge 133 Zeichen)",
+    "zweit_grund": "Geprüft: beilage 375 hat genau 120 Zeichen, load_verfahren.py Z. 110 schneidet mit .strip()[:120]; DVSH-Titel 133 Zeichen."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Identitätskarte oder Pass der gesuchstellenden Person (Kopie)",
+    "wo": "Databank: 'Identitätskarte der gesuchstellenden Person (Kopie)'; DVSH 244 lässt 'Identitätskarte oder Pass' zu.",
+    "ursache": "sonstiges",
+    "ursache_text": "Beilage 376 (Quelle 'dvsh') übernimmt den Wortlaut des Merkblatts (Stand 18.06.2025); DVSH 244 nennt seit mindestens 03.09.2026 auch den Pass.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 376 auf DVSH-Titel umstellen: 'Identitätskarte oder Pass der gesuchstellenden Person (Kopie)'.",
+    "beleg": "Merkblatt Stiefkindadoption volljähriges Kind.docx: 'Identitätskarte der gesuchstellenden Person (Kopie)'; DVSH 244 unterlagen: 'Identitätskarte oder Pass der gesuchstellenden Person (Kopie)' (gleich in den Abzügen 09-03, 10-28, 11-26)",
+    "zweit_grund": "Merkblatt-Text und die drei DVSH-Abzüge geprüft: DVSH nennt stets 'oder Pass'; die Databank ist enger als DVSH, DVSH-first."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Ausweis über den registrierten Familienstand der adoptierenden Person (Original, nicht älter als 6 Monate)",
+    "wo": "Databank: 'Familienausweis der gesuchstellenden Person'; DVSH 244: 'Ausweis über den registrierten Familienstand der adoptierenden Person'.",
+    "ursache": "sonstiges",
+    "ursache_text": "Beilage 377 (Quelle 'dvsh') folgt dem Merkblatt vom 18.06.2025 ('Familienausweis'); DVSH 244 verlangt einen anders benannten Zivilstandsausweis. DVSH geht vor.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 377 auf DVSH-Titel umstellen: 'Ausweis über den registrierten Familienstand der adoptierenden Person (Original, nicht älter als 6 Monate)'; Abweichung zum Merkblatt dem AJG melden.",
+    "beleg": "Merkblatt (Stand: 18. Juni 2025): 'Familienausweis der gesuchstellenden Person (Original, nicht älter als 6 Monate)'; DVSH 244: 'Ausweis über den registrierten Familienstand der adoptierenden Person (…)'; quellen/register/bj_zivilstand.txt: '(Personenstandsausweis, Familienausweis, Partnerschaftsausweis, Ausweis über den registrierten Familienstand usw.)'",
+    "zweit_grund": "Bestätigt: Das BJ führt Familienausweis und 'Ausweis über den registrierten Familienstand' als verschiedene Urkunden – kein blosser Namensunterschied; DVSH-Titel, Sicherheit hoch."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Ausweis über den registrierten Familienstand der zu adoptierenden Person (Original, nicht älter als 6 Monate)",
+    "wo": "Databank: 'Personenstandsausweis der zu adoptierenden Person'; DVSH 244: 'Ausweis über den registrierten Familienstand der zu adoptierenden Person'.",
+    "ursache": "sonstiges",
+    "ursache_text": "Beilage 378 (Quelle 'dvsh') folgt dem Merkblatt vom 18.06.2025 ('Personenstandsausweis'); DVSH 244 nennt den Ausweis anders. DVSH geht vor.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 378 auf DVSH-Titel umstellen: 'Ausweis über den registrierten Familienstand der zu adoptierenden Person (Original, nicht älter als 6 Monate)'; Abweichung zum Merkblatt dem AJG melden.",
+    "beleg": "Merkblatt (Stand: 18. Juni 2025): 'Personenstandsausweis der zu adoptierenden Person (Original, nicht älter als 6 Monate)'; DVSH 244: 'Ausweis über den registrierten Familienstand der zu adoptierenden Person (…)'; bj_zivilstand.txt nennt beide als getrennte Urkunden",
+    "zweit_grund": "Bestätigt: Personenstandsausweis und 'Ausweis über den registrierten Familienstand' sind laut BJ verschiedene Urkunden; DVSH verlangt die zweite. DVSH-Titel, Sicherheit hoch."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Wohnsitzbescheinigungen der gesuchstellenden Person und der zu adoptierenden Person, woraus hervorgeht, dass während der Minderjährigkeit mindestens ein 1-jähriges Pflegeverhältnis (Hausgemeinschaft) zwischen Pflegekind und adoptierender Person bestanden hat (Originale, nicht älter als 6 Monate)",
+    "wo": "Beilage 379 trägt den DVSH-Titel nur bis Zeichen 120 ('…dass während der'), daher kein exakter Treffer.",
+    "ursache": "databank_fehler",
+    "ursache_text": "citygov/load/load_verfahren.py Z. 110 kürzt bezeichnung auf 120 Zeichen ([:120]); der DVSH-Titel ist länger, daher kein exakter Namenstreffer.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 379 mit vollem DVSH-Titel speichern; Kürzung [:120] in citygov/load/load_verfahren.py aufheben.",
+    "beleg": "beilage 379 (Formular 285) endet auf '…dass während der'; DVSH 244 unterlagen: 'Wohnsitzbescheinigungen der gesuchstellenden Person und der …' (volle Länge 296 Zeichen)",
+    "zweit_grund": "Geprüft: beilage 379 hat 120 Zeichen, DVSH-Titel 296 Zeichen; Schnitt bei 120 wie load_verfahren.py Z. 110."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Aktuelle Wohnsitzbescheinigungen der gesuchstellenden Person und der zu adoptierenden Person (Originale, nicht älter als 6 Monate)",
+    "wo": "Beilage 380 trägt den DVSH-Titel nur bis Zeichen 120 ('…(Originale, nicht älter als'), daher kein exakter Treffer.",
+    "ursache": "databank_fehler",
+    "ursache_text": "citygov/load/load_verfahren.py Z. 110 kürzt bezeichnung auf 120 Zeichen ([:120]); der DVSH-Titel ist länger, daher kein exakter Namenstreffer.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 380 mit vollem DVSH-Titel speichern; Kürzung [:120] in citygov/load/load_verfahren.py aufheben.",
+    "beleg": "beilage 380 (Formular 285) endet auf '…(Originale, nicht älter als'; DVSH 244 unterlagen: 'Aktuelle Wohnsitzbescheinigungen der gesuchstellenden Person…' (volle Länge 130 Zeichen)",
+    "zweit_grund": "Geprüft: beilage 380 hat 120 Zeichen, DVSH-Titel 130 Zeichen; Schnitt bei 120 wie load_verfahren.py Z. 110."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Stellungnahme allfälliger Kinder der gesuchstellenden Person zur Adoption, sofern diese das 12. Altersjahr zurückgelegt haben",
+    "wo": "Beilage 381 trägt den DVSH-Titel nur bis Zeichen 120 ('…das 12. Altersjahr zurückgelegt'), daher kein exakter Treffer.",
+    "ursache": "databank_fehler",
+    "ursache_text": "citygov/load/load_verfahren.py Z. 110 kürzt bezeichnung auf 120 Zeichen ([:120]); der DVSH-Titel ist länger, daher kein exakter Namenstreffer.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 381 mit vollem DVSH-Titel speichern; Kürzung [:120] in citygov/load/load_verfahren.py aufheben.",
+    "beleg": "beilage 381 (Formular 285) endet auf '…das 12. Altersjahr zurückgelegt'; DVSH 244 unterlagen: 'Stellungnahme allfälliger Kinder der gesuchstellenden Person…' (volle Länge 125 Zeichen)",
+    "zweit_grund": "Geprüft: Beilage 381 endet nach 119 Zeichen (Leerzeichen an Stelle 120 entfernt), DVSH-Titel 125 Zeichen; Schnitt bei 120 Zeichen wie load_verfahren.py Z. 110."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Stellungnahme der leiblichen Eltern zur Adoption oder die letztbekannte Adresse, wenn deren Einstellung zur Adoption aussteht",
+    "wo": "Beilage 384 trägt den DVSH-Titel nur bis Zeichen 120 ('…Einstellung zur Adoption aus'), daher kein exakter Treffer.",
+    "ursache": "databank_fehler",
+    "ursache_text": "citygov/load/load_verfahren.py Z. 110 kürzt bezeichnung auf 120 Zeichen ([:120]); der DVSH-Titel ist länger, daher kein exakter Namenstreffer.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 384 mit vollem DVSH-Titel speichern; Kürzung [:120] in citygov/load/load_verfahren.py aufheben.",
+    "beleg": "beilage 384 (Formular 285) endet auf '…Einstellung zur Adoption aus'; DVSH 244 unterlagen: 'Stellungnahme der leiblichen Eltern zur Adoption oder die le…' (volle Länge 125 Zeichen)",
+    "zweit_grund": "Geprüft: beilage 384 hat 120 Zeichen, DVSH-Titel 125 Zeichen; Schnitt bei 120 wie load_verfahren.py Z. 110."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Zustimmung der zu adoptierenden Person zum beantragten Familiennamen (Name des Adoptierenden) durch Unterzeichnung der beantragten Namensführung auf dem Gesuchsformular",
+    "wo": "Beilage 386 trägt den DVSH-Titel nur bis Zeichen 120 ('…durch Unterzeichnung der b'), daher kein exakter Treffer.",
+    "ursache": "databank_fehler",
+    "ursache_text": "citygov/load/load_verfahren.py Z. 110 kürzt bezeichnung auf 120 Zeichen ([:120]); der DVSH-Titel ist länger, daher kein exakter Namenstreffer.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 386 mit vollem DVSH-Titel speichern; Kürzung [:120] in citygov/load/load_verfahren.py aufheben.",
+    "beleg": "beilage 386 (Formular 285) endet auf '…durch Unterzeichnung der b'; DVSH 244 unterlagen: 'Zustimmung der zu adoptierenden Person zum beantragten Famil…' (volle Länge 168 Zeichen)",
+    "zweit_grund": "Geprüft: beilage 386 hat 120 Zeichen, DVSH-Titel 168 Zeichen; Schnitt bei 120 wie load_verfahren.py Z. 110."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Zustimmung(en) des Ehegatten und allfälliger minderjähriger Kinder (ab 12 Jahren) zum beantragten Familiennamen der zu adoptierenden Person (Name des Adoptierenden)",
+    "wo": "Beilage 387 trägt den DVSH-Titel nur bis Zeichen 120 ('…Familiennamen der zu a'), daher kein exakter Treffer.",
+    "ursache": "databank_fehler",
+    "ursache_text": "citygov/load/load_verfahren.py Z. 110 kürzt bezeichnung auf 120 Zeichen ([:120]); der DVSH-Titel ist länger, daher kein exakter Namenstreffer.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 387 mit vollem DVSH-Titel speichern; Kürzung [:120] in citygov/load/load_verfahren.py aufheben.",
+    "beleg": "beilage 387 (Formular 285) endet auf '…Familiennamen der zu a'; DVSH 244 unterlagen: 'Zustimmung(en) des Ehegatten und allfälliger minderjähriger …' (volle Länge 164 Zeichen)",
+    "zweit_grund": "Geprüft: beilage 387 hat 120 Zeichen, DVSH-Titel 164 Zeichen; Schnitt bei 120 wie load_verfahren.py Z. 110."
+   }
+  ]
+ },
+ {
+  "service_id": 332,
+  "service_name": "Beitragsgesuch für einen Füll- und Waschplatz; Entwässerung in Güllegrube",
+  "formulare": [
+   {
+    "id": 332,
+    "title": "Beitragsgesuch für einen Füll- und Waschplatz; Entwässerung in Güllegrube",
+    "source_file": "formulare/Gesuch Füll- und Waschplatz mit Güllengrube_2025.xlsx",
+    "file_type": "excel",
+    "attachment_fields": [
+     {
+      "id": 3113,
+      "name": "Zur Antragstellung notwendige Unterlagen",
+      "definition": "Die dem Antrag beizulegenden erforderlichen Unterlagen."
+     }
+    ],
+    "beilagen": [
+     {
+      "id": 522,
+      "bezeichnung": "Zur Antragstellung notwendige Unterlagen",
+      "obligatorium": "zwingend",
+      "bedingung": null,
+      "halter": "unbekannt",
+      "fetchable": 0,
+      "source": "formular",
+      "data_field_id": 3113
+     }
+    ]
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 428,
+    "title": "Beitrag für Füll- und Waschplatz mit Güllengrube beantragen",
+    "unterlagen": []
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "beilage_nicht_in_dvsh_unterlagen",
+    "ref": "Zur Antragstellung notwendige Unterlagen",
+    "wo": "Die Beilage ist nur die Überschrift der Unterlagenliste; DVSH 428 hat keine Unterlagen.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Nur die Zellüberschrift wurde als Beilage erfasst; die sechs Dokumente stehen als Kontrollkästchen in der Zeichnungsebene der Excel-Datei.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Ersetzen durch: Veranlagungsprotokoll, Kostenvoranschlag, Situationsplan, Grundriss/Entwässerungsplan, Baubewilligung, Publikationsnachweis; DVSH 428 melden.",
+    "beleg": "Formular 332 Kontrollkästchen: 'Kopie Veranlagungsprotokoll der letzten Steuerveranlagung', 'Kostenvoranschlag (unterzeichnet)', 'Situationsplan', 'Grundriss, Schnitt mit eingez. Entwässerung oder Entwässerungsplan', 'Baubewilligung', 'Publikationsnachweis Amtsblatt'",
+    "zweit_grund": "xl/drawings/drawing1.xml der Excel-Datei enthält alle sechs Kontrollkästchen wörtlich."
+   }
+  ]
+ },
+ {
+  "service_id": 425,
+  "service_name": "Voranmeldung von Kurzarbeit",
+  "formulare": [
+   {
+    "id": 425,
+    "title": "Voranmeldung von Kurzarbeit",
+    "source_file": "formulare/Voranmeldung und Zustimmung KAE.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [
+     {
+      "id": 4933,
+      "name": "Beantwortung der Fragen 9 bis 12 (separates Blatt)",
+      "definition": "Auf separatem Blatt einzureichende Angaben zu Firmenvorstellung, Auftragslage und Geschäftsgang, ausführlicher Begründung der Kurzarbeit sowie Begründung, warum der Arbeitsausfall lediglich vorübergehend ist."
+     },
+     {
+      "id": 4934,
+      "name": "Organigramm des Gesamtbetriebes",
+      "definition": "Beizulegendes Organigramm des Gesamtbetriebes, bei Betriebsabteilungen mit Personalbeständen der Organisations-Einheiten."
+     },
+     {
+      "id": 4935,
+      "name": "Handelsregisterauszug",
+      "definition": "Beizulegende Kopie des aktuellen Handelsregisterauszuges."
+     }
+    ],
+    "beilagen": [
+     {
+      "id": 779,
+      "bezeichnung": "Beantwortung der Fragen 9 bis 12 (separates Blatt)",
+      "obligatorium": "zwingend",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "formular",
+      "data_field_id": 4933
+     },
+     {
+      "id": 780,
+      "bezeichnung": "Organigramm des Gesamtbetriebes",
+      "obligatorium": "zwingend",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "formular",
+      "data_field_id": 4934
+     },
+     {
+      "id": 781,
+      "bezeichnung": "Handelsregisterauszug",
+      "obligatorium": "zwingend",
+      "bedingung": null,
+      "halter": "handelsregister",
+      "fetchable": 1,
+      "source": "formular",
+      "data_field_id": 4935
+     },
+     {
+      "id": 782,
+      "bezeichnung": "Antragsformular in zweifacher Ausfertigung",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 783,
+      "bezeichnung": "Voranmeldeformular oder eService-Eingabe «Voranmeldung Kurzarbeit (KA)»",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 784,
+      "bezeichnung": "Antrag- und Abrechnungsformular oder eService-Eingabe «Antrag/Abrechnung Kurzarbeit»",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 785,
+      "bezeichnung": "Betriebliche Arbeitszeitkontrolle",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     }
+    ]
+   },
+   {
+    "id": 435,
+    "title": "Zustimmung zur Kurzarbeit",
+    "source_file": "formulare/Zustimmung KA_716-315-d_ausfuellbar.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 295,
+    "title": "Voranmeldung von Kurzarbeit",
+    "unterlagen": [
+     {
+      "hint": "Einzureichen bei der zuständigen kantonalen Amtsstelle (KAST). Für die elektronische Eingabe ist ein Login zu erstellen. Alle Fragen müssen beantwortet und belegt werden. ",
+      "title": "eService-Eingabe «Voranmeldung Kurzarbeit» oder vollständiges Voranmeldeformular ",
+      "mandatory": true
+     },
+     {
+      "title": "Organigramm des Betriebs"
+     },
+     {
+      "title": "Handelsregisterauszug"
+     },
+     {
+      "title": "monatliche Umsatzzahlen der letzten vier Jahre"
+     },
+     {
+      "hint": "zum Zeitpunkt der Voranmeldung, im Vorjahr zur gleichen Zeit und in den vier Jahren davor",
+      "title": "Auftragsbestände der letzten vier Jahre"
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "monatliche Umsatzzahlen der letzten vier Jahre",
+    "wo": "DVSH verlangt monatliche Umsatzzahlen der letzten vier Jahre; die Databank hat dafür keine eigene Beilage.",
+    "ursache": "formular_verlangt_anderes",
+    "ursache_text": "Formular 425 (Ausgabe 05.2013) fragt in Frage 10b nach 'monatliche Umsätze / Honorarsummen in den letzten 2 Jahren', erfasst nur in Beilage 779 'Beantwortung der Fragen 9 bis 12'.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Monatliche Umsatzzahlen der letzten vier Jahre' bei Formular 425 erfassen (Quelle DVSH); Abweichung 2 vs. 4 Jahre mit der Formularausgabe beim Arbeitsamt klären",
+    "beleg": "DVSH 295 unterlagen: 'monatliche Umsatzzahlen der letzten vier Jahre'; Formular 425 Frage 10: 'b) monatliche Umsätze / Honorar summen in den letzten 2 Jahren'",
+    "zweit_grund": "PDF geprüft: Frage 10b nennt 2 Jahre – echter Unterschied zu DVSH (4 Jahre). DVSH-first: als DVSH-Beilage erfassen und die Ausgabe klären."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Auftragsbestände der letzten vier Jahre",
+    "wo": "DVSH verlangt Auftragsbestände der letzten vier Jahre; die Databank hat dafür keine eigene Beilage.",
+    "ursache": "formular_verlangt_anderes",
+    "ursache_text": "Formular 425 fragt in Frage 10c nur 'Auftragsbestände' ohne Zeitraum (Teil von Beilage 779); DVSH verlangt sie zum Zeitpunkt der Voranmeldung, im Vorjahr und vier Jahre davor.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Auftragsbestände der letzten vier Jahre' bei Formular 425 erfassen (Quelle DVSH, Zeitraum laut DVSH-Hinweis als Bedingung)",
+    "beleg": "DVSH 295 unterlagen: 'Auftragsbestände der letzten vier Jahre' (hinweis 'zum Zeitpunkt der Voranmeldung, im Vorjahr zur gleichen Zeit und in den vier Jahren davor'); Formular 425 Frage 10: 'c) Auftragsbestände'",
+    "zweit_grund": "PDF Frage 10c ohne Zeitraum; DVSH verlangt einen belegten Mehrjahresvergleich. Als DVSH-Beilage erfassen ist DVSH-konform; mittel, weil 779 die Angabe teils abdeckt."
+   }
+  ]
+ },
+ {
+  "service_id": 441,
+  "service_name": "Download Steuersoftware für Natürliche Personen und eFiling",
+  "formulare": [
+   {
+    "id": 264,
+    "title": "Antrag auf Anrechnung ausländischer Quellensteuer und zusätzlichen Steuerrückbehalt USA – für ausländische Dividenden und Zinsen – Fälligkeiten 2025 (DA-1/R-US)",
+    "source_file": "formulare/Steuern 2025 - Antrag auf Anrechnung ausländischer Quellensteuer und zusätzlichen Steuerrückbehalt USA.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [
+     {
+      "id": 2456,
+      "name": "Belege und Beilagen",
+      "definition": "Dem Antrag beizulegende Kopien der Sammelausweise (z.B. Steuerauszug) oder Einzelabrechnungen (z.B. Bankbeleg), welche die abgezogene Quellensteuer und/oder den zusätzlichen Steuerrückbehalt USA ausweisen."
+     }
+    ],
+    "beilagen": [
+     {
+      "id": 331,
+      "bezeichnung": "Belege und Beilagen",
+      "obligatorium": "zwingend",
+      "bedingung": null,
+      "halter": "unbekannt",
+      "fetchable": 0,
+      "source": "formular",
+      "data_field_id": 2456
+     }
+    ]
+   },
+   {
+    "id": 266,
+    "title": "Arbeitszeitbestätigung des Arbeitgebers",
+    "source_file": "formulare/Steuern 2025 - Arbeitszeitbestätigung des Arbeitgebers.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [],
+    "beilagen": []
+   },
+   {
+    "id": 267,
+    "title": "Bestätigung des Arbeitgebers über die Benützung / Bereithaltung des privaten Motorfahrzeuges für Berufsfahrten",
+    "source_file": "formulare/Steuern 2025 - Bestätigung Geschäftsfahrten.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [
+     {
+      "id": 2482,
+      "name": "Spesenabrechnung",
+      "definition": "Der Bestätigung ist zusätzlich die Spesenabrechnung beizulegen."
+     }
+    ],
+    "beilagen": [
+     {
+      "id": 332,
+      "bezeichnung": "Spesenabrechnung",
+      "obligatorium": "zwingend",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "formular",
+      "data_field_id": 2482
+     }
+    ]
+   },
+   {
+    "id": 268,
+    "title": "Liquidationsgewinn bei Geschäftsaufgabe",
+    "source_file": "formulare/Steuern 2025 - Liquidationsgewinn - Formular.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [],
+    "beilagen": []
+   },
+   {
+    "id": 269,
+    "title": "Form. 11: Lohnausweis – Certificat de salaire – Certificato di salario",
+    "source_file": "formulare/Steuern 2025 - Lohnausweis.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 87,
+    "title": "Download Steuersoftware für Natürliche Personen und eFiling",
+    "unterlagen": [
+     {
+      "hint": "Wird Ihnen mit separatem Schreiben der Kantonalen Steuerverwaltung Schaffhausen jeweils Anfang Jahr zugestellt.",
+      "title": "eFiling Code und Formular-ID",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich bei unselbständiger Erwerbstätigkeit  ",
+      "title": "Lohnausweise",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich bei Rentenbezügen",
+      "title": "Rentenbescheinigung",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich bei Einkünften aus beweglichem Vermögen  ",
+      "title": "Wertschriftenverzeichnis",
+      "mandatory": false
+     },
+     {
+      "hint": "Erforderlich bei selbständiger Erwerbstätigkeit  ",
+      "title": "Jahresrechnungen"
+     },
+     {
+      "hint": "Weitere Unterlagen zu weiteren Einkünften und Abzügen, z.B.  Berufskosten, Schuldzinsen, Versicherungsprämien und Unterhaltsbeiträgen ",
+      "title": "Belege für Abzüge"
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "beilage_nicht_in_dvsh_unterlagen",
+    "ref": "Belege und Beilagen",
+    "wo": "Formular 264 führt die Beilage 'Belege und Beilagen'; DVSH 87 nennt das DA-1 und seine Belege nicht.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Beilage aus Feld 2456 mit Sammelbezeichnung benannt; der Formulartext nennt konkret Steuerauszug oder Bankbeleg und bei Erbfall eine Aufstellung oder einen Erbteilungsvertrag.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Bezeichnung nach Formular 264: 'Kopien der Sammelausweise (z.B. Steuerauszug) oder Einzelabrechnungen (z.B. Bankbeleg)'; Beilage 'Detaillierte Aufstellung oder Erbteilungsvertrag' (bedingt) ergänzen.",
+    "beleg": "Formular 264: 'Dem Antrag sind die Kopien der Sammelausweise (z.B. Steuerauszug) oder Einzelabrechnungen (z.B. Bankbeleg) beizulegen'; 'Eine detaillierte Aufstellung oder ein Erbteilungsvertrag … ist dem Antrag beizulegen.'",
+    "zweit_grund": "Urteil bestätigt; Formular 264 verlangt bei Gemeinschaftsdepot/Erbfall zusätzlich 'eine detaillierte Aufstellung oder ein Erbteilungsvertrag' – diese Beilage fehlt in der Databank."
+   }
+  ]
+ },
+ {
+  "service_id": 498,
+  "service_name": "Militärdienst: Gesuch um Dienstverschiebung",
+  "formulare": [
+   {
+    "id": 518,
+    "title": "Gesuch um Dienstverschiebung / Wiedererwägungsgesuch",
+    "source_file": null,
+    "file_type": "eformular",
+    "attachment_fields": [],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 286,
+    "title": "Militärdienst: Gesuch um Dienstverschiebung",
+    "unterlagen": [
+     {
+      "hint": "Schriftlich, begründet und mit nötigen Belegen versehen",
+      "title": "Dienstverschiebungsgesuch",
+      "mandatory": true
+     },
+     {
+      "hint": "Je nach Grund der Verschiebung (beruflich, persönlich, medizinisch)",
+      "title": "Bestätigung des Arbeitgebers oder ähnliche Belege",
+      "mandatory": true
+     },
+     {
+      "hint": "Erforderlich bei medizinischen Gründen; muss in einem verschlossenen Umschlag eingereicht werden",
+      "title": "Arztzeugnis oder medizinische Unterlagen",
+      "mandatory": false
+     },
+     {
+      "hint": "Bei nicht reisefähigen Kranken mit weniger als 14 Tagen vor Einrückungstermin erforderlich",
+      "title": "",
+      "mandatory": false
+     },
+     {
+      "hint": "Je nach Grund der Verschiebung erforderlich",
+      "title": "Handelsregisterauszug oder ähnliche Dokumente",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Bestätigung des Arbeitgebers oder ähnliche Belege",
+    "wo": "DVSH 286 verlangt eine Bestätigung des Arbeitgebers oder ähnliche Belege; bei Formular 518 ist keine Beilage erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Die DVSH-Unterlagen wurden für das eFormular 518 nicht als Beilagen übernommen; das eFormular selbst fragt nicht danach.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Bestätigung des Arbeitgebers oder ähnliche Belege' bei Formular 518 erfassen (Quelle DVSH; bedingt je nach Grund der Verschiebung).",
+    "beleg": "DVSH 286 unterlagen: 'Bestätigung des Arbeitgebers oder ähnliche Belege', Pflicht, Hinweis 'Je nach Grund der Verschiebung (beruflich, persönlich, medizinisch)'; beilage: keine Zeile für form 518",
+    "zweit_grund": "DB geprüft: Formular 518 hat keine Beilage; DVSH führt das Dokument als Pflicht. Ein echtes Dokument, das fehlt."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Arztzeugnis oder medizinische Unterlagen",
+    "wo": "DVSH 286 nennt bei medizinischen Gründen ein Arztzeugnis; bei Formular 518 ist keine Beilage erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Die DVSH-Unterlagen wurden für das eFormular 518 nicht als Beilagen übernommen; das eFormular selbst fragt nicht danach.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Arztzeugnis oder medizinische Unterlagen' bei Formular 518 erfassen (bedingt: bei medizinischen Gründen, verschlossener Umschlag; Quelle DVSH).",
+    "beleg": "DVSH 286 unterlagen: 'Arztzeugnis oder medizinische Unterlagen', keine Pflicht, Hinweis 'Erforderlich bei medizinischen Gründen; muss in einem verschlossenen Umschlag eingereicht werden'",
+    "zweit_grund": "Echtes, bedingt verlangtes Dokument; bei 518 fehlt jede Beilage (DB geprüft)."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Handelsregisterauszug oder ähnliche Dokumente",
+    "wo": "DVSH 286 nennt je nach Grund einen Handelsregisterauszug; bei Formular 518 ist keine Beilage erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Die DVSH-Unterlagen wurden für das eFormular 518 nicht als Beilagen übernommen; das eFormular selbst fragt nicht danach.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Handelsregisterauszug oder ähnliche Dokumente' bei Formular 518 erfassen (bedingt, Halter Handelsregister; Quelle DVSH).",
+    "beleg": "DVSH 286 unterlagen: 'Handelsregisterauszug oder ähnliche Dokumente', keine Pflicht, Hinweis 'Je nach Grund der Verschiebung erforderlich'; DVSH 286 ablauf 2: «… zum Beispiel mit einer Bestätigung des Arbeitgebers, einem Handelsregisterauszug …»",
+    "zweit_grund": "Echtes, bedingt verlangtes Dokument, auch im DVSH-Ablauf genannt; bei 518 keine Beilage (DB geprüft)."
+   }
+  ]
+ },
+ {
+  "service_id": 543,
+  "service_name": "Meldung über wetterbedingten Arbeitsausfall (Schlechtwetterentschädigung)",
+  "formulare": [
+   {
+    "id": 476,
+    "title": "Meldung über wetterbedingten Arbeitsausfall",
+    "source_file": "formulare/214__Meldeformular für wetterbedingten Arbeitsausfall.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [
+     {
+      "id": 5569,
+      "name": "Beilagen",
+      "definition": "Kopie des Auftrags/Werkvertrags und Kopie des Handelsregisterauszugs (über ZEFIX.ch abrufbar); Belege zu Ziff. 4 und 5a; bei Drittperson zusätzlich Vollmacht."
+     }
+    ],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 214,
+    "title": "Meldung über wetterbedingten Arbeitsausfall (Schlechtwetterentschädigung)",
+    "unterlagen": [
+     {
+      "hint": "Vollständig ausgefüllt und unterzeichnet. Für mehrere Baustellen muss für jede Baustelle monatlich ein separates Formular eingereicht werden.",
+      "title": "Formular 'Meldung über wetterbedingten Arbeitsausfall' (10057D)",
+      "mandatory": true
+     },
+     {
+      "hint": "Zur Belegung der Arbeits- resp. Baustelle",
+      "title": "Auftrag, Werkvertrag, Bauprogramm oder weitere geeignete Unterlagen",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Auftrag, Werkvertrag, Bauprogramm oder weitere geeignete Unterlagen",
+    "wo": "Formular 476 hat keine Beilagen erfasst, obwohl es Auftrag/Werkvertrag verlangt.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Das Formular verlangt Kopie des Auftrags/Werkvertrags und des Handelsregisterauszugs; die Databank hat für Formular 476 keine Beilage.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Kopie des Auftrags / Werkvertrags' bei Formular 476 erfassen (zwingend, Quelle beide); ebenso 'Kopie des Handelsregisterauszugs' (Quelle Formular).",
+    "beleg": "Formular 476: 'Bitte belegen Sie die Angaben in Ziffer 4 und 5a anhand des Auftrags, des Werkvertrags, des Bauprogramms …'; 'Beilagen Kopie des Auftrags / Werkvertrags'",
+    "zweit_grund": "Formulartext 'Beilagen Kopie des Auftrags / Werkvertrags' und HR-Auszug verifiziert; keine Beilage für Formular 476 erfasst."
+   }
+  ]
+ },
+ {
+  "service_id": 584,
+  "service_name": "Aufnahme in das Retentionsverzeichnis",
+  "formulare": [
+   {
+    "id": 489,
+    "title": "Begehren um Aufnahme eines Retentionsverzeichnisses",
+    "source_file": "formulare/350__Retentionsbegehren.pdf",
+    "file_type": "pdf",
+    "attachment_fields": [],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 350,
+    "title": "Aufnahme in das Retentionsverzeichnis",
+    "unterlagen": [
+     {
+      "title": "Begehren um Aufnahme eines Retentionsverzeichnisses",
+      "mandatory": true
+     },
+     {
+      "hint": "Zur Dokumentation der Forderungsgrundlage",
+      "title": "Miet- oder Pachtvertrag",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Miet- oder Pachtvertrag",
+    "wo": "DVSH nennt den Miet- oder Pachtvertrag; bei Formular 489 fehlt die Beilage.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Die DVSH-Unterlagen wurden für Formular 489 nicht als Beilagen übernommen; das Formular fragt nur das Datum des Vertrags ab.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Miet- oder Pachtvertrag' bei Formular 489 erfassen (fakultativ, Quelle DVSH).",
+    "beleg": "DVSH 350 unterlagen: 'Miet- oder Pachtvertrag' (pflicht false, 'Zur Dokumentation der Forderungsgrundlage'); Formular 489: 'Forderungssumme laut Miet-/Pachtvertrag vom'",
+    "zweit_grund": "PDF-Text von 350__Retentionsbegehren.pdf geprüft: Es fragt nur 'laut Miet-/Pachtvertrag vom' und verlangt keine Beilage. Für 489 gibt es keine Beilage-Zeile."
+   }
+  ]
+ },
+ {
+  "service_id": 602,
+  "service_name": "Adoption Stiefkind (minderjährig)",
+  "formulare": [
+   {
+    "id": 450,
+    "title": "Gesuch um Adoption meines minderjährigen Stiefkindes",
+    "source_file": "formulare/Gesuch um Adoption minderjähriges Stiefkind.docx",
+    "file_type": "word",
+    "attachment_fields": [],
+    "beilagen": [
+     {
+      "id": 816,
+      "bezeichnung": "Lebenslauf der gesuchstellenden Person",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 817,
+      "bezeichnung": "Begründung der gesuchstellenden Person für die Adoption",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 818,
+      "bezeichnung": "Familienausweis der gesuchstellenden Person (falls Schweizer Bürgerrecht)",
+      "obligatorium": "unbekannt",
+      "bedingung": "falls Schweizer Bürgerrecht",
+      "halter": "kanton_andere",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 819,
+      "bezeichnung": "Identitätskarte der gesuchstellenden Person (falls Schweizer Bürgerrecht)",
+      "obligatorium": "unbekannt",
+      "bedingung": "falls Schweizer Bürgerrecht",
+      "halter": "bund",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 820,
+      "bezeichnung": "Familienausweis der gesuchstellenden Person (falls kein Schweizer Bürgerrecht, aber seit 2004 Zivilstandsereignis in der",
+      "obligatorium": "unbekannt",
+      "bedingung": "falls kein Schweizer Bürgerrecht, aber seit 2004 Zivilstandsereignis in der Schweiz",
+      "halter": "kanton_andere",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 821,
+      "bezeichnung": "Eheschliessungs- oder Partnerschaftsurkunde (falls kein Schweizer Bürgerrecht und seit 2004 kein Zivilstandsereignis in",
+      "obligatorium": "unbekannt",
+      "bedingung": "falls kein Schweizer Bürgerrecht und seit 2004 kein Zivilstandsereignis in der Schweiz",
+      "halter": "unbekannt",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 822,
+      "bezeichnung": "Geburtsurkunden der gesuchstellenden Person und deren Partnerin/Partner (falls kein Schweizer Bürgerrecht und seit 2004",
+      "obligatorium": "unbekannt",
+      "bedingung": "falls kein Schweizer Bürgerrecht und seit 2004 kein Zivilstandsereignis in der Schweiz",
+      "halter": "unbekannt",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 823,
+      "bezeichnung": "Reisepässe der gesuchstellenden Person und deren Partnerin/Partner (falls kein Schweizer Bürgerrecht und seit 2004 kein",
+      "obligatorium": "unbekannt",
+      "bedingung": "falls kein Schweizer Bürgerrecht und seit 2004 kein Zivilstandsereignis in der Schweiz",
+      "halter": "bund",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 824,
+      "bezeichnung": "Ausländerausweise der gesuchstellenden Person und deren Partnerin/Partner (falls kein Schweizer Bürgerrecht und seit 200",
+      "obligatorium": "unbekannt",
+      "bedingung": "falls kein Schweizer Bürgerrecht und seit 2004 kein Zivilstandsereignis in der Schweiz",
+      "halter": "bund",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 825,
+      "bezeichnung": "Wohnsitzbescheinigungen der gesuchstellenden Person, deren Partnerin/Partner und des Kindes",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "einwohnerregister",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 826,
+      "bezeichnung": "Auszug aus dem Betreibungsregister der gesuchstellenden Person",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "betreibungsregister",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 827,
+      "bezeichnung": "Letzte Steuerveranlagung oder letzte Salärabrechnung der gesuchstellenden Person",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "steuerverwaltung",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 828,
+      "bezeichnung": "Stellungnahme allfälliger Kinder der gesuchstellenden Person",
+      "obligatorium": "unbekannt",
+      "bedingung": "Sofern diese das 12. Altersjahr zurückgelegt haben",
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 829,
+      "bezeichnung": "Zustimmung des leiblichen Vaters bzw. der leiblichen Mutter des Kindes zur Adoption",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 830,
+      "bezeichnung": "Personenstandsausweis des zu adoptierenden Kindes (falls Schweizer Bürgerrecht)",
+      "obligatorium": "unbekannt",
+      "bedingung": "falls Schweizer Bürgerrecht",
+      "halter": "kanton_andere",
+      "fetchable": 1,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 831,
+      "bezeichnung": "Geburtsurkunde des zu adoptierenden Kindes (falls kein Schweizer Bürgerrecht)",
+      "obligatorium": "unbekannt",
+      "bedingung": "falls kein Schweizer Bürgerrecht",
+      "halter": "unbekannt",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 832,
+      "bezeichnung": "Reisepass des zu adoptierenden Kindes (falls kein Schweizer Bürgerrecht)",
+      "obligatorium": "unbekannt",
+      "bedingung": "falls kein Schweizer Bürgerrecht",
+      "halter": "bund",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 833,
+      "bezeichnung": "Ausländerausweis des zu adoptierenden Kindes (falls kein Schweizer Bürgerrecht)",
+      "obligatorium": "unbekannt",
+      "bedingung": "falls kein Schweizer Bürgerrecht",
+      "halter": "bund",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 834,
+      "bezeichnung": "Zustimmung des zu adoptierenden urteilsfähigen Kindes (12 Jahre oder älter)",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     },
+     {
+      "id": 835,
+      "bezeichnung": "Zustimmungserklärung des zu adoptierenden urteilsfähigen Kindes (12 Jahre oder älter) zum beantragten Familien- und Vorn",
+      "obligatorium": "unbekannt",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     }
+    ]
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 243,
+    "title": "Adoption Stiefkind (minderjährig)",
+    "unterlagen": [
+     {
+      "hint": "Besuchte Schulen, Ausbildung, aktuelle Tätigkeit, allfällig frühere Ehe, eingetragene Partnerschaft oder faktische Lebensgemeinschaft, Freizeitaktivitäten",
+      "title": "Lebenslauf der gesuchstellenden Person",
+      "mandatory": true
+     },
+     {
+      "hint": "Mit ausführlicher Beschreibung der Eltern-Kind-Beziehung",
+      "title": "Begründung der gesuchstellenden Person für die Adoption",
+      "mandatory": true
+     },
+     {
+      "hint": "Original, nicht älter als 6 Monate; erhältlich beim für den Heimatort zuständigen Zivilstandsamt",
+      "title": "Ausweis über den registrierten Familienstand der gesuchstellenden Person (falls Schweizer Bürgerrecht)",
+      "mandatory": true
+     },
+     {
+      "hint": "Original, nicht älter als 6 Monate; erhältlich beim für den Wohnort zuständigen Zivilstandsamt. Ist die gesuchstellende Person nicht im schweizerischen Personenstandsregister registriert, bitte die Adoptionsbehörde kontaktieren.",
+      "title": "Ausweis über den registrierten Familienstand der gesuchstellenden Person (falls kein Schweizer Bürgerrecht, aber seit 2004 Zivilstandsereignis in der Schweiz)",
+      "mandatory": true
+     },
+     {
+      "hint": "",
+      "title": "Identitätskarte oder Pass der gesuchstellenden Person (Kopie)",
+      "mandatory": true
+     },
+     {
+      "hint": "Originale, nicht älter als 6 Monate; erhältlich bei der Einwohnerkontrolle der Wohnsitzgemeinde",
+      "title": "Wohnsitzbescheinigungen der gesuchstellenden Person, deren Partnerin/Partner und des Kindes",
+      "mandatory": true
+     },
+     {
+      "hint": "Aktuelles Original; erhältlich beim für die Wohngemeinde zuständigen Betreibungsamt",
+      "title": "Auszug aus dem Betreibungsregister der gesuchstellenden Person",
+      "mandatory": true
+     },
+     {
+      "hint": "Kopie",
+      "title": "Letzte Steuerveranlagung oder letzte Salärabrechnung der gesuchstellenden Person",
+      "mandatory": true
+     },
+     {
+      "hint": "Original, nicht älter als 6 Monate; erhältlich beim für den Heimatort zuständigen Zivilstandsamt. Ist das Kind nicht im Personenstandsregister registriert, bitte die Adoptionsbehörde kontaktieren.",
+      "title": "Personenstandsausweis des zu adoptierenden Kindes (falls Schweizer Bürgerrecht)",
+      "mandatory": true
+     },
+     {
+      "title": "ID oder Reisepass des zu adoptierenden Kindes (Kopie)"
+     },
+     {
+      "hint": "Sofern diese das 12. Altersjahr zurückgelegt haben",
+      "title": "Stellungnahme allfälliger Kinder der gesuchstellenden Person",
+      "mandatory": false
+     },
+     {
+      "hint": "Oder die letztbekannte Adresse, wenn deren Zustimmung aussteht, mit Begründung und Nachweis, warum diese nicht beigebracht werden kann",
+      "title": "Zustimmung des leiblichen Vaters bzw. der leiblichen Mutter des Kindes zur Adoption",
+      "mandatory": true
+     },
+     {
+      "hint": "Durch Mitunterzeichnung des Gesuchsformulars UND schriftlicher, altersentsprechender Meinungsäusserung",
+      "title": "Zustimmung des zu adoptierenden urteilsfähigen Kindes (12 Jahre oder älter)",
+      "mandatory": true
+     },
+     {
+      "hint": "Durch Unterzeichnung der beantragten Namensführung",
+      "title": "Zustimmungserklärung des zu adoptierenden urteilsfähigen Kindes (12 Jahre oder älter) zum beantragten Familien- und Vornamen",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Ausweis über den registrierten Familienstand der gesuchstellenden Person (falls Schweizer Bürgerrecht)",
+    "wo": "DVSH nennt 'Ausweis über den registrierten Familienstand … (falls Schweizer Bürgerrecht)', Beilage 818 noch 'Familienausweis … (falls Schweizer Bürgerrecht)'.",
+    "ursache": "dvsh_geaendert",
+    "ursache_text": "Beilage 818 wurde am 3.9.2026 aus dem damaligen DVSH-Wortlaut 'Familienausweis …' geladen; seit dem Abzug vom 3.9.2026 heisst die Unterlage im DVSH 'Ausweis über den registrierten Familienstand'.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 818 auf den aktuellen DVSH-Titel umbenennen: 'Ausweis über den registrierten Familienstand der gesuchstellenden Person (falls Schweizer Bürgerrecht)'.",
+    "beleg": "data_export.json (Git 6ceb7870, 25.8.2026) DVSH 243: 'Familienausweis der gesuchstellenden Person (falls Schweizer Bürgerrecht)'; DVSH 243 (26.11.2026): 'Ausweis über den registrierten Familienstand der gesuchstellenden Person (falls Schweizer Bürgerrecht)'",
+    "zweit_grund": "Ursache korrigiert: nicht Merkblatt-, sondern alter DVSH-Wortlaut (Export 25.8.2026); DVSH hat die Unterlage danach umbenannt. Urteil bleibt (DVSH-first)."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Ausweis über den registrierten Familienstand der gesuchstellenden Person (falls kein Schweizer Bürgerrecht, aber seit 2004 Zivilstandsereignis in der Schweiz)",
+    "wo": "DVSH nennt den Familienstandsausweis für Ausländer mit Zivilstandsereignis seit 2004; Beilage 820 heisst 'Familienausweis …' und ist abgeschnitten.",
+    "ursache": "dvsh_geaendert",
+    "ursache_text": "Beilage 820 stammt aus dem alten DVSH-Wortlaut 'Familienausweis …', den DVSH umbenannt hat; zudem kürzt load_verfahren.py Bezeichnungen auf 120 Zeichen ('… in der').",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 820 durch den vollen aktuellen DVSH-Titel ersetzen; Kürzung [:120] in citygov/load/load_verfahren.py (Z. 110) aufheben.",
+    "beleg": "beilage 820 (120 Zeichen): 'Familienausweis der gesuchstellenden Person (falls kein Schweizer Bürgerrecht, aber seit 2004 Zivilstandsereignis in der'; load_verfahren.py Z. 110: '.strip()[:120]'",
+    "zweit_grund": "Hauptursache ist die DVSH-Umbenennung (alter Wortlaut im Export vom 25.8.2026); die 120-Zeichen-Kürzung kommt hinzu. Urteil und Vorschlag bleiben."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Identitätskarte oder Pass der gesuchstellenden Person (Kopie)",
+    "wo": "DVSH verlangt eine Unterlage 'Identitätskarte oder Pass … (Kopie)', die Databank führt zwei bedingte Beilagen (ID bei Schweizern, Reisepässe bei Ausländern).",
+    "ursache": "dvsh_geaendert",
+    "ursache_text": "Das alte DVSH 243 trennte 'Identitätskarte … (falls Schweizer Bürgerrecht)' und 'Reisepässe … (falls kein Schweizer Bürgerrecht …)'; seit 3.9.2026 fasst DVSH beides zusammen.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilagen 819 und 823 durch 'Identitätskarte oder Pass der gesuchstellenden Person (Kopie)' ersetzen (Quelle DVSH, zwingend); Beilagen von Formular 450 mit DVSH 243 neu abgleichen.",
+    "beleg": "data_export.json (25.8.2026) DVSH 243: 'Identitätskarte der gesuchstellenden Person (falls Schweizer Bürgerrecht)'; DVSH 243 (26.11.2026) unterlagen: 'Identitätskarte oder Pass der gesuchstellenden Person (Kopie)' (Pflicht)",
+    "zweit_grund": "Ursache korrigiert: DVSH hat die Unterlagen nach dem Laden der Beilagen neu geschnitten; auch 821–824 und 831–833 fehlen im heutigen DVSH 243."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "ID oder Reisepass des zu adoptierenden Kindes (Kopie)",
+    "wo": "DVSH nennt 'ID oder Reisepass des zu adoptierenden Kindes (Kopie)' ohne Bedingung; die Databank nur 'Reisepass … (falls kein Schweizer Bürgerrecht)'.",
+    "ursache": "dvsh_geaendert",
+    "ursache_text": "Das alte DVSH 243 verlangte nur beim ausländischen Kind 'Reisepass', 'Geburtsurkunde' und 'Ausländerausweis'; heute nennt es 'ID oder Reisepass' für jedes Kind, Pflicht offen.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'ID oder Reisepass des zu adoptierenden Kindes (Kopie)' erfassen (Quelle DVSH, Obligatorium unbekannt); Beilage 832 darin aufgehen lassen.",
+    "beleg": "data_export.json (25.8.2026) DVSH 243: 'Reisepass des zu adoptierenden Kindes (falls kein Schweizer Bürgerrecht)'; DVSH 243 (26.11.2026): 'ID oder Reisepass des zu adoptierenden Kindes (Kopie)', pflicht null",
+    "zweit_grund": "Ursache korrigiert: nicht Merkblatt-Schnitt, sondern nachträgliche DVSH-Änderung (alter Wortlaut im Export 25.8.2026). Urteil und Vorschlag bleiben."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Zustimmungserklärung des zu adoptierenden urteilsfähigen Kindes (12 Jahre oder älter) zum beantragten Familien- und Vornamen",
+    "wo": "Die DVSH-Unterlage steht in der Databank abgeschnitten als '… zum beantragten Familien- und Vorn'.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Der Loader kürzt Beilagen-Bezeichnungen auf 120 Zeichen; deshalb scheitert der exakte Namensabgleich, obwohl die Beilage vorhanden ist.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 835 auf den vollen DVSH-Titel setzen; Kürzung [:120] in citygov/load/load_verfahren.py aufheben.",
+    "beleg": "beilage 835 (120 Zeichen): 'Zustimmungserklärung des zu adoptierenden urteilsfähigen Kindes (12 Jahre oder älter) zum beantragten Familien- und Vorn'; DVSH 243: '… zum beantragten Familien- und Vornamen'",
+    "zweit_grund": "Länge 120 in der beilage-Tabelle und Kürzung in load_verfahren.py Z. 110 geprüft; der DVSH-Wortlaut ist sonst unverändert."
+   }
+  ]
+ },
+ {
+  "service_id": 626,
+  "service_name": "Investitionsbeiträge an IFEG-Bauten 7 - Meldung Abschluss Bauvorhaben",
+  "formulare": [
+   {
+    "id": 538,
+    "title": "Meldung Abschluss Bauvorhaben",
+    "source_file": null,
+    "file_type": "eformular",
+    "attachment_fields": [],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 367,
+    "title": "Investitionsbeiträge an IFEG-Bauten 7 - Meldung Abschluss Bauvorhaben",
+    "unterlagen": [
+     {
+      "hint": "Obligatorische Beilage zur Meldung des Bauabschlusses",
+      "title": "Nachweis der Bezugsbewilligung / Inbetriebnahme",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Nachweis der Bezugsbewilligung / Inbetriebnahme",
+    "wo": "DVSH verlangt den Nachweis als Pflichtbeilage; bei Formular 538 ist keine Beilage erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 538 verlangt den Nachweis selbst (Feld 6489, Hinweis «Obligatorische Beilage»); für die Formulare des Zugangs 2026-10-28 wurden keine Beilagen erfasst.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Nachweis der Bezugsbewilligung / Inbetriebnahme' bei Formular 538 erfassen (zwingend, Quelle beide, data_field 6489).",
+    "beleg": "DVSH 367 unterlagen: 'Nachweis der Bezugsbewilligung / Inbetriebnahme' (Pflicht); DVSH-Formdefinition Feld nachweis_bezugsbewilligung_inbetriebnahme, hint 'Obligatorische Beilage'; beilage: 0 Einträge für 538",
+    "zweit_grund": "DVSH-Formdefinition 367 Feld nachweis_bezugsbewilligung_inbetriebnahme mit hint 'Obligatorische Beilage' geprüft; beilage für 538 leer. Echte Lücke."
+   }
+  ]
+ },
+ {
+  "service_id": 627,
+  "service_name": "Investitionsbeiträge an IFEG-Bauten 8 - Bauabrechnung und Schlusszahlung",
+  "formulare": [
+   {
+    "id": 539,
+    "title": "Investitionsbeiträge an IFEG-Bauten – Bauabrechnung und Schlusszahlung",
+    "source_file": null,
+    "file_type": "eformular",
+    "attachment_fields": [],
+    "beilagen": []
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 368,
+    "title": "Investitionsbeiträge an IFEG-Bauten 8 - Bauabrechnung und Schlusszahlung",
+    "unterlagen": [
+     {
+      "hint": "(Bereinigte Unterlagen gemäss Formular 4 Investitionsbeiträge an IFEG-Bauten)",
+      "title": "Revisionsunterlagen",
+      "mandatory": true
+     },
+     {
+      "hint": "(Zusammenstellung gemäss genehmigtem Kostenvoranschlag, keine Originalbelege)",
+      "title": "Bauabrechnung ",
+      "mandatory": true
+     },
+     {
+      "hint": "",
+      "title": "Aufstellung / Angabe der beitragsberechtigten und nicht beitragsberechtigten Kosten",
+      "mandatory": true
+     },
+     {
+      "hint": "",
+      "title": "Weitere abrechnungsrelevante Unterlagen",
+      "mandatory": false
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Revisionsunterlagen",
+    "wo": "DVSH verlangt die Revisionsunterlagen als Pflichtbeilage; bei Formular 539 ist keine Beilage erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Für die Formulare des Zugangs 2026-10-28 wurden die DVSH-Unterlagen nicht als Beilagen übernommen (Formular 539: 0 Beilagen).",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Revisionsunterlagen' bei Formular 539 erfassen (zwingend, Quelle DVSH; Hinweis: bereinigte Unterlagen gemäss Formular 4).",
+    "beleg": "DVSH 368 unterlagen: 'Revisionsunterlagen' – '(Bereinigte Unterlagen gemäss Formular 4 …)', Pflicht; beilage: 0 Einträge für 539",
+    "zweit_grund": "beilage für 539 leer; DVSH 368 führt die Unterlage als Pflicht. Kein anderes Dokument von 539 deckt sie."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Bauabrechnung ",
+    "wo": "DVSH verlangt die Bauabrechnung als Pflichtbeilage; bei Formular 539 ist keine Beilage erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "DVSH-Unterlagen des Zugangs 2026-10-28 nicht als Beilagen übernommen; Formular 539 setzt die Bauabrechnung voraus (Bestätigung Feld 6503).",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Bauabrechnung' bei Formular 539 erfassen (zwingend, Quelle DVSH, Bezug Feld 6503; Zusammenstellung nach Kostenvoranschlag, keine Originalbelege).",
+    "beleg": "DVSH 368 unterlagen: 'Bauabrechnung' – '(Zusammenstellung gemäss genehmigtem Kostenvoranschlag, keine Originalbelege)', Pflicht; Feld 6503 'Die Bauabrechnung ist vollständig und korrekt'",
+    "zweit_grund": "Pflichtunterlage von DVSH 368; Formular 539 setzt sie mit Feld 6503 voraus, aber keine Beilage ist erfasst."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Aufstellung / Angabe der beitragsberechtigten und nicht beitragsberechtigten Kosten",
+    "wo": "DVSH verlangt eine Kostenaufstellung als Pflichtbeilage; bei Formular 539 ist keine Beilage erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "DVSH-Unterlagen des Zugangs 2026-10-28 nicht als Beilagen übernommen; Formular 539 bestätigt die getrennte Ausweisung (Feld 6505).",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Aufstellung der beitragsberechtigten und nicht beitragsberechtigten Kosten' bei Formular 539 erfassen (zwingend, Quelle DVSH, Bezug Feld 6505).",
+    "beleg": "DVSH 368 unterlagen: 'Aufstellung / Angabe der beitragsberechtigten und nicht beitragsberechtigten Kosten', Pflicht; Feld 6505 'Die nicht beitragsberechtigten Kosten wurden separat ausgewiesen'",
+    "zweit_grund": "Pflichtunterlage von DVSH 368; Feld 6505 bestätigt nur die getrennte Ausweisung, das Dokument selbst fehlt als Beilage."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Weitere abrechnungsrelevante Unterlagen",
+    "wo": "DVSH nennt fakultativ weitere abrechnungsrelevante Unterlagen; bei Formular 539 ist keine Beilage erfasst.",
+    "ursache": "databank_fehler",
+    "ursache_text": "DVSH-Unterlagen des Zugangs 2026-10-28 nicht als Beilagen übernommen (Formular 539: 0 Beilagen).",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Weitere abrechnungsrelevante Unterlagen' bei Formular 539 erfassen (fakultativ, Quelle DVSH).",
+    "beleg": "DVSH 368 unterlagen: 'Weitere abrechnungsrelevante Unterlagen', pflicht false; beilage: 0 Einträge für 539",
+    "zweit_grund": "Fakultative DVSH-Unterlage; als Beilage 'fakultativ' mit Quelle DVSH zu erfassen."
+   }
+  ]
+ },
+ {
+  "service_id": 640,
+  "service_name": "Atelierstipendien des Kantons Schaffhausen in Berlin",
+  "formulare": [
+   {
+    "id": 544,
+    "title": "Atelierstipendien in Berlin – Anmeldeblatt",
+    "source_file": "formulare/206__Formular Atelier 2027.docx",
+    "file_type": "word",
+    "attachment_fields": [],
+    "beilagen": [
+     {
+      "id": 1198,
+      "bezeichnung": "Lebenslauf",
+      "obligatorium": "zwingend",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "beide",
+      "data_field_id": null
+     },
+     {
+      "id": 1199,
+      "bezeichnung": "Beschreibung des Nutzens des Stipendiums",
+      "obligatorium": "zwingend",
+      "bedingung": null,
+      "halter": "privat",
+      "fetchable": 0,
+      "source": "dvsh",
+      "data_field_id": null
+     }
+    ]
+   }
+  ],
+  "dvsh_modelle": [
+   {
+    "dvsh_id": 206,
+    "title": "Atelierstipendien des Kantons Schaffhausen in Berlin",
+    "unterlagen": [
+     {
+      "title": "Lebenslauf",
+      "mandatory": true
+     },
+     {
+      "hint": "Nachweise über bisherige künstlerische Arbeiten und Projekte",
+      "title": "Dokumentation bisheriger Tätigkeit",
+      "mandatory": true
+     },
+     {
+      "hint": "Darlegung, in welcher Form ein Aufenthalt in Berlin für den künstlerischen Werdegang nützlich ist",
+      "title": "Beschreibung des Nutzens des Stipendiums",
+      "mandatory": true
+     },
+     {
+      "hint": "Spezifische Angaben zum geplanten Aufenthalt und den Zielen",
+      "title": "Konkreter Antrag",
+      "mandatory": true
+     }
+    ]
+   }
+  ],
+  "befunde": [
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Dokumentation bisheriger Tätigkeit",
+    "wo": "Formular 544 hat keine Beilage für die Dokumentation der bisherigen Tätigkeit.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 544 verlangt sie unter 'Erforderliche Dokumente'; die Beilagenextraktion erfasste nur den Lebenslauf.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Dokumentation der bisherigen kulturellen/künstlerischen Tätigkeit' bei Formular 544 erfassen (zwingend, Quelle beide).",
+    "beleg": "Formular 544 (206__Formular Atelier 2027.docx): 'Dokumentation der bisherigen kulturellen/künstlerischen Tätigkeit'; Beilagen 544: nur 'Lebenslauf', 'Beschreibung des Nutzens des Stipendiums'",
+    "zweit_grund": "Formular 544 nennt sie unter 'Erforderliche Dokumente'; nur 'Lebenslauf' und 'Beschreibung des Nutzens' sind erfasst."
+   },
+   {
+    "typ": "dvsh_unterlage_ohne_beilage",
+    "ref": "Konkreter Antrag",
+    "wo": "Formular 544 hat keine Beilage für den konkreten Antrag.",
+    "ursache": "databank_fehler",
+    "ursache_text": "Formular 544 verlangt 'Konkreter Antrag und Darstellung des Vorhabens' als Anhang; die Beilagenextraktion hat ihn nicht erfasst.",
+    "urteil": "databank_korrigieren",
+    "vorschlag": "Beilage 'Konkreter Antrag und Darstellung des Vorhabens' bei Formular 544 erfassen (zwingend, Quelle beide).",
+    "beleg": "Formular 544: 'Konkreter Antrag und Darstellung des Vorhabens, das Sie während des Stipendiums in Berlin bearbeiten möchten.'",
+    "zweit_grund": "Formular 544 nennt 'Konkreter Antrag und Darstellung des Vorhabens'; keine Beilage erfasst."
+   }
+  ]
+ }
+]

@@ -1,0 +1,73 @@
+{
+ "hinweis": "Entscheid vom 13.12.2026 im Auftrag des Inhabers («Do what you think best and makes most sense for the three formulare»), Regel «When in doubt, do what the DVSH does» (30.11.2026). Angewendet von scripts/migrate_2026_12_13.py. Die Datei ist aus formulare/ entfernt (Git-Verlauf behält sie), wie bei den Entfernungen vom 27.11. und 30.11.2026; ingest_new.py übernimmt sie nicht wieder.",
+ "gruende": {
+  "duplikat": "dasselbe Formular ein zweites Mal (dieselbe Datei oder dieselben Seiten in der Datei eines anderen Formulars)"
+ },
+ "formulare": [
+  {
+   "form_id": 435,
+   "service_id": 425,
+   "titel": "Zustimmung zur Kurzarbeit",
+   "datei": "formulare/Zustimmung KA_716-315-d_ausfuellbar.pdf",
+   "sha256": "6a866705d5db007eed0ddb7b6d085b96791d1e049a9bf6b163568a3950ba7788",
+   "kennung": "sh:formular:arbeitsamt-zustimmung-ka-716-315-d-ausfuellbar-form",
+   "grund": "duplikat",
+   "duplikat_art": "inhaltsgleich: Seiten 3–4 der Datei von Formular 425 (sha256 48f1ff3e…)",
+   "behalten_als": 425,
+   "felder": [
+    4984,
+    4985,
+    4986,
+    4987,
+    4988
+   ],
+   "befund": "SECO-Formular 716.315 d (6.2008). Text, 22 Felder und deren Lage sind gleich wie auf S. 3–4 der Datei von Formular 425; jede Angabe ist ein Datenfeld oder Teilfeld von 425. DVSH 295 nennt die Zustimmung nicht. Formular 425 führt sie als Beilage, die sein Text verlangt.",
+   "gilt_solange": "Die Datei von Formular 425 (Ausgabe 716.300 d 05.2013, mit PDFsam gebündelt) enthält die Seiten 716.315. Wird sie durch eine Ausgabe ohne diese Seiten ersetzt (sh.ch bietet daneben «Voranmeldung KAE_716-300_d_V4.2-ausfuellbar.pdf» an), ist dieser Eintrag zu überprüfen: Die Zustimmung braucht dann wieder ein eigenes Formular, und die Sperre von entfernt.dateien() in ingest_new.py für sha256 6a866705… ist für diesen Fall aufzuheben.",
+   "beleg": "Regel des Inhabers vom 30.11.2026: «When in doubt, do what the DVSH does» (docs/bereinigung_2026-11-30.md). Entscheid des Inhabers vom 13.12.2026: «Do what you think best and makes most sense for the three formulare, Beilage and so forth». pypdf- und Feldvergleich (siehe Gate); Formular 425 S. 2: «Zudem sind beizulegen: … Formular „Zustimmung zur Kurzarbeit“, Nr. 716.315»; DVSH 295 (Abzug 26.11.2026) ohne 'Zustimmung'/'716.315'."
+  }
+ ],
+ "uebertrag": {
+  "435_425": {
+   "felder": [],
+   "tabellen": [],
+   "inventar": true,
+   "zitate_nicht_uebernommen": [
+    {
+     "feld": "Firma (4984 → 4922)",
+     "zitate": "AVIG Art. 31 (1219); AVIV Art. 59 (2247)",
+     "grund": "4922 trägt AVIG Art. 36 und 88; Art. 31 regelt den Anspruch der Arbeitnehmenden, Art. 59 die Unterlagen, keiner nennt die Firma"
+    },
+    {
+     "feld": "Betrieb / Betriebsabteilung (4985 → 4925)",
+     "zitate": "AVIG Art. 32 (1220); AVIG Art. 36 (1224)",
+     "grund": "4925 trägt AVIV Art. 52; Art. 32 Abs. 4 ist die Delegation, die AVIV Art. 52 ausführt (bei 4924 schon zitiert), ein Kandidat für die Prüfung der Rechtsgrundlagen; Art. 36 Abs. 2 lit. a verlangt Zahlen, nicht den Namen"
+    },
+    {
+     "feld": "Zustimmende Arbeitnehmende (4988 → 4936)",
+     "zitate": "AVIV Art. 59 (2247)",
+     "grund": "4936 trägt AVIG Art. 33 (Abs. 1 lit. d) und Art. 96; Art. 59 nennt die Zustimmung nicht"
+    }
+   ],
+   "zitate_schon_beim_ziel": 8,
+   "angaben_entfallen": [
+    {
+     "kennung": "sh:angabe:eCH-0108:localUnitMasterData",
+     "nur_feld_435": 4985,
+     "bei_425": "Feld 4925 «Betrieb / Betriebsabteilung» mit eCH-0108 name (Element 1539)"
+    },
+    {
+     "kennung": "sh:angabe:eSH-0010:shortTimeWorkStartDate",
+     "bei_425": "Teilfeld mit eCH-0046 dateFrom"
+    },
+    {
+     "kennung": "sh:angabe:eSH-0010:shortTimeWorkEndDate",
+     "bei_425": "Teilfeld mit eCH-0046 dateTo"
+    }
+   ]
+  }
+ },
+ "begriffe_ohne_vorschlag": {
+  "elemente": []
+ },
+ "services": []
+}
