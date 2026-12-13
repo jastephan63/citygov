@@ -74,9 +74,10 @@ META = {
                   "meta.labels — the same dicts (scripts/labels.py) the dashboard and the dossiers "
                   "render. A code missing there is a defect, never silently raw.",
         "legal_basis.verification": {
-            "verified": "a federal article read from the official Fedlex text when the law was "
-                        "ingested (last_checked 'verified', set by scripts/ingest_fed.py / "
-                        "ingest_bigcode.py); no cantonal article carries this level",
+            "verified": "a federal article read from the official Fedlex text, or an EU article "
+                        "(jurisdiction eu) read from the official EU text (EUR-Lex/Cellar), when the law "
+                        "was ingested (last_checked 'verified', set by scripts/ingest_fed.py / "
+                        "ingest_bigcode.py / ingest_eu.py); no cantonal article carries this level",
             "sourced_pdf": "an article read from the official law PDF when the law was ingested "
                            "(last_checked 'Gesetze-PDF SHR … (Stand …)', set by scripts/ingest_laws.py); "
                            "for cantonal law the PDF of the Schaffhauser Rechtsbuch",
@@ -182,10 +183,11 @@ META = {
                           "result, the modeller cannot be corrected from here). Every recht_bund "
                           "entry carries 'ebene': the law's level read from EVIDENCE only — the URL "
                           "host (rechtsbuch.sh.ch / admin.ch), an SHR or SR marker, a self-naming "
-                          "title («Bundesgesetz …», «Kantonale …», «Interkantonale …», «Konkordat»), "
+                          "title («Bundesgesetz …», «Kantonale …», «Interkantonale …», «Konkordat»), an EU "
+                          "host (eur-lex/data/publications.europa.eu) or an act naming itself «(EU)/(EG)/(EWG)», "
                           "a short title the databank knows, or the titled entry in the same list "
                           "that shares the abbreviation (same rule as the dashboard's jurOfRef): "
-                          "cantonal | federal | interkantonal | null = «Ebene offen». The list's "
+                          "cantonal | federal | interkantonal | eu | null = «Ebene offen». The list's "
                           "name recht_bund is NOT evidence: it regularly holds cantonal law, so null "
                           "is never read as federal. Service keys in_dvsh=true with dvsh_verfahren "
                           "null mean the DVSH row is absent from the current harvest. dvsh_n (only "
@@ -351,6 +353,9 @@ def _jur_of_ref(x, lawjur):
         return "federal"
     if re.match(r"(?i)(interkantonale?s?|konkordat)\b", label):
         return "interkantonal"
+    if (re.search(r"(^|[/.])eur-lex\.europa\.eu|(^|[/.])data\.europa\.eu|(^|[/.])publications\.europa\.eu", url)
+            or re.match(r"(?i)(verordnung|durchführungsverordnung|delegierte verordnung|richtlinie|beschluss)\s*\((eu|eg|ewg)\)", label)):
+        return "eu"
     for a in _abbrs_of(label):
         j = lawjur.get(a.lower())
         if j:
@@ -455,13 +460,13 @@ def main():
     # logical Datenfeld catalogue: legal basis + eCH standard + KDSG sensitivity
     dflb = {}
     for lb in rows("SELECT dflb.data_field_id did, a.article_no, dflb.citation_detail, dflb.last_checked, "
-                   "l.title, l.short_title, l.jurisdiction_level, l.sr_number, l.cantonal_ref "
+                   "l.title, l.short_title, l.jurisdiction_level, l.sr_number, l.cantonal_ref, l.celex "
                    "FROM data_field_legal_basis dflb JOIN article a ON a.id=dflb.article_id "
                    "JOIN law l ON l.id=a.law_id"):
         dflb.setdefault(lb["did"], []).append({
             "jurisdiction": lb["jurisdiction_level"], "law_title": lb["title"],
             "law_short": lb["short_title"], "sr_number": lb["sr_number"],
-            "cantonal_ref": lb["cantonal_ref"], "article_no": lb["article_no"],
+            "cantonal_ref": lb["cantonal_ref"], "celex": lb["celex"], "article_no": lb["article_no"],
             "citation_detail": lb["citation_detail"], "verification": verlevel(lb["last_checked"])})
     eshk = {}
     try:

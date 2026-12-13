@@ -44,11 +44,15 @@ def main():
     c = connect(st)
     # (cref, article_no) -> (article_id, last_checked)  for SOURCED articles only
     artmap = {}
-    for r in c.execute("SELECT a.id aid, a.article_no no, a.last_checked lc, l.cantonal_ref cref, l.sr_number sr "
-                       "FROM article a JOIN law l ON l.id=a.law_id "
+    # the reference a citation names: «SHR …» (cantonal_ref), «SR …» (sr_number), «CELEX …» (an EU act)
+    for r in c.execute("SELECT a.id aid, a.article_no no, a.last_checked lc, l.cantonal_ref cref, l.sr_number sr, "
+                       "l.celex celex FROM article a JOIN law l ON l.id=a.law_id "
                        "WHERE a.last_checked LIKE 'Gesetze-PDF%' OR a.last_checked='verified'"):
         lc = r["lc"] or ""
-        key = (r["cref"] or ("SR " + (r["sr"] or "")), norm_no(r["no"]))
+        ref = r["cref"] or (("SR " + r["sr"]) if r["sr"] else ("CELEX " + r["celex"]) if r["celex"] else None)
+        if ref is None:
+            continue
+        key = (ref, norm_no(r["no"]))
         artmap[key] = (r["aid"], lc)
         if r["sr"]:
             artmap[("SR " + r["sr"], norm_no(r["no"]))] = (r["aid"], lc)

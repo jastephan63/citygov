@@ -65,7 +65,7 @@ DIV_CLS = {k: "st-" + v for k, v in {"pflicht": "act", "pflicht_uneinheitlich": 
 CHECK = {"aktuell": "aktuell", "veraltet": "neuere Fassung online", "veraltet_verdacht": "evtl. veraltet",
          "nicht_auffindbar": "nicht mehr online", "nicht_gefunden": "online nicht gefunden"}
 
-JUR = {"federal": "Bund", "cantonal": "Kanton", "communal": "Gemeinde", "interkantonal": "interkantonal"}
+JUR = {"federal": "Bund", "cantonal": "Kanton", "communal": "Gemeinde", "interkantonal": "interkantonal", "eu": "EU"}
 
 ASPECT = {"erhebung": "Erhebung", "bearbeitung": "Bearbeitung", "speicherung": "Speicherung",
           "aufbewahrung": "Aufbewahrung", "loeschung": "Löschung", "archivierung": "Archivierung",
@@ -123,7 +123,7 @@ NODE_TYP = {"choice": "Auswahl", "multiselect": "Mehrfachauswahl", "text": "Text
 # law.jurisdiction_level as the LEVEL OF LAW a decision rests on (sentence form),
 # next to JUR (the short «Bund/Kanton/Gemeinde» chip)
 EBENE = {"federal": "Bundesrecht", "cantonal": "kantonales Recht", "communal": "kommunales Recht",
-         "interkantonal": "interkantonales Recht"}
+         "interkantonal": "interkantonales Recht", "eu": "EU-Recht"}
 
 # Handlungsbedarf: category -> (label, badge class, kind, meaning). The RULES that
 # emit an item live in export_json.py (fm['handlungsbedarf']); this is only the wording.

@@ -14,7 +14,7 @@ Writes go staging -> validate -> swap.
 import json, os, re, shutil, subprocess, sys
 from citygov.core.common import ROOT, DB_PATH, connect
 from citygov.checks.validate_db import validate
-from citygov.domain.gesetz_titel import kurztitel
+from citygov.domain.gesetz_titel import MAX_ZEILEN, kurztitel, titel_aus_block
 
 HERE = os.path.join(ROOT, "scripts")   # runs scripts/extract_law.py, as before the move
 IDX = json.load(open(os.path.join(HERE, "..", "inventory", "gesetze_index.json")))
@@ -124,7 +124,8 @@ def articles_text(lines):
                 rest = ""                              # the heading follows on its own line
             else:
                 continue
-        if PARA.match(rest):
+        para_hier = bool(PARA.match(rest))
+        if para_hier:
             rest = ""                                  # «§ 3 1»: the first paragraph number on the same line
         in_order = folgt(no, last)
         if rest and LAWABBR.match(rest.split()[0]):
@@ -150,6 +151,13 @@ def articles_text(lines):
                 and not ART.match(L[k]) and not (k + 2 < len(L) and PAGEHDR.match(L[k + 2].strip())):
             head = L[k].strip()                        # a heading on its own line without «*»
             k += 1
+        if not head and para_hier and k + 1 < len(L) and not ART.match(L[k]):
+            # «§ 8 1» / «a) Einkünfte der gesuchstellenden Person» / «Als zumutbare …»: the PDF prints the
+            # marker of the first list item before the heading line (SHR 416.011 § 8)
+            lm = re.match(r"^[a-z]\)\s+([A-ZÄÖÜ][^.:;,]*)$", L[k].strip())
+            if lm and len(lm.group(1)) < 100 and L[k + 1].strip()[:1].isupper():
+                head = lm.group(1).strip()
+                k += 1
         # a heading broken over at most two more lines («… ausländische» / «Personengesamtheiten …»)
         if head:
             n_more = 0
@@ -247,6 +255,24 @@ def articles_text(lines):
     return arts, stubs
 
 
+def titel_aus_pdf(zeilen, shr):
+    """The title as the PDF's title block prints it: the lines between «Kanton Schaffhausen <SHR>»
+    and «Vom <Datum>» on the first page, joined as the title correction joins them
+    (gesetz_titel.titel_aus_block). None when the block is not found. The index
+    (inventory/gesetze_index.json) holds the first line(s) only — «… unentgeltliche Vertretung und»
+    for SHR 173.811 — so a new law must not take its title from there."""
+    nz = [z.strip() for z in zeilen if z.strip()]
+    for i, z in enumerate(nz[:5]):
+        if re.fullmatch(r"Kanton Schaffhausen\s+" + re.escape(shr), z):
+            block = []
+            for w in nz[i + 1:i + 2 + MAX_ZEILEN]:
+                if re.match(r"^[Vv]om \d", w):
+                    return titel_aus_block(block) if block else None
+                block.append(w)
+            return None
+    return None
+
+
 def read_law(shr):
     g = BYSHR.get(shr)
     if not g:
@@ -263,8 +289,9 @@ def read_law(shr):
     m = re.search(r"\(Stand ([^)]+)\)", out)
     if m:
         stand = m.group(1).strip()
-    arts, aufgehoben = articles_text([ln for ln in out.splitlines() if not ln.startswith("# ")])
-    return {"shr": shr, "title": g["title"], "stand": stand,
+    zeilen = [ln for ln in out.splitlines() if not ln.startswith("# ")]
+    arts, aufgehoben = articles_text(zeilen)
+    return {"shr": shr, "title": titel_aus_pdf(zeilen, shr) or g["title"], "stand": stand,
             "articles": [{"no": a["no"], "heading": a["heading"]} for a in arts],
             "quelle": {a["no"]: a["quelle"] for a in arts}, "aufgehoben": aufgehoben}
 

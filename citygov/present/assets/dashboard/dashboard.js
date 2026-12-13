@@ -243,7 +243,8 @@ const jur = j => `<span class="badge mk mk-${esc(j)}">${esc(lab(JUR_DE,j))}</spa
 // SR = Bundesrecht (Fedlex), SHR = Schaffhauser Rechtsbuch: the prefix follows the
 // law's jurisdiction, never the mere presence of a number — «SR 120.100» would send
 // a reader to a federal act instead of the Gemeindegesetz
-const refNo=(j,sr,cref)=>sr?(j==='federal'?'SR ':'SHR ')+sr:(cref||'');
+// the number a citation names: «SR …» (federal), «SHR …» (cantonal), «CELEX …» (EU)
+const refNo=(j,sr,cref,celex)=>j==='eu'?(celex?'CELEX '+celex:''):sr?(j==='federal'?'SR ':'SHR ')+sr:(cref||'');
 // numbers de-CH (1'234), numerus («1 Regel», «2 Regeln» — never a bare plural behind
 // a count) and dates dd.mm.yyyy[, hh:mm] from the export's ISO strings — the three
 // formatting helpers every view uses
@@ -262,9 +263,10 @@ function unver(lc){   // three verification levels, in their tone (ton_map.verif
   const v=(k,label,tip)=>' '+stBadge(tonOf('verif',k),label,tip);
   if(!lc || lc==='UNVERIFIED') return v('unverifiziert','unverifiziert','nicht verifiziert, keine Quelle — eine Hausaufgabe der Databank');
   // the levels as the ingest scripts set them: 'verified' = a federal article read from
-  // the official Fedlex text (ingest_fed.py), 'Gesetze-PDF …' = read from the official
+  // the official Fedlex text (ingest_fed.py) or an EU article from the official EU text
+  // (ingest_eu.py), 'Gesetze-PDF …' = read from the official
   // law PDF (ingest_laws.py; cantonal law: the Schaffhauser Rechtsbuch)
-  if(lc==='verified') return v('verified','verifiziert','Bundesrecht: Artikel aus dem amtlichen Fedlex-Text gelesen');
+  if(lc==='verified') return v('verified','verifiziert','Bundesrecht bzw. EU-Recht: Artikel aus dem amtlichen Text gelesen (Fedlex bzw. EUR-Lex)');
   if(/^Gesetze/.test(lc)) return v('quelle_pdf','Quelle '+esc(lc.replace('Gesetze-PDF ','')),'aus dem amtlichen Gesetzes-PDF gelesen (kantonales Recht: Schaffhauser Rechtsbuch)');
   if(/^zitiert/.test(lc)) return v('unverifiziert','zitiert (unverif.)','im Formular zitiert; noch nicht gegen Gesetze/Fedlex verifiziert');
   // a level this page does not know: not settled — grey
@@ -277,7 +279,7 @@ function artLabel(no){
 function citeStr(lb){
   const art = artLabel(lb.article_no);
   const det = lb.citation_detail ? ' '+lb.citation_detail : '';
-  const sr  = refNo(lb.jurisdiction,lb.sr_number,lb.cantonal_ref);
+  const sr  = refNo(lb.jurisdiction,lb.sr_number,lb.cantonal_ref,lb.celex);
   return `${jur(lb.jurisdiction)} <span class="mono">${esc(art+det)}</span> ${esc(lb.law_short||lb.law_title)}${sr?' · '+esc(sr):''}${unver(lb.last_checked)}`;
 }
 
@@ -463,7 +465,7 @@ function renderLegend(){
     [()=>has('.regc')||hasTxt('.beih','↺'),'<span class="regc">↺</span>','Once-Only: das Einwohnerregister führt diese Angabe bereits (bei einer Beilage: der Kanton könnte sie beim Register beschaffen)'],
     [()=>hasTxt('.b-sens,.pfc,.badge,th,.rstat','⛨'),'<span class="badge b-sens">⛨</span>','besonders schützenswert (KDSG Art. 2 Abs. 1 lit. d)'],
     [()=>hasTxt('.b-sens','verschlüsselt'),'<span class="badge b-sens">verschlüsselt</span>','im Tresor verschlüsselt gespeichert'],
-    [()=>has('.mk-federal,.mk-cantonal,.mk-communal,.mk-interkantonal,.lawchip .mk-open'),`${jur('federal')} ${jur('cantonal')} ${jur('communal')}`,'Rechtsebene des Erlasses; «Ebene offen» (gestrichelt), wo sie nicht belegbar ist'],
+    [()=>has('.mk-federal,.mk-cantonal,.mk-communal,.mk-interkantonal,.mk-eu,.lawchip .mk-open'),`${jur('federal')} ${jur('cantonal')} ${jur('communal')} ${jur('eu')}`,'Rechtsebene des Erlasses; «Ebene offen» (gestrichelt), wo sie nicht belegbar ist'],
     [()=>has('.b-dvsh'),'<span class="badge b-dvsh">DVSH</span>','DVSH — amtliches Dienstleistungsmodell (massgeblich für Verfahren und Rechtsgrundlage, nur lesend übernommen) · SHEP — das publizierte Service-Portal'],
     [()=>has('.b-marke')||!!document.querySelector('#nav .nodv'),'<span class="badge b-marke">✓ DVSH</span> <span class="badge b-marke">✓ Live</span>','Zwei unabhängige Marken je Service und Formular; in den Listen ◆/◇ DVSH ja/nein, ●/○ Live ja/nein. '+lab(MARKE_ERKL,'dvsh')+' '+lab(MARKE_ERKL,'dvsh_formular')+' '+lab(MARKE_ERKL,'live')+' '+lab(MARKE_ERKL,'live_formular')],
     [()=>has('.hubchan'),'<span class="hubchan">PDF-Einreichung</span>','Kanal, über den das Formular eingereicht wird'],
@@ -1187,8 +1189,8 @@ function viewMethode(){
       unabhängige Prüfung bestätigt jeden Eintrag; korrigierte Einträge tragen in der Begründung den Vermerk «Zweitprüfung:», die
       Korrekturen liegen in quellen/korrekturen/. <b>eSH</b> gilt nur für Datenpunkte ohne eCH-Standard, ist überall als «Entwurf»
       markiert und überdeckt nie ein eCH-Element.</div>
-      <div>• <b>Drei Verifikationsstufen</b> an jeder Zitation: ${stBadge(tonOf('verif','verified'),'verifiziert','Bundesrecht: Artikel aus dem amtlichen Fedlex-Text gelesen')} (Bundesrecht,
-      aus dem amtlichen Fedlex-Text gelesen) · ${stBadge(tonOf('verif','quelle_pdf'),'Quelle SHR-PDF','aus dem amtlichen Gesetzes-PDF gelesen')} (kantonales Recht, aus dem amtlichen PDF des Schaffhauser Rechtsbuchs gelesen) ·
+      <div>• <b>Drei Verifikationsstufen</b> an jeder Zitation: ${stBadge(tonOf('verif','verified'),'verifiziert','Bundesrecht bzw. EU-Recht: Artikel aus dem amtlichen Text gelesen (Fedlex bzw. EUR-Lex)')} (Bundesrecht bzw. EU-Recht,
+      aus dem amtlichen Text bei Fedlex bzw. EUR-Lex gelesen) · ${stBadge(tonOf('verif','quelle_pdf'),'Quelle SHR-PDF','aus dem amtlichen Gesetzes-PDF gelesen')} (kantonales Recht, aus dem amtlichen PDF des Schaffhauser Rechtsbuchs gelesen) ·
       ${stBadge(tonOf('verif','unverifiziert'),'unverifiziert','noch nicht am Gesetzestext geprüft')} (noch ungeprüft — eine Wissenslücke der Databank, kein Befund über
       die Verwaltung). In der Databank heute (${nf(ZIT.total)} Zitate der kuratierten Feld-Schicht): verifiziert <b>${nf(ZIT.verifiziert)}</b> ·
       Quelle SHR-PDF <b>${nf(ZIT.quelle_pdf)}</b> · unverifiziert <b>${nf(ZIT.unverifiziert)}</b>${ZIT.unverifiziert?'':' (Stufe definiert, kommt derzeit nicht vor)'}.</div>
@@ -1598,6 +1600,8 @@ function standChip(lawId){
   const tip=[`Gesetzesstand: Artikel gelesen in der Fassung vom ${p.stand_gelesen?fmtDate(p.stand_gelesen):'— (unbekannt)'}`,
     p.stand_aktuell?`in Kraft: Fassung vom ${fmtDate(p.stand_aktuell)}`:'',
     `${lab(L.ergebnis,e)} — geprüft ${fmtDate(p.geprueft_am)} bei der Quelle «${lab(L.pruef_quelle,p.quelle)}»`,
+    // the reason the check gives (no official number, EU act, contradictory answer …) — one sentence from the data
+    (e!=='aktuell'&&e!=='neuer_stand'&&p.grund)?'Grund: '+p.grund:'',
     e==='neuer_stand'?'Die Databank liest die zitierten Artikel nicht von selbst neu; sie stehen zur Durchsicht an.':''].filter(Boolean).join('\n');
   return stBadge(t,esc(lbl),tip,'stchip');
 }
@@ -2612,7 +2616,7 @@ function rechtsmittelLine(out){
       <span class="muted small">Der Entscheid stützt sich auf ${esc(lvTxt)}${out.entscheid_art==='registereintrag'?'; Registerverfahren haben oft eine eigene Rechtsmittelordnung':''}.</span>
       ${out.rechtsmittel_verdikt?`<details class="qd" style="display:inline-block"><summary>Prüfvermerk</summary><blockquote class="quote">${esc(out.rechtsmittel_verdikt)}</blockquote></details>`:''}</div>`;
   }
-  const nr=refNo(r.jurisdiction_level,r.sr_number,r.cantonal_ref);
+  const nr=refNo(r.jurisdiction_level,r.sr_number,r.cantonal_ref,r.celex);
   const law=(r.short_title||r.law_title||'')+(nr?' ('+nr+')':'');
   const frist=r.frist_tage?`innert <b>${r.frist_tage} Tagen</b>${r.frist_article_no?' ('+esc(artLabel(r.frist_article_no))+')':''}`:'<span class="muted">Frist im Gesetz nicht beziffert</span>';
   const tip=esc((r.quote||'')+(r.frist_quote?'\n\n'+r.frist_quote:'')+(r.hinweis?'\n\n'+r.hinweis:''));
@@ -2748,7 +2752,7 @@ const abbrsOf=label=>{const out=[...String(label||'').matchAll(/\(([^)]{2,24})\)
   const t=String(label||'').trim().split(/\s+/).pop(); if(t) out.push(t); return out;};
 // evidence only, in order: cantonal source, federal source, a title that names
 // its own level ("Bundesgesetz …", "Kantonale Verordnung …", "Interkantonale
-// Vereinbarung …"), a short title the databank already knows. Never a guess —
+// Vereinbarung …"), an EU source or an act naming itself «(EU)/(EG)/(EWG)», a short title the databank already knows. Never a guess —
 // "Verordnung über …" alone stays open, it exists on both levels
 function jurOfRef(l){
   const url=l.url||'', label=l.label||l.titel||'';
@@ -2756,6 +2760,8 @@ function jurOfRef(l){
   if(/(^|\.)admin\.ch/.test(url)||/\bSR\s?\d/.test(label)
      ||/^(bundesgesetz|bundesverfassung|bundesbeschluss|bundesratsbeschluss)\b/i.test(label)) return 'federal';
   if(/^(interkantonale?s?|konkordat)\b/i.test(label)) return 'interkantonal';
+  if(/(^|[\/.])eur-lex\.europa\.eu|(^|[\/.])data\.europa\.eu|(^|[\/.])publications\.europa\.eu/.test(url)
+     ||/^(verordnung|durchführungsverordnung|delegierte verordnung|richtlinie|beschluss)\s*\((eu|eg|ewg)\)/i.test(label)) return 'eu';
   for(const a of abbrsOf(label)){const j=LAWJUR[a.toLowerCase()]; if(j) return j;}
   return null;
 }
@@ -3370,7 +3376,7 @@ function goSensGuide(){
 const _ASP=['erhebung','bearbeitung','speicherung','sicherheit','aufbewahrung','bekanntgabe','betroffenenrechte','archivierung','loeschung'];
 const ASPECT_ORDER=_ASP.concat(Object.keys(ASPECT).filter(a=>!_ASP.includes(a)));
 function ruleCite(r){
-  const sr=refNo(r.jurisdiction_level,r.sr_number,r.cantonal_ref);
+  const sr=refNo(r.jurisdiction_level,r.sr_number,r.cantonal_ref,r.celex);
   return `${jur(r.jurisdiction_level)} <span class="mono">${esc(artLabel(r.article_no))}</span> ${esc(r.short_title||r.law_title)}${sr?' · '+esc(sr):''}`;
 }
 function ruleItem(r){
@@ -3496,7 +3502,7 @@ function viewRules(){
       h+=`<div class="card" id="law-${r0.law_id}-${scope}"><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
         <b>${esc(r0.short_title||r0.law_title)}</b>
         <span class="muted small">${esc(r0.law_title!==r0.short_title?r0.law_title:'')}</span>
-        <span class="muted small" style="margin-left:auto">${jur(r0.jurisdiction_level)} ${esc(refNo(r0.jurisdiction_level,r0.sr_number,r0.cantonal_ref))} · ${pl(rs.length,'Regel','Regeln')}</span></div>
+        <span class="muted small" style="margin-left:auto">${jur(r0.jurisdiction_level)} ${esc(refNo(r0.jurisdiction_level,r0.sr_number,r0.cantonal_ref,r0.celex))} · ${pl(rs.length,'Regel','Regeln')}</span></div>
         ${W_LAW[r0.law_id]?`<div class="lawimp">${standChip(r0.law_id)} ${wirkLink(r0.law_id)}</div>`:''}
         ${rulesByAspect(rs)}
         ${fms.length?`<details class="lawforms"><summary>gilt für ${pl(fms.length,'Formular','Formulare')} →</summary>
@@ -3566,7 +3572,7 @@ function treeModel(){
   sids.forEach(sid=>(formsByService[sid]||[]).forEach(fm=>(fm.data_fields||[]).forEach(d=>{
     (d.legal_basis||[]).forEach(lb=>{
       const lk=(lb.law_short||lb.law_title||'?');
-      const L=laws[lk]||(laws[lk]={id:lk,lid:lb.law_id,title:lb.law_title,short:lb.law_short,jur:lb.jurisdiction,sr:lb.sr_number,cref:lb.cantonal_ref,arts:{}});
+      const L=laws[lk]||(laws[lk]={id:lk,lid:lb.law_id,title:lb.law_title,short:lb.law_short,jur:lb.jurisdiction,sr:lb.sr_number,cref:lb.cantonal_ref,celex:lb.celex,arts:{}});
       const ak=lb.article_no||'?';
       const A=L.arts[ak]||(L.arts[ak]={id:ak,aid:lb.article_id,lid:lb.law_id,no:lb.article_no,heading:lb.article_heading,lc:lb.last_checked,reqs:{}});
       const st=(lb.last_checked==='verified')?'match':(String(lb.last_checked||'').startsWith('Gesetze')?'sourced':'proposed');
@@ -3599,7 +3605,7 @@ const TREE_VERIF={match:'verified',sourced:'quelle_pdf',proposed:'unverifiziert'
 const treeTon=s=>tonOf('verif',TREE_VERIF[s]||s);
 function statusBadge(s){return stBadge(treeTon(s),esc(({match:'verifiziert',sourced:'Quelle SHR-PDF',proposed:'unverifiziert'}[s]||s)),'Verifikationsstufe der Zitation');}
 function listLaw(L){
-  const nr=refNo(L.jur,L.sr,L.cref);
+  const nr=refNo(L.jur,L.sr,L.cref,L.celex);
   return `<div class="tgrp"><div class="tline"><span class="ttog">▾</span> ${jur(L.jur)} <b>${esc(L.short||L.title)}</b> <span class="muted small">${esc(L.title)}</span>${nr?' <span class="mono small">'+esc(nr)+'</span>':''} ${standChip(L.lid)} <span class="small">${wirkLink(L.lid)}</span></div>
     <div class="tnode">${L.arts.map(listArt).join('')}</div></div>`;
 }
@@ -3608,7 +3614,7 @@ function listArt(A){
     <div class="tnode">${A.reqs.map(r=>`<div class="tline">• ${esc(r.dp)} ${statusBadge(r.status)} <span class="muted small">${esc(lab(DFTYPE,r.type))}</span></div>`).join('')}</div></div>`;
 }
 function dgLaw(L){
-  const nr=refNo(L.jur,L.sr,L.cref);
+  const nr=refNo(L.jur,L.sr,L.cref,L.celex);
   return `<div class="dgnode"><div class="dgbox" style="border-left-color:var(--line)"><span class="ttl">${esc(L.short||L.title)}</span> ${jur(L.jur)} ${standChip(L.lid)}<div class="sub">${esc(L.title)}${nr?' · '+esc(nr):''}</div></div>
     <div class="dgchildren">${L.arts.map(dgArt).join('')}</div></div>`;
 }
@@ -3637,7 +3643,7 @@ function viewInfo(into){
   const laws=Object.values(byLaw);
   if(!laws.length){m.innerHTML=h+'<div class="nores">Keine Daten für die Auswahl.</div>';return;}
   laws.forEach(({lb,rows})=>{
-    h+=`<div class="card"><div style="margin-bottom:10px">${jur(lb.jurisdiction)} <b>${esc(lb.law_title)}</b> ${(n=>n?'<span class="mono small">'+esc(n)+'</span>':'')(refNo(lb.jurisdiction,lb.sr_number,lb.cantonal_ref))}${unver(lb.last_checked)} ${standChip(lb.law_id)} <span class="small">${wirkLink(lb.law_id)}</span></div>
+    h+=`<div class="card"><div style="margin-bottom:10px">${jur(lb.jurisdiction)} <b>${esc(lb.law_title)}</b> ${(n=>n?'<span class="mono small">'+esc(n)+'</span>':'')(refNo(lb.jurisdiction,lb.sr_number,lb.cantonal_ref,lb.celex))}${unver(lb.last_checked)} ${standChip(lb.law_id)} <span class="small">${wirkLink(lb.law_id)}</span></div>
       <table><thead><tr><th>Datenfeld</th><th>Artikel</th><th>Typ</th><th>Pflicht</th><th>Formular</th></tr></thead><tbody>
       ${rows.map(({req,lb,cap})=>`<tr>
         <td><b>${esc(req.data_point)}</b><div class="small muted">${esc(req.label||'')}</div></td>
@@ -4098,10 +4104,10 @@ function searchIndex(){
   (DATA.laws||[]).filter(l=>l.last_checked!=='zitiert (unverifiziert)').forEach(l=>{
     const fms=[...(formsByLaw[l.id]||[])];
     const jl=lab(JUR_DE,l.jurisdiction_level);
-    const nr=refNo(l.jurisdiction_level,l.sr_number,l.cantonal_ref);
+    const nr=refNo(l.jurisdiction_level,l.sr_number,l.cantonal_ref,l.celex);
     const base={sub:`${jl}${nr?' · '+nr:''}${fms.length?' · von Feldern in '+pl(fms.length,'Formular','Formularen')+' zitiert':''}${ruleLaws.has(l.id)?' · Regeln im Tab «Datenhandhabung»':''}${!ruleLaws.has(l.id)&&!fms.length?' · kein Datenfeld zitiert dieses Gesetz, keine Regel im Tab «Datenhandhabung» — kein Sprungziel':''}`,
       go:ruleLaws.has(l.id)?{tab:'rules',service:'all',sub:'felder',anchor:'law-'+l.id+'-'+ruleScope[l.id]}:null,links:fms.slice(0,6).map(f=>({tab:'fields',service:f.service_id,sub:'gesetze',label:f.title}))};
-    ix.push(Object.assign({t:'Gesetz',label:(l.short_title?l.short_title+' — ':'')+l.title,key:lc(l.title+' '+(l.short_title||'')+' '+(l.sr_number||'')+' '+(l.cantonal_ref||''))},base));
+    ix.push(Object.assign({t:'Gesetz',label:(l.short_title?l.short_title+' — ':'')+l.title,key:lc(l.title+' '+(l.short_title||'')+' '+(l.sr_number||'')+' '+(l.cantonal_ref||'')+' '+(l.celex||''))},base));
     (l.articles||[]).forEach(a=>{const fa=[...(formsByArt[l.id+'|'+a.article_no]||[])];
       if(!a.heading&&!fa.length&&!ruleArts.has(l.id+'|'+a.article_no)) return;
       ix.push({t:'Artikel',label:`${artLabel(a.article_no)} ${l.short_title||l.title}${a.heading?' — '+a.heading:''}`,

@@ -153,3 +153,32 @@ Die Einbürgerungskommission besteht aus Mitgliedern.
 Für Bewohnerinnen und Bewohner von Heimen gilt eine Begrenzung.
 """)
         self.assertEqual(arts.get("§ 1"), "Begrenzung der Heim- und Spitaltaxen")
+
+    def test_listenmarke_vor_der_ueberschrift(self):
+        # SHR 416.011 § 8: the PDF prints the marker of the first list item before the heading line
+        arts, _ = lesen("""
+§ 7 Zumutbare Eigenleistungen
+1
+Die zumutbaren Eigenleistungen ergeben sich aus den Einkünften.
+§ 8 1
+a) Einkünfte der gesuchstellenden Person
+Als zumutbare Einkünfte der gesuchstellenden Person pro Jahr werden fol-
+gende Beträge vorausgesetzt:
+""")
+        self.assertEqual(arts.get("§ 8"), "Einkünfte der gesuchstellenden Person")
+
+
+class TitelAusPdf(TestCase):
+    def test_titelblock_statt_indexzeile(self):
+        # SHR 173.811: the index holds only «… unentgeltliche Vertretung und»
+        from citygov.load.ingest_laws import titel_aus_pdf
+        zeilen = ["", "Kanton Schaffhausen 173.811", "Verordnung des Obergerichts über das",
+                  "Honorar für unentgeltliche Vertretung und", "amtliche Verteidigung",
+                  "(Honorarverordnung, HonV)", "vom 19. Dezember 2008 (Stand 1. Januar 2023)", "§ 1"]
+        self.assertEqual(titel_aus_pdf(zeilen, "173.811"),
+                         "Verordnung des Obergerichts über das Honorar für unentgeltliche Vertretung und "
+                         "amtliche Verteidigung (Honorarverordnung, HonV)")
+
+    def test_ohne_titelblock_none(self):
+        from citygov.load.ingest_laws import titel_aus_pdf
+        self.assertIsNone(titel_aus_pdf(["Kanton Schaffhausen 999.999", "Titel", "Vom 1. Mai 2000"], "173.811"))

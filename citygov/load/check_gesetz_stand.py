@@ -13,7 +13,11 @@ gzip, a User-Agent that names the purpose, one retry after 10 s on a network err
             seit: …»), the older versions («Version in Kraft von: … bis: …», «wurde
             formlos berichtigt am: …») and the future versions are read from
             version_dates_str; abrogated marks a repealed law.
-  federal   the Fedlex SPARQL endpoint https://fedlex.data.admin.ch/sparqlendpoint:
+  federal   the Fedlex SPARQL endpoint https://fedlex.data.admin.ch/sparqlendpoint (when the SR
+            number finds no act, a second query asks for the act whose ELI law.source_note names; an act
+            Fedlex records without any inForceStatus counts as in force only when it is that act and
+            one of its editions is in force today; one without status otherwise, or one with contradictory
+            statuses and no edition in force today, gives unklar — never aufgehoben):
             the consolidated act (jolux:ConsolidationAbstract) classified under the SR
             number, its jolux:inForceStatus and its consolidations
             (jolux:dateApplicability = the «Stand am», jolux:publicationDate and whether
@@ -22,7 +26,8 @@ gzip, a User-Agent that names the purpose, one retry after 10 s on a network err
             no text in any language: they are kept in details.versionen with
             «angekündigt, ohne veröffentlichten Text» and are never a «kuenftig»
             edition. The labels of the status vocabulary are read once per run.
-  none      a law without an official number is not asked (ergebnis nicht_pruefbar).
+  none      a law without an official number is not asked (ergebnis nicht_pruefbar); an EU act
+            (level 'eu') is not asked either yet — its grund says so.
 
 Result per law (ergebnis), compared with gesetz_stand.stand (S) and the in-force date of
 the current edition at the source (C), both calendar days:
@@ -37,7 +42,8 @@ the current edition at the source (C), both calendar days:
   unklar           the answer cannot be compared (S after C, two acts in force under
                    one SR number, a current version without a date) — grund says which
   fehler           no usable answer (network, HTTP, JSON) — grund holds the error
-  nicht_pruefbar   no official number
+  nicht_pruefbar   not asked: no official number, or an EU act (no check against EUR-Lex set up yet);
+                   the stored grund says which
 Editions already PUBLISHED with a later in-force date are listed in kuenftig; a version
 with the same Stand that the Rechtsbuch corrected informally («formlos berichtigt») is
 kept in details — the Stand is the same, the wording may differ editorially.
@@ -89,8 +95,20 @@ _D = r"(\d{2}\.\d{2}\.\d{4})"
 FEDLEX_ABFRAGE = """PREFIX jolux: <http://data.legilux.public.lu/resource/ontology/jolux#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT DISTINCT ?cc ?status ?cons ?date ?end ?pub ?text WHERE {
- ?cc a jolux:ConsolidationAbstract ; jolux:classifiedByTaxonomyEntry ?e ; jolux:inForceStatus ?status .
+ ?cc a jolux:ConsolidationAbstract ; jolux:classifiedByTaxonomyEntry ?e .
+ OPTIONAL { ?cc jolux:inForceStatus ?status }
  ?e skos:notation ?n . FILTER(str(?n) = "%s")
+ OPTIONAL { ?cons jolux:isMemberOf ?cc ; jolux:dateApplicability ?date .
+            OPTIONAL { ?cons jolux:dateEndApplicability ?end }
+            OPTIONAL { ?cons jolux:publicationDate ?pub }
+            BIND(EXISTS { ?cons jolux:isRealizedBy ?x } AS ?text) } }
+ORDER BY ?cc ?date"""
+# the same answer for ONE act, by its ELI (the act law.source_note names), when the SR number finds none
+FEDLEX_ELI = """PREFIX jolux: <http://data.legilux.public.lu/resource/ontology/jolux#>
+SELECT DISTINCT ?cc ?status ?cons ?date ?end ?pub ?text WHERE {
+ VALUES ?cc { <https://fedlex.data.admin.ch/eli/%s> }
+ ?cc a jolux:ConsolidationAbstract .
+ OPTIONAL { ?cc jolux:inForceStatus ?status }
  OPTIONAL { ?cons jolux:isMemberOf ?cc ; jolux:dateApplicability ?date .
             OPTIONAL { ?cons jolux:dateEndApplicability ?end }
             OPTIONAL { ?cons jolux:publicationDate ?pub }
@@ -289,7 +307,11 @@ def fedlex_auswerten(e, gelesen, tag, labels, eli_vermerk=None):
     erlasse = {}
     neue_abfrage = any("text" in b for b in e["antwort"])     # kept answers before 2026-10-05 lack it
     for b in e["antwort"]:
-        x = erlasse.setdefault(b["cc"], {"status": b.get("status"), "fassungen": {}})
+        # every status Fedlex records for the act (a set: Fedlex can record two contradictory ones, and the
+        # order of the answer rows is not defined — 2026-12-13: SR 0.946.293.671.2 «In Kraft» and «Nicht
+        # mehr in Kraft»); None = the act has no inForceStatus at all
+        x = erlasse.setdefault(b["cc"], {"status": set(), "fassungen": {}})
+        x["status"].add(b.get("status"))
         if b.get("cons") and b.get("date"):
             alt = x["fassungen"].get(b["cons"])
             pub = (b.get("pub") or "")[:10] or None
@@ -299,11 +321,45 @@ def fedlex_auswerten(e, gelesen, tag, labels, eli_vermerk=None):
             x["fassungen"][b["cons"]] = (b["date"][:10], (b.get("end") or "")[:10] or None, pub, text)
     if not erlasse:
         return {"ergebnis": "nicht_gefunden", "grund": "Fedlex führt keinen konsolidierten Erlass unter dieser SR-Nummer"}
-    details = {"erlasse": [{"eli": cc, "status": labels.get(x["status"], x["status"]), "n_fassungen": len(x["fassungen"])}
+    def lbl(st):
+        return ", ".join(sorted(labels.get(s, s) if s else "ohne Status" for s in st))
+
+    def gilt_heute(x):
+        return any(d <= tag and (not bis or bis >= tag) for d, bis, _pub, _t in x["fassungen"].values())
+
+    details = {"erlasse": [{"eli": cc, "status": lbl(x["status"]), "n_fassungen": len(x["fassungen"])}
                            for cc, x in sorted(erlasse.items())]}
     if eli_vermerk:
         details["eli_vermerk"] = eli_vermerk
-    in_kraft = sorted(cc for cc, x in erlasse.items() if x["status"] == STATUS_IN_KRAFT)
+    in_kraft, offen = [], []
+    for cc, x in sorted(erlasse.items()):
+        st = x["status"] - {None}
+        if st == {STATUS_IN_KRAFT}:
+            in_kraft.append(cc)
+        elif STATUS_IN_KRAFT in st:
+            # «In Kraft» and another status for the same act: in force only when an edition applies today
+            if gilt_heute(x):
+                in_kraft.append(cc)
+                details.setdefault("status_widerspruechlich", []).append(f"{cc}: {lbl(x['status'])}; eine Fassung gilt heute")
+            else:
+                offen.append(f"{cc}: widersprüchliche Status ({lbl(x['status'])}) und keine Fassung, die heute gilt")
+        elif not st:
+            # Fedlex records some acts without any inForceStatus (2026-12: the SVAV of 2024, SR 641.811, which
+            # replaced the repealed SVAV of 2000 under the same number). Such an act counts as in force only when
+            # it is the act the databank read (the ELI in law.source_note) and Fedlex lists an edition of it that
+            # came into force by today and has not ended — evidence, never a guess; otherwise it is no evidence
+            # of a repeal either (unklar below)
+            if eli_vermerk and cc.endswith("/eli/" + eli_vermerk) and gilt_heute(x):
+                in_kraft.append(cc)
+                details["ohne_status_als_geltend"] = (cc + ": Fedlex führt keinen inForceStatus; geltende Fassung "
+                                                      "vorhanden, und es ist der gelesene Erlass (law.source_note)")
+            else:
+                offen.append(f"{cc}: ohne Status bei Fedlex" + ("" if eli_vermerk and cc.endswith("/eli/" + eli_vermerk)
+                                                                else " (nicht der gelesene Erlass)" if eli_vermerk
+                                                                else " (law.source_note nennt kein ELI)"))
+    if not in_kraft and offen:
+        return {"ergebnis": "unklar", "details": details,
+                "grund": "Fedlex führt keinen Erlass unter dieser SR-Nummer eindeutig in Kraft: " + "; ".join(offen)}
     if not in_kraft:
         return {"ergebnis": "aufgehoben", "details": details,
                 "grund": "Fedlex: kein Erlass unter dieser SR-Nummer in Kraft ("
@@ -377,7 +433,9 @@ def pruefen_lauf(conn, laws, stand, abfrage):
         gelesen = gs["stand"] if gs else None
         if art is None:
             z = {"quelle": "keine", "abfrage": None, "ergebnis": "nicht_pruefbar", "geprueft_am": heute,
-                 "grund": "kein Erlass mit amtlicher Nummer — es gibt nichts, wonach die Quellen gefragt werden könnten"}
+                 "grund": ("EU-Recht: die Prüfung gegen die Fassungen bei EUR-Lex (Cellar) ist noch nicht eingerichtet; "
+                           "die gelesene Fassung nennt law.source_note" if law["jurisdiction_level"] == "eu" else
+                           "kein Erlass mit amtlicher Nummer — es gibt nichts, wonach die Quellen gefragt werden könnten")}
         elif art == "shr":
             url = RECHTSBUCH.format(nr)
             e = abfrage.holen(f"rechtsbuch_{nr}", url, "application/json", _rechtsbuch_json)
@@ -393,6 +451,14 @@ def pruefen_lauf(conn, laws, stand, abfrage):
             m = re.search(r"fedlex\.admin\.ch/eli/(cc/[^/\s]+/[^/\s]+)", law["source_note"] or "")
             z = dict(fedlex_auswerten(e, gelesen, tag, labels, m.group(1) if m else None),
                      quelle="fedlex", abfrage=e.get("url") or url, geprueft_am=tag)
+            if z["ergebnis"] == "nicht_gefunden" and m:
+                # the act is not classified under its SR number at Fedlex: ask for the act the databank read
+                url = fedlex_url(FEDLEX_ELI % m.group(1))
+                e = abfrage.holen(f"fedlex_eli_{nr}", url, "application/sparql-results+json", _sparql_json)
+                tag = e.get("abgerufen") or heute
+                z = dict(fedlex_auswerten(e, gelesen, tag, labels, m.group(1)),
+                         quelle="fedlex", abfrage=e.get("url") or url, geprueft_am=tag)
+                z.setdefault("details", {})["ueber_eli"] = "Fedlex führt den Erlass nicht unter der SR-Nummer; gefragt über das ELI"
         if z["ergebnis"] == "stand_unbekannt":
             z["grund"] = ("Der gelesene Stand ist nicht belegt (gesetz_stand: "
                           + (f"{gs['status']} — {gs['grund']}" if gs else "keine Zeile") + ")")
@@ -415,7 +481,7 @@ def bericht(conn, neu):
         "FROM data_field_legal_basis d JOIN article a ON a.id=d.article_id "
         "JOIN data_field f ON f.id=d.data_field_id GROUP BY a.law_id")}
     namen = {r[0]: (r[1] or r[2], r[3]) for r in conn.execute(
-        "SELECT id, short_title, title, COALESCE(cantonal_ref, 'SR ' || sr_number) FROM law")}
+        "SELECT id, short_title, title, COALESCE(cantonal_ref, 'SR ' || sr_number, 'CELEX ' || celex) FROM law")}
     def zaehle(ids):
         c = {}
         for i in ids:

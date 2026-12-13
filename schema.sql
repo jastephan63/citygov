@@ -51,13 +51,16 @@ CREATE TABLE IF NOT EXISTS law (
     title              TEXT NOT NULL,
     short_title        TEXT,
     jurisdiction_level TEXT NOT NULL
-        CHECK (jurisdiction_level IN ('federal','cantonal','communal')),
+        CHECK (jurisdiction_level IN ('federal','cantonal','communal','eu')),   -- 'eu': an EU act the DVSH names
+                                       -- (CELEX number in celex, edition in source_note; no SR/SHR number)
     sr_number          TEXT,           -- SR number (federal); some cantonal rows also carry their
                                        -- SHR number here — the level is jurisdiction_level
     cantonal_ref       TEXT,           -- cantonal systematic ref; NULL if n/a
     source_note        TEXT,
     last_checked       TEXT NOT NULL DEFAULT 'UNVERIFIED'   -- conv 6
-, governance INTEGER DEFAULT 0);
+, governance INTEGER DEFAULT 0
+, celex TEXT CHECK (celex IS NULL OR jurisdiction_level = 'eu'));   -- CELEX number of an EU act (32009R1069):
+                                       -- its reference in citations «CELEX 32009R1069», like «SR …» / «SHR …»
 
 CREATE TABLE IF NOT EXISTS article (
     id           INTEGER PRIMARY KEY,

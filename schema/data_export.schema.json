@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "data_export.json",
- "description": "Struktur von data_export.json, Version 4.2.0. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
+ "description": "Struktur von data_export.json, Version 4.3.0. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
  "$ref": "#/$defs/datei",
  "$defs": {
   "datei": {
@@ -2223,6 +2223,9 @@
                "null"
               ]
              },
+             "celex": {
+              "type": "null"
+             },
              "jurisdiction": {
               "type": "string"
              },
@@ -2257,6 +2260,7 @@
              "article_no",
              "artikel_kennung",
              "cantonal_ref",
+             "celex",
              "jurisdiction",
              "last_checked",
              "law_id",
@@ -7493,6 +7497,9 @@
         "communal": {
          "type": "string"
         },
+        "eu": {
+         "type": "string"
+        },
         "federal": {
          "type": "string"
         },
@@ -7503,6 +7510,7 @@
        "required": [
         "cantonal",
         "communal",
+        "eu",
         "federal",
         "interkantonal"
        ],
@@ -7945,6 +7953,9 @@
         "communal": {
          "type": "string"
         },
+        "eu": {
+         "type": "string"
+        },
         "federal": {
          "type": "string"
         },
@@ -7955,6 +7966,7 @@
        "required": [
         "cantonal",
         "communal",
+        "eu",
         "federal",
         "interkantonal"
        ],
@@ -9645,6 +9657,12 @@
          "null"
         ]
        },
+       "celex": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
        "id": {
         "type": "integer"
        },
@@ -9677,6 +9695,7 @@
       "required": [
        "articles",
        "cantonal_ref",
+       "celex",
        "id",
        "jurisdiction_level",
        "kennung",

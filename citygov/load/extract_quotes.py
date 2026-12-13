@@ -14,7 +14,9 @@ first span of a number wins, the real Art. 26 was lost. Excerpts are capped,
 repeating page headers are stripped, and the DB write follows the usual
 staging -> validate -> swap pattern. A federal article the PDF segmentation does not
 find (lettered numbers such as «Art. 66a» set as superscript) is taken from the Fedlex
-XML next to the PDF (<SR>.xml) when there is one.
+XML next to the PDF (<SR>.xml) when there is one. An EU act (law.celex) has no PDF: its
+articles come from the Cellar XHTML ../Gesetze/EU/<CELEX>.xhtml, read by ingest_eu.artikel
+(heading and text of the article, the annexes excluded).
 
     python3 scripts/extract_quotes.py <fed-pdf-dir>
 """
@@ -22,6 +24,7 @@ import json, os, re, shutil, sys
 from citygov.core.common import ROOT, DB_PATH, connect
 from citygov.checks.validate_db import validate
 from citygov.load.ingest_laws import XREF, LAWABBR   # the cross-reference tests of the full-text reader
+from citygov.load.ingest_eu import artikel as eu_artikel
 
 HERE = os.path.join(ROOT, "scripts")   # the folder scripts/, as before the move to citygov/load/
 ARTLINE = re.compile(r"^(Art\.|§)\s*(\d+)([a-z]{0,6})\b\.?\s*(.*)$")
@@ -157,11 +160,12 @@ def spans_aus_zeilen(zeilen):
     return spans
 
 
-def xml_spans(path):
+def xml_spans(path, cap=CAP):
     """{'Art. N': text} from a Fedlex Akoma-Ntoso XML next to the federal PDF (<SR>.xml): heading and
     paragraphs of every article, footnotes (<authorialNote>) removed, inline tags joined without a
     space («<b>Art. 66</b><i>a</i>» is «Art. 66a»). Only a fallback for an article the PDF
-    segmentation did not find (lettered numbers set as superscript)."""
+    segmentation did not find (lettered numbers set as superscript). cap=None: the whole text
+    (the quote gate of migrate_2026_12_13b.py)."""
     import html as H
     x = open(path, encoding="utf-8").read()
     x = re.sub(r"<authorialNote\b.*?</authorialNote>", "", x, flags=re.S)
@@ -174,9 +178,10 @@ def xml_spans(path):
         if not num:
             continue
         no = re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", "", num.group(1)))).strip()
+        no = re.sub(r"^(Art\.|§)\s*", r"\1 ", no)       # «<b>Art.</b><b>76</b><i>a</i>» (ATSG) -> «Art. 76a»
         t = txt(body[num.end():])
         if no and t and no not in out:
-            out[no] = t[:CAP]
+            out[no] = t[:cap] if cap else t
     return out
 
 
@@ -190,24 +195,33 @@ def main():
     shutil.copy2(DB_PATH, st)
     c = connect(st)
     # Every law that has at least one article cited by a data-field legal basis.
-    laws = c.execute("""SELECT DISTINCT l.id lid, l.sr_number sr, l.cantonal_ref cr FROM law l
+    laws = c.execute("""SELECT DISTINCT l.id lid, l.sr_number sr, l.cantonal_ref cr, l.celex celex FROM law l
         JOIN article a ON a.law_id=l.id
         JOIN data_field_legal_basis d ON d.article_id=a.id""").fetchall()
     filled = missing = nolaw = 0
     for L in laws:
         pdf = None
-        if L["sr"] and os.path.exists(os.path.join(feddir, L["sr"] + ".pdf")):
+        if L["celex"]:
+            eu = os.path.join(ROOT, "..", "Gesetze", "EU", L["celex"] + ".xhtml")
+            if not os.path.exists(eu):
+                nolaw += 1
+                continue
+            spans = {a["no"]: re.sub(r"\s+", " ", (a["heading"] + " " + a["text"]).strip())[:CAP]
+                     for a in eu_artikel(eu)}
+            xspans = {}
+        elif L["sr"] and os.path.exists(os.path.join(feddir, L["sr"] + ".pdf")):
             pdf = os.path.join(feddir, L["sr"] + ".pdf")
         elif L["cr"]:
             f = idx.get(L["cr"].replace("SHR ", ""))
             if f and os.path.exists(os.path.join(ROOT, "..", "Gesetze", f)):
                 pdf = os.path.join(ROOT, "..", "Gesetze", f)
-        if not pdf:
-            nolaw += 1
-            continue
-        spans = segments(pdf)
-        xml = os.path.splitext(pdf)[0] + ".xml"
-        xspans = xml_spans(xml) if L["sr"] and os.path.exists(xml) else {}
+        if not L["celex"]:
+            if not pdf:
+                nolaw += 1
+                continue
+            spans = segments(pdf)
+            xml = os.path.splitext(pdf)[0] + ".xml"
+            xspans = xml_spans(xml) if L["sr"] and os.path.exists(xml) else {}
         # The DB may say 'Art. 4' where the PDF says '§ 4' (or vice versa):
         # look up the exact key first, then the same number with the other kind.
         for a in c.execute("""SELECT a.id, a.article_no FROM article a

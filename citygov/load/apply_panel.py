@@ -157,7 +157,7 @@ def recht(panel, outs):
                                  "over_collection": bool(f["over_collection"]) and not f["cites"]})
             else:   # an existing field of a ported edition keeps the citations the databank holds
                 cites = [{"cref": r2["cref"], "article_no": r2["article_no"]} for r2 in c.execute(
-                    "SELECT COALESCE(l.cantonal_ref, 'SR ' || l.sr_number) cref, a.article_no FROM data_field_legal_basis lb "
+                    "SELECT COALESCE(l.cantonal_ref, 'SR ' || l.sr_number, 'CELEX ' || l.celex) cref, a.article_no FROM data_field_legal_basis lb "
                     "JOIN article a ON a.id=lb.article_id JOIN law l ON l.id=a.law_id WHERE lb.data_field_id=?", [row["id"]])]
                 mappings.append({"data_field": row["name"], "cites": cites, "over_collection": bool(row["no_basis"]) and not cites})
         schreibe(os.path.join(Z, f"{fid}.json"), {"form_id": fid, "mappings": mappings})

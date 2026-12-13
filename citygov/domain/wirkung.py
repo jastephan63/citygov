@@ -64,7 +64,7 @@ LABELS = {
     "pruef_quelle": {"rechtsbuch": "Schaffhauser Rechtsbuch", "fedlex": "Fedlex", "keine": "keine Quelle"},
     "ergebnis": {"aktuell": "gelesener Stand ist in Kraft", "neuer_stand": "neuere Fassung in Kraft",
                  "aufgehoben": "laut Quelle aufgehoben", "stand_unbekannt": "nicht vergleichbar: gelesener Stand unbekannt",
-                 "nicht_gefunden": "bei der Quelle nicht gefunden", "nicht_pruefbar": "nicht prüfbar: keine amtliche Nummer",
+                 "nicht_gefunden": "bei der Quelle nicht gefunden", "nicht_pruefbar": "nicht geprüft (Grund beim Gesetz)",
                  "fehler": "Abfrage fehlgeschlagen", "unklar": "Antwort nicht vergleichbar", "nicht_geprueft": "noch nicht geprüft"},
 }
 # who acts next (labels.TON): a newer edition means the databank re-reads the cited articles
@@ -83,6 +83,8 @@ def _nummer(l):
         return "SR " + l["sr_number"]
     if l["cantonal_ref"]:
         return l["cantonal_ref"]
+    if l["jurisdiction_level"] == "eu" and l.get("celex"):
+        return "CELEX " + l["celex"]
     return None
 
 
@@ -109,7 +111,7 @@ def _grundlagen(conn):
                               "JOIN article a ON a.id=lb.article_id ORDER BY lb.id")
     g["artikel"] = {r["id"]: r for r in _rows(conn, "SELECT id, law_id, article_no, heading FROM article")}
     g["gesetze"] = {r["id"]: r for r in _rows(conn, "SELECT id, title, short_title, jurisdiction_level, sr_number, "
-                                                    "cantonal_ref FROM law")}
+                                                    "cantonal_ref, celex FROM law")}
     w = {}
     for r in _rows(conn, "SELECT article_id FROM data_rule"):
         w.setdefault(r["article_id"], {}).setdefault("regeln", 0)

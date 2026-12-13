@@ -225,6 +225,10 @@ def datei_waehlen(law, index):
         if not os.path.isfile(os.path.join(GESETZE_DIR, rel)):
             return None, None, None, f"Datei {rel} fehlt"
         return rel, ("rechtsbuch_api" if rel.endswith("-rechtsbuch.de.pdf") else "gesetzessammlung"), eintrag, None
+    if law["jurisdiction_level"] == "eu":
+        # read from the German XHTML of the EU Publications Office (../Gesetze/EU, ingest_eu.py): no PDF
+        # head to read a Stand from; source_note names the edition («Fassung d.m.yyyy» or «Fassung des Amtsblatts»)
+        return None, None, None, "EU-Recht: keine PDF-Datei, die Fassung nennt law.source_note"
     return None, None, None, "kein Erlass mit amtlicher Nummer"
 
 
@@ -305,6 +309,8 @@ def zeile(conn, law, index, pdf_texte, zitiert):
         unlesbar = [b["roh"] for b in belege if b["quelle"] in EINLESEN and "(Stand" in b["roh"] and not b.get("stand")]
         if unlesbar:
             gruende.append("Stand-Vermerk beim Einlesen ist kein lesbarer Kalendertag: " + " | ".join(unlesbar))
+        elif law["jurisdiction_level"] == "eu" and "Fassung des Amtsblatts" in (law["source_note"] or ""):
+            gruende.append("gelesen in der Fassung des Amtsblatts, ohne Konsolidierungsdatum (law.source_note)")
         else:
             gruende.append("beim Einlesen kein Stand vermerkt")
         for b in belege:
@@ -428,9 +434,19 @@ def urllib_unquote(s):
     return unquote_plus(s)
 
 
+def _ueber_eli(r, law):
+    """A Fedlex row asked through the ELI fallback of check_gesetz_stand.py: details.ueber_eli is set and the
+    query names the act whose ELI law.source_note gives (the SR number finds no act at Fedlex)."""
+    import urllib.parse
+    d = _json(r["details"], dict) or {}
+    m = re.search(r"fedlex\.admin\.ch/eli/(cc/[^/\s]+/[^/\s]+)", law["source_note"] or "")
+    return bool(d.get("ueber_eli") and m and urllib.parse.quote_plus(
+        f"<https://fedlex.data.admin.ch/eli/{m.group(1)}>") in (r["abfrage"] or ""))
+
+
 def _pruefen_pruefung(conn):
     fehler = []
-    laws = {r["id"]: r for r in conn.execute("SELECT id, jurisdiction_level, sr_number, cantonal_ref FROM law")}
+    laws = {r["id"]: r for r in conn.execute("SELECT id, jurisdiction_level, sr_number, cantonal_ref, source_note FROM law")}
     for r in conn.execute(f"SELECT * FROM {PRUEFTABELLE} ORDER BY law_id, geprueft_am"):
         wo = f"gesetz_stand_pruefung law {r['law_id']} {r['geprueft_am']}"
         law = laws.get(r["law_id"])
@@ -450,8 +466,8 @@ def _pruefen_pruefung(conn):
         if r["quelle"] == "rechtsbuch" and r["abfrage"] != f"https://rechtsbuch.sh.ch/api/de/texts_of_law/{nr}":
             fehler.append(f"{wo}: abfrage is not the Rechtsbuch address of SHR {nr}")
         if r["quelle"] == "fedlex" and not ((r["abfrage"] or "").startswith("https://fedlex.data.admin.ch/sparqlendpoint?")
-                                            and f"%22{nr}%22" in (r["abfrage"] or "")):
-            fehler.append(f"{wo}: abfrage is not a Fedlex query for SR {nr}")
+                                            and (f"%22{nr}%22" in (r["abfrage"] or "") or _ueber_eli(r, law))):
+            fehler.append(f"{wo}: abfrage is not a Fedlex query for SR {nr} (nor for the act law.source_note names)")
         if r["quelle"] == "keine" and (r["abfrage"] is not None or r["ergebnis"] != "nicht_pruefbar"):
             fehler.append(f"{wo}: without a source only ergebnis nicht_pruefbar and no abfrage")
         for k in ("stand_gelesen", "stand_aktuell"):
@@ -551,7 +567,7 @@ def zusammenfassung(neu, conn):
     zitiert = [i for i in alle if i in zit]
     zeilen = [f"Gesetze: {len(alle)} — {zaehle(alle)}",
               f"  davon von Datenfeldern zitiert: {len(zitiert)} — {zaehle(zitiert)}"]
-    for ebene in ("cantonal", "federal", "communal"):
+    for ebene in ("cantonal", "federal", "communal", "eu"):
         ids = [i for i in zitiert if lvl.get(i) == ebene]
         if ids:
             n_zit = sum(zit[i][0] for i in ids)

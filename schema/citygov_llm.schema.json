@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "citygov_llm.json",
- "description": "Struktur von citygov_llm.json, Version 1.8.1. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
+ "description": "Struktur von citygov_llm.json, Version 1.9.0. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
  "$ref": "#/$defs/datei",
  "$defs": {
   "datei": {
@@ -1214,6 +1214,9 @@
           "communal": {
            "type": "string"
           },
+          "eu": {
+           "type": "string"
+          },
           "federal": {
            "type": "string"
           },
@@ -1224,6 +1227,7 @@
          "required": [
           "cantonal",
           "communal",
+          "eu",
           "federal",
           "interkantonal"
          ],
@@ -1666,6 +1670,9 @@
           "communal": {
            "type": "string"
           },
+          "eu": {
+           "type": "string"
+          },
           "federal": {
            "type": "string"
           },
@@ -1676,6 +1683,7 @@
          "required": [
           "cantonal",
           "communal",
+          "eu",
           "federal",
           "interkantonal"
          ],
@@ -3887,6 +3895,9 @@
                   "null"
                  ]
                 },
+                "celex": {
+                 "type": "null"
+                },
                 "citation_detail": {
                  "type": "null"
                 },
@@ -3913,6 +3924,7 @@
                 "article_no",
                 "artikel_kennung",
                 "cantonal_ref",
+                "celex",
                 "citation_detail",
                 "jurisdiction",
                 "law_short",

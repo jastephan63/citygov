@@ -323,6 +323,9 @@ def jur_of_ref(x, label, local=None):
         return "Bund"
     if re.match(r"(?i)(interkantonale?s?|konkordat)\b", label):
         return "interkantonal"
+    if (re.search(r"(^|[/.])eur-lex\.europa\.eu|(^|[/.])data\.europa\.eu|(^|[/.])publications\.europa\.eu", url)
+            or re.match(r"(?i)(verordnung|durchführungsverordnung|delegierte verordnung|richtlinie|beschluss)\s*\((eu|eg|ewg)\)", label)):
+        return "EU"
     for a in abbrs_of(label):
         j = LABELS.JUR.get(LAWJUR.get(a.lower())) or (local or {}).get(a.lower())
         if j:
@@ -348,15 +351,16 @@ def basis_label(d):
     bs = d.get("basis_state")
     if bs == "artikel" and d.get("legal_basis"):
         b = d["legal_basis"][0]
-        nr = b.get("sr_number") or b.get("cantonal_ref") or ""
+        nr = b.get("sr_number") or b.get("cantonal_ref") or (("CELEX " + b["celex"]) if b.get("celex") else "")
         lc = b.get("last_checked") or ""
         # the proof level of the citation as the ingest scripts set it: a federal
-        # article read from the official Fedlex text ('verified'), or an article
-        # read from the official law PDF ('Gesetze-PDF …'). The basis itself is
+        # article read from the official Fedlex text or an EU article read from the official
+        # EU text, EUR-Lex/Cellar ('verified'), or an article read from the official law PDF
+        # ('Gesetze-PDF …'). The basis itself is
         # «artikel» (geklärt); an unverified quote still leaves the Databank a
         # check to do, so the badge takes the tone of the proof level
         if lc == "verified":
-            prov, lv = "verifiziert (Fedlex)", "verified"
+            prov, lv = ("verifiziert (EUR-Lex)" if b.get("jurisdiction") == "eu" else "verifiziert (Fedlex)"), "verified"
         elif lc.startswith("Gesetze-PDF"):
             prov, lv = ("Quelle SHR-PDF" if b.get("jurisdiction") == "cantonal" else "Quelle Gesetzes-PDF"), "quelle_pdf"
         else:
@@ -738,7 +742,7 @@ def legend_html():
     return ("<div class='legend'><b>Legende</b>" + ton_key_html()
             + "<div><b>Kennzeichen, keine Bewertung</b> (weiss, umrandet): ⛨ = besonders schützenswerte Personendaten · "
             "↺ = das Einwohnerregister führt diese Angabe bereits (Once-Only, nur Daten natürlicher Personen; gezählt je Teilfeld) · "
-            "Bund / Kanton / interkantonal = Rechtsebene des Erlasses; Ebene offen = die Ebene lässt sich aus dem "
+            "Bund / Kanton / interkantonal / EU = Rechtsebene des Erlasses; Ebene offen = die Ebene lässt sich aus dem "
             "DVSH-Eintrag nicht belegen (kein amtlicher Link, keine SR-/SHR-Nummer, kein bekannter Kurztitel).</div>"
             "<div><b>Violett, gestrichelt:</b> eSH = Entwurf eines kantonalen Standards, kein offizieller eCH-Standard.</div>"
             f"<div><b>Handlungsbedarf nach Priorität:</b> {tiers} — innerhalb einer Stufe in fester Reihenfolge.</div>"
@@ -776,8 +780,8 @@ def foot_html():
     if xs.get("date"):
         bits.append(f"eCH-XSD-Abgleich {fmt_date(xs['date'])} ({pl(xs.get('n') or 0, 'Standard', 'Standards')})")
     z = ZITATE or {}
-    zit = (f" Zitate der Rechtsgrundlagen: {nf(z.get('verifiziert'))} verifiziert (Bundesrecht, aus dem amtlichen "
-           f"Fedlex-Text gelesen) · {nf(z.get('quelle_pdf'))} aus dem amtlichen Gesetzes-PDF gelesen (kantonales Recht: "
+    zit = (f" Zitate der Rechtsgrundlagen: {nf(z.get('verifiziert'))} verifiziert (Bundesrecht bzw. EU-Recht, aus dem amtlichen "
+           f"Text bei Fedlex bzw. EUR-Lex gelesen) · {nf(z.get('quelle_pdf'))} aus dem amtlichen Gesetzes-PDF gelesen (kantonales Recht: "
            f"Schaffhauser Rechtsbuch) · {nf(z.get('unverifiziert'))} unverifiziert." if z else "")
     return ("<div class='foot'>Quelle: citygov.db (Feld-Schicht kuratiert; Rechtsgrundlagen gegen die amtlichen Gesetzestexte geprüft; "
             "eCH aus den offiziellen XSDs; Empfänger und Fristen nur mit Artikel-Beleg). Offene Punkte sind Lücken — noch zu "

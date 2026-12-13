@@ -10,9 +10,12 @@ then record that article with its provenance.
     python3 scripts/extract_law.py ../Gesetze/120.100-3-1.de-1.pdf            # full text
     python3 scripts/extract_law.py ../Gesetze/120.100-3-1.de-1.pdf --index    # Art./§ headings
     python3 scripts/extract_law.py ../Gesetze/120.100-3-1.de-1.pdf --grep Meldepflicht
+    python3 scripts/extract_law.py ../Gesetze/EU/32009R1069.xhtml --index           # an EU act (Cellar XHTML)
 
 The header line of each SHR PDF carries the systematic number and the "Stand"
-(version date) — record both as the citation provenance.
+(version date) — record both as the citation provenance. An EU act is read from the German XHTML
+of the EU Publications Office (../Gesetze/EU/<CELEX>.xhtml, ingest_eu.py): one line per paragraph
+of the page, tags removed; its articles are the lines «Artikel N».
 """
 import argparse
 import os
@@ -49,6 +52,17 @@ def extract_text(pdf_path):
     return txt
 
 
+def extract_xhtml(path):
+    """The text of an XHTML law page: one line per block (p, div, tr, li, h1-h6, br), tags removed."""
+    import html as H
+    x = open(path, encoding="utf-8", errors="replace").read()
+    x = re.sub(r'src="data:[^"]*"', "", x)
+    x = re.sub(r"(?is)<(script|style|head)\b.*?</\1>", "", x)
+    x = re.sub(r"(?i)<br\s*/?>|</(?:p|div|tr|li|h[1-6]|table)>", "\n", x)
+    x = H.unescape(re.sub(r"<[^>]+>", " ", x)).replace("\xa0", " ")
+    return "\n".join(re.sub(r"[ \t]+", " ", ln).strip() for ln in x.splitlines() if ln.strip())
+
+
 def header(txt):
     lines = [l.strip() for l in txt.splitlines() if l.strip()][:4]
     return " | ".join(lines)
@@ -57,7 +71,7 @@ def header(txt):
 def article_index(txt):
     """Yield (line_no, heading) for Art. N / § N markers."""
     for i, line in enumerate(txt.splitlines(), 1):
-        if re.match(r"^\s*(Art\.\s*\d+[a-z]?|§\s*\d+[a-z]?)(\s|$)", line):
+        if re.match(r"^\s*(Art\.\s*\d+[a-z]?|§\s*\d+[a-z]?)(\s|$)", line) or re.match(r"^\s*Artikel\s+\d+[a-z]*\s*$", line):
             yield i, line.strip()
 
 
@@ -70,7 +84,7 @@ def main():
     if not os.path.exists(args.pdf):
         print(f"no such file: {args.pdf}", file=sys.stderr); sys.exit(2)
 
-    txt = extract_text(args.pdf)
+    txt = extract_xhtml(args.pdf) if args.pdf.lower().endswith((".xhtml", ".html")) else extract_text(args.pdf)
     if not txt:
         print("could not extract text (PDFKit/osascript unavailable or scanned image)",
               file=sys.stderr)

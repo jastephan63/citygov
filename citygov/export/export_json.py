@@ -1260,7 +1260,7 @@ def build(conn):
     # (unverifiziert)') are no laws; the migration removed them, this keeps
     # a re-run of the old tool from reintroducing them into the surfaces
     laws = rows(conn, "SELECT id,slug,title,short_title,jurisdiction_level,sr_number,"
-                      "cantonal_ref,last_checked FROM law "
+                      "cantonal_ref,celex,last_checked FROM law "
                       "WHERE last_checked IS NULL OR last_checked != 'zitiert (unverifiziert)'")
     articles = rows(conn, "SELECT id,law_id,article_no,heading,last_checked FROM article")
     forms = rows(conn, "SELECT id,service_id,title,actual_purpose,title_content_mismatch,"
@@ -1287,13 +1287,14 @@ def build(conn):
     try:
         df_lb = {}
         for lb in rows(conn, "SELECT dflb.data_field_id did, a.id aid, a.article_no, a.heading, a.text_excerpt, "
-                             "l.id lid, l.title, l.short_title, l.jurisdiction_level, l.sr_number, l.cantonal_ref, "
+                             "l.id lid, l.title, l.short_title, l.jurisdiction_level, l.sr_number, l.cantonal_ref, l.celex, "
                              "a.last_checked, dflb.relation FROM data_field_legal_basis dflb "
                              "JOIN article a ON a.id=dflb.article_id JOIN law l ON l.id=a.law_id"):
             df_lb.setdefault(lb["did"], []).append({
                 "law_id": lb["lid"], "article_id": lb["aid"],     # the key of wirkung.gesetze[].artikel[]
                 "jurisdiction": lb["jurisdiction_level"], "law_short": lb["short_title"],
                 "law_title": lb["title"], "sr_number": lb["sr_number"], "cantonal_ref": lb["cantonal_ref"],
+                "celex": lb["celex"],
                 "article_no": lb["article_no"], "article_heading": lb["heading"],
                 "quote": (lb["text_excerpt"] or "")[:1600],
                 "last_checked": lb["last_checked"], "relation": lb["relation"]})
@@ -2338,7 +2339,8 @@ def build(conn):
     for l in laws:
         for a in l["articles"]:
             if a["last_checked"] != "verified":
-                todo.append((l["jurisdiction_level"], l["title"], l["sr_number"] or l["cantonal_ref"],
+                todo.append((l["jurisdiction_level"], l["title"],
+                             l["sr_number"] or l["cantonal_ref"] or (("CELEX " + l["celex"]) if l.get("celex") else None),
                              a["article_no"], a["heading"], a["last_checked"]))
 
     # one stamp: every surface and export built from this file repeats it
@@ -2346,10 +2348,11 @@ def build(conn):
     datenstand["build"] = now[:10]
     data = {
         "generated_at": now,
-        # the levels as the ingest scripts set them (ingest_fed.py / ingest_bigcode.py
-        # write 'verified', ingest_laws.py writes 'Gesetze-PDF SHR … (Stand …)')
+        # the levels as the ingest scripts set them (ingest_fed.py / ingest_bigcode.py /
+        # ingest_eu.py write 'verified', ingest_laws.py writes 'Gesetze-PDF SHR … (Stand …)')
         "verification_note": "Verifikationsstufen der Zitate (last_checked): 'verified' = Artikel des "
-                             "Bundesrechts, beim Einlesen aus dem amtlichen Fedlex-Text gelesen "
+                             "Bundesrechts, beim Einlesen aus dem amtlichen Fedlex-Text gelesen, oder des "
+                             "EU-Rechts aus dem amtlichen Text der EU (EUR-Lex, Cellar) "
                              "(Dashboard: «verifiziert»); 'Gesetze-PDF SHR … (Stand …)' = Artikel aus "
                              "dem amtlichen Gesetzes-PDF gelesen, für kantonales Recht aus dem "
                              "Schaffhauser Rechtsbuch (Dashboard: «Quelle SHR-PDF»); 'UNVERIFIED' = "
