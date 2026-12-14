@@ -91,7 +91,7 @@ def xml_struktur(path):
 
 def articles_xml(path):
     """[{no, heading}] from a Fedlex Akoma-Ntoso XML: the <num> and <heading> of every
-    <article> of the act's body (annexes excluded), footnotes (<authorialNote>) removed; an article
+    <article> of the act's body (annexes and the final/transitional provisions «disp_…» excluded), footnotes (<authorialNote>) removed; an article
     without its own heading takes the Randtitel of its enclosing marginal level (xml_struktur), only
     then its first words; a repealed article and a renumbering stub without text are skipped. Inline
     tags join without a space, so «<b>Art. 66</b><i>a</i>» is «Art. 66a»; «<b>Art.</b><b>76</b><i>a</i>»
@@ -109,6 +109,10 @@ def articles_xml(path):
         eid = re.search(r'\beId="([^"]*)"', m.group(1))
         if im_body and (not eid or eid.group(1) not in im_body):
             continue                                              # an annex article
+        if eid and eid.group(1).startswith("disp"):
+            continue        # final/transitional provisions (ZGB Schlusstitel and the earlier wording it reproduces,
+                            # OR Schlussbestimmungen): they number from Art. 1 again — a repealed article of the act
+                            # must not be filled with a same-numbered provision there (ZGB Art. 180, 9a, 10 …)
         body = m.group(2)
         num = re.search(r"<num\b[^>]*>(.*?)</num>", body, re.S)
         # «Art. 66 a» (inline tags read as spaces) would fail the pattern and drop every lettered article

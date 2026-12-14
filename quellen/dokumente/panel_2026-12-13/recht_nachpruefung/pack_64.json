@@ -1,0 +1,254 @@
+{
+ "urteil": {
+  "formulare": [
+   {
+    "form_id": 505,
+    "felder": [
+     {
+      "id": 5924,
+      "name": "Produkt",
+      "cites": [
+       {
+        "cref": "SR 510.62",
+        "article_no": "Art. 10",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SHR 211.440",
+        "article_no": "§ 19",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SR 510.62",
+        "article_no": "Art. 33",
+        "beleg": "Jede Person kann von den vom Kanton als zuständig bezeichneten Stellen beglaubigte Auszüge aus der amtlichen Vermessung ausstellen lassen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "gesetz_fehlt": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "grund": "GeoIG Art. 33 ergänzt: Jede Person kann bei der vom Kanton bezeichneten Stelle beglaubigte Auszüge aus der amtlichen Vermessung ausstellen lassen; die bestellte Katasterkopie ist ein solcher Auszug. GeoIG Art. 10 und Dekret SHR 211.440 § 19 bleiben."
+     }
+    ]
+   },
+   {
+    "form_id": 506,
+    "felder": [
+     {
+      "id": 5956,
+      "name": "ZEMIS-NR.",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "gesetz_fehlt": "SR 142.51",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "grund": "Bleibt zu ermitteln: Die ZEMIS-Nummer ist die Personennummer im Zentralen Migrationsinformationssystem nach BGIAN (SR 142.51) und ZEMIS-Verordnung (SR 142.513). AIG Art. 41 und 90 nennen sie für die Verlustmeldung nicht, VZAE Art. 65 nur für die Meldung einer Erwerbstätigkeit."
+     }
+    ]
+   },
+   {
+    "form_id": 507,
+    "felder": [
+     {
+      "id": 5960,
+      "name": "ZEMIS-NR.",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "gesetz_fehlt": "SR 142.51",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "grund": "Bleibt zu ermitteln: Die ZEMIS-Nummer ist die Personennummer im Zentralen Migrationsinformationssystem nach BGIAN (SR 142.51) und ZEMIS-Verordnung (SR 142.513). AIG Art. 90 nennt sie für die Meldung einer Namens- oder Nationalitätsänderung nicht, VZAE Art. 65 nur für eine Erwerbstätigkeit."
+     }
+    ]
+   },
+   {
+    "form_id": 508,
+    "felder": [
+     {
+      "id": 5966,
+      "name": "ZEMIS-Nummer",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "gesetz_fehlt": "SR 142.51",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "grund": "Bleibt zu ermitteln: Die ZEMIS-Nummer ist die Personennummer im Zentralen Migrationsinformationssystem nach BGIAN (SR 142.51) und ZEMIS-Verordnung (SR 142.513). AIG Art. 33 und 90 sowie VZAE Art. 59 nennen sie für das Verlängerungsgesuch nicht, VZAE Art. 65 nur für eine Erwerbstätigkeit."
+     }
+    ]
+   }
+  ],
+  "geprueft": [
+   {
+    "id": 5924,
+    "cref": "SR 510.62",
+    "article_no": "Art. 10",
+    "urteil": "passt",
+    "grund": "Die Katasterkopie besteht aus Daten der amtlichen Vermessung, also Geobasisdaten des Bundesrechts; Art. 10 macht sie jeder Person zugänglich. Gleiches Verfahren (Abgabe an Private), DVSH nennt das GeoIG."
+   },
+   {
+    "id": 5924,
+    "cref": "SHR 211.440",
+    "article_no": "§ 19",
+    "urteil": "passt",
+    "grund": "§ 19 Abs. 1 lässt das Amt für Geoinformation die Daten der amtlichen Vermessung abgeben, Abs. 3 regelt beglaubigte Auszüge; das ist genau das bestellte Produkt. DVSH nennt das Dekret."
+   }
+  ],
+  "items": [
+   {
+    "key": "i2019",
+    "status": "umgesetzt",
+    "begruendung": "Alle 29 Felder von 505 sind eingestuft. Produkt 5924 ist an GeoIG Art. 10 und 33 sowie Dekret SHR 211.440 § 19 zitiert: Die Katasterkopie ist ein beglaubigter Auszug aus Daten der amtlichen Vermessung, die das Amt für Geoinformation abgibt. GeoIG Art. 10, 12 und 33 und Dekret § 19 nennen Gemeinde, Ausschnitt, Adresse, Grundbuchnummer, Anzahl und Massstab (5925–5930) nicht; diese Felder sind aufgabe. Die Adress- und Abwicklungsfelder 5931–5952 sind aufgabe, nur Anrede 5933/5945 und Mobil 5942 sind ohne."
+   }
+  ],
+  "hinweis": "Pack 64 enthält keine befunde_pruefung; es war also kein Befund anzuwenden oder abzulehnen. (A) Die beiden am 13.12. hinzugefügten Zitate auf Produkt 5924 (GeoIG Art. 10, Dekret SHR 211.440 § 19) passen, die Belege stehen wörtlich im amtlichen Text. Neu dazu kommt GeoIG Art. 33 (beglaubigte Auszüge aus der amtlichen Vermessung): Laut DVSH-Ablauf druckt und beglaubigt das Amt für Geoinformation den Plan. Item i2019 ist entsprechend nachgeführt. (B) Kein Zitat im Pack ist als veraltet markiert. (C) Die übrigen 28 Felder von 505 behalten ihr Urteil (aufgabe bzw. ohne für Anrede 5933/5945 und Mobil 5942). Weder GeoIG Art. 10/12/15/33 noch Dekret § 19, KGeoIG Art. 7, KGeoIV § 13/§ 17 oder Tarif SHR 211.443 § 2 nennen Gemeinde, Grundstücksbezeichnung, Massstab, Stückzahl, Adressen oder die AGB-Bestätigung. In den Formularen 506–508 sind die Felder mit Zitat erledigt (weder neu noch veraltet). Die Urteile für SH-Nummer, E-Mail, Telefon, Bemerkungen, Ort und Datum sowie Unterschrift bleiben aufgabe: VZAE Art. 59 regelt nur die Einreichfrist des Verlängerungsgesuchs. VZAE Art. 71e betrifft die biometrische Erfassung der Unterschrift für den Ausweis, nicht die Unterschrift auf dem Gesuch. Die ZEMIS-Nummer (5956, 5960, 5966) bleibt zu ermitteln mit gesetz_fehlt SR 142.51 (BGIAN). Auch die ZEMIS-Verordnung SR 142.513 ist nicht in der Datenbank. AIG und VZAE nennen die Nummer nur in VZAE Art. 65 (Meldung einer Erwerbstätigkeit). Für das Amt bzw. den Eigentümer, nur zur Meldung, ohne Änderung am DVSH: (1) Das einzige Produkt von 505 ist eine «Katasterkopie mit Eigentümerverzeichnis». Die Eigentümerangaben sind Grundbuchdaten: Nach ZGB Art. 970 Abs. 2 darf jede Person ohne Interessennachweis Name und Identifikation des Eigentümers erfahren. Der DVSH nennt für Dienst 539 weder ZGB noch GBV. Das Zitat wurde nicht gesetzt, weil sich die Norm an das Grundbuch richtet und nicht an das Amt für Geoinformation. (2) Für die Dienste 457 (Ausländerausweis verloren), 472 (Namens-/Nationalitätsänderung melden) und 481 (Verlängerung B) führt der DVSH keine Rechtsgrundlagen, obwohl AIG und VZAE sie regeln. Die bestehenden AIG-Zitate bleiben."
+ },
+ "zweit": {
+  "formulare": [
+   {
+    "form_id": 505,
+    "felder": [
+     {
+      "id": 5924,
+      "name": "Produkt",
+      "cites": [
+       {
+        "cref": "SR 510.62",
+        "article_no": "Art. 10",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SHR 211.440",
+        "article_no": "§ 19",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SR 510.62",
+        "article_no": "Art. 33",
+        "beleg": "Jede Person kann von den vom Kanton als zuständig bezeichneten Stellen beglaubigte Auszüge aus der amtlichen Vermessung ausstellen lassen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "gesetz_fehlt": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "grund": "GeoIG Art. 33 ergänzt: Jede Person kann bei der vom Kanton bezeichneten Stelle beglaubigte Auszüge aus der amtlichen Vermessung ausstellen lassen; die bestellte Katasterkopie ist ein solcher Auszug. GeoIG Art. 10 und Dekret SHR 211.440 § 19 bleiben.",
+      "_form_id": 505,
+      "_name": "Produkt",
+      "_sens": null,
+      "_review": {
+       "urteil": "bestaetigt",
+       "grund": "GeoIG Art. 33 ergänzt: Jede Person kann bei der vom Kanton bezeichneten Stelle beglaubigte Auszüge aus der amtlichen Vermessung ausstellen lassen; die bestellte Katasterkopie ist ein solcher Auszug. GeoIG Art. 10 und Dekret SHR 211.440 § 19 bleiben."
+      }
+     }
+    ]
+   },
+   {
+    "form_id": 506,
+    "felder": [
+     {
+      "id": 5956,
+      "name": "ZEMIS-NR.",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "gesetz_fehlt": "SR 142.51",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "grund": "Bleibt zu ermitteln: Die ZEMIS-Nummer ist die Personennummer im Zentralen Migrationsinformationssystem nach BGIAN (SR 142.51) und ZEMIS-Verordnung (SR 142.513). AIG Art. 41 und 90 nennen sie für die Verlustmeldung nicht, VZAE Art. 65 nur für die Meldung einer Erwerbstätigkeit.",
+      "_form_id": 506,
+      "_name": "ZEMIS-NR.",
+      "_sens": null,
+      "_review": {
+       "urteil": "bestaetigt",
+       "grund": "Bleibt zu ermitteln: Die ZEMIS-Nummer ist die Personennummer im Zentralen Migrationsinformationssystem nach BGIAN (SR 142.51) und ZEMIS-Verordnung (SR 142.513). AIG Art. 41 und 90 nennen sie für die Verlustmeldung nicht, VZAE Art. 65 nur für die Meldung einer Erwerbstätigkeit."
+      }
+     }
+    ]
+   },
+   {
+    "form_id": 507,
+    "felder": [
+     {
+      "id": 5960,
+      "name": "ZEMIS-NR.",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "gesetz_fehlt": "SR 142.51",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "grund": "Bleibt zu ermitteln: Die ZEMIS-Nummer ist die Personennummer im Zentralen Migrationsinformationssystem nach BGIAN (SR 142.51) und ZEMIS-Verordnung (SR 142.513). AIG Art. 90 nennt sie für die Meldung einer Namens- oder Nationalitätsänderung nicht, VZAE Art. 65 nur für eine Erwerbstätigkeit.",
+      "_form_id": 507,
+      "_name": "ZEMIS-NR.",
+      "_sens": null,
+      "_review": {
+       "urteil": "bestaetigt",
+       "grund": "Bleibt zu ermitteln: Die ZEMIS-Nummer ist die Personennummer im Zentralen Migrationsinformationssystem nach BGIAN (SR 142.51) und ZEMIS-Verordnung (SR 142.513). AIG Art. 90 nennt sie für die Meldung einer Namens- oder Nationalitätsänderung nicht, VZAE Art. 65 nur für eine Erwerbstätigkeit."
+      }
+     }
+    ]
+   },
+   {
+    "form_id": 508,
+    "felder": [
+     {
+      "id": 5966,
+      "name": "ZEMIS-Nummer",
+      "cites": [],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "gesetz_fehlt": "SR 142.51",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "grund": "Bleibt zu ermitteln: Die ZEMIS-Nummer ist die Personennummer im Zentralen Migrationsinformationssystem nach BGIAN (SR 142.51) und ZEMIS-Verordnung (SR 142.513). AIG Art. 33 und 90 sowie VZAE Art. 59 nennen sie für das Verlängerungsgesuch nicht, VZAE Art. 65 nur für eine Erwerbstätigkeit.",
+      "_form_id": 508,
+      "_name": "ZEMIS-Nummer",
+      "_sens": null,
+      "_review": {
+       "urteil": "bestaetigt",
+       "grund": "Bleibt zu ermitteln: Die ZEMIS-Nummer ist die Personennummer im Zentralen Migrationsinformationssystem nach BGIAN (SR 142.51) und ZEMIS-Verordnung (SR 142.513). AIG Art. 33 und 90 sowie VZAE Art. 59 nennen sie für das Verlängerungsgesuch nicht, VZAE Art. 65 nur für eine Erwerbstätigkeit."
+      }
+     }
+    ]
+   }
+  ],
+  "geprueft": [
+   {
+    "id": 5924,
+    "cref": "SR 510.62",
+    "article_no": "Art. 10",
+    "urteil": "passt",
+    "grund": "Die Katasterkopie besteht aus Daten der amtlichen Vermessung, also Geobasisdaten des Bundesrechts; Art. 10 macht sie jeder Person zugänglich. Gleiches Verfahren (Abgabe an Private), DVSH nennt das GeoIG."
+   },
+   {
+    "id": 5924,
+    "cref": "SHR 211.440",
+    "article_no": "§ 19",
+    "urteil": "passt",
+    "grund": "§ 19 Abs. 1 lässt das Amt für Geoinformation die Daten der amtlichen Vermessung abgeben, Abs. 3 regelt beglaubigte Auszüge; das ist genau das bestellte Produkt. DVSH nennt das Dekret."
+   }
+  ],
+  "items": [
+   {
+    "key": "i2019",
+    "status": "umgesetzt",
+    "begruendung": "Alle 29 Felder von 505 sind eingestuft. Produkt 5924 ist an GeoIG Art. 10 und 33 sowie Dekret SHR 211.440 § 19 zitiert: Die Katasterkopie ist ein beglaubigter Auszug aus Daten der amtlichen Vermessung, die das Amt für Geoinformation abgibt. GeoIG Art. 10, 12 und 33 und Dekret § 19 nennen Gemeinde, Ausschnitt, Adresse, Grundbuchnummer, Anzahl und Massstab (5925–5930) nicht; diese Felder sind aufgabe. Die Adress- und Abwicklungsfelder 5931–5952 sind aufgabe, nur Anrede 5933/5945 und Mobil 5942 sind ohne."
+   }
+  ],
+  "hinweis": "Pack 64 enthält keine befunde_pruefung; es war also kein Befund anzuwenden oder abzulehnen. (A) Die beiden am 13.12. hinzugefügten Zitate auf Produkt 5924 (GeoIG Art. 10, Dekret SHR 211.440 § 19) passen, die Belege stehen wörtlich im amtlichen Text. Neu dazu kommt GeoIG Art. 33 (beglaubigte Auszüge aus der amtlichen Vermessung): Laut DVSH-Ablauf druckt und beglaubigt das Amt für Geoinformation den Plan. Item i2019 ist entsprechend nachgeführt. (B) Kein Zitat im Pack ist als veraltet markiert. (C) Die übrigen 28 Felder von 505 behalten ihr Urteil (aufgabe bzw. ohne für Anrede 5933/5945 und Mobil 5942). Weder GeoIG Art. 10/12/15/33 noch Dekret § 19, KGeoIG Art. 7, KGeoIV § 13/§ 17 oder Tarif SHR 211.443 § 2 nennen Gemeinde, Grundstücksbezeichnung, Massstab, Stückzahl, Adressen oder die AGB-Bestätigung. In den Formularen 506–508 sind die Felder mit Zitat erledigt (weder neu noch veraltet). Die Urteile für SH-Nummer, E-Mail, Telefon, Bemerkungen, Ort und Datum sowie Unterschrift bleiben aufgabe: VZAE Art. 59 regelt nur die Einreichfrist des Verlängerungsgesuchs. VZAE Art. 71e betrifft die biometrische Erfassung der Unterschrift für den Ausweis, nicht die Unterschrift auf dem Gesuch. Die ZEMIS-Nummer (5956, 5960, 5966) bleibt zu ermitteln mit gesetz_fehlt SR 142.51 (BGIAN). Auch die ZEMIS-Verordnung SR 142.513 ist nicht in der Datenbank. AIG und VZAE nennen die Nummer nur in VZAE Art. 65 (Meldung einer Erwerbstätigkeit). Für das Amt bzw. den Eigentümer, nur zur Meldung, ohne Änderung am DVSH: (1) Das einzige Produkt von 505 ist eine «Katasterkopie mit Eigentümerverzeichnis». Die Eigentümerangaben sind Grundbuchdaten: Nach ZGB Art. 970 Abs. 2 darf jede Person ohne Interessennachweis Name und Identifikation des Eigentümers erfahren. Der DVSH nennt für Dienst 539 weder ZGB noch GBV. Das Zitat wurde nicht gesetzt, weil sich die Norm an das Grundbuch richtet und nicht an das Amt für Geoinformation. (2) Für die Dienste 457 (Ausländerausweis verloren), 472 (Namens-/Nationalitätsänderung melden) und 481 (Verlängerung B) führt der DVSH keine Rechtsgrundlagen, obwohl AIG und VZAE sie regeln. Die bestehenden AIG-Zitate bleiben. Zweitprüfung: keine Korrekturen. Am amtlichen Text nachgeprüft: GeoIG Art. 33 als SR 510.62 «Art. 33» in der Tabelle, Beleg wörtlich (19 Wörter); DVSH-Ablauf «beglaubigt den Plan» bestätigt; GeoIG Art. 10 und Dekret § 19 passen; BGIAN (SR 142.51) und ZEMIS-Verordnung (SR 142.513) haben keine law_id; in AIG und VZAE kommt die ZEMIS-Personennummer nur in VZAE Art. 65 vor; alle grund-Texte ≤300 Zeichen. Zur Kenntnis für den Eigentümer: Die ZEMIS-Nummer ist in der Datenbank uneinheitlich eingestuft, auf 5805 (Formular 497) und 6100 (Formular 513) als aufgabe, auf 5956, 5960, 5966, 5992, 6018, 6043, 6060 und 7325 als zu ermitteln. Das sollte einheitlich entschieden werden, spätestens wenn BGIAN und ZEMIS-Verordnung aufgenommen sind."
+ }
+}

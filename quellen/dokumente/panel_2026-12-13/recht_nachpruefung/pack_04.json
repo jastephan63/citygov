@@ -1,0 +1,616 @@
+{
+ "urteil": {
+  "formulare": [
+   {
+    "form_id": 40,
+    "felder": [
+     {
+      "id": 3417,
+      "name": "Datum der Geschäftseröffnung",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das Eröffnungsdatum zeigt, seit wann der Betrieb besteht; daran beurteilt das Amt die nach VVV Anhang 4 verlangten Mindestzahlen pro Jahr (hergestellte, verkaufte oder reparierte Fahrzeuge).",
+      "gesetz_fehlt": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "grund": "Kein Artikel nennt das Eröffnungsdatum. VVV Art. 23 mit Anhang 4 verlangt Mindestumfänge pro Jahr, aber keine Mindest-Betriebsdauer. Das Verdikt aufgabe bleibt; die alte Begründung nannte eine Voraussetzung, die es nicht gibt, und ist berichtigt."
+     },
+     {
+      "id": 3426,
+      "name": "Beilagen zur verantwortlichen Person",
+      "cites": [
+       {
+        "cref": "SR 741.51",
+        "article_no": "Art. 74",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SR 741.31",
+        "article_no": "Art. 23",
+        "beleg": "bestehende Zitierung"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "gesetz_fehlt": null,
+      "sensitiv": "strafen_verfahren",
+      "sensitiv_beleg": "Mit dem Feld wird ein Zentralstrafregisterauszug der verantwortlichen Person eingereicht; er gibt Auskunft über strafrechtliche Verurteilungen.",
+      "grund": "Die Zitate bleiben: VZV Art. 74 und VVV Art. 23 (Abs. 1 Bst. b Gewähr, Anhang 4 Fachkenntnisse). Sensitiv war leer, das ist klar falsch: zu den Beilagen gehört der Zentralstrafregisterauszug mit Angaben über strafrechtliche Sanktionen (wie bei Feld 3709)."
+     }
+    ]
+   },
+   {
+    "form_id": 41,
+    "felder": []
+   },
+   {
+    "form_id": 42,
+    "felder": []
+   }
+  ],
+  "geprueft": [
+   {
+    "id": 3413,
+    "cref": "SR 741.31",
+    "article_no": "Art. 22",
+    "urteil": "passt",
+    "grund": "Abs. 1 zählt genau die Fahrzeugarten auf, für die der Kollektiv-Fahrzeugausweis abgegeben wird. Diese Arten stehen im Formular zur Wahl (Ziff. 1 nennt Art. 22 Abs. 1 VVV)."
+   },
+   {
+    "id": 3420,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Die Erteilung setzt die Voraussetzungen von Anhang 4 voraus, und Anhang 4 ist nach Betriebsarten gegliedert. Abs. 1 Bst. a nennt zudem die Art des Betriebes."
+   },
+   {
+    "id": 3421,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4, auf den Art. 23 verweist, bemisst weitere Ausweise nach y, der Zahl der direkt im Motorfahrzeugbereich hauptberuflich Beschäftigten."
+   },
+   {
+    "id": 3422,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4 Ziff. 18 (über Art. 23) verlangt einen eigenen Fahrzeugpark von mindestens 30 Fahrzeugen, je weiteren Ausweis 30 mehr."
+   },
+   {
+    "id": 3423,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. c verlangt von Unternehmen des Motorfahrzeuggewerbes die Versicherung nach Art. 71 Abs. 2 SVG. Das ist die Betriebshaftpflicht."
+   },
+   {
+    "id": 3423,
+    "cref": "SR 741.31",
+    "article_no": "Art. 26",
+    "urteil": "passt",
+    "grund": "Abs. 1 verlangt vom Bewerber einen besonders gekennzeichneten Versicherungsnachweis, die graue Karte im Formular."
+   },
+   {
+    "id": 3424,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4 (über Art. 23) legt je Betriebsart Mindesträume fest (Reparaturraum, Abstellplatz, Büro mit Telefon). Fotos und Grundriss belegen sie."
+   },
+   {
+    "id": 3425,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4 verlangt Fachkenntnisse und Erfahrungen des Gesuchstellers oder einer anderen im Betrieb verantwortlichen Person (Fähigkeitszeugnis). Personalien und erlernter Beruf bezeichnen diese Person."
+   },
+   {
+    "id": 3426,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. b (Gewähr für einwandfreie Verwendung) trägt die Register- und Strafregisterauszüge. Anhang 4 (Fähigkeitszeugnis, Berufsjahre) trägt Fähigkeitsausweis und Arbeitszeugnisse."
+   },
+   {
+    "id": 3427,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4 verlangt je Betriebsart einen Reparaturraum oder einen Raum für die Fahrzeugaufbereitung. Die Angaben zur eigenen oder externen Werkstatt belegen ihn."
+   },
+   {
+    "id": 3428,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4 Ziff. 2.3 und 3.3 verlangen einen Raum für Fahrzeugaufbereitung und -präsentation von mindestens 50 m2 und ein Büro mit Telefon."
+   },
+   {
+    "id": 3429,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4 legt je Betriebsart die Mindestzahl der Abstellplätze fest, z. B. Ziff. 4.3 mit mindestens weiteren fünf Fahrzeugen."
+   },
+   {
+    "id": 3431,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4 Ziff. 3.2 verlangt für den Fahrzeughandel einen Mindestverkauf pro Jahr, z. B. 40 leichte Motorwagen."
+   },
+   {
+    "id": 3432,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4 Ziff. 4–17 verlangen entgeltliche Arbeiten an einer Mindestzahl Fahrzeuge pro Jahr, die Probe- oder Überführungsfahrten notwendig machen."
+   },
+   {
+    "id": 3435,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4 zählt die direkt im Motorfahrzeugbereich hauptberuflich Beschäftigten (y). Tätigkeit, Pensum und Eintritt zeigen, wer dazu zählt."
+   },
+   {
+    "id": 3451,
+    "cref": "SHR 747.201",
+    "article_no": "§ 8",
+    "urteil": "passt",
+    "grund": "Vom DVSH genannt. Ziff. 1.2 und 1.3 bemessen die Gebühr der Schiffsprüfung im Verfahren zum Schiffsausweis nach Aussenbord- oder eingebautem Motor."
+   },
+   {
+    "id": 3451,
+    "cref": "SR 747.223.1",
+    "article_no": "Art. 14.02",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. g: Die Zulassungsurkunde muss die Art des Motors enthalten. Die BSO gilt bis zur Strassenbrücke Schaffhausen-Feuerthalen (Art. 0.01 Bst. d)."
+   },
+   {
+    "id": 3452,
+    "cref": "SR 747.223.1",
+    "article_no": "Art. 13.11a",
+    "urteil": "passt",
+    "grund": "Grenzwerte für Verbrennungsmotoren, für Dieselmotoren zusätzlich die Abgastrübung. Nach Abs. 5 wird ihre Einhaltung bei der Zulassung nachgewiesen. Benzin, Diesel oder Elektro entscheidet darüber."
+   },
+   {
+    "id": 3452,
+    "cref": "SR 747.223.1",
+    "article_no": "Art. 14.02",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. g: Die Art des Motors ist Inhalt der Zulassungsurkunde. Die Antriebsart (Benzin, Diesel, Elektro) gehört dazu."
+   },
+   {
+    "id": 3453,
+    "cref": "SR 747.201.1",
+    "article_no": "Art. 111",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. b verlangt auf dem Motor Marke, Typ, Antriebsleistung in kW und Motorennummer. Die Prüfung vor der Erteilung des Schiffsausweises (Art. 96) stellt die Einhaltung der Bauvorschriften fest."
+   },
+   {
+    "id": 3453,
+    "cref": "SR 747.223.1",
+    "article_no": "Art. 14.02",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. g nennt Fabrikat, Typ, Motornummer und Motorleistung als Inhalt der Zulassungsurkunde."
+   },
+   {
+    "id": 3454,
+    "cref": "SHR 747.201",
+    "article_no": "§ 8",
+    "urteil": "passt",
+    "grund": "Wie beim ersten Motor: Ziff. 1.2 und 1.3 bemessen die Prüfgebühr nach Aussenbord- oder eingebautem Motor."
+   },
+   {
+    "id": 3454,
+    "cref": "SR 747.223.1",
+    "article_no": "Art. 14.02",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. g: Die Art des Motors ist Inhalt der Zulassungsurkunde, auch beim zweiten Motor."
+   },
+   {
+    "id": 3455,
+    "cref": "SR 747.223.1",
+    "article_no": "Art. 13.11a",
+    "urteil": "passt",
+    "grund": "Die Abgasvorschriften für Verbrennungs- und Dieselmotoren sind bei der Zulassung nachzuweisen (Abs. 5). Der Treibstoff des zweiten Motors bestimmt, welche gelten."
+   },
+   {
+    "id": 3455,
+    "cref": "SR 747.223.1",
+    "article_no": "Art. 14.02",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. g: Die Art des Motors (Antriebsart) ist Inhalt der Zulassungsurkunde."
+   },
+   {
+    "id": 3456,
+    "cref": "SR 747.201.1",
+    "article_no": "Art. 111",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. b nennt Marke, Typ, Antriebsleistung in kW und Motorennummer, genau die Angaben zum zweiten Motor."
+   },
+   {
+    "id": 3456,
+    "cref": "SR 747.223.1",
+    "article_no": "Art. 14.02",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. g nennt Fabrikat, Typ, Motornummer und Motorleistung als Inhalt der Zulassungsurkunde."
+   },
+   {
+    "id": 3457,
+    "cref": "SR 741.31",
+    "article_no": "Art. 20",
+    "urteil": "passt",
+    "grund": "Abs. 1: Der Tagesausweis wird auf Gesuch an Personen mit Wohnsitz in der Schweiz ausgestellt. Die Personalien mit Wohnadresse bezeichnen den Gesuchsteller."
+   },
+   {
+    "id": 3458,
+    "cref": "SR 741.31",
+    "article_no": "Art. 20",
+    "urteil": "passt",
+    "grund": "Abs. 1: Tagesausweise gibt es für Motorfahrzeuge oder Anhänger. Die Fahrzeugart wird mit dem Gesuch erhoben."
+   },
+   {
+    "id": 3461,
+    "cref": "SR 741.31",
+    "article_no": "Art. 20",
+    "urteil": "passt",
+    "grund": "Abs. 4: Gültigkeitsdauer von 24, 48, 72 oder 96 Stunden. Der Beginn legt die Dauer fest."
+   },
+   {
+    "id": 3462,
+    "cref": "SR 741.31",
+    "article_no": "Art. 20",
+    "urteil": "passt",
+    "grund": "Abs. 4: Gültigkeitsdauer von 24, 48, 72 oder 96 Stunden. Das Ende legt die Dauer fest."
+   },
+   {
+    "id": 3463,
+    "cref": "SR 741.31",
+    "article_no": "Art. 20",
+    "urteil": "passt",
+    "grund": "Abs. 3 erlaubt der Behörde, eine Kaution für die Rückgabe der Kontrollschilder zu verlangen. Die Art der Rückzahlung betrifft diese Kaution. Das Konto (3464) trägt der Artikel nicht."
+   }
+  ],
+  "items": [],
+  "hinweis": "Pack 04 (Formulare 40, 41, 42): Alle 32 am 13.12.2026 ergänzten Zitate sind am Text geprüft, und alle passen. Es gibt keine veralteten Zitate und keine befunde_pruefung für dieses Pack, also auch keinen nicht angewandten Befund. Kein Feld bleibt «zu ermitteln». Keine Item-Korrektur ist nötig, denn i112, i115 und i121 treffen auf den zurückgegebenen Stand zu.\n\nÄnderungen:\n- 3426: sensitiv neu strafen_verfahren. Zu den Beilagen gehört der Zentralstrafregisterauszug (wie bei Feld 3709).\n- 3417: Begründung berichtigt. VVV Anhang 4 verlangt Mindestumfänge pro Jahr, aber keine Mindest-Betriebsdauer. Das Verdikt aufgabe bleibt.\n\nGeprüft und belassen:\n- 3430 Andere Lokalitäten bleibt aufgabe. Anhang 4 verlangt bestimmte Räume (Reparaturraum, Aufbereitungs- und Präsentationsraum, Abstellplatz, Büro), und diese erfassen schon die Punkte 12–14.\n- 3434 Selbstabnahmen bleibt aufgabe. Die Eigenabnahmebewilligung ist ein eigenes Verfahren; SHR 741.012 § 1 Bst. r nennt nur ihre Gebühr.\n- 3464 IBAN bleibt aufgabe. VVV Art. 20 Abs. 3 und SHR 741.012 § 1 Bst. c Ziff. 12 (Depotgebühr für Tagesschilder) nennen die Kaution, nicht das Konto.\n- 3418, 3433, 3436, 3437 und 3465 bleiben wie bisher.\n\nFür das StVA bzw. den DVSH (melden, nicht ändern):\n- Service 40 nennt «Verordnung über die Verkehrstauglichkeit von Fahrzeugen (VVV)», Service 42 «Verordnung über das Strassenverkehrswesen (VVV)». Beide Titel gibt es nicht. Gemeint ist die Verkehrsversicherungsverordnung (SR 741.31); bei Service 42 steht sie damit doppelt.\n- Bei den Services 40 und 42 fehlt die Verkehrszulassungsverordnung (VZV, SR 741.51), die beide Ausweise regelt (Art. 73 Bst. c und d, Art. 74).\n- Die Bundesrechtsliste des DVSH nennt für Service 41 nur die BSO und die EU-Sportbootrichtlinie. Das Binnenschifffahrtsgesetz (SR 747.201) und die Binnenschifffahrtsverordnung (SR 747.201.1, Art. 96 und 97) fehlen dort. Sie regeln den Schiffsausweis auch unterhalb der Strassenbrücke Schaffhausen-Feuerthalen, wo die BSO nicht gilt.\n- Die EU-Sportbootrichtlinie (CELEX 32013L0053) ist nicht in der Databank. Kein Feld von Formular 41 hängt allein von ihr ab; sie betrifft die Konformitätserklärung als Beilage (BSO Art. 14.01 Abs. 3)."
+ },
+ "zweit": {
+  "formulare": [
+   {
+    "form_id": 40,
+    "felder": [
+     {
+      "id": 3417,
+      "name": "Datum der Geschäftseröffnung",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das Eröffnungsdatum zeigt, seit wann der Betrieb besteht; daran beurteilt das Amt die nach VVV Anhang 4 verlangten Mindestzahlen pro Jahr (hergestellte, verkaufte oder reparierte Fahrzeuge).",
+      "gesetz_fehlt": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "grund": "Kein Artikel nennt das Eröffnungsdatum. VVV Art. 23 mit Anhang 4 verlangt Mindestumfänge pro Jahr, aber keine Mindest-Betriebsdauer. Das Verdikt aufgabe bleibt; die alte Begründung nannte eine Voraussetzung, die es nicht gibt, und ist berichtigt.",
+      "_form_id": 40,
+      "_name": "Datum der Geschäftseröffnung",
+      "_sens": null,
+      "_review": {
+       "urteil": "bestaetigt",
+       "grund": "Kein Artikel nennt das Eröffnungsdatum. VVV Art. 23 mit Anhang 4 verlangt Mindestumfänge pro Jahr, aber keine Mindest-Betriebsdauer. Das Verdikt aufgabe bleibt; die alte Begründung nannte eine Voraussetzung, die es nicht gibt, und ist berichtigt."
+      }
+     },
+     {
+      "id": 3423,
+      "name": "Betriebshaftpflicht",
+      "cites": [
+       {
+        "cref": "SR 741.51",
+        "article_no": "Art. 74",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SR 741.31",
+        "article_no": "Art. 23",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SR 741.31",
+        "article_no": "Art. 26",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SR 741.01",
+        "article_no": "Art. 71",
+        "beleg": "solche, die Motorfahrzeuge herstellen oder damit Handel treiben, haben für die Gesamtheit ihrer eigenen und der ihnen übergebenen Motorfahrzeuge eine Haftpflichtversicherung abzuschliessen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "gesetz_fehlt": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "grund": "SVG Art. 71 ergänzt (vom DVSH genannt): Abs. 2 verpflichtet Hersteller, Händler und Unternehmer des Motorfahrzeuggewerbes zur Haftpflichtversicherung für eigene und übergebene Motorfahrzeuge, die Betriebshaftpflicht; VVV Art. 23 Abs. 1 Bst. c verweist darauf. Die übrigen Zitate bleiben.",
+      "_form_id": 40,
+      "_name": "Betriebshaftpflicht",
+      "_sens": null,
+      "_review": {
+       "urteil": "geaendert",
+       "grund": "SVG Art. 71 ergänzt (vom DVSH genannt): Abs. 2 verpflichtet Hersteller, Händler und Unternehmer des Motorfahrzeuggewerbes zur Haftpflichtversicherung für eigene und übergebene Motorfahrzeuge, die Betriebshaftpflicht; VVV Art. 23 Abs. 1 Bst. c verweist darauf. Die übrigen Zitate bleiben."
+      }
+     },
+     {
+      "id": 3426,
+      "name": "Beilagen zur verantwortlichen Person",
+      "cites": [
+       {
+        "cref": "SR 741.51",
+        "article_no": "Art. 74",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SR 741.31",
+        "article_no": "Art. 23",
+        "beleg": "bestehende Zitierung"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "gesetz_fehlt": null,
+      "sensitiv": "strafen_verfahren",
+      "sensitiv_beleg": "Mit dem Feld wird ein Zentralstrafregisterauszug der verantwortlichen Person eingereicht; er gibt Auskunft über strafrechtliche Verurteilungen.",
+      "grund": "Die Zitate bleiben: VZV Art. 74 und VVV Art. 23 (Abs. 1 Bst. b Gewähr, Anhang 4 Fachkenntnisse). Sensitiv war leer, das ist klar falsch: zu den Beilagen gehört der Zentralstrafregisterauszug mit Angaben über strafrechtliche Sanktionen (wie bei Feld 3709).",
+      "_form_id": 40,
+      "_name": "Beilagen zur verantwortlichen Person",
+      "_sens": null,
+      "_review": {
+       "urteil": "bestaetigt",
+       "grund": "Die Zitate bleiben: VZV Art. 74 und VVV Art. 23 (Abs. 1 Bst. b Gewähr, Anhang 4 Fachkenntnisse). Sensitiv war leer, das ist klar falsch: zu den Beilagen gehört der Zentralstrafregisterauszug mit Angaben über strafrechtliche Sanktionen (wie bei Feld 3709)."
+      }
+     }
+    ]
+   },
+   {
+    "form_id": 41,
+    "felder": []
+   },
+   {
+    "form_id": 42,
+    "felder": []
+   }
+  ],
+  "geprueft": [
+   {
+    "id": 3413,
+    "cref": "SR 741.31",
+    "article_no": "Art. 22",
+    "urteil": "passt",
+    "grund": "Abs. 1 zählt genau die Fahrzeugarten auf, für die der Kollektiv-Fahrzeugausweis abgegeben wird. Diese Arten stehen im Formular zur Wahl (Ziff. 1 nennt Art. 22 Abs. 1 VVV)."
+   },
+   {
+    "id": 3420,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Die Erteilung setzt die Voraussetzungen von Anhang 4 voraus, und Anhang 4 ist nach Betriebsarten gegliedert. Abs. 1 Bst. a nennt zudem die Art des Betriebes."
+   },
+   {
+    "id": 3421,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4, auf den Art. 23 verweist, bemisst weitere Ausweise nach y, der Zahl der direkt im Motorfahrzeugbereich hauptberuflich Beschäftigten."
+   },
+   {
+    "id": 3422,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4 Ziff. 18 (über Art. 23) verlangt einen eigenen Fahrzeugpark von mindestens 30 Fahrzeugen, je weiteren Ausweis 30 mehr."
+   },
+   {
+    "id": 3423,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. c verlangt von Unternehmen des Motorfahrzeuggewerbes die Versicherung nach Art. 71 Abs. 2 SVG. Das ist die Betriebshaftpflicht."
+   },
+   {
+    "id": 3423,
+    "cref": "SR 741.31",
+    "article_no": "Art. 26",
+    "urteil": "passt",
+    "grund": "Abs. 1 verlangt vom Bewerber einen besonders gekennzeichneten Versicherungsnachweis, die graue Karte im Formular."
+   },
+   {
+    "id": 3424,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4 (über Art. 23) legt je Betriebsart Mindesträume fest (Reparaturraum, Abstellplatz, Büro mit Telefon). Fotos und Grundriss belegen sie."
+   },
+   {
+    "id": 3425,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4 verlangt Fachkenntnisse und Erfahrungen des Gesuchstellers oder einer anderen im Betrieb verantwortlichen Person (Fähigkeitszeugnis). Personalien und erlernter Beruf bezeichnen diese Person."
+   },
+   {
+    "id": 3426,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. b (Gewähr für einwandfreie Verwendung) trägt die Register- und Strafregisterauszüge. Anhang 4 (Fähigkeitszeugnis, Berufsjahre) trägt Fähigkeitsausweis und Arbeitszeugnisse."
+   },
+   {
+    "id": 3427,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4 verlangt je Betriebsart einen Reparaturraum oder einen Raum für die Fahrzeugaufbereitung. Die Angaben zur eigenen oder externen Werkstatt belegen ihn."
+   },
+   {
+    "id": 3428,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4 Ziff. 2.3 und 3.3 verlangen einen Raum für Fahrzeugaufbereitung und -präsentation von mindestens 50 m2 und ein Büro mit Telefon."
+   },
+   {
+    "id": 3429,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4 legt je Betriebsart die Mindestzahl der Abstellplätze fest, z. B. Ziff. 4.3 mit mindestens weiteren fünf Fahrzeugen."
+   },
+   {
+    "id": 3431,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4 Ziff. 3.2 verlangt für den Fahrzeughandel einen Mindestverkauf pro Jahr, z. B. 40 leichte Motorwagen."
+   },
+   {
+    "id": 3432,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4 Ziff. 4–17 verlangen entgeltliche Arbeiten an einer Mindestzahl Fahrzeuge pro Jahr, die Probe- oder Überführungsfahrten notwendig machen."
+   },
+   {
+    "id": 3435,
+    "cref": "SR 741.31",
+    "article_no": "Art. 23",
+    "urteil": "passt",
+    "grund": "Anhang 4 zählt die direkt im Motorfahrzeugbereich hauptberuflich Beschäftigten (y). Tätigkeit, Pensum und Eintritt zeigen, wer dazu zählt."
+   },
+   {
+    "id": 3451,
+    "cref": "SHR 747.201",
+    "article_no": "§ 8",
+    "urteil": "passt",
+    "grund": "Vom DVSH genannt. Ziff. 1.2 und 1.3 bemessen die Gebühr der Schiffsprüfung im Verfahren zum Schiffsausweis nach Aussenbord- oder eingebautem Motor."
+   },
+   {
+    "id": 3451,
+    "cref": "SR 747.223.1",
+    "article_no": "Art. 14.02",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. g: Die Zulassungsurkunde muss die Art des Motors enthalten. Die BSO gilt bis zur Strassenbrücke Schaffhausen-Feuerthalen (Art. 0.01 Bst. d)."
+   },
+   {
+    "id": 3452,
+    "cref": "SR 747.223.1",
+    "article_no": "Art. 13.11a",
+    "urteil": "passt",
+    "grund": "Grenzwerte für Verbrennungsmotoren, für Dieselmotoren zusätzlich die Abgastrübung. Nach Abs. 5 wird ihre Einhaltung bei der Zulassung nachgewiesen. Benzin, Diesel oder Elektro entscheidet darüber."
+   },
+   {
+    "id": 3452,
+    "cref": "SR 747.223.1",
+    "article_no": "Art. 14.02",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. g: Die Art des Motors ist Inhalt der Zulassungsurkunde. Die Antriebsart (Benzin, Diesel, Elektro) gehört dazu."
+   },
+   {
+    "id": 3453,
+    "cref": "SR 747.201.1",
+    "article_no": "Art. 111",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. b verlangt auf dem Motor Marke, Typ, Antriebsleistung in kW und Motorennummer. Die Prüfung vor der Erteilung des Schiffsausweises (Art. 96) stellt die Einhaltung der Bauvorschriften fest."
+   },
+   {
+    "id": 3453,
+    "cref": "SR 747.223.1",
+    "article_no": "Art. 14.02",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. g nennt Fabrikat, Typ, Motornummer und Motorleistung als Inhalt der Zulassungsurkunde."
+   },
+   {
+    "id": 3454,
+    "cref": "SHR 747.201",
+    "article_no": "§ 8",
+    "urteil": "passt",
+    "grund": "Wie beim ersten Motor: Ziff. 1.2 und 1.3 bemessen die Prüfgebühr nach Aussenbord- oder eingebautem Motor."
+   },
+   {
+    "id": 3454,
+    "cref": "SR 747.223.1",
+    "article_no": "Art. 14.02",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. g: Die Art des Motors ist Inhalt der Zulassungsurkunde, auch beim zweiten Motor."
+   },
+   {
+    "id": 3455,
+    "cref": "SR 747.223.1",
+    "article_no": "Art. 13.11a",
+    "urteil": "passt",
+    "grund": "Die Abgasvorschriften für Verbrennungs- und Dieselmotoren sind bei der Zulassung nachzuweisen (Abs. 5). Der Treibstoff des zweiten Motors bestimmt, welche gelten."
+   },
+   {
+    "id": 3455,
+    "cref": "SR 747.223.1",
+    "article_no": "Art. 14.02",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. g: Die Art des Motors (Antriebsart) ist Inhalt der Zulassungsurkunde."
+   },
+   {
+    "id": 3456,
+    "cref": "SR 747.201.1",
+    "article_no": "Art. 111",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. b nennt Marke, Typ, Antriebsleistung in kW und Motorennummer, genau die Angaben zum zweiten Motor."
+   },
+   {
+    "id": 3456,
+    "cref": "SR 747.223.1",
+    "article_no": "Art. 14.02",
+    "urteil": "passt",
+    "grund": "Abs. 1 Bst. g nennt Fabrikat, Typ, Motornummer und Motorleistung als Inhalt der Zulassungsurkunde."
+   },
+   {
+    "id": 3457,
+    "cref": "SR 741.31",
+    "article_no": "Art. 20",
+    "urteil": "passt",
+    "grund": "Abs. 1: Der Tagesausweis wird auf Gesuch an Personen mit Wohnsitz in der Schweiz ausgestellt. Die Personalien mit Wohnadresse bezeichnen den Gesuchsteller."
+   },
+   {
+    "id": 3458,
+    "cref": "SR 741.31",
+    "article_no": "Art. 20",
+    "urteil": "passt",
+    "grund": "Abs. 1: Tagesausweise gibt es für Motorfahrzeuge oder Anhänger. Die Fahrzeugart wird mit dem Gesuch erhoben."
+   },
+   {
+    "id": 3461,
+    "cref": "SR 741.31",
+    "article_no": "Art. 20",
+    "urteil": "passt",
+    "grund": "Abs. 4: Gültigkeitsdauer von 24, 48, 72 oder 96 Stunden. Der Beginn legt die Dauer fest."
+   },
+   {
+    "id": 3462,
+    "cref": "SR 741.31",
+    "article_no": "Art. 20",
+    "urteil": "passt",
+    "grund": "Abs. 4: Gültigkeitsdauer von 24, 48, 72 oder 96 Stunden. Das Ende legt die Dauer fest."
+   },
+   {
+    "id": 3463,
+    "cref": "SR 741.31",
+    "article_no": "Art. 20",
+    "urteil": "passt",
+    "grund": "Abs. 3 erlaubt der Behörde, eine Kaution für die Rückgabe der Kontrollschilder zu verlangen. Die Art der Rückzahlung betrifft diese Kaution. Das Konto (3464) trägt der Artikel nicht."
+   }
+  ],
+  "items": [],
+  "hinweis": "Pack 04 (Formulare 40, 41, 42): Alle 32 am 13.12.2026 ergänzten Zitate sind am Text geprüft, und alle passen. Es gibt keine veralteten Zitate und keine befunde_pruefung für dieses Pack, also auch keinen nicht angewandten Befund. Kein Feld bleibt «zu ermitteln». Keine Item-Korrektur ist nötig, denn i112, i115 und i121 treffen auf den zurückgegebenen Stand zu.\n\nÄnderungen:\n- 3426: sensitiv neu strafen_verfahren. Zu den Beilagen gehört der Zentralstrafregisterauszug (Formular Ziff. 11, wie bei Feld 3709).\n- 3417: Begründung berichtigt. VVV Anhang 4 verlangt Mindestumfänge pro Jahr, aber keine Mindest-Betriebsdauer; die fünf oder sechs Berufsjahre betreffen nur die verantwortliche Person. Das Verdikt aufgabe bleibt.\n- 3423: SVG Art. 71 ergänzt (Zweitprüfung). Der DVSH nennt das SVG für Service 40. Abs. 2 verlangt die Haftpflichtversicherung der Hersteller, Händler und Unternehmer des Motorfahrzeuggewerbes, und VVV Art. 23 Abs. 1 Bst. c verweist darauf.\n\nGeprüft und belassen:\n- 3430 Andere Lokalitäten bleibt aufgabe. Anhang 4 verlangt bestimmte Räume (Reparaturraum, Aufbereitungs- und Präsentationsraum, Abstellplatz, Büro), und diese erfassen schon die Punkte 12–14.\n- 3434 Selbstabnahmen bleibt aufgabe. Die Eigenabnahmebewilligung ist ein eigenes Verfahren; SHR 741.012 § 1 Bst. r nennt nur ihre Gebühr.\n- 3464 IBAN bleibt aufgabe. VVV Art. 20 Abs. 3 nennt die Kaution und SHR 741.012 § 1 Bst. c Ziff. 12 die «Depotgebühr für Tages- oder Ersatzschilder», keine der beiden Bestimmungen das Konto.\n- 3418, 3433, 3436, 3437 und 3465 bleiben wie bisher.\n\nFür das StVA bzw. den DVSH (melden, nicht ändern):\n- Service 40 nennt «Verordnung über die Verkehrstauglichkeit von Fahrzeugen (VVV)», Service 42 «Verordnung über das Strassenverkehrswesen (VVV)». Keiner der beiden Titel ist der Titel der VVV. Gemeint ist die Verkehrsversicherungsverordnung (SR 741.31), und bei Service 42 steht sie damit doppelt.\n- Bei den Services 40 und 42 fehlt die Verkehrszulassungsverordnung (VZV, SR 741.51), die beide Ausweise regelt (Art. 73 Bst. c und d, Art. 74).\n- Die Bundesrechtsliste des DVSH nennt für Service 41 nur die BSO und die EU-Sportbootrichtlinie. Das Binnenschifffahrtsgesetz (SR 747.201) und die Binnenschifffahrtsverordnung (SR 747.201.1, Art. 96 und 97) fehlen dort. Sie regeln den Schiffsausweis auch unterhalb der Strassenbrücke Schaffhausen-Feuerthalen, wo die BSO nicht gilt (BSO Art. 0.01 Bst. d).\n- Die EU-Sportbootrichtlinie (CELEX 32013L0053) ist nicht in der Databank. Kein Feld von Formular 41 hängt allein von ihr ab; sie betrifft die Konformitätserklärung als Beilage (BSO Art. 14.01 Abs. 3).\n\nKorrekturen der Zweitprüfung:\n1. 3423: SVG Art. 71 ergänzt, mit wörtlichem Beleg aus Abs. 2. Der DVSH nennt das SVG für Service 40, aber bisher trug kein Feld von Formular 40 ein SVG-Zitat.\n2. Zwei Stellen im Hinweis genauer gefasst: beim DVSH-Titel steht nun «Keiner der beiden Titel ist der Titel der VVV» statt «Beide Titel gibt es nicht». Bei 3464 steht nun der Wortlaut von SHR 741.012: dort heisst es «Depotgebühr», nicht «Kaution».\nSonst nichts geändert. Alle 32 passt-Urteile sind nachgeprüft, und jeder Beleg steht wörtlich im Text. Die Angaben zu VVV Anhang 4 stimmen mit dem Anhang überein (Ziff. 2.3, 3.2, 3.3, 4.3, 4–17 und 18). Ebenso stimmen BSO Art. 0.01 Bst. d und Art. 14.01 Abs. 3, BSV Art. 96 und 97 sowie VZV Art. 73 Bst. c und d. Das Formular bestätigt sensitiv bei 3426 (Ziff. 11: Zentralstrafregisterauszug) und die Treibstoffwahl Benzin/Diesel/Elektromotor bei 13.11a. Die berichtigte Begründung bei 3417 trifft zu."
+ }
+}

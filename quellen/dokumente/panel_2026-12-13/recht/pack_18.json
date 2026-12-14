@@ -1,0 +1,92 @@
+{
+ "urteil": {
+  "formulare": [
+   {
+    "form_id": 269,
+    "felder": [
+     {
+      "id": 2513,
+      "name": "Angaben des Arbeitgebers (Bestätigung)",
+      "cites": [
+       {
+        "cref": "SHR 641.100",
+        "article_no": "Art. 143",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SHR 641.100",
+        "article_no": "Art. 144",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SHR 641.111",
+        "article_no": "§ 83",
+        "beleg": "Das Lohnausweisformular muss von der Arbeitgeberschaft vollständig ausgefüllt und rechtsgültig unterschrieben sein."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "geaendert",
+      "grund": "StV § 83 ergänzt: Der Lohnausweis muss von der Arbeitgeberschaft vollständig ausgefüllt und rechtsgültig unterschrieben sein. Das Feld ist genau diese Bestätigung von Richtigkeit und Vollständigkeit mit Anschrift und Telefon des Arbeitgebers. StG Art. 143 und 144 bleiben."
+     }
+    ]
+   }
+  ],
+  "items": [
+   {
+    "key": "i615",
+    "status": "umgesetzt",
+    "begruendung": "Feld 2513 (Formular 269) zitiert neu StV § 83 (SHR 641.111). Die Bestimmung verlangt einen Lohnausweis, den die Arbeitgeberschaft vollständig ausfüllt und rechtsgültig unterschreibt; das Feld ist der Bestätigungsblock des Arbeitgebers. § 81b (Deklarationssoftware, Übermittlungscode, Webportal) regelt das Verfahren und betrifft kein Feld der Formulare 264–269, wie im Vorschlag vorgesehen."
+   }
+  ],
+  "hinweis": "Pack 18 (Leistung 441) enthält keine Felder in «unbeurteilt». Zu (c): DVSH nennt StG (law 257) und StV (law 258), beide sind in der Datenbank (gesetze_laut_abgleich ist im Pack trotzdem leer). Nur zwei Felder stützen sich allein auf 'aufgabe': 2455 Auszahlungsverbindung (Formular 264) und 2472 Bemerkungen (Formular 266). Kein Artikel von StG oder StV nennt diese Angaben (gesucht nach Konto, Auszahlung, Rückerstattung, Anrechnung, Bemerkung). Die beiden Felder bleiben daher unverändert. Zur Kenntnis für Amt bzw. Owner: Formular 264 (DA-1/R-US, pauschale Steueranrechnung) beruht auf der kantonalen Verordnung über die Anrechnung ausländischer Quellensteuern (SHR 672.111, law 349, eingelesen) und auf der Bundesverordnung SR 672.201 (nicht eingelesen). DVSH nennt für die Leistung 441 keine der beiden. Gemäss SHR 672.111 § 2 wird der Anrechnungsbetrag «in der Regel ausbezahlt». Das stützt das Urteil 'aufgabe' bei Feld 2455, nennt aber keine Kontoangabe. Weil weder ein Item noch (c) es abdeckt, habe ich hier nichts geändert. Ob die DVSH diese Erlasse ergänzen sollte, ist zu prüfen und nur zu melden, nicht zu ändern. Das Zitat zu StV § 83 habe ich mechanisch gegen den normalisierten Artikeltext des amtlichen PDFs (641.111-4-1.de.pdf) geprüft: Es passt."
+ },
+ "zweit": {
+  "formulare": [
+   {
+    "form_id": 269,
+    "felder": [
+     {
+      "id": 2513,
+      "name": "Angaben des Arbeitgebers (Bestätigung)",
+      "cites": [
+       {
+        "cref": "SHR 641.100",
+        "article_no": "Art. 143",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SHR 641.100",
+        "article_no": "Art. 144",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SHR 641.111",
+        "article_no": "§ 83",
+        "beleg": "Das Lohnausweisformular muss von der Arbeitgeberschaft vollständig ausgefüllt und rechtsgültig unterschrieben sein."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "geaendert",
+      "grund": "StV § 83 ergänzt: Der Lohnausweis muss von der Arbeitgeberschaft vollständig ausgefüllt und rechtsgültig unterschrieben sein. Das Feld ist genau diese Bestätigung von Richtigkeit und Vollständigkeit mit Anschrift und Telefon des Arbeitgebers. StG Art. 143 und 144 bleiben."
+     }
+    ]
+   }
+  ],
+  "items": [
+   {
+    "key": "i615",
+    "status": "umgesetzt",
+    "begruendung": "Feld 2513 (Formular 269) zitiert neu StV § 83 (SHR 641.111). Die Bestimmung verlangt einen Lohnausweis, den die Arbeitgeberschaft vollständig ausfüllt und rechtsgültig unterschreibt; das Feld ist der Bestätigungsblock des Arbeitgebers. § 81b (Deklarationssoftware, Übermittlungscode, Webportal) regelt das Verfahren und betrifft kein Feld der Formulare 264–269, wie im Vorschlag vorgesehen."
+   }
+  ],
+  "hinweis": "Korrekturen der Zweitprüfung: keine. Geprüft: StV § 83 (SHR 641.111, law 258, gespeichert als «§ 83») habe ich im amtlichen PDF 641.111-4-1.de.pdf gelesen. Das Zitat ist wörtlich und besteht auch die mechanische Prüfung gegen den normalisierten Artikeltext. Im Lohnausweis-PDF lautet der Block: «Die Richtigkeit und Vollständigkeit bestätigt inkl. genauer Anschrift und Telefonnummer des Arbeitgebers». Das entspricht § 83 Abs. 1. Es wurde nichts entfernt, und «unbeurteilt» ist in allen Formularen leer. Zu (c) habe ich StG und StV nochmals nach Konto, Auszahl, ausbezahlt, Rückerstatt, Bank-/Zahlungsverbindung, IBAN, Bemerkung und Arbeitszeit durchsucht. Kein Artikel nennt die Angaben der Felder 2455 und 2472. Die Steuerrückerstattung nach StG (Abschnitt 1.6.7.3) betrifft andere Steuern und nennt kein Konto. Formular 265 gehört nicht zu diesem Pack. — Hinweis des Erstbeurteilers, bestätigt: Pack 18 (Leistung 441) enthält keine Felder in «unbeurteilt». Die DVSH nennt StG (law 257) und StV (law 258), beide sind in der Datenbank; gesetze_laut_abgleich ist im Pack trotzdem leer. Nur zwei Felder stützen sich allein auf 'aufgabe': 2455 Auszahlungsverbindung (Formular 264) und 2472 Bemerkungen (Formular 266). Beide bleiben unverändert. Zur Kenntnis für Amt bzw. Owner: Formular 264 (DA-1/R-US, pauschale Steueranrechnung) beruht auf der kantonalen Verordnung über die Anrechnung ausländischer Quellensteuern (SHR 672.111, law 349, eingelesen) und auf der Bundesverordnung SR 672.201 (nicht eingelesen). Die DVSH nennt für die Leistung 441 keine der beiden. SHR 672.111 § 2 Abs. 1 bestimmt, dass der Anrechnungsbetrag «in der Regel ausbezahlt» wird. Das stützt das Urteil 'aufgabe' bei Feld 2455, nennt aber keine Kontoangabe. Ob die DVSH diese Erlasse ergänzen sollte, ist zu prüfen und nur zu melden, nicht zu ändern."
+ }
+}

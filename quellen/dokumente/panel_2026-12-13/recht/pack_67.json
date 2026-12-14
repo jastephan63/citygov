@@ -1,0 +1,1526 @@
+{
+ "urteil": {
+  "formulare": [
+   {
+    "form_id": 574,
+    "felder": [
+     {
+      "id": 7074,
+      "name": "Schuldner",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 67",
+        "beleg": "der Name und Wohnort des Schuldners und gegebenenfalls seines gesetzlichen Vertreters"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG (law_id 440) neu eingelesen: Art. 67 Abs. 1 Ziff. 2 verlangt im Betreibungsbegehren Name und Wohnort des Schuldners; Adresse und PLZ/Ort konkretisieren den Wohnort für die Zustellung."
+     },
+     {
+      "id": 7076,
+      "name": "Geburtsdatum",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das freiwillige Geburtsdatum hilft dem Betreibungsamt, den Schuldner eindeutig zu identifizieren und Verwechslungen beim Zahlungsbefehl und im Betreibungsregister (Art. 8 SchKG) zu vermeiden.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Weder SchKG Art. 67 noch ein anderer eingelesener Artikel nennt das Geburtsdatum für das Betreibungsbegehren (Art. 57a betrifft nur Dienstleistende); freiwillige Identifikationshilfe, daher 'aufgabe'."
+     },
+     {
+      "id": 7077,
+      "name": "Gläubiger",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 67",
+        "beleg": "der Name und Wohnort des Gläubigers und seines allfälligen Bevollmächtigten"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 67 Abs. 1 Ziff. 1 verlangt im Betreibungsbegehren Name und Wohnort des Gläubigers."
+     },
+     {
+      "id": 7078,
+      "name": "Zahlungsverbindung",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das Betreibungsamt nimmt Zahlungen für Rechnung des Gläubigers entgegen (Art. 12 SchKG) und muss wissen, ob es sie an den Gläubiger oder an seinen Vertreter überweist.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG oder eines anderen eingelesenen Erlasses nennt die Zahlungsverbindung; Art. 12 SchKG (Zahlungen für Rechnung des Gläubigers) begründet nur die Aufgabe, daher 'aufgabe'."
+     },
+     {
+      "id": 7079,
+      "name": "IBAN",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die IBAN braucht das Betreibungsamt, um die für Rechnung des Gläubigers entgegengenommenen Zahlungen (Art. 12 SchKG) an den Gläubiger oder seinen Vertreter zu überweisen.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Die IBAN nennt weder das SchKG noch die GebV SchKG (Art. 19 regelt nur die Gebühr der Überweisung); die Weiterleitung von Zahlungen nach Art. 12 SchKG braucht sie, daher 'aufgabe'."
+     },
+     {
+      "id": 7080,
+      "name": "vertreten durch",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 67",
+        "beleg": "der Name und Wohnort des Gläubigers und seines allfälligen Bevollmächtigten"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 67 Abs. 1 Ziff. 1 verlangt im Betreibungsbegehren auch Name und Wohnort des allfälligen Bevollmächtigten des Gläubigers."
+     },
+     {
+      "id": 7082,
+      "name": "Forderung",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 67",
+        "beleg": "die Forderungsurkunde und deren Datum; in Ermangelung einer solchen der Grund der Forderung"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 67 Abs. 1 Ziff. 3 und 4 verlangen Forderungssumme in Franken, Zinsfuss und Zinsbeginn sowie Forderungsurkunde mit Datum oder Grund der Forderung."
+     },
+     {
+      "id": 7083,
+      "name": "Weitere Forderungen",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 67",
+        "beleg": "bei verzinslichen Forderungen der Zinsfuss und der Tag, seit welchem der Zins gefordert wird"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Weitere Forderungspositionen sind Angaben nach SchKG Art. 67 Abs. 1 Ziff. 3 und 4 (Summe, Zinsfuss, Zinsbeginn, Urkunde oder Grund der Forderung)."
+     },
+     {
+      "id": 7084,
+      "name": "Bemerkungen",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 151",
+        "beleg": "hat im Betreibungsbegehren zusätzlich zu den in Artikel 67 aufgezählten Angaben den Pfandgegenstand zu bezeichnen"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 177",
+        "beleg": "kann, auch wenn sie pfandgesichert sind, beim Betreibungsamte die Wechselbetreibung verlangt werden"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "geaendert",
+      "grund": "(c) SchKG eingelesen: Art. 151 verlangt bei Pfandverwertung zusätzlich den Pfandgegenstand im Betreibungsbegehren, Art. 177 regelt das Verlangen der Wechselbetreibung; das Merkblatt weist beides den Bemerkungen zu. 'aufgabe' entfällt."
+     },
+     {
+      "id": 7086,
+      "name": "Datum",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das Datum der Unterzeichnung dokumentiert, wann der Gläubiger das schriftliche Betreibungsbegehren abgegeben hat; kein Artikel des SchKG nennt es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG oder eines anderen eingelesenen Erlasses nennt das Unterzeichnungsdatum des Betreibungsbegehrens; es dient der Dokumentation der Abgabe, daher 'aufgabe'."
+     },
+     {
+      "id": 7087,
+      "name": "Unterschrift",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Unterschrift macht das schriftliche Betreibungsbegehren (Art. 67 SchKG) verbindlich und weist es dem Gläubiger oder seinem Vertreter zu.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Art. 67 SchKG verlangt ein schriftliches oder mündliches Begehren, nennt die Unterschrift aber nicht (Art. 33a betrifft nur elektronische Eingaben); daher 'aufgabe' wie Feld 7122."
+     }
+    ]
+   },
+   {
+    "form_id": 575,
+    "felder": [
+     {
+      "id": 7088,
+      "name": "Schuldner",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 89",
+        "beleg": "Unterliegt der Schuldner der Betreibung auf Pfändung, so hat das Betreibungsamt nach Empfang des Fortsetzungsbegehrens unverzüglich die Pfändung zu vollziehen"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 159",
+        "beleg": "Unterliegt der Schuldner der Konkursbetreibung, so droht ihm das Betreibungsamt nach Empfang des Fortsetzungsbegehrens unverzüglich den Konkurs an"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 112",
+        "beleg": "Dieselbe bezeichnet den Gläubiger und den Schuldner, den Betrag der Forderung"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG eingelesen: Art. 89 und 159 knüpfen die Folge des Fortsetzungsbegehrens (Pfändung oder Konkursandrohung) an den Schuldner, Art. 112 Abs. 1 verlangt Schuldner und Gläubiger in der Pfändungsurkunde."
+     },
+     {
+      "id": 7089,
+      "name": "Adresse des Betreibungsamtes",
+      "cites": [
+       {
+        "cref": "SHR 173.200",
+        "article_no": "Art. 103",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SHR 281.101",
+        "article_no": "§ 1",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 1",
+        "beleg": "Das Gebiet jedes Kantons bildet für die Durchführung der Schuldbetreibungen und der Konkurse einen oder mehrere Kreise"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "geaendert",
+      "grund": "Item i1174: SchKG Art. 1 (Betreibungskreise, von den Kantonen bestimmt) ist die Bundesgrundlage der bereits zitierten SHR 281.101 § 1 und JG Art. 103; DVSH 389 nennt Art. 1 SchKG. Bestehende Zitate bleiben."
+     },
+     {
+      "id": 7090,
+      "name": "Geburtsdatum (falls bekannt)",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das freiwillige Geburtsdatum hilft dem Betreibungsamt, den Schuldner der fortzusetzenden Betreibung eindeutig zu identifizieren und Verwechslungen zu vermeiden.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG oder eines anderen eingelesenen Erlasses nennt das Geburtsdatum für das Fortsetzungsbegehren; freiwillige Identifikationshilfe, daher 'aufgabe' (wie Feld 7076)."
+     },
+     {
+      "id": 7091,
+      "name": "Gläubiger",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 88",
+        "beleg": "so kann der Gläubiger frühestens 20 Tage nach der Zustellung des Zahlungsbefehls das Fortsetzungsbegehren stellen"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 112",
+        "beleg": "Dieselbe bezeichnet den Gläubiger und den Schuldner, den Betrag der Forderung"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 88 Abs. 1 gibt dem Gläubiger das Recht, das Fortsetzungsbegehren zu stellen; Art. 112 Abs. 1 verlangt die Bezeichnung des Gläubigers in der Pfändungsurkunde."
+     },
+     {
+      "id": 7092,
+      "name": "Zahlungsverbindung",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das Betreibungsamt nimmt Zahlungen für Rechnung des Gläubigers entgegen (Art. 12 SchKG) und muss wissen, ob es sie an den Gläubiger oder an seinen Vertreter überweist.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG oder eines anderen eingelesenen Erlasses nennt die Zahlungsverbindung; Art. 12 SchKG begründet nur die Aufgabe, daher 'aufgabe' (wie Feld 7078)."
+     },
+     {
+      "id": 7093,
+      "name": "IBAN",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die IBAN braucht das Betreibungsamt, um die für Rechnung des Gläubigers entgegengenommenen Zahlungen (Art. 12 SchKG) an den Gläubiger oder seinen Vertreter zu überweisen.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Die IBAN nennt weder das SchKG noch die GebV SchKG (Art. 19 regelt nur die Überweisungsgebühr); die Weiterleitung von Zahlungen nach Art. 12 SchKG braucht sie, daher 'aufgabe'."
+     },
+     {
+      "id": 7095,
+      "name": "Für Rückfragen",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Telefonnummer oder E-Mail-Adresse braucht das Betreibungsamt, um Unklarheiten zum Fortsetzungsbegehren, etwa zu Grundlage oder Forderung, rasch mit Gläubiger oder Vertreter zu klären.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG nennt Telefon oder E-Mail für Rückfragen; das Amt braucht sie zur Klärung des Begehrens, daher 'aufgabe' wie Feld 7081 im Betreibungsbegehren."
+     },
+     {
+      "id": 7096,
+      "name": "Es wird die Fortsetzung auf folgender Grundlage verlangt",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 88",
+        "beleg": "so kann der Gläubiger frühestens 20 Tage nach der Zustellung des Zahlungsbefehls das Fortsetzungsbegehren stellen"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 149",
+        "beleg": "Der Gläubiger kann während sechs Monaten nach Zustellung des Verlustscheines ohne neuen Zahlungsbefehl die Betreibung fortsetzen"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 158",
+        "beleg": "Nach Zustellung dieser Urkunde kann der Gläubiger die Betreibung, je nach der Person des Schuldners, auf dem Wege der Pfändung oder des Konkurses führen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 88 (Zahlungsbefehl), Art. 149 Abs. 3 (Verlustschein) und Art. 158 Abs. 2 (Pfandausfallschein) nennen genau die drei Urkunden, aufgrund derer die Betreibung fortgesetzt werden kann."
+     },
+     {
+      "id": 7097,
+      "name": "zugestellt am",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 88",
+        "beleg": "Dieses Recht erlischt ein Jahr nach der Zustellung des Zahlungsbefehls"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 149",
+        "beleg": "Der Gläubiger kann während sechs Monaten nach Zustellung des Verlustscheines ohne neuen Zahlungsbefehl die Betreibung fortsetzen"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 158",
+        "beleg": "Betreibt er binnen Monatsfrist, so ist ein neuer Zahlungsbefehl nicht erforderlich"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Die Zustellung der Grundlage löst die Fristen aus: Art. 88 Abs. 1–2 (20 Tage bzw. ein Jahr nach Zustellung des Zahlungsbefehls), Art. 149 Abs. 3 (sechs Monate), Art. 158 Abs. 2 (Monatsfrist)."
+     },
+     {
+      "id": 7098,
+      "name": "in Betreibung Nr.",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Betreibungsnummer ordnet das Fortsetzungsbegehren der laufenden Betreibung zu, in welcher der Zahlungsbefehl, Verlustschein oder Pfandausfallschein ergangen ist.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG oder eines anderen eingelesenen Erlasses nennt die Betreibungsnummer; das Amt braucht sie zur Zuordnung zur laufenden Betreibung, daher 'aufgabe'."
+     },
+     {
+      "id": 7099,
+      "name": "Forderung",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 112",
+        "beleg": "Dieselbe bezeichnet den Gläubiger und den Schuldner, den Betrag der Forderung"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 97",
+        "beleg": "um die pfändenden Gläubiger für ihre Forderungen samt Zinsen und Kosten zu befriedigen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 112 Abs. 1 verlangt den Betrag der Forderung in der Pfändungsurkunde, Art. 97 Abs. 2 bemisst die Pfändung nach den Forderungen samt Zinsen und Kosten."
+     },
+     {
+      "id": 7100,
+      "name": "Weitere Forderungen",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 112",
+        "beleg": "Dieselbe bezeichnet den Gläubiger und den Schuldner, den Betrag der Forderung"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 97",
+        "beleg": "um die pfändenden Gläubiger für ihre Forderungen samt Zinsen und Kosten zu befriedigen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Weitere Forderungspositionen gehören zum Betrag der Forderung nach SchKG Art. 112 Abs. 1 und zum Umfang der Pfändung nach Art. 97 Abs. 2 (Forderungen samt Zinsen und Kosten)."
+     },
+     {
+      "id": 7101,
+      "name": "Bemerkungen",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 98",
+        "beleg": "oder der Gläubiger glaubhaft macht, dass dies zur Sicherung seiner durch die Pfändung begründeten Rechte geboten ist"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "geaendert",
+      "grund": "Item i1173: SchKG Art. 98 Abs. 3 lässt den Gläubiger glaubhaft machen, dass amtliche Verwahrung gepfändeter Sachen geboten ist; das Merkblatt weist dies den Bemerkungen zu. 'aufgabe' entfällt."
+     },
+     {
+      "id": 7102,
+      "name": "Ihre Fallreferenz (falls vorhanden)",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die freiwillige Fallreferenz erlaubt dem Betreibungsamt, Mitteilungen und überwiesene Zahlungen dem Fall des Gläubigers oder seines Vertreters eindeutig zuzuordnen.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG nennt eine Fallreferenz des Gläubigers; freiwillige Zuordnungshilfe, daher 'aufgabe' wie Feld 7085 im Betreibungsbegehren."
+     },
+     {
+      "id": 7103,
+      "name": "Datum",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das Datum der Unterzeichnung dokumentiert, wann der Gläubiger das Fortsetzungsbegehren abgegeben hat; kein Artikel des SchKG nennt es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG oder eines anderen eingelesenen Erlasses nennt das Unterzeichnungsdatum (Art. 88 knüpft die Fristen an Zustellung und Eingang); Dokumentation, daher 'aufgabe'."
+     },
+     {
+      "id": 7104,
+      "name": "Unterschrift",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Unterschrift macht das Fortsetzungsbegehren verbindlich und weist es dem zur Fortsetzung berechtigten Gläubiger (Art. 88 SchKG) oder seinem Vertreter zu.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG nennt die Unterschrift unter dem Fortsetzungsbegehren (Art. 33a betrifft nur elektronische Eingaben); daher 'aufgabe' wie Feld 7122."
+     },
+     {
+      "id": 7105,
+      "name": "Doppel des Zahlungsbefehls im Original",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Stützt sich das Begehren auf einen Zahlungsbefehl eines anderen Betreibungsamts, belegt das Gläubigerdoppel (Art. 70 SchKG) dem nun zuständigen Amt die eingeleitete Betreibung.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Art. 70 SchKG nennt nur die doppelte Ausfertigung des Zahlungsbefehls; kein Artikel verlangt dessen Beilage zum Fortsetzungsbegehren. Nötig bei Zahlungsbefehl eines anderen Amts, daher 'aufgabe'."
+     },
+     {
+      "id": 7106,
+      "name": "Verlustschein oder Pfandausfallschein im Original",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 149",
+        "beleg": "Der Gläubiger kann während sechs Monaten nach Zustellung des Verlustscheines ohne neuen Zahlungsbefehl die Betreibung fortsetzen"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 158",
+        "beleg": "Nach Zustellung dieser Urkunde kann der Gläubiger die Betreibung, je nach der Person des Schuldners, auf dem Wege der Pfändung oder des Konkurses führen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 149 Abs. 3 und Art. 158 Abs. 2 machen Verlustschein bzw. Pfandausfallschein zur Grundlage, aufgrund derer der Gläubiger ohne neuen Zahlungsbefehl fortsetzen kann."
+     },
+     {
+      "id": 7107,
+      "name": "Ein mit Rechtskraftbescheinigung versehener Entscheid",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 79",
+        "beleg": "Er kann die Fortsetzung der Betreibung nur aufgrund eines vollstreckbaren Entscheids erwirken, der den Rechtsvorschlag ausdrücklich beseitigt"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 79: Nach Rechtsvorschlag kann die Fortsetzung nur aufgrund eines vollstreckbaren Entscheids erwirkt werden, der den Rechtsvorschlag ausdrücklich beseitigt."
+     },
+     {
+      "id": 7108,
+      "name": "Ausweis über die Kosten des Rechtsöffnungsverfahrens",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Der freiwillige Kostenausweis belegt die Rechtsöffnungskosten, deren Ersatz der Gläubiger in der fortgesetzten Betreibung beansprucht; ohne ihn kann das Amt sie nicht berücksichtigen.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG nennt die Kosten des Rechtsöffnungsverfahrens oder deren Ausweis (Art. 68 betrifft die Betreibungskosten); freiwilliger Beleg für den Ersatzanspruch, daher 'aufgabe'."
+     },
+     {
+      "id": 7109,
+      "name": "Nachweis, dass eine Aberkennungsklage nicht erhoben, zurückgezogen oder rechtskräftig abgewiesen worden ist",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 83",
+        "beleg": "Unterlässt er dies oder wird die Aberkennungsklage abgewiesen, so werden die Rechtsöffnung sowie gegebenenfalls die provisorische Pfändung definitiv"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 83 Abs. 3: Rechtsöffnung und provisorische Pfändung werden definitiv, wenn die Aberkennungsklage unterbleibt oder abgewiesen wird; der Nachweis belegt genau dies."
+     }
+    ]
+   },
+   {
+    "form_id": 576,
+    "felder": [
+     {
+      "id": 7110,
+      "name": "Betreibung Nr.",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Betreibungsnummer ordnet das Verwertungsbegehren der Betreibung zu, in der gepfändet wurde; ohne sie kann das Betreibungsamt das Begehren nicht bearbeiten.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG eingelesen, doch kein Artikel nennt die Betreibungsnummer; sie ordnet das Begehren der Betreibung zu, daher 'aufgabe'."
+     },
+     {
+      "id": 7111,
+      "name": "Gruppe Nr.",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Gruppennummer bezeichnet die Gläubigergruppe (Art. 110 und 117 SchKG), in welcher der Gläubiger die Verwertung verlangt; das SchKG nennt die Nummer selbst nicht.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 110 und 117 nennen die Gläubigergruppe, nicht aber ihre Nummer; die vom Amt vergebene Nummer identifiziert die Gruppe, daher 'aufgabe'."
+     },
+     {
+      "id": 7112,
+      "name": "Pfändung Nr.",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Pfändungsnummer bezeichnet die Pfändung, deren Vermögensstücke verwertet werden sollen und ab der die Fristen nach Art. 116 SchKG laufen.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 116 knüpft die Verwertungsfristen an die Pfändung, nennt aber keine Pfändungsnummer; die Nummer identifiziert die Pfändung, daher 'aufgabe'."
+     },
+     {
+      "id": 7114,
+      "name": "Schuldner",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 120",
+        "beleg": "Das Betreibungsamt benachrichtigt den Schuldner binnen drei Tagen von dem Verwertungsbegehren"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 155",
+        "beleg": "Das Betreibungsamt benachrichtigt den Schuldner binnen drei Tagen von dem Verwertungsbegehren"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG eingelesen: Art. 120 (Betreibung auf Pfändung) und Art. 155 Abs. 2 (Pfandverwertung) verpflichten das Amt, den Schuldner binnen drei Tagen vom Verwertungsbegehren zu benachrichtigen."
+     },
+     {
+      "id": 7115,
+      "name": "Gläubiger",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 116",
+        "beleg": "Der Gläubiger kann die Verwertung der gepfändeten beweglichen Vermögensstücke sowie der Forderungen und der andern Rechte"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 117",
+        "beleg": "Das Recht, die Verwertung zu verlangen, steht in einer Gläubigergruppe jedem einzelnen Teilnehmer zu"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 116 und 117 regeln, welcher Gläubiger die Verwertung verlangen kann; die Unterfelder Postkonto/Bankverbindung nennt kein Artikel (nur Aufgabe nach Art. 12 SchKG)."
+     },
+     {
+      "id": 7117,
+      "name": "Forderung",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 119",
+        "beleg": "Die Verwertung wird eingestellt, sobald der Erlös den Gesamtbetrag der Forderungen erreicht"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 144",
+        "beleg": "Der Reinerlös wird den beteiligten Gläubigern bis zur Höhe ihrer Forderungen, einschliesslich des Zinses bis zum Zeitpunkt der letzten Verwertung"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 119 Abs. 2 stellt die Verwertung ein, sobald der Erlös die Forderungen deckt; Art. 144 Abs. 4 verteilt bis zur Höhe der Forderungen samt Zins."
+     },
+     {
+      "id": 7118,
+      "name": "Es wird die Verwertung nachfolgender in der Betreibung Nr. betroffenen Aktiven verlangt",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 116",
+        "beleg": "die Verwertung der gepfändeten beweglichen Vermögensstücke sowie der Forderungen und der andern Rechte frühestens einen Monat und spätestens ein Jahr, diejenige der gepfändeten Grundstücke"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 116 Abs. 1 unterscheidet bewegliche Vermögensstücke, Forderungen, andere Rechte und Grundstücke mit eigenen Verwertungsfristen, genau die Auswahl des Formulars."
+     },
+     {
+      "id": 7119,
+      "name": "Andere Aktiven (freie Zeile)",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 116",
+        "beleg": "Der Gläubiger kann die Verwertung der gepfändeten beweglichen Vermögensstücke sowie der Forderungen und der andern Rechte"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Weitere gepfändete Aktiven fallen ebenfalls unter das Verwertungsrecht nach SchKG Art. 116 (andere Rechte, Abs. 2 auch künftiger Lohn)."
+     },
+     {
+      "id": 7123,
+      "name": "Bescheinigung des zuständigen Gerichts",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 118",
+        "beleg": "Ein Gläubiger, dessen Pfändung eine bloss provisorische ist, kann die Verwertung nicht verlangen"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 83",
+        "beleg": "Unterlässt er dies oder wird die Aberkennungsklage abgewiesen, so werden die Rechtsöffnung sowie gegebenenfalls die provisorische Pfändung definitiv"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 118: Bei bloss provisorischer Pfändung kann die Verwertung nicht verlangt werden; Art. 83 Abs. 3 macht sie definitiv, wenn die Aberkennungsklage unterbleibt oder abgewiesen wird."
+     }
+    ]
+   }
+  ],
+  "items": [
+   {
+    "key": "i1169",
+    "status": "umgesetzt",
+    "begruendung": "Das SchKG ist eingelesen (law_id 440). Die Felder 7074 Schuldner, 7077 Gläubiger, 7080 vertreten durch sowie 7082/7083 Forderung sind mit SchKG Art. 67 zitiert. Das Geburtsdatum 7076 nennt kein Artikel, daher basis_typ 'aufgabe'."
+   },
+   {
+    "key": "i1172",
+    "status": "umgesetzt",
+    "begruendung": "SchKG eingelesen. Zitiert sind 7088 (Art. 89, 159, 112), 7091 (Art. 88, 112), 7096/7097 (Art. 88, 149, 158), 7099/7100 (Art. 112, 97) und die Beilagen 7106 (Art. 149, 158), 7107 (Art. 79) und 7109 (Art. 83). Für 7098, 7105 und 7108 nennt kein Artikel die Angabe, daher 'aufgabe'."
+   },
+   {
+    "key": "i1173",
+    "status": "umgesetzt",
+    "begruendung": "Feld 7101 Bemerkungen ist mit SchKG Art. 98 zitiert: Nach Abs. 3 macht der Gläubiger glaubhaft, dass die amtliche Verwahrung geboten ist, und das Merkblatt weist dies den Bemerkungen zu. basis_typ 'aufgabe' entfällt."
+   },
+   {
+    "key": "i1174",
+    "status": "umgesetzt",
+    "begruendung": "SchKG Art. 1 (Kantone bilden und bestimmen die Betreibungskreise) ist zu Feld 7089 hinzugefügt. Er ist die Bundesgrundlage neben den bestehenden Zitaten JG Art. 103 und SHR 281.101 § 1, wie DVSH 389 es nennt."
+   },
+   {
+    "key": "i1190",
+    "status": "umgesetzt",
+    "begruendung": "SchKG eingelesen. Zitiert sind 7114 (Art. 120, 155), 7115 (Art. 116, 117), 7117 (Art. 119, 144), 7118/7119 (Art. 116) und 7123 (Art. 118, 83). Die Nummern 7110 bis 7112 nennt kein Artikel, daher 'aufgabe'."
+   }
+  ],
+  "hinweis": "1) DVSH-Auffälligkeiten (nur melden, nicht ändern): DVSH 389 (Fortsetzungsbegehren) führt «Art. 103 JG (Justizgesetz)» und DVSH 391 (Verwertungsbegehren) führt «Justizgesetz (Kanton Schaffhausen)» unter recht_bund. Das JG ist aber kantonales Recht (SHR 173.200). 2) Möglicher Widerspruch, den das Amt prüfen sollte: JG Art. 103 Abs. 1 sieht «höchstens vier Betreibungskreise» vor, SHR 281.101 § 1 dagegen einen einzigen Betreibungskreis. Das Formular 576 (Form. 6001) richtet sich mit Feld 7113 noch an das «Betreibungsamt der Gemeinde»; diese Wortwahl ist wohl veraltet (nur melden, Formular nicht ändern). 3) Mehrere Angaben der Bundesformulare nennt kein Gesetzesartikel: Geburtsdatum, IBAN/Zahlungsverbindung, Betreibungs-, Gruppen- und Pfändungsnummer, Fallreferenz, Doppel des Zahlungsbefehls und Kostenausweis. Sie stammen aus Weisungen der Oberaufsicht SchKG (Art. 15 SchKG), also nicht aus einem Erlass, und sind darum als 'aufgabe' beurteilt. 4) Das Feld 7115 (576) ist zusammengesetzt. Seine Unterfelder Postkonto und Bankverbindung deckt Art. 116/117 nicht; bei Bewertung nach Unterfeldern wären sie 'aufgabe' (Art. 12 SchKG). 5) Unter (c) ist Feld 7084 (574, Bemerkungen) neu mit SchKG Art. 151 und Art. 177 zitiert, analog zu Item i1173. Die Felder 7081, 7085, 7120, 7121 und 7122 sind geprüft; kein Artikel von SchKG, VeÜ-ZSSV, JG oder SHR 281.101 nennt sie, sie bleiben unverändert. 6) Für einen späteren Durchgang ohne Item: Feld 7094 (575, vertreten durch) zitiert nur JG Art. 107. Ebenfalls passen würden SchKG Art. 27 (Vertretung im Zwangsvollstreckungsverfahren) und Art. 67 Abs. 1 Ziff. 1. 7) Alle neuen Belege sind mit dem Prüfcode aus migrate_2026_12_13b.py (artikeltexte/norm) gegen PDF und XML von SR 281.1 geprüft, nur lesend; alle Ziele sind eingelesene Artikel. Hinweis: Ein paralleler Lauf hat eine gemeinsam genutzte Hilfsdatei im Scratchpad (art.py) überschrieben, darum wurde in ein eigenes Unterverzeichnis gewechselt."
+ },
+ "zweit": {
+  "formulare": [
+   {
+    "form_id": 574,
+    "felder": [
+     {
+      "id": 7074,
+      "name": "Schuldner",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 67",
+        "beleg": "der Name und Wohnort des Schuldners und gegebenenfalls seines gesetzlichen Vertreters"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG (law_id 440) neu eingelesen: Art. 67 Abs. 1 Ziff. 2 verlangt im Betreibungsbegehren Name und Wohnort des Schuldners; Adresse und PLZ/Ort konkretisieren den Wohnort für die Zustellung."
+     },
+     {
+      "id": 7076,
+      "name": "Geburtsdatum",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das freiwillige Geburtsdatum hilft dem Betreibungsamt, den Schuldner eindeutig zu identifizieren und Verwechslungen beim Zahlungsbefehl und im Betreibungsregister (Art. 8 SchKG) zu vermeiden.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Weder SchKG Art. 67 noch ein anderer eingelesener Artikel nennt das Geburtsdatum für das Betreibungsbegehren (Art. 57a betrifft nur Dienstleistende); freiwillige Identifikationshilfe, daher 'aufgabe'."
+     },
+     {
+      "id": 7077,
+      "name": "Gläubiger",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 67",
+        "beleg": "der Name und Wohnort des Gläubigers und seines allfälligen Bevollmächtigten"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 67 Abs. 1 Ziff. 1 verlangt im Betreibungsbegehren Name und Wohnort des Gläubigers."
+     },
+     {
+      "id": 7078,
+      "name": "Zahlungsverbindung",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das Betreibungsamt nimmt Zahlungen für Rechnung des Gläubigers entgegen (Art. 12 SchKG) und muss wissen, ob es sie an den Gläubiger oder an seinen Vertreter überweist.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG oder eines anderen eingelesenen Erlasses nennt die Zahlungsverbindung; Art. 12 SchKG (Zahlungen für Rechnung des Gläubigers) begründet nur die Aufgabe, daher 'aufgabe'."
+     },
+     {
+      "id": 7079,
+      "name": "IBAN",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die IBAN braucht das Betreibungsamt, um die für Rechnung des Gläubigers entgegengenommenen Zahlungen (Art. 12 SchKG) an den Gläubiger oder seinen Vertreter zu überweisen.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Die IBAN nennt weder das SchKG noch die GebV SchKG (Art. 19 regelt nur die Gebühr der Überweisung); die Weiterleitung von Zahlungen nach Art. 12 SchKG braucht sie, daher 'aufgabe'."
+     },
+     {
+      "id": 7080,
+      "name": "vertreten durch",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 67",
+        "beleg": "der Name und Wohnort des Gläubigers und seines allfälligen Bevollmächtigten"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 67 Abs. 1 Ziff. 1 verlangt im Betreibungsbegehren auch Name und Wohnort des allfälligen Bevollmächtigten des Gläubigers."
+     },
+     {
+      "id": 7082,
+      "name": "Forderung",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 67",
+        "beleg": "die Forderungsurkunde und deren Datum; in Ermangelung einer solchen der Grund der Forderung"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 67 Abs. 1 Ziff. 3 und 4 verlangen Forderungssumme in Franken, Zinsfuss und Zinsbeginn sowie Forderungsurkunde mit Datum oder Grund der Forderung."
+     },
+     {
+      "id": 7083,
+      "name": "Weitere Forderungen",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 67",
+        "beleg": "bei verzinslichen Forderungen der Zinsfuss und der Tag, seit welchem der Zins gefordert wird"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Weitere Forderungspositionen sind Angaben nach SchKG Art. 67 Abs. 1 Ziff. 3 und 4 (Summe, Zinsfuss, Zinsbeginn, Urkunde oder Grund der Forderung)."
+     },
+     {
+      "id": 7084,
+      "name": "Bemerkungen",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 151",
+        "beleg": "hat im Betreibungsbegehren zusätzlich zu den in Artikel 67 aufgezählten Angaben den Pfandgegenstand zu bezeichnen"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 177",
+        "beleg": "kann, auch wenn sie pfandgesichert sind, beim Betreibungsamte die Wechselbetreibung verlangt werden"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "geaendert",
+      "grund": "(c) SchKG eingelesen: Art. 151 verlangt bei Pfandverwertung zusätzlich den Pfandgegenstand im Betreibungsbegehren, Art. 177 regelt das Verlangen der Wechselbetreibung; das Merkblatt weist beides den Bemerkungen zu. 'aufgabe' entfällt."
+     },
+     {
+      "id": 7086,
+      "name": "Datum",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Der Unterzeichnungstag dokumentiert, wann der Gläubiger das schriftliche Betreibungsbegehren abgegeben hat; kein Artikel des SchKG nennt ihn.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG oder eines anderen eingelesenen Erlasses nennt das Unterzeichnungsdatum des Betreibungsbegehrens; es dient der Dokumentation der Abgabe, daher 'aufgabe'."
+     },
+     {
+      "id": 7087,
+      "name": "Unterschrift",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Unterschrift macht das schriftliche Betreibungsbegehren (Art. 67 SchKG) verbindlich und weist es dem Gläubiger oder seinem Vertreter zu.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Art. 67 SchKG verlangt ein schriftliches oder mündliches Begehren, nennt die Unterschrift aber nicht (Art. 33a betrifft nur elektronische Eingaben); daher 'aufgabe' wie Feld 7122."
+     }
+    ]
+   },
+   {
+    "form_id": 575,
+    "felder": [
+     {
+      "id": 7088,
+      "name": "Schuldner",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 89",
+        "beleg": "Unterliegt der Schuldner der Betreibung auf Pfändung, so hat das Betreibungsamt nach Empfang des Fortsetzungsbegehrens unverzüglich die Pfändung zu vollziehen"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 159",
+        "beleg": "Unterliegt der Schuldner der Konkursbetreibung, so droht ihm das Betreibungsamt nach Empfang des Fortsetzungsbegehrens unverzüglich den Konkurs an"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 112",
+        "beleg": "Dieselbe bezeichnet den Gläubiger und den Schuldner, den Betrag der Forderung"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG eingelesen: Art. 89 und 159 knüpfen die Folge des Fortsetzungsbegehrens (Pfändung oder Konkursandrohung) an den Schuldner, Art. 112 Abs. 1 verlangt Schuldner und Gläubiger in der Pfändungsurkunde."
+     },
+     {
+      "id": 7089,
+      "name": "Adresse des Betreibungsamtes",
+      "cites": [
+       {
+        "cref": "SHR 173.200",
+        "article_no": "Art. 103",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SHR 281.101",
+        "article_no": "§ 1",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 1",
+        "beleg": "Das Gebiet jedes Kantons bildet für die Durchführung der Schuldbetreibungen und der Konkurse einen oder mehrere Kreise"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "geaendert",
+      "grund": "Item i1174: SchKG Art. 1 (Betreibungskreise, von den Kantonen bestimmt) ist die Bundesgrundlage der bereits zitierten SHR 281.101 § 1 und JG Art. 103; DVSH 389 nennt Art. 1 SchKG. Bestehende Zitate bleiben."
+     },
+     {
+      "id": 7090,
+      "name": "Geburtsdatum (falls bekannt)",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das freiwillige Geburtsdatum hilft dem Betreibungsamt, den Schuldner der fortzusetzenden Betreibung eindeutig zu identifizieren und Verwechslungen zu vermeiden.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG oder eines anderen eingelesenen Erlasses nennt das Geburtsdatum für das Fortsetzungsbegehren; freiwillige Identifikationshilfe, daher 'aufgabe' (wie Feld 7076)."
+     },
+     {
+      "id": 7091,
+      "name": "Gläubiger",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 88",
+        "beleg": "so kann der Gläubiger frühestens 20 Tage nach der Zustellung des Zahlungsbefehls das Fortsetzungsbegehren stellen"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 112",
+        "beleg": "Dieselbe bezeichnet den Gläubiger und den Schuldner, den Betrag der Forderung"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 88 Abs. 1 gibt dem Gläubiger das Recht, das Fortsetzungsbegehren zu stellen; Art. 112 Abs. 1 verlangt die Bezeichnung des Gläubigers in der Pfändungsurkunde."
+     },
+     {
+      "id": 7092,
+      "name": "Zahlungsverbindung",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das Betreibungsamt nimmt Zahlungen für Rechnung des Gläubigers entgegen (Art. 12 SchKG) und muss wissen, ob es sie an den Gläubiger oder an seinen Vertreter überweist.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG oder eines anderen eingelesenen Erlasses nennt die Zahlungsverbindung; Art. 12 SchKG begründet nur die Aufgabe, daher 'aufgabe' (wie Feld 7078)."
+     },
+     {
+      "id": 7093,
+      "name": "IBAN",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die IBAN braucht das Betreibungsamt, um die für Rechnung des Gläubigers entgegengenommenen Zahlungen (Art. 12 SchKG) an den Gläubiger oder seinen Vertreter zu überweisen.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Die IBAN nennt weder das SchKG noch die GebV SchKG (Art. 19 regelt nur die Überweisungsgebühr); die Weiterleitung von Zahlungen nach Art. 12 SchKG braucht sie, daher 'aufgabe'."
+     },
+     {
+      "id": 7095,
+      "name": "Für Rückfragen",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Telefonnummer oder E-Mail-Adresse braucht das Betreibungsamt, um Unklarheiten zum Fortsetzungsbegehren, etwa zu Grundlage oder Forderung, rasch mit Gläubiger oder Vertreter zu klären.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG nennt Telefon oder E-Mail für Rückfragen; das Amt braucht sie zur Klärung des Begehrens, daher 'aufgabe' wie Feld 7081 im Betreibungsbegehren."
+     },
+     {
+      "id": 7096,
+      "name": "Es wird die Fortsetzung auf folgender Grundlage verlangt",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 88",
+        "beleg": "so kann der Gläubiger frühestens 20 Tage nach der Zustellung des Zahlungsbefehls das Fortsetzungsbegehren stellen"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 149",
+        "beleg": "Der Gläubiger kann während sechs Monaten nach Zustellung des Verlustscheines ohne neuen Zahlungsbefehl die Betreibung fortsetzen"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 158",
+        "beleg": "Nach Zustellung dieser Urkunde kann der Gläubiger die Betreibung, je nach der Person des Schuldners, auf dem Wege der Pfändung oder des Konkurses führen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 88 (Zahlungsbefehl), Art. 149 Abs. 3 (Verlustschein) und Art. 158 Abs. 2 (Pfandausfallschein) nennen genau die drei Urkunden, aufgrund derer die Betreibung fortgesetzt werden kann."
+     },
+     {
+      "id": 7097,
+      "name": "zugestellt am",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 88",
+        "beleg": "Dieses Recht erlischt ein Jahr nach der Zustellung des Zahlungsbefehls"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 149",
+        "beleg": "Der Gläubiger kann während sechs Monaten nach Zustellung des Verlustscheines ohne neuen Zahlungsbefehl die Betreibung fortsetzen"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 158",
+        "beleg": "Betreibt er binnen Monatsfrist, so ist ein neuer Zahlungsbefehl nicht erforderlich"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Die Zustellung der Grundlage löst die Fristen aus: Art. 88 Abs. 1–2 (20 Tage bzw. ein Jahr nach Zustellung des Zahlungsbefehls), Art. 149 Abs. 3 (sechs Monate), Art. 158 Abs. 2 (Monatsfrist)."
+     },
+     {
+      "id": 7098,
+      "name": "in Betreibung Nr.",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Betreibungsnummer ordnet das Fortsetzungsbegehren der laufenden Betreibung zu, in welcher der Zahlungsbefehl, Verlustschein oder Pfandausfallschein ergangen ist.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG oder eines anderen eingelesenen Erlasses nennt die Betreibungsnummer; das Amt braucht sie zur Zuordnung zur laufenden Betreibung, daher 'aufgabe'."
+     },
+     {
+      "id": 7099,
+      "name": "Forderung",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 112",
+        "beleg": "Dieselbe bezeichnet den Gläubiger und den Schuldner, den Betrag der Forderung"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 97",
+        "beleg": "um die pfändenden Gläubiger für ihre Forderungen samt Zinsen und Kosten zu befriedigen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 112 Abs. 1 verlangt den Betrag der Forderung in der Pfändungsurkunde, Art. 97 Abs. 2 bemisst die Pfändung nach den Forderungen samt Zinsen und Kosten."
+     },
+     {
+      "id": 7100,
+      "name": "Weitere Forderungen",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 112",
+        "beleg": "Dieselbe bezeichnet den Gläubiger und den Schuldner, den Betrag der Forderung"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 97",
+        "beleg": "um die pfändenden Gläubiger für ihre Forderungen samt Zinsen und Kosten zu befriedigen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Weitere Forderungspositionen gehören zum Betrag der Forderung nach SchKG Art. 112 Abs. 1 und zum Umfang der Pfändung nach Art. 97 Abs. 2 (Forderungen samt Zinsen und Kosten)."
+     },
+     {
+      "id": 7101,
+      "name": "Bemerkungen",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 98",
+        "beleg": "oder der Gläubiger glaubhaft macht, dass dies zur Sicherung seiner durch die Pfändung begründeten Rechte geboten ist"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "geaendert",
+      "grund": "Item i1173: SchKG Art. 98 Abs. 3 lässt den Gläubiger glaubhaft machen, dass amtliche Verwahrung gepfändeter Sachen geboten ist; das Merkblatt weist dies den Bemerkungen zu. 'aufgabe' entfällt."
+     },
+     {
+      "id": 7102,
+      "name": "Ihre Fallreferenz (falls vorhanden)",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die freiwillige Fallreferenz erlaubt dem Betreibungsamt, Mitteilungen und überwiesene Zahlungen dem Fall des Gläubigers oder seines Vertreters eindeutig zuzuordnen.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG nennt eine Fallreferenz des Gläubigers; freiwillige Zuordnungshilfe, daher 'aufgabe' wie Feld 7085 im Betreibungsbegehren."
+     },
+     {
+      "id": 7103,
+      "name": "Datum",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Der Unterzeichnungstag dokumentiert, wann der Gläubiger das Fortsetzungsbegehren abgegeben hat; kein Artikel des SchKG nennt ihn.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG oder eines anderen eingelesenen Erlasses nennt das Unterzeichnungsdatum (Art. 88 knüpft die Fristen an Zustellung und Eingang); Dokumentation, daher 'aufgabe'."
+     },
+     {
+      "id": 7104,
+      "name": "Unterschrift",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Unterschrift macht das Fortsetzungsbegehren verbindlich und weist es dem zur Fortsetzung berechtigten Gläubiger (Art. 88 SchKG) oder seinem Vertreter zu.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG nennt die Unterschrift unter dem Fortsetzungsbegehren (Art. 33a betrifft nur elektronische Eingaben); daher 'aufgabe' wie Feld 7122."
+     },
+     {
+      "id": 7105,
+      "name": "Doppel des Zahlungsbefehls im Original",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Stützt sich das Begehren auf einen Zahlungsbefehl eines anderen Betreibungsamts, belegt das Gläubigerdoppel (Art. 70 SchKG) dem nun zuständigen Amt die eingeleitete Betreibung.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Art. 70 SchKG nennt nur die doppelte Ausfertigung des Zahlungsbefehls; kein Artikel verlangt dessen Beilage zum Fortsetzungsbegehren. Nötig bei Zahlungsbefehl eines anderen Amts, daher 'aufgabe'."
+     },
+     {
+      "id": 7106,
+      "name": "Verlustschein oder Pfandausfallschein im Original",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 149",
+        "beleg": "Der Gläubiger kann während sechs Monaten nach Zustellung des Verlustscheines ohne neuen Zahlungsbefehl die Betreibung fortsetzen"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 158",
+        "beleg": "Nach Zustellung dieser Urkunde kann der Gläubiger die Betreibung, je nach der Person des Schuldners, auf dem Wege der Pfändung oder des Konkurses führen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 149 Abs. 3 und Art. 158 Abs. 2 machen Verlustschein bzw. Pfandausfallschein zur Grundlage, aufgrund derer der Gläubiger ohne neuen Zahlungsbefehl fortsetzen kann."
+     },
+     {
+      "id": 7107,
+      "name": "Ein mit Rechtskraftbescheinigung versehener Entscheid",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 79",
+        "beleg": "Er kann die Fortsetzung der Betreibung nur aufgrund eines vollstreckbaren Entscheids erwirken, der den Rechtsvorschlag ausdrücklich beseitigt"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 79: Nach Rechtsvorschlag kann die Fortsetzung nur aufgrund eines vollstreckbaren Entscheids erwirkt werden, der den Rechtsvorschlag ausdrücklich beseitigt."
+     },
+     {
+      "id": 7108,
+      "name": "Ausweis über die Kosten des Rechtsöffnungsverfahrens",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Der freiwillige Kostenausweis belegt die Rechtsöffnungskosten, deren Ersatz der Gläubiger in der fortgesetzten Betreibung beansprucht; ohne ihn kann das Amt sie nicht berücksichtigen.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Kein Artikel des SchKG nennt die Kosten des Rechtsöffnungsverfahrens oder deren Ausweis (Art. 68 betrifft die Betreibungskosten); freiwilliger Beleg für den Ersatzanspruch, daher 'aufgabe'."
+     },
+     {
+      "id": 7109,
+      "name": "Nachweis, dass eine Aberkennungsklage nicht erhoben, zurückgezogen oder rechtskräftig abgewiesen worden ist",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 83",
+        "beleg": "Unterlässt er dies oder wird die Aberkennungsklage abgewiesen, so werden die Rechtsöffnung sowie gegebenenfalls die provisorische Pfändung definitiv"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 83 Abs. 3: Rechtsöffnung und provisorische Pfändung werden definitiv, wenn die Aberkennungsklage unterbleibt oder abgewiesen wird; der Nachweis belegt genau dies."
+     }
+    ]
+   },
+   {
+    "form_id": 576,
+    "felder": [
+     {
+      "id": 7110,
+      "name": "Betreibung Nr.",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Betreibungsnummer ordnet das Verwertungsbegehren der Betreibung zu, in der gepfändet wurde; ohne sie kann das Betreibungsamt das Begehren nicht bearbeiten.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG eingelesen, doch kein Artikel nennt die Betreibungsnummer; sie ordnet das Begehren der Betreibung zu, daher 'aufgabe'."
+     },
+     {
+      "id": 7111,
+      "name": "Gruppe Nr.",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Gruppennummer bezeichnet die Gläubigergruppe (Art. 110 und 117 SchKG), in welcher der Gläubiger die Verwertung verlangt; das SchKG nennt die Nummer selbst nicht.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 110 und 117 nennen die Gläubigergruppe, nicht aber ihre Nummer; die vom Amt vergebene Nummer identifiziert die Gruppe, daher 'aufgabe'."
+     },
+     {
+      "id": 7112,
+      "name": "Pfändung Nr.",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Pfändungsnummer bezeichnet die Pfändung, deren Vermögensstücke verwertet werden sollen und ab der die Fristen nach Art. 116 SchKG laufen.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 116 knüpft die Verwertungsfristen an die Pfändung, nennt aber keine Pfändungsnummer; die Nummer identifiziert die Pfändung, daher 'aufgabe'."
+     },
+     {
+      "id": 7114,
+      "name": "Schuldner",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 120",
+        "beleg": "Das Betreibungsamt benachrichtigt den Schuldner binnen drei Tagen von dem Verwertungsbegehren"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 155",
+        "beleg": "Das Betreibungsamt benachrichtigt den Schuldner binnen drei Tagen von dem Verwertungsbegehren"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG eingelesen: Art. 120 (Betreibung auf Pfändung) und Art. 155 Abs. 2 (Pfandverwertung) verpflichten das Amt, den Schuldner binnen drei Tagen vom Verwertungsbegehren zu benachrichtigen."
+     },
+     {
+      "id": 7115,
+      "name": "Gläubiger",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 116",
+        "beleg": "Der Gläubiger kann die Verwertung der gepfändeten beweglichen Vermögensstücke sowie der Forderungen und der andern Rechte"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 117",
+        "beleg": "Das Recht, die Verwertung zu verlangen, steht in einer Gläubigergruppe jedem einzelnen Teilnehmer zu"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 116 und 117 regeln, welcher Gläubiger die Verwertung verlangen kann; die Unterfelder Postkonto/Bankverbindung nennt kein Artikel (nur Aufgabe nach Art. 12 SchKG)."
+     },
+     {
+      "id": 7117,
+      "name": "Forderung",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 119",
+        "beleg": "Die Verwertung wird eingestellt, sobald der Erlös den Gesamtbetrag der Forderungen erreicht"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 144",
+        "beleg": "Der Reinerlös wird den beteiligten Gläubigern bis zur Höhe ihrer Forderungen, einschliesslich des Zinses bis zum Zeitpunkt der letzten Verwertung"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 119 Abs. 2 stellt die Verwertung ein, sobald der Erlös die Forderungen deckt; Art. 144 Abs. 4 verteilt bis zur Höhe der Forderungen samt Zins."
+     },
+     {
+      "id": 7118,
+      "name": "Es wird die Verwertung nachfolgender in der Betreibung Nr. betroffenen Aktiven verlangt",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 116",
+        "beleg": "die Verwertung der gepfändeten beweglichen Vermögensstücke sowie der Forderungen und der andern Rechte frühestens einen Monat und spätestens ein Jahr, diejenige der gepfändeten Grundstücke"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 116 Abs. 1 unterscheidet bewegliche Vermögensstücke, Forderungen, andere Rechte und Grundstücke mit eigenen Verwertungsfristen, genau die Auswahl des Formulars."
+     },
+     {
+      "id": 7119,
+      "name": "Andere Aktiven (freie Zeile)",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 116",
+        "beleg": "Der Gläubiger kann die Verwertung der gepfändeten beweglichen Vermögensstücke sowie der Forderungen und der andern Rechte"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Weitere gepfändete Aktiven fallen ebenfalls unter das Verwertungsrecht nach SchKG Art. 116 (andere Rechte, Abs. 2 auch künftiger Lohn)."
+     },
+     {
+      "id": 7123,
+      "name": "Bescheinigung des zuständigen Gerichts",
+      "cites": [
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 118",
+        "beleg": "Ein Gläubiger, dessen Pfändung eine bloss provisorische ist, kann die Verwertung nicht verlangen"
+       },
+       {
+        "cref": "SR 281.1",
+        "article_no": "Art. 83",
+        "beleg": "Unterlässt er dies oder wird die Aberkennungsklage abgewiesen, so werden die Rechtsöffnung sowie gegebenenfalls die provisorische Pfändung definitiv"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "SchKG Art. 118: Bei bloss provisorischer Pfändung kann die Verwertung nicht verlangt werden; Art. 83 Abs. 3 macht sie definitiv, wenn die Aberkennungsklage unterbleibt oder abgewiesen wird."
+     }
+    ]
+   }
+  ],
+  "items": [
+   {
+    "key": "i1169",
+    "status": "umgesetzt",
+    "begruendung": "Das SchKG ist eingelesen (law_id 440). Die Felder 7074 Schuldner, 7077 Gläubiger, 7080 vertreten durch sowie 7082/7083 Forderung sind mit SchKG Art. 67 zitiert. Das Geburtsdatum 7076 nennt kein Artikel, daher basis_typ 'aufgabe'."
+   },
+   {
+    "key": "i1172",
+    "status": "umgesetzt",
+    "begruendung": "SchKG eingelesen. Zitiert sind 7088 (Art. 89, 159, 112), 7091 (Art. 88, 112), 7096/7097 (Art. 88, 149, 158), 7099/7100 (Art. 112, 97) und die Beilagen 7106 (Art. 149, 158), 7107 (Art. 79) und 7109 (Art. 83). Für 7098, 7105 und 7108 nennt kein Artikel die Angabe, daher 'aufgabe'."
+   },
+   {
+    "key": "i1173",
+    "status": "umgesetzt",
+    "begruendung": "Feld 7101 Bemerkungen ist mit SchKG Art. 98 zitiert: Nach Abs. 3 macht der Gläubiger glaubhaft, dass die amtliche Verwahrung geboten ist, und das Merkblatt weist dies den Bemerkungen zu. basis_typ 'aufgabe' entfällt."
+   },
+   {
+    "key": "i1174",
+    "status": "umgesetzt",
+    "begruendung": "SchKG Art. 1 (Kantone bilden und bestimmen die Betreibungskreise) ist zu Feld 7089 hinzugefügt. Er ist die Bundesgrundlage neben den bestehenden Zitaten JG Art. 103 und SHR 281.101 § 1, wie DVSH 389 es nennt."
+   },
+   {
+    "key": "i1190",
+    "status": "umgesetzt",
+    "begruendung": "SchKG eingelesen. Zitiert sind 7114 (Art. 120, 155), 7115 (Art. 116, 117), 7117 (Art. 119, 144), 7118/7119 (Art. 116) und 7123 (Art. 118, 83). Die Nummern 7110 bis 7112 nennt kein Artikel, daher 'aufgabe'."
+   }
+  ],
+  "hinweis": "KORREKTUREN DER ZWEITPRÜFUNG: (1) Felder 7086 und 7103 (Unterzeichnungstag): Die basis_begruendung begann mit «Das Datum der Unterzeichnung …». Das Lade-Gate von migrate_2026_12_13b.py weist jede Begründung mit dem Wort «Datum» ab. Darum ist sie umformuliert zu «Der Unterzeichnungstag dokumentiert …». Das Urteil 'aufgabe' bleibt gleich. (2) Hinweis 2 des Erstberichts ist berichtigt: JG Art. 103 Abs. 1 («höchstens vier Betreibungskreise») und SHR 281.101 § 1 («einem einzigen Betreibungskreis») widersprechen sich nicht. Nach JG Art. 103 Abs. 2 setzt der Regierungsrat die Kreise fest, und ein Kreis liegt innerhalb der Obergrenze. (3) Hinweis 6 ist berichtigt: Für Feld 7094 (Fortsetzungsbegehren) passt SchKG Art. 27, nicht Art. 67, denn Art. 67 betrifft nur das Betreibungsbegehren. Alle anderen Einträge sind geprüft und unverändert übernommen. Alle 27 neuen Belege stehen wörtlich in SR 281.1 (PDF oder Fedlex-XML), geprüft mit artikeltexte/norm aus migrate_2026_12_13b.py, nur lesend. Alle Ziele sind eingelesene Artikel. Formular 576 gilt laut Erläuterung 1 auch für die Faust- und Grundpfandbetreibung, darum trägt Art. 155 das Feld 7114. Das Merkblatt von 574 weist Pfandangaben und Wechselbetreibung ausdrücklich den Bemerkungen zu, darum tragen Art. 151 und 177 das Feld 7084 (analog i1173). Jedes Feld aus «unbeurteilt» hat einen Eintrag. WEITERE HINWEISE (aus dem Erstbericht, berichtigt): a) DVSH-Auffälligkeit (nur melden, nicht ändern): DVSH 389 führt «Art. 103 JG (Justizgesetz)» und DVSH 391 «Justizgesetz (Kanton Schaffhausen)» unter recht_bund. Das JG ist aber kantonales Recht (SHR 173.200). b) Formular 576 (Form. 6001) richtet sich mit Feld 7113 an das «Betreibungsamt der Gemeinde». Nach SHR 281.101 § 1 gibt es nur noch ein Betreibungsamt mit Sitz in Schaffhausen, die Wortwahl ist also wohl veraltet (nur melden, Formular nicht ändern). c) Kein eingelesener Artikel nennt diese Angaben der Bundesformulare (Form 1/4 BJ/OASchKG): Geburtsdatum, IBAN/Zahlungsverbindung, Betreibungs-, Gruppen- und Pfändungsnummer, Fallreferenz, Doppel des Zahlungsbefehls und Kostenausweis. Sie sind darum als 'aufgabe' beurteilt. Die Formularverordnung des Bundes (VFRR, SR 281.31) ist nicht eingelesen, und die DVSH nennt sie nicht. Ob sie eine dieser Angaben nennt, ist ungeprüft. d) Feld 7115 (576) ist zusammengesetzt. Seine Unterfelder Postkonto und Bankverbindung deckt Art. 116/117 nicht; nach Unterfeldern bewertet wären sie 'aufgabe' (Art. 12 SchKG). e) Die Felder 7081, 7085, 7120, 7121 und 7122 sind unter (c) geprüft: Kein Artikel von SchKG, VeÜ-ZSSV, JG oder SHR 281.101 nennt sie, sie bleiben unverändert. f) Für einen späteren Durchgang ohne Item: 7094 und 7116 (Vertreter) zitieren nur JG Art. 107, dazu würde SchKG Art. 27 passen. 7075 und 7113 (Adresse bzw. Gemeinde des Betreibungsamtes) könnten wie 7089 zusätzlich SchKG Art. 1 erhalten."
+ }
+}

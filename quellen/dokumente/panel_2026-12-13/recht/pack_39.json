@@ -1,0 +1,48 @@
+{
+ "urteil": {
+  "formulare": [
+   {
+    "form_id": 447,
+    "felder": [
+     {
+      "id": 7279,
+      "name": "Unterschrift Fahrzeughalter/In",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Mit der Unterschrift bestätigt die Halterin oder der Halter die Richtigkeit der Angaben und die Auflagen (max. 3000 km pro Jahr), unter deren Vorbehalt der Verkehrsexperte das Fahrzeug als Veteranenfahrzeug zulässt.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm verlangt die Unterschrift: SHR 741.100, 741.011 und 741.012 (DVSH) sowie SVG, VZV und VTS enthalten dazu nichts; die Grundlage im Formular (Weisungen ASTRA, asa-Kriterien) ist kein eingelesenes Gesetz. Zugelassen wird laut Formular nur vorbehältlich der Halter-Unterschrift."
+     }
+    ]
+   }
+  ],
+  "items": [],
+  "hinweis": "Pack 39 hat keine Items. Unter (a) wurde nur Feld 7279 beurteilt. (c) ist geprüft: DVSH nennt SHR 741.100 (law 267), SHR 741.011 (268) und SHR 741.012 (327). Kein Artikel dieser Erlasse nennt Unterschrift, Ort/Datum oder Bemerkungen; die Felder 7278 und 5096 bleiben daher bei 'aufgabe'. Weder VTS (SR 741.41) noch VZV (SR 741.51) noch SVG (SR 741.01) enthalten den Begriff «Veteranenfahrzeug». Die Zulassungsbedingungen im Formular (max. 3000 km bzw. 60 Betriebsstunden pro Jahr, Nachprüfung bis 6 Jahre, Ziffern gemäss RL6 der asa) stehen nur in den Weisungen ASTRA und den asa-Kriterien; laut Sweep-Bericht werden diese nicht eingelesen. Dem StVA melden, wie im Sweep-Bericht festgehalten (nur melden, nichts an der DVSH ändern): (1) Das Formular nennt als Grundlage die «Weisungen ASTRA vom 10. Juli 2026», DVSH 40 jene vom 3. November 2008 und die asa-Beurteilungskriterien vom 11. September 2001. (2) DVSH nennt kein Bundesrecht, obwohl die VZV das Zulassungsverfahren regelt."
+ },
+ "zweit": {
+  "formulare": [
+   {
+    "form_id": 447,
+    "felder": [
+     {
+      "id": 7279,
+      "name": "Unterschrift Fahrzeughalter/In",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Mit der Unterschrift bestätigt die Halterin oder der Halter die Richtigkeit der Angaben und die Auflagen (max. 3000 km pro Jahr), unter deren Vorbehalt der Verkehrsexperte das Fahrzeug als Veteranenfahrzeug zulässt.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm verlangt die Unterschrift: SHR 741.100, 741.011, 741.012 (DVSH) sowie SVG, VZV, VTS und VRV enthalten dazu nichts; Weisungen ASTRA und asa-Kriterien sind keine Erlasse. Laut Formular wird nur vorbehältlich der Halter-Unterschrift zugelassen."
+     }
+    ]
+   }
+  ],
+  "items": [],
+  "hinweis": "Korrekturen der Zweitprüfung: (1) Feld 7279, grund präzisiert. Das Formular (Ausgabe 2026.08.14) nennt als Grundlage nur die «Weisungen ASTRA vom 10. Juli 2026». Die asa-Beurteilungskriterien nennt die DVSH, nicht das Formular; das Formular verweist nur auf «RL6 der asa». Neu steht im grund zudem ausdrücklich: Weisungen und asa-Kriterien sind keine Erlasse (Sweep-Bericht: «Eine Weisung ist kein Erlass, also nicht einlesen»). Deshalb gilt over_collection=true/'aufgabe' und nicht «zu ermitteln» nach Regel 4. Das Urteil selbst (keine Zitierung, 'aufgabe', sensitiv null) bleibt. (2) Hinweis ergänzt: Die VRV (SR 741.11, law 468) nennt Veteranenfahrzeuge in Art. 91 Abs. 2bis, aber nur als Ausnahme vom Sonntagsfahrverbot bei Eintrag im Fahrzeugausweis. Sie sagt nichts zur Unterschrift oder zu den Zulassungsbedingungen. Die Aussage des Erstrichters, dass SVG, VZV und VTS den Begriff nicht enthalten, trifft zu. VTS Art. 33 Abs. 2 regelt die Prüfintervalle ohne Sonderregel für Veteranen. Die VZV erwähnt eine Unterschrift in Art. 11 Abs. 4 nur für das Gesuch um einen Führerausweis, nicht für Fahrzeuge. Übrige Prüfung: Pack 39 hat keine Items. «unbeurteilt» enthält nur 7279, und dieses Feld hat einen Eintrag. (c) ist geprüft: Die DVSH nennt SHR 741.100 (law 267), SHR 741.011 (268) und SHR 741.012 (327). Keines dieser Erlasse nennt Unterschrift, Ort und Datum der Bestätigung oder Bemerkungen; geprüft mit grep nach Unterschrift, unterzeichn, Bestätig, Bemerk, Datum und Veteran. Die Felder 7278 und 5096 bleiben deshalb bei 'aufgabe', ein Treffer unter (c) fehlt nicht. Die Zulassungsbedingungen (max. 3000 km bzw. 60 Betriebsstunden pro Jahr, Nachprüfung bis 6 Jahre, Ziffern gemäss RL6 der asa) stehen in keinem eingelesenen Erlass. Dem StVA melden (nur melden, an der DVSH nichts ändern): (a) Das Formular nennt die «Weisungen ASTRA vom 10. Juli 2026». DVSH 40 nennt dagegen jene vom 3. November 2008 und die asa-Beurteilungskriterien vom 11. September 2001, die das Formular nicht mehr als Grundlage führt. (b) Die DVSH nennt kein Bundesrecht, obwohl die VZV das Zulassungsverfahren regelt."
+ }
+}

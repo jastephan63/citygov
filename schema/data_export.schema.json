@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "data_export.json",
- "description": "Struktur von data_export.json, Version 4.3.0. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
+ "description": "Struktur von data_export.json, Version 4.4.0. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
  "$ref": "#/$defs/datei",
  "$defs": {
   "datei": {
@@ -2224,7 +2224,10 @@
               ]
              },
              "celex": {
-              "type": "null"
+              "type": [
+               "string",
+               "null"
+              ]
              },
              "jurisdiction": {
               "type": "string"
@@ -9621,10 +9624,7 @@
            "type": "string"
           },
           "heading": {
-           "type": [
-            "string",
-            "null"
-           ]
+           "type": "string"
           },
           "id": {
            "type": "integer"
@@ -13249,10 +13249,7 @@
              }
             },
             "titel": {
-             "type": [
-              "string",
-              "null"
-             ]
+             "type": "string"
             },
             "weitere": {
              "type": "object",
@@ -13370,7 +13367,10 @@
             "type": "string"
            },
            "fassung_aktuell": {
-            "type": "string"
+            "type": [
+             "string",
+             "null"
+            ]
            },
            "fassung_gelesen": {
             "type": [
@@ -13382,7 +13382,10 @@
             "type": "string"
            },
            "grund": {
-            "type": "null"
+            "type": [
+             "string",
+             "null"
+            ]
            },
            "kuenftig": {
             "type": "array",
@@ -13408,16 +13411,25 @@
             }
            },
            "n_neuere": {
-            "type": "integer"
+            "type": [
+             "integer",
+             "null"
+            ]
            },
            "quelle": {
             "type": "string"
            },
            "stand_aktuell": {
-            "type": "string"
+            "type": [
+             "string",
+             "null"
+            ]
            },
            "stand_gelesen": {
-            "type": "string"
+            "type": [
+             "string",
+             "null"
+            ]
            },
            "veraltet": {
             "type": "boolean"
@@ -13448,22 +13460,37 @@
           "type": "object",
           "properties": {
            "datei": {
-            "type": "string"
+            "type": [
+             "string",
+             "null"
+            ]
            },
            "datei_herkunft": {
-            "type": "string"
+            "type": [
+             "string",
+             "null"
+            ]
            },
            "erhoben_am": {
             "type": "string"
            },
            "grund": {
-            "type": "null"
+            "type": [
+             "string",
+             "null"
+            ]
            },
            "quelle": {
-            "type": "string"
+            "type": [
+             "string",
+             "null"
+            ]
            },
            "stand": {
-            "type": "string"
+            "type": [
+             "string",
+             "null"
+            ]
            },
            "status": {
             "type": "string"
@@ -13475,13 +13502,22 @@
             ]
            },
            "texte_gefunden": {
-            "type": "integer"
+            "type": [
+             "integer",
+             "null"
+            ]
            },
            "texte_vollstaendig": {
-            "type": "integer"
+            "type": [
+             "integer",
+             "null"
+            ]
            },
            "texte_zitiert": {
-            "type": "integer"
+            "type": [
+             "integer",
+             "null"
+            ]
            },
            "veraltet": {
             "type": "boolean"

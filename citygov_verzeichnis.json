@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-13T20:55:10",
+  "generated_at": "2026-12-14T17:38:29",
   "hinweis": "Verzeichnis der Bearbeitungstätigkeiten je Formular, Struktur nach KDSG Art. 17b Abs. 2 (die Führungspflicht nach Art. 17b trifft nur Polizei, Staatsanwaltschaft und Justizvollzug; für alle anderen Stellen ist dies ein Steuerungsinstrument); «FEHLT» markiert offene Inhalte ehrlich. Erfasst sind die 500 von 500 Formularen mit modellierter Datenfeld-Schicht.",
   "felder": {
    "verantwortliche_stelle": "Dienststelle des Services; sonst die publizierende Dienststelle des Formulars; sonst FEHLT.",
@@ -10,7 +10,7 @@
    "dsfa_status": "Entscheid des Kantons zur Datenschutz-Folgenabschätzung (KDSG Art. 14b); FEHLT = noch nicht entschieden, die Databank setzt keinen."
   },
   "vertrag": {
-   "version": "1.0.8",
+   "version": "1.0.9",
    "schema": "schema/citygov_verzeichnis.schema.json",
    "aenderungen": "exportvertrag.json"
   }
@@ -28,8 +28,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 9,
-    "aufgabe": 2,
+    "artikel": 10,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -548,8 +548,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 1,
-    "aufgabe": 1,
+    "artikel": 2,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -656,8 +656,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 21,
-    "aufgabe": 2,
+    "artikel": 22,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -992,8 +992,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 4,
-    "aufgabe": 8,
+    "artikel": 8,
+    "aufgabe": 4,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -1336,8 +1336,8 @@
     "n_besonders_schuetzenswert": 9
    },
    "rechtsgrundlagen": {
-    "artikel": 22,
-    "aufgabe": 0,
+    "artikel": 20,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -1392,8 +1392,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 11,
-    "aufgabe": 2,
+    "artikel": 12,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -1448,8 +1448,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 1,
-    "aufgabe": 4,
+    "artikel": 3,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -1500,12 +1500,14 @@
    "zweck": "Prüfung der betrieblichen Voraussetzungen wie Betriebsart, Personal, Infrastruktur und Versicherung für die Erteilung des Kollektiv-Fahrzeugausweises.",
    "datenkategorien": {
     "felder": 26,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "strafen_verfahren"
+    ],
+    "n_besonders_schuetzenswert": 1
    },
    "rechtsgrundlagen": {
-    "artikel": 10,
-    "aufgabe": 15,
+    "artikel": 19,
+    "aufgabe": 6,
     "art5_offen": 0,
     "ohne": 1,
     "offen": 0,
@@ -1612,8 +1614,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 6,
-    "aufgabe": 2,
+    "artikel": 7,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 1,
     "offen": 0,
@@ -1668,8 +1670,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 4,
-    "aufgabe": 5,
+    "artikel": 8,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -1724,14 +1726,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 10,
-    "aufgabe": 0,
+    "artikel": 16,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
-    "offen": 1,
-    "zu_ermitteln": 6,
-    "n_gedeckt": 10,
-    "n_offen": 7
+    "offen": 0,
+    "zu_ermitteln": 0,
+    "n_gedeckt": 17,
+    "n_offen": 0
    },
    "empfaenger": [
     "Zulassungsbehörden",
@@ -1836,8 +1838,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 21,
-    "aufgabe": 1,
+    "artikel": 22,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -1948,8 +1950,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 7,
-    "aufgabe": 1,
+    "artikel": 8,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -2004,8 +2006,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 2,
-    "aufgabe": 7,
+    "artikel": 4,
+    "aufgabe": 5,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -2216,8 +2218,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 6,
-    "aufgabe": 1,
+    "artikel": 4,
+    "aufgabe": 3,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -2268,8 +2270,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 7,
-    "aufgabe": 0,
+    "artikel": 5,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -2529,8 +2531,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 4,
-    "aufgabe": 4,
+    "artikel": 7,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -2582,8 +2584,8 @@
     "n_besonders_schuetzenswert": 3
    },
    "rechtsgrundlagen": {
-    "artikel": 7,
-    "aufgabe": 7,
+    "artikel": 9,
+    "aufgabe": 5,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -2688,8 +2690,8 @@
     "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
-    "offen": 1,
-    "zu_ermitteln": 0,
+    "offen": 0,
+    "zu_ermitteln": 1,
     "n_gedeckt": 17,
     "n_offen": 1
    },
@@ -2791,8 +2793,8 @@
     "n_besonders_schuetzenswert": 4
    },
    "rechtsgrundlagen": {
-    "artikel": 6,
-    "aufgabe": 8,
+    "artikel": 9,
+    "aufgabe": 5,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -2804,29 +2806,32 @@
     "Kantonsärztlicher Dienst"
    ],
    "aufbewahrung": {
-    "fristen": [
-     {
-      "duration_value": 10,
-      "duration_unit": "jahre",
-      "min_or_max": "min",
-      "trigger_event": "abschluss_behandlung",
-      "disposition": null,
-      "article_no": "§ 36",
-      "short_title": "Verordnung zum Gesundheitsgesetz (GesV)",
-      "sr_number": "810.102"
-     },
-     {
-      "duration_value": null,
-      "duration_unit": null,
-      "min_or_max": null,
-      "trigger_event": "ablauf_mindestaufbewahrungsfrist",
-      "disposition": "vernichten",
-      "article_no": "§ 41",
-      "short_title": "Verordnung zum Gesundheitsgesetz (GesV)",
-      "sr_number": "810.102"
-     }
-    ],
-    "standardregime": null
+    "fristen": [],
+    "standardregime": {
+     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
+     "refs": [
+      [
+       "174.100",
+       "Art. 4",
+       "aufbewahrung"
+      ],
+      [
+       "172.301",
+       "§ 6",
+       "aufbewahrung"
+      ],
+      [
+       "172.301",
+       "§ 5",
+       "aufbewahrung"
+      ],
+      [
+       "172.301",
+       "§ 7",
+       "archivierung"
+      ]
+     ]
+    }
    },
    "dsfa_status": "FEHLT"
   },
@@ -2998,14 +3003,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 20,
-    "aufgabe": 2,
+    "artikel": 24,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 3,
-    "offen": 3,
+    "offen": 0,
     "zu_ermitteln": 0,
-    "n_gedeckt": 22,
-    "n_offen": 3
+    "n_gedeckt": 25,
+    "n_offen": 0
    },
    "empfaenger": [
     "Kantonsärztlicher Dienst"
@@ -3215,32 +3220,19 @@
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
+    "fristen": [
+     {
+      "duration_value": 5,
+      "duration_unit": "jahre",
+      "min_or_max": "exakt",
+      "trigger_event": "aufhebung_oder_anordnung",
+      "disposition": "vernichten",
+      "article_no": "Art. 54",
+      "short_title": "MedBG",
+      "sr_number": "811.11"
+     }
+    ],
+    "standardregime": null
    },
    "dsfa_status": "FEHLT"
   },
@@ -4431,14 +4423,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 5,
+    "artikel": 0,
     "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 5,
-    "n_offen": 0
+    "zu_ermitteln": 5,
+    "n_gedeckt": 0,
+    "n_offen": 5
    },
    "empfaenger": [
     "zuständige kantonale Behörde",
@@ -4494,14 +4486,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 2,
+    "artikel": 0,
     "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 2,
-    "n_offen": 0
+    "zu_ermitteln": 2,
+    "n_gedeckt": 0,
+    "n_offen": 2
    },
    "empfaenger": [
     "zuständige kantonale Behörde",
@@ -4559,8 +4551,8 @@
     "n_besonders_schuetzenswert": 2
    },
    "rechtsgrundlagen": {
-    "artikel": 26,
-    "aufgabe": 2,
+    "artikel": 28,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -4573,32 +4565,29 @@
     "Bundesamt"
    ],
    "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
+    "fristen": [
+     {
+      "duration_value": 5,
+      "duration_unit": "jahre",
+      "min_or_max": "exakt",
+      "trigger_event": "letzte_bearbeitung",
+      "disposition": null,
+      "article_no": "Art. 125",
+      "short_title": "AVIV",
+      "sr_number": "837.02"
+     },
+     {
+      "duration_value": null,
+      "duration_unit": null,
+      "min_or_max": null,
+      "trigger_event": "verlangen_betroffene_person",
+      "disposition": "vernichten",
+      "article_no": "Art. 126",
+      "short_title": "AVIV",
+      "sr_number": "837.02"
+     }
+    ],
+    "standardregime": null
    },
    "dsfa_status": "FEHLT"
   },
@@ -4836,8 +4825,8 @@
     "n_besonders_schuetzenswert": 8
    },
    "rechtsgrundlagen": {
-    "artikel": 45,
-    "aufgabe": 2,
+    "artikel": 46,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -4891,46 +4880,43 @@
     "n_besonders_schuetzenswert": 4
    },
    "rechtsgrundlagen": {
-    "artikel": 17,
-    "aufgabe": 16,
-    "art5_offen": 2,
+    "artikel": 29,
+    "aufgabe": 6,
+    "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
     "zu_ermitteln": 0,
-    "n_gedeckt": 33,
-    "n_offen": 2
+    "n_gedeckt": 35,
+    "n_offen": 0
    },
    "empfaenger": [
     "Zentrale Ausgleichsstelle",
     "Bundesamt"
    ],
    "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
+    "fristen": [
+     {
+      "duration_value": 5,
+      "duration_unit": "jahre",
+      "min_or_max": "exakt",
+      "trigger_event": "letzte_bearbeitung",
+      "disposition": null,
+      "article_no": "Art. 125",
+      "short_title": "AVIV",
+      "sr_number": "837.02"
+     },
+     {
+      "duration_value": null,
+      "duration_unit": null,
+      "min_or_max": null,
+      "trigger_event": "verlangen_betroffene_person",
+      "disposition": "vernichten",
+      "article_no": "Art. 126",
+      "short_title": "AVIV",
+      "sr_number": "837.02"
+     }
+    ],
+    "standardregime": null
    },
    "dsfa_status": "FEHLT"
   },
@@ -5057,8 +5043,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 34,
-    "aufgabe": 2,
+    "artikel": 35,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -5167,8 +5153,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 11,
-    "aufgabe": 7,
+    "artikel": 12,
+    "aufgabe": 6,
     "art5_offen": 0,
     "ohne": 1,
     "offen": 2,
@@ -5279,8 +5265,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 19,
-    "aufgabe": 5,
+    "artikel": 21,
+    "aufgabe": 3,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -5389,8 +5375,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 10,
-    "aufgabe": 8,
+    "artikel": 17,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -5444,8 +5430,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 6,
-    "aufgabe": 3,
+    "artikel": 7,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -5608,8 +5594,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 10,
-    "aufgabe": 6,
+    "artikel": 13,
+    "aufgabe": 3,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -5663,8 +5649,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 7,
-    "aufgabe": 9,
+    "artikel": 14,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -5718,8 +5704,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 12,
-    "aufgabe": 3,
+    "artikel": 13,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 1,
     "offen": 0,
@@ -5773,14 +5759,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 6,
+    "artikel": 8,
     "aufgabe": 1,
     "art5_offen": 0,
-    "ohne": 1,
-    "offen": 1,
+    "ohne": 0,
+    "offen": 0,
     "zu_ermitteln": 0,
-    "n_gedeckt": 7,
-    "n_offen": 1
+    "n_gedeckt": 9,
+    "n_offen": 0
    },
    "empfaenger": [
     "Zentrale Ausgleichsstelle",
@@ -5824,12 +5810,14 @@
    "zweck": "Ermittlung des anrechenbaren Zwischenverdienstes zur Berechnung der Arbeitslosenentschädigung im Bescheinigungsmonat.",
    "datenkategorien": {
     "felder": 25,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "gesundheit"
+    ],
+    "n_besonders_schuetzenswert": 1
    },
    "rechtsgrundlagen": {
-    "artikel": 7,
-    "aufgabe": 18,
+    "artikel": 16,
+    "aufgabe": 9,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -5842,32 +5830,29 @@
     "Bundesamt"
    ],
    "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
+    "fristen": [
+     {
+      "duration_value": 5,
+      "duration_unit": "jahre",
+      "min_or_max": "exakt",
+      "trigger_event": "letzte_bearbeitung",
+      "disposition": null,
+      "article_no": "Art. 125",
+      "short_title": "AVIV",
+      "sr_number": "837.02"
+     },
+     {
+      "duration_value": null,
+      "duration_unit": null,
+      "min_or_max": null,
+      "trigger_event": "verlangen_betroffene_person",
+      "disposition": "vernichten",
+      "article_no": "Art. 126",
+      "short_title": "AVIV",
+      "sr_number": "837.02"
+     }
+    ],
+    "standardregime": null
    },
    "dsfa_status": "FEHLT"
   },
@@ -6377,8 +6362,8 @@
     "n_besonders_schuetzenswert": 4
    },
    "rechtsgrundlagen": {
-    "artikel": 27,
-    "aufgabe": 1,
+    "artikel": 28,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -6434,8 +6419,8 @@
     "n_besonders_schuetzenswert": 5
    },
    "rechtsgrundlagen": {
-    "artikel": 49,
-    "aufgabe": 1,
+    "artikel": 50,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -6649,13 +6634,13 @@
    },
    "rechtsgrundlagen": {
     "artikel": 7,
-    "aufgabe": 2,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 9,
-    "n_offen": 0
+    "zu_ermitteln": 1,
+    "n_gedeckt": 8,
+    "n_offen": 1
    },
    "empfaenger": [
     "Zentrale Ausgleichsstelle"
@@ -7146,14 +7131,14 @@
     "n_besonders_schuetzenswert": 13
    },
    "rechtsgrundlagen": {
-    "artikel": 42,
-    "aufgabe": 0,
+    "artikel": 35,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
-    "offen": 0,
+    "offen": 6,
     "zu_ermitteln": 0,
-    "n_gedeckt": 42,
-    "n_offen": 0
+    "n_gedeckt": 36,
+    "n_offen": 6
    },
    "empfaenger": [
     "Sozialhilfebehörden",
@@ -7204,14 +7189,14 @@
     "n_besonders_schuetzenswert": 3
    },
    "rechtsgrundlagen": {
-    "artikel": 12,
+    "artikel": 3,
     "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 14,
-    "n_offen": 0
+    "zu_ermitteln": 9,
+    "n_gedeckt": 5,
+    "n_offen": 9
    },
    "empfaenger": [
     "Sozialhilfebehörden",
@@ -7437,6 +7422,26 @@
       "article_no": "Art. 54",
       "short_title": "MedBG",
       "sr_number": "811.11"
+     },
+     {
+      "duration_value": 10,
+      "duration_unit": "jahre",
+      "min_or_max": "min",
+      "trigger_event": "abschluss_behandlung",
+      "disposition": null,
+      "article_no": "§ 36",
+      "short_title": "Verordnung zum Gesundheitsgesetz (GesV)",
+      "sr_number": "810.102"
+     },
+     {
+      "duration_value": null,
+      "duration_unit": null,
+      "min_or_max": null,
+      "trigger_event": "ablauf_mindestaufbewahrungsfrist",
+      "disposition": "vernichten",
+      "article_no": "§ 41",
+      "short_title": "Verordnung zum Gesundheitsgesetz (GesV)",
+      "sr_number": "810.102"
      }
     ],
     "standardregime": null
@@ -7455,8 +7460,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 2,
-    "aufgabe": 1,
+    "artikel": 3,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -7503,8 +7508,10 @@
    "zweck": "Erfassung gemeldeter Aggressionsvorfälle zur Beurteilung des Gefährdungspotenzials des Hundes und Anordnung von Massnahmen zum Schutz von Mensch und Tier.",
    "datenkategorien": {
     "felder": 15,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "strafen_verfahren"
+    ],
+    "n_besonders_schuetzenswert": 1
    },
    "rechtsgrundlagen": {
     "artikel": 15,
@@ -7555,8 +7562,10 @@
    "zweck": "Prüfung der persönlichen und fachlichen Voraussetzungen für die Bewilligung zur Haltung eines Hundes mit erhöhtem Gefährdungspotenzial.",
    "datenkategorien": {
     "felder": 18,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "strafen_verfahren"
+    ],
+    "n_besonders_schuetzenswert": 1
    },
    "rechtsgrundlagen": {
     "artikel": 16,
@@ -7636,6 +7645,26 @@
       "article_no": "Art. 54",
       "short_title": "MedBG",
       "sr_number": "811.11"
+     },
+     {
+      "duration_value": 10,
+      "duration_unit": "jahre",
+      "min_or_max": "min",
+      "trigger_event": "abschluss_behandlung",
+      "disposition": null,
+      "article_no": "§ 36",
+      "short_title": "Verordnung zum Gesundheitsgesetz (GesV)",
+      "sr_number": "810.102"
+     },
+     {
+      "duration_value": null,
+      "duration_unit": null,
+      "min_or_max": null,
+      "trigger_event": "ablauf_mindestaufbewahrungsfrist",
+      "disposition": "vernichten",
+      "article_no": "§ 41",
+      "short_title": "Verordnung zum Gesundheitsgesetz (GesV)",
+      "sr_number": "810.102"
      }
     ],
     "standardregime": null
@@ -7914,8 +7943,10 @@
    "zweck": "Identifikation der dienstpflichtigen Person und ihrer Einteilung zur Ausstellung eines Duplikats des verlorenen oder beschädigten Dienstbüchleins.",
    "datenkategorien": {
     "felder": 5,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "gesundheit"
+    ],
+    "n_besonders_schuetzenswert": 1
    },
    "rechtsgrundlagen": {
     "artikel": 4,
@@ -7970,8 +8001,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 2,
-    "aufgabe": 6,
+    "artikel": 5,
+    "aufgabe": 3,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -8022,8 +8053,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 12,
-    "aufgabe": 2,
+    "artikel": 13,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -8074,8 +8105,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 15,
-    "aufgabe": 1,
+    "artikel": 14,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -8174,8 +8205,10 @@
    "zweck": "Prüfung der aufenthaltsrechtlichen und vereinsbezogenen Voraussetzungen für die Erteilung einer Schiessbewilligung an ausländische Vereinsschützen.",
    "datenkategorien": {
     "felder": 4,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "strafen_verfahren"
+    ],
+    "n_besonders_schuetzenswert": 1
    },
    "rechtsgrundlagen": {
     "artikel": 4,
@@ -8189,32 +8222,39 @@
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
+    "fristen": [
+     {
+      "duration_value": null,
+      "duration_unit": null,
+      "min_or_max": null,
+      "trigger_event": "loeschung_kantonales_system",
+      "disposition": "vernichten",
+      "article_no": "Art. 66",
+      "short_title": "WV",
+      "sr_number": "514.541"
+     },
+     {
+      "duration_value": 30,
+      "duration_unit": "jahre",
+      "min_or_max": "exakt",
+      "trigger_event": "vernichtung_waffe",
+      "disposition": null,
+      "article_no": "Art. 66",
+      "short_title": "WV",
+      "sr_number": "514.541"
+     },
+     {
+      "duration_value": 20,
+      "duration_unit": "jahre",
+      "min_or_max": "exakt",
+      "trigger_event": "unbestimmt",
+      "disposition": null,
+      "article_no": "Art. 21",
+      "short_title": "WG",
+      "sr_number": "514.54"
+     }
+    ],
+    "standardregime": null
    },
    "dsfa_status": "FEHLT"
   },
@@ -9435,8 +9475,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 3,
-    "aufgabe": 6,
+    "artikel": 9,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -9780,8 +9820,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 4,
-    "aufgabe": 2,
+    "artikel": 6,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -9910,13 +9950,13 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 2,
-    "aufgabe": 8,
+    "artikel": 9,
+    "aufgabe": 0,
     "art5_offen": 0,
-    "ohne": 0,
+    "ohne": 1,
     "offen": 0,
     "zu_ermitteln": 0,
-    "n_gedeckt": 10,
+    "n_gedeckt": 9,
     "n_offen": 0
    },
    "empfaenger": [
@@ -10475,8 +10515,8 @@
     "n_besonders_schuetzenswert": 1
    },
    "rechtsgrundlagen": {
-    "artikel": 24,
-    "aufgabe": 9,
+    "artikel": 13,
+    "aufgabe": 20,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -12678,8 +12718,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 2,
+    "artikel": 1,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -12788,8 +12828,8 @@
     "n_besonders_schuetzenswert": 4
    },
    "rechtsgrundlagen": {
-    "artikel": 20,
-    "aufgabe": 4,
+    "artikel": 19,
+    "aufgabe": 5,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -12894,8 +12934,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 3,
+    "artikel": 2,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -12946,8 +12986,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 3,
+    "artikel": 2,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -12998,8 +13038,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 3,
+    "artikel": 2,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -13102,8 +13142,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 15,
-    "aufgabe": 1,
+    "artikel": 12,
+    "aufgabe": 4,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -13154,8 +13194,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 2,
-    "aufgabe": 27,
+    "artikel": 29,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -13311,8 +13351,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 18,
+    "artikel": 14,
+    "aufgabe": 4,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -13522,8 +13562,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 5,
+    "artikel": 1,
+    "aufgabe": 4,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -14302,8 +14342,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 1,
-    "aufgabe": 1,
+    "artikel": 2,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -14354,8 +14394,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 1,
-    "aufgabe": 1,
+    "artikel": 2,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -14831,8 +14871,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 12,
-    "aufgabe": 4,
+    "artikel": 16,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -14886,14 +14926,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 15,
-    "aufgabe": 1,
+    "artikel": 11,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 2,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 16,
-    "n_offen": 2
+    "zu_ermitteln": 5,
+    "n_gedeckt": 11,
+    "n_offen": 7
    },
    "empfaenger": [
     "BLW",
@@ -14941,8 +14981,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 11,
-    "aufgabe": 2,
+    "artikel": 13,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -14996,8 +15036,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 10,
-    "aufgabe": 15,
+    "artikel": 24,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -15107,8 +15147,8 @@
     "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
-    "offen": 3,
-    "zu_ermitteln": 0,
+    "offen": 2,
+    "zu_ermitteln": 1,
     "n_gedeckt": 8,
     "n_offen": 3
    },
@@ -15427,8 +15467,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 5,
-    "aufgabe": 11,
+    "artikel": 14,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -15482,8 +15522,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 18,
-    "aufgabe": 1,
+    "artikel": 17,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 1,
     "offen": 0,
@@ -15534,8 +15574,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 2,
-    "aufgabe": 24,
+    "artikel": 16,
+    "aufgabe": 10,
     "art5_offen": 0,
     "ohne": 1,
     "offen": 0,
@@ -16102,18 +16142,20 @@
    "zweck": "Prüfung der betrieblichen und persönlichen Voraussetzungen für die Erteilung der Bewilligung zur privaten Arbeitsvermittlung und zum Personalverleih.",
    "datenkategorien": {
     "felder": 59,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "strafen_verfahren"
+    ],
+    "n_besonders_schuetzenswert": 1
    },
    "rechtsgrundlagen": {
-    "artikel": 48,
-    "aufgabe": 0,
+    "artikel": 52,
+    "aufgabe": 6,
     "art5_offen": 0,
     "ohne": 1,
     "offen": 0,
-    "zu_ermitteln": 10,
-    "n_gedeckt": 48,
-    "n_offen": 10
+    "zu_ermitteln": 0,
+    "n_gedeckt": 58,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -16212,8 +16254,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 3,
+    "artikel": 2,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -16264,8 +16306,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 3,
+    "artikel": 2,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -16684,8 +16726,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 3,
-    "aufgabe": 7,
+    "artikel": 9,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -16895,14 +16937,14 @@
     "n_besonders_schuetzenswert": 8
    },
    "rechtsgrundlagen": {
-    "artikel": 27,
-    "aufgabe": 2,
-    "art5_offen": 1,
+    "artikel": 29,
+    "aufgabe": 1,
+    "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
     "zu_ermitteln": 0,
-    "n_gedeckt": 29,
-    "n_offen": 1
+    "n_gedeckt": 30,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -16999,8 +17041,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 8,
+    "artikel": 8,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -17207,8 +17249,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 7,
+    "artikel": 7,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -17372,14 +17414,14 @@
     "n_besonders_schuetzenswert": 1
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 9,
-    "art5_offen": 1,
+    "artikel": 6,
+    "aufgabe": 4,
+    "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
     "zu_ermitteln": 0,
-    "n_gedeckt": 9,
-    "n_offen": 1
+    "n_gedeckt": 10,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -17580,8 +17622,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 3,
-    "aufgabe": 5,
+    "artikel": 8,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -18144,8 +18186,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 4,
+    "artikel": 2,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -18196,8 +18238,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 3,
+    "artikel": 2,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -18466,29 +18508,32 @@
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
-    "fristen": [
-     {
-      "duration_value": null,
-      "duration_unit": null,
-      "min_or_max": null,
-      "trigger_event": "unbestimmt",
-      "disposition": null,
-      "article_no": "Art. 59",
-      "short_title": "LMG",
-      "sr_number": "817.0"
-     },
-     {
-      "duration_value": null,
-      "duration_unit": null,
-      "min_or_max": null,
-      "trigger_event": "ablauf_vernichtungsfrist",
-      "disposition": "vernichten",
-      "article_no": "Art. 59",
-      "short_title": "LMG",
-      "sr_number": "817.0"
-     }
-    ],
-    "standardregime": null
+    "fristen": [],
+    "standardregime": {
+     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
+     "refs": [
+      [
+       "174.100",
+       "Art. 4",
+       "aufbewahrung"
+      ],
+      [
+       "172.301",
+       "§ 6",
+       "aufbewahrung"
+      ],
+      [
+       "172.301",
+       "§ 5",
+       "aufbewahrung"
+      ],
+      [
+       "172.301",
+       "§ 7",
+       "archivierung"
+      ]
+     ]
+    }
    },
    "dsfa_status": "FEHLT"
   },
@@ -18556,8 +18601,8 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 12,
-    "aufgabe": 1,
+    "artikel": 13,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -18661,13 +18706,13 @@
    },
    "rechtsgrundlagen": {
     "artikel": 14,
-    "aufgabe": 2,
+    "aufgabe": 3,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 1,
-    "n_gedeckt": 16,
-    "n_offen": 1
+    "zu_ermitteln": 0,
+    "n_gedeckt": 17,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -18920,13 +18965,13 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 8,
-    "aufgabe": 0,
+    "artikel": 7,
+    "aufgabe": 2,
     "art5_offen": 0,
-    "ohne": 1,
+    "ohne": 0,
     "offen": 0,
     "zu_ermitteln": 0,
-    "n_gedeckt": 8,
+    "n_gedeckt": 9,
     "n_offen": 0
    },
    "empfaenger": "FEHLT",
@@ -18972,13 +19017,13 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 11,
+    "artikel": 12,
     "aufgabe": 1,
     "art5_offen": 0,
-    "ohne": 1,
+    "ohne": 0,
     "offen": 0,
     "zu_ermitteln": 0,
-    "n_gedeckt": 12,
+    "n_gedeckt": 13,
     "n_offen": 0
    },
    "empfaenger": [
@@ -19023,12 +19068,14 @@
    "zweck": "Prüfung der arbeitsrechtlichen und gesundheitlichen Voraussetzungen für die Beschäftigung schulentlassener Jugendlicher unter 15 Jahren.",
    "datenkategorien": {
     "felder": 7,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "gesundheit"
+    ],
+    "n_besonders_schuetzenswert": 1
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 7,
+    "artikel": 5,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -19289,40 +19336,43 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 23,
-    "aufgabe": 4,
+    "artikel": 10,
+    "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 0,
-    "n_gedeckt": 27,
-    "n_offen": 0
+    "zu_ermitteln": 17,
+    "n_gedeckt": 10,
+    "n_offen": 17
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
-    "fristen": [
-     {
-      "duration_value": null,
-      "duration_unit": null,
-      "min_or_max": null,
-      "trigger_event": "unbestimmt",
-      "disposition": null,
-      "article_no": "Art. 59",
-      "short_title": "LMG",
-      "sr_number": "817.0"
-     },
-     {
-      "duration_value": null,
-      "duration_unit": null,
-      "min_or_max": null,
-      "trigger_event": "ablauf_vernichtungsfrist",
-      "disposition": "vernichten",
-      "article_no": "Art. 59",
-      "short_title": "LMG",
-      "sr_number": "817.0"
-     }
-    ],
-    "standardregime": null
+    "fristen": [],
+    "standardregime": {
+     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
+     "refs": [
+      [
+       "174.100",
+       "Art. 4",
+       "aufbewahrung"
+      ],
+      [
+       "172.301",
+       "§ 6",
+       "aufbewahrung"
+      ],
+      [
+       "172.301",
+       "§ 5",
+       "aufbewahrung"
+      ],
+      [
+       "172.301",
+       "§ 7",
+       "archivierung"
+      ]
+     ]
+    }
    },
    "dsfa_status": "FEHLT"
   },
@@ -19556,8 +19606,10 @@
    "zweck": "Prüfung der Eignung der Pflegeeltern und der Lebensumstände für die Bewilligung zur Aufnahme des Pflegekindes.",
    "datenkategorien": {
     "felder": 34,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "religion_weltanschauung"
+    ],
+    "n_besonders_schuetzenswert": 2
    },
    "rechtsgrundlagen": {
     "artikel": 32,
@@ -19612,14 +19664,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 5,
+    "aufgabe": 4,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 9,
-    "n_gedeckt": 0,
-    "n_offen": 9
+    "zu_ermitteln": 0,
+    "n_gedeckt": 9,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -19664,14 +19716,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 4,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 5,
-    "n_gedeckt": 0,
-    "n_offen": 5
+    "zu_ermitteln": 0,
+    "n_gedeckt": 5,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -19716,14 +19768,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 9,
+    "aufgabe": 13,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 24,
-    "n_gedeckt": 0,
-    "n_offen": 24
+    "zu_ermitteln": 2,
+    "n_gedeckt": 22,
+    "n_offen": 2
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -19764,18 +19816,20 @@
    "zweck": "FEHLT",
    "datenkategorien": {
     "felder": 8,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "gesundheit"
+    ],
+    "n_besonders_schuetzenswert": 1
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 5,
+    "aufgabe": 3,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 8,
-    "n_gedeckt": 0,
-    "n_offen": 8
+    "zu_ermitteln": 0,
+    "n_gedeckt": 8,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -19820,14 +19874,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 12,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 14,
-    "n_gedeckt": 0,
-    "n_offen": 14
+    "zu_ermitteln": 1,
+    "n_gedeckt": 13,
+    "n_offen": 1
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -19868,18 +19922,20 @@
    "zweck": "FEHLT",
    "datenkategorien": {
     "felder": 7,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "gesundheit"
+    ],
+    "n_besonders_schuetzenswert": 3
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 6,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 7,
-    "n_gedeckt": 0,
-    "n_offen": 7
+    "zu_ermitteln": 0,
+    "n_gedeckt": 7,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -19924,14 +19980,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 16,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 17,
-    "n_gedeckt": 0,
-    "n_offen": 17
+    "zu_ermitteln": 0,
+    "n_gedeckt": 17,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -19976,43 +20032,40 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 18,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 20,
-    "n_gedeckt": 0,
-    "n_offen": 20
+    "zu_ermitteln": 0,
+    "n_gedeckt": 20,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
+    "fristen": [
+     {
+      "duration_value": 5,
+      "duration_unit": "jahre",
+      "min_or_max": "exakt",
+      "trigger_event": "letzte_bearbeitung",
+      "disposition": null,
+      "article_no": "Art. 125",
+      "short_title": "AVIV",
+      "sr_number": "837.02"
+     },
+     {
+      "duration_value": null,
+      "duration_unit": null,
+      "min_or_max": null,
+      "trigger_event": "verlangen_betroffene_person",
+      "disposition": "vernichten",
+      "article_no": "Art. 126",
+      "short_title": "AVIV",
+      "sr_number": "837.02"
+     }
+    ],
+    "standardregime": null
    },
    "dsfa_status": "FEHLT"
   },
@@ -20028,14 +20081,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 4,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 6,
-    "n_gedeckt": 0,
-    "n_offen": 6
+    "zu_ermitteln": 0,
+    "n_gedeckt": 6,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -20080,14 +20133,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 4,
+    "aufgabe": 9,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 13,
-    "n_gedeckt": 0,
-    "n_offen": 13
+    "zu_ermitteln": 0,
+    "n_gedeckt": 13,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -20132,14 +20185,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 4,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 6,
-    "n_gedeckt": 0,
-    "n_offen": 6
+    "zu_ermitteln": 0,
+    "n_gedeckt": 6,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -20180,47 +20233,46 @@
    "zweck": "FEHLT",
    "datenkategorien": {
     "felder": 13,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "gesundheit"
+    ],
+    "n_besonders_schuetzenswert": 5
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 10,
+    "aufgabe": 3,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 13,
-    "n_gedeckt": 0,
-    "n_offen": 13
+    "zu_ermitteln": 0,
+    "n_gedeckt": 13,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
+    "fristen": [
+     {
+      "duration_value": 10,
+      "duration_unit": "jahre",
+      "min_or_max": "min",
+      "trigger_event": "abschluss_behandlung",
+      "disposition": null,
+      "article_no": "§ 36",
+      "short_title": "Verordnung zum Gesundheitsgesetz (GesV)",
+      "sr_number": "810.102"
+     },
+     {
+      "duration_value": null,
+      "duration_unit": null,
+      "min_or_max": null,
+      "trigger_event": "ablauf_mindestaufbewahrungsfrist",
+      "disposition": "vernichten",
+      "article_no": "§ 41",
+      "short_title": "Verordnung zum Gesundheitsgesetz (GesV)",
+      "sr_number": "810.102"
+     }
+    ],
+    "standardregime": null
    },
    "dsfa_status": "FEHLT"
   },
@@ -20232,47 +20284,46 @@
    "zweck": "FEHLT",
    "datenkategorien": {
     "felder": 13,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "gesundheit"
+    ],
+    "n_besonders_schuetzenswert": 5
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 10,
+    "aufgabe": 3,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 13,
-    "n_gedeckt": 0,
-    "n_offen": 13
+    "zu_ermitteln": 0,
+    "n_gedeckt": 13,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
-    "fristen": [],
-    "standardregime": {
-     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
-     "refs": [
-      [
-       "174.100",
-       "Art. 4",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 6",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 5",
-       "aufbewahrung"
-      ],
-      [
-       "172.301",
-       "§ 7",
-       "archivierung"
-      ]
-     ]
-    }
+    "fristen": [
+     {
+      "duration_value": 10,
+      "duration_unit": "jahre",
+      "min_or_max": "min",
+      "trigger_event": "abschluss_behandlung",
+      "disposition": null,
+      "article_no": "§ 36",
+      "short_title": "Verordnung zum Gesundheitsgesetz (GesV)",
+      "sr_number": "810.102"
+     },
+     {
+      "duration_value": null,
+      "duration_unit": null,
+      "min_or_max": null,
+      "trigger_event": "ablauf_mindestaufbewahrungsfrist",
+      "disposition": "vernichten",
+      "article_no": "§ 41",
+      "short_title": "Verordnung zum Gesundheitsgesetz (GesV)",
+      "sr_number": "810.102"
+     }
+    ],
+    "standardregime": null
    },
    "dsfa_status": "FEHLT"
   },
@@ -20288,14 +20339,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 16,
+    "aufgabe": 7,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 23,
-    "n_gedeckt": 0,
-    "n_offen": 23
+    "zu_ermitteln": 0,
+    "n_gedeckt": 23,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -20340,14 +20391,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 16,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 17,
-    "n_gedeckt": 0,
-    "n_offen": 17
+    "zu_ermitteln": 0,
+    "n_gedeckt": 17,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -20392,14 +20443,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 7,
+    "aufgabe": 7,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 14,
-    "n_gedeckt": 0,
-    "n_offen": 14
+    "zu_ermitteln": 0,
+    "n_gedeckt": 14,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -20444,14 +20495,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 2,
+    "aufgabe": 8,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 10,
-    "n_gedeckt": 0,
-    "n_offen": 10
+    "zu_ermitteln": 0,
+    "n_gedeckt": 10,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -20496,14 +20547,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 6,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 8,
-    "n_gedeckt": 0,
-    "n_offen": 8
+    "zu_ermitteln": 0,
+    "n_gedeckt": 8,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -20548,14 +20599,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 2,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 4,
-    "n_gedeckt": 0,
-    "n_offen": 4
+    "zu_ermitteln": 0,
+    "n_gedeckt": 4,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -20600,14 +20651,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 3,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 5,
-    "n_gedeckt": 0,
-    "n_offen": 5
+    "zu_ermitteln": 0,
+    "n_gedeckt": 5,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -20652,14 +20703,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 10,
+    "aufgabe": 4,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 14,
-    "n_gedeckt": 0,
-    "n_offen": 14
+    "zu_ermitteln": 0,
+    "n_gedeckt": 14,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -20704,14 +20755,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
+    "artikel": 9,
     "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 9,
-    "n_gedeckt": 0,
-    "n_offen": 9
+    "zu_ermitteln": 0,
+    "n_gedeckt": 9,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -20756,14 +20807,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 6,
+    "aufgabe": 3,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 9,
-    "n_gedeckt": 0,
-    "n_offen": 9
+    "zu_ermitteln": 0,
+    "n_gedeckt": 9,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -20808,14 +20859,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 13,
+    "aufgabe": 5,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 18,
-    "n_gedeckt": 0,
-    "n_offen": 18
+    "zu_ermitteln": 0,
+    "n_gedeckt": 18,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -20856,18 +20907,20 @@
    "zweck": "FEHLT",
    "datenkategorien": {
     "felder": 22,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "gesundheit"
+    ],
+    "n_besonders_schuetzenswert": 1
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 17,
+    "aufgabe": 5,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 22,
-    "n_gedeckt": 0,
-    "n_offen": 22
+    "zu_ermitteln": 0,
+    "n_gedeckt": 22,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -20908,18 +20961,20 @@
    "zweck": "FEHLT",
    "datenkategorien": {
     "felder": 11,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "strafen_verfahren"
+    ],
+    "n_besonders_schuetzenswert": 1
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 5,
+    "aufgabe": 6,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 11,
-    "n_gedeckt": 0,
-    "n_offen": 11
+    "zu_ermitteln": 0,
+    "n_gedeckt": 11,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -20964,14 +21019,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 2,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 3,
-    "n_gedeckt": 0,
-    "n_offen": 3
+    "zu_ermitteln": 0,
+    "n_gedeckt": 3,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -21016,14 +21071,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 4,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 6,
-    "n_gedeckt": 0,
-    "n_offen": 6
+    "zu_ermitteln": 0,
+    "n_gedeckt": 6,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -21070,14 +21125,14 @@
     "n_besonders_schuetzenswert": 2
    },
    "rechtsgrundlagen": {
-    "artikel": 24,
-    "aufgabe": 4,
+    "artikel": 26,
+    "aufgabe": 5,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 3,
-    "n_gedeckt": 28,
-    "n_offen": 3
+    "zu_ermitteln": 0,
+    "n_gedeckt": 31,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -21118,18 +21173,20 @@
    "zweck": "Feststellung des Unterstützungswohnsitzes zur Klärung, welches Gemeinwesen für die Ausrichtung der Sozialhilfe zuständig ist.",
    "datenkategorien": {
     "felder": 23,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "sozialhilfe"
+    ],
+    "n_besonders_schuetzenswert": 4
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 19,
+    "aufgabe": 4,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 23,
-    "n_gedeckt": 0,
-    "n_offen": 23
+    "zu_ermitteln": 0,
+    "n_gedeckt": 23,
+    "n_offen": 0
    },
    "empfaenger": [
     "Sozialhilfebehörden",
@@ -21177,14 +21234,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 14,
+    "aufgabe": 4,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 18,
-    "n_gedeckt": 0,
-    "n_offen": 18
+    "zu_ermitteln": 0,
+    "n_gedeckt": 18,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -21230,13 +21287,13 @@
    },
    "rechtsgrundlagen": {
     "artikel": 0,
-    "aufgabe": 0,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 1,
-    "n_gedeckt": 0,
-    "n_offen": 1
+    "zu_ermitteln": 0,
+    "n_gedeckt": 1,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -21277,18 +21334,20 @@
    "zweck": "FEHLT",
    "datenkategorien": {
     "felder": 13,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "religion_weltanschauung"
+    ],
+    "n_besonders_schuetzenswert": 2
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
+    "artikel": 13,
     "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 13,
-    "n_gedeckt": 0,
-    "n_offen": 13
+    "zu_ermitteln": 0,
+    "n_gedeckt": 13,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -21333,14 +21392,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 9,
+    "aufgabe": 4,
     "art5_offen": 0,
     "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 14,
-    "n_gedeckt": 0,
-    "n_offen": 14
+    "offen": 1,
+    "zu_ermitteln": 0,
+    "n_gedeckt": 13,
+    "n_offen": 1
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -21385,14 +21444,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 2,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 3,
-    "n_gedeckt": 0,
-    "n_offen": 3
+    "zu_ermitteln": 0,
+    "n_gedeckt": 3,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -21437,14 +21496,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 1,
+    "aufgabe": 23,
     "art5_offen": 0,
-    "ohne": 0,
+    "ohne": 3,
     "offen": 0,
-    "zu_ermitteln": 27,
-    "n_gedeckt": 0,
-    "n_offen": 27
+    "zu_ermitteln": 0,
+    "n_gedeckt": 24,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -21489,14 +21548,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 1,
+    "aufgabe": 25,
     "art5_offen": 0,
-    "ohne": 0,
+    "ohne": 3,
     "offen": 0,
-    "zu_ermitteln": 29,
-    "n_gedeckt": 0,
-    "n_offen": 29
+    "zu_ermitteln": 0,
+    "n_gedeckt": 26,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -21696,18 +21755,20 @@
    "zweck": "FEHLT",
    "datenkategorien": {
     "felder": 26,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "sozialhilfe"
+    ],
+    "n_besonders_schuetzenswert": 2
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 20,
+    "aufgabe": 5,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 26,
-    "n_gedeckt": 0,
-    "n_offen": 26
+    "zu_ermitteln": 1,
+    "n_gedeckt": 25,
+    "n_offen": 1
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -21748,18 +21809,20 @@
    "zweck": "FEHLT",
    "datenkategorien": {
     "felder": 25,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "sozialhilfe"
+    ],
+    "n_besonders_schuetzenswert": 2
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 15,
+    "aufgabe": 5,
     "art5_offen": 0,
     "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 25,
-    "n_gedeckt": 0,
-    "n_offen": 25
+    "offen": 4,
+    "zu_ermitteln": 1,
+    "n_gedeckt": 20,
+    "n_offen": 5
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -21804,14 +21867,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 9,
+    "artikel": 14,
     "aufgabe": 5,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 6,
-    "n_gedeckt": 14,
-    "n_offen": 6
+    "zu_ermitteln": 1,
+    "n_gedeckt": 19,
+    "n_offen": 1
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -21914,8 +21977,8 @@
     "aufgabe": 5,
     "art5_offen": 0,
     "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 2,
+    "offen": 1,
+    "zu_ermitteln": 1,
     "n_gedeckt": 18,
     "n_offen": 2
    },
@@ -21963,13 +22026,13 @@
    },
    "rechtsgrundlagen": {
     "artikel": 0,
-    "aufgabe": 0,
+    "aufgabe": 6,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 6,
-    "n_gedeckt": 0,
-    "n_offen": 6
+    "zu_ermitteln": 0,
+    "n_gedeckt": 6,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -22015,13 +22078,13 @@
    },
    "rechtsgrundlagen": {
     "artikel": 0,
-    "aufgabe": 0,
+    "aufgabe": 6,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 25,
-    "n_gedeckt": 0,
-    "n_offen": 25
+    "zu_ermitteln": 19,
+    "n_gedeckt": 6,
+    "n_offen": 19
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -22062,18 +22125,20 @@
    "zweck": "FEHLT",
    "datenkategorien": {
     "felder": 17,
-    "besonders_schuetzenswert": [],
-    "n_besonders_schuetzenswert": 0
+    "besonders_schuetzenswert": [
+     "strafen_verfahren"
+    ],
+    "n_besonders_schuetzenswert": 1
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 5,
+    "aufgabe": 12,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 17,
-    "n_gedeckt": 0,
-    "n_offen": 17
+    "zu_ermitteln": 0,
+    "n_gedeckt": 17,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -22118,14 +22183,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 9,
+    "aufgabe": 3,
     "art5_offen": 0,
-    "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 15,
-    "n_gedeckt": 0,
-    "n_offen": 15
+    "ohne": 2,
+    "offen": 1,
+    "zu_ermitteln": 0,
+    "n_gedeckt": 12,
+    "n_offen": 1
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -22170,14 +22235,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 3,
+    "aufgabe": 10,
     "art5_offen": 0,
     "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 15,
-    "n_gedeckt": 0,
-    "n_offen": 15
+    "offen": 2,
+    "zu_ermitteln": 0,
+    "n_gedeckt": 13,
+    "n_offen": 2
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -22222,14 +22287,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 6,
+    "aufgabe": 14,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 20,
-    "n_gedeckt": 0,
-    "n_offen": 20
+    "zu_ermitteln": 0,
+    "n_gedeckt": 20,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -22274,14 +22339,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 2,
+    "aufgabe": 9,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 11,
-    "n_gedeckt": 0,
-    "n_offen": 11
+    "zu_ermitteln": 0,
+    "n_gedeckt": 11,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -22327,13 +22392,13 @@
    },
    "rechtsgrundlagen": {
     "artikel": 0,
-    "aufgabe": 0,
+    "aufgabe": 6,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 6,
-    "n_gedeckt": 0,
-    "n_offen": 6
+    "zu_ermitteln": 0,
+    "n_gedeckt": 6,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -22382,8 +22447,8 @@
     "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 1,
+    "offen": 1,
+    "zu_ermitteln": 0,
     "n_gedeckt": 0,
     "n_offen": 1
    },
@@ -22430,14 +22495,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 2,
+    "aufgabe": 8,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 10,
-    "n_gedeckt": 0,
-    "n_offen": 10
+    "zu_ermitteln": 0,
+    "n_gedeckt": 10,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -22482,14 +22547,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 6,
+    "aufgabe": 10,
     "art5_offen": 0,
-    "ohne": 0,
+    "ohne": 1,
     "offen": 0,
-    "zu_ermitteln": 17,
-    "n_gedeckt": 0,
-    "n_offen": 17
+    "zu_ermitteln": 0,
+    "n_gedeckt": 16,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -22534,14 +22599,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 1,
+    "aufgabe": 8,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 9,
-    "n_gedeckt": 0,
-    "n_offen": 9
+    "zu_ermitteln": 0,
+    "n_gedeckt": 9,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -22586,14 +22651,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 5,
+    "aufgabe": 5,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 10,
-    "n_gedeckt": 0,
-    "n_offen": 10
+    "zu_ermitteln": 0,
+    "n_gedeckt": 10,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -22638,14 +22703,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 15,
+    "aufgabe": 6,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 21,
-    "n_gedeckt": 0,
-    "n_offen": 21
+    "zu_ermitteln": 0,
+    "n_gedeckt": 21,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -22690,14 +22755,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 8,
+    "aufgabe": 7,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 15,
-    "n_gedeckt": 0,
-    "n_offen": 15
+    "zu_ermitteln": 0,
+    "n_gedeckt": 15,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -22743,13 +22808,13 @@
    },
    "rechtsgrundlagen": {
     "artikel": 0,
-    "aufgabe": 0,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 1,
-    "n_gedeckt": 0,
-    "n_offen": 1
+    "zu_ermitteln": 0,
+    "n_gedeckt": 1,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -22795,13 +22860,13 @@
    },
    "rechtsgrundlagen": {
     "artikel": 0,
-    "aufgabe": 0,
+    "aufgabe": 15,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 15,
-    "n_gedeckt": 0,
-    "n_offen": 15
+    "zu_ermitteln": 0,
+    "n_gedeckt": 15,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -22846,14 +22911,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 14,
+    "aufgabe": 7,
     "art5_offen": 0,
     "ohne": 0,
-    "offen": 0,
-    "zu_ermitteln": 23,
-    "n_gedeckt": 0,
-    "n_offen": 23
+    "offen": 2,
+    "zu_ermitteln": 0,
+    "n_gedeckt": 21,
+    "n_offen": 2
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -22898,14 +22963,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 6,
+    "aufgabe": 10,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 16,
-    "n_gedeckt": 0,
-    "n_offen": 16
+    "zu_ermitteln": 0,
+    "n_gedeckt": 16,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -22950,14 +23015,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 6,
+    "aufgabe": 10,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 16,
-    "n_gedeckt": 0,
-    "n_offen": 16
+    "zu_ermitteln": 0,
+    "n_gedeckt": 16,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -23002,14 +23067,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 5,
+    "aufgabe": 14,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 19,
-    "n_gedeckt": 0,
-    "n_offen": 19
+    "zu_ermitteln": 0,
+    "n_gedeckt": 19,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -23054,14 +23119,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 10,
+    "aufgabe": 21,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 31,
-    "n_gedeckt": 0,
-    "n_offen": 31
+    "zu_ermitteln": 0,
+    "n_gedeckt": 31,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -23106,14 +23171,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 2,
+    "aufgabe": 17,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 19,
-    "n_gedeckt": 0,
-    "n_offen": 19
+    "zu_ermitteln": 0,
+    "n_gedeckt": 19,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -23158,14 +23223,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 12,
+    "aufgabe": 14,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 26,
-    "n_gedeckt": 0,
-    "n_offen": 26
+    "zu_ermitteln": 0,
+    "n_gedeckt": 26,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -23210,14 +23275,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 4,
+    "aufgabe": 10,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 14,
-    "n_gedeckt": 0,
-    "n_offen": 14
+    "zu_ermitteln": 0,
+    "n_gedeckt": 14,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -23262,14 +23327,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 6,
+    "aufgabe": 11,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 17,
-    "n_gedeckt": 0,
-    "n_offen": 17
+    "zu_ermitteln": 0,
+    "n_gedeckt": 17,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -23315,13 +23380,13 @@
    },
    "rechtsgrundlagen": {
     "artikel": 0,
-    "aufgabe": 0,
+    "aufgabe": 12,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 12,
-    "n_gedeckt": 0,
-    "n_offen": 12
+    "zu_ermitteln": 0,
+    "n_gedeckt": 12,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -23366,14 +23431,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 0,
+    "artikel": 33,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 34,
-    "n_gedeckt": 0,
-    "n_offen": 34
+    "zu_ermitteln": 0,
+    "n_gedeckt": 34,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -23418,14 +23483,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 5,
+    "artikel": 7,
     "aufgabe": 5,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 2,
-    "n_gedeckt": 10,
-    "n_offen": 2
+    "zu_ermitteln": 0,
+    "n_gedeckt": 12,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -23471,13 +23536,13 @@
    },
    "rechtsgrundlagen": {
     "artikel": 3,
-    "aufgabe": 1,
+    "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 1,
-    "n_gedeckt": 4,
-    "n_offen": 1
+    "zu_ermitteln": 0,
+    "n_gedeckt": 5,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -23522,14 +23587,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 2,
-    "aufgabe": 3,
+    "artikel": 3,
+    "aufgabe": 7,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 5,
-    "n_gedeckt": 5,
-    "n_offen": 5
+    "zu_ermitteln": 0,
+    "n_gedeckt": 10,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -23626,14 +23691,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
+    "artikel": 10,
     "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 10,
-    "n_gedeckt": 0,
-    "n_offen": 10
+    "zu_ermitteln": 0,
+    "n_gedeckt": 10,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -23678,14 +23743,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
+    "artikel": 8,
     "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 10,
-    "n_gedeckt": 2,
-    "n_offen": 10
+    "zu_ermitteln": 2,
+    "n_gedeckt": 10,
+    "n_offen": 2
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -23730,14 +23795,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 14,
+    "artikel": 20,
     "aufgabe": 3,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 6,
-    "n_gedeckt": 17,
-    "n_offen": 6
+    "zu_ermitteln": 0,
+    "n_gedeckt": 23,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -23782,14 +23847,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 5,
-    "aufgabe": 5,
+    "artikel": 9,
+    "aufgabe": 4,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 3,
-    "n_gedeckt": 10,
-    "n_offen": 3
+    "zu_ermitteln": 0,
+    "n_gedeckt": 13,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -23836,8 +23901,8 @@
     "n_besonders_schuetzenswert": 1
    },
    "rechtsgrundlagen": {
-    "artikel": 4,
-    "aufgabe": 13,
+    "artikel": 8,
+    "aufgabe": 9,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
@@ -23888,14 +23953,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 4,
+    "artikel": 8,
     "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 4,
-    "n_gedeckt": 5,
-    "n_offen": 4
+    "zu_ermitteln": 0,
+    "n_gedeckt": 9,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -23992,14 +24057,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 15,
+    "artikel": 16,
     "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 1,
-    "n_gedeckt": 16,
-    "n_offen": 1
+    "zu_ermitteln": 0,
+    "n_gedeckt": 17,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -24824,14 +24889,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 16,
+    "artikel": 17,
     "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 1,
-    "n_gedeckt": 18,
-    "n_offen": 1
+    "zu_ermitteln": 0,
+    "n_gedeckt": 19,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -25084,14 +25149,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 1,
-    "aufgabe": 3,
+    "artikel": 7,
+    "aufgabe": 7,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 10,
-    "n_gedeckt": 4,
-    "n_offen": 10
+    "zu_ermitteln": 0,
+    "n_gedeckt": 14,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -25136,14 +25201,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 2,
-    "aufgabe": 1,
+    "artikel": 13,
+    "aufgabe": 9,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 19,
-    "n_gedeckt": 3,
-    "n_offen": 19
+    "zu_ermitteln": 0,
+    "n_gedeckt": 22,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -25188,14 +25253,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 2,
-    "aufgabe": 3,
+    "artikel": 8,
+    "aufgabe": 6,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 9,
-    "n_gedeckt": 5,
-    "n_offen": 9
+    "zu_ermitteln": 0,
+    "n_gedeckt": 14,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -25240,14 +25305,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 6,
+    "artikel": 12,
     "aufgabe": 0,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 17,
-    "n_gedeckt": 6,
-    "n_offen": 17
+    "zu_ermitteln": 11,
+    "n_gedeckt": 12,
+    "n_offen": 11
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -25292,14 +25357,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 16,
+    "artikel": 17,
     "aufgabe": 2,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 1,
-    "n_gedeckt": 18,
-    "n_offen": 1
+    "zu_ermitteln": 0,
+    "n_gedeckt": 19,
+    "n_offen": 0
    },
    "empfaenger": [
     "zuständige kantonale Behörde",
@@ -25358,14 +25423,14 @@
     "n_besonders_schuetzenswert": 4
    },
    "rechtsgrundlagen": {
-    "artikel": 9,
+    "artikel": 10,
     "aufgabe": 12,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 1,
-    "n_gedeckt": 21,
-    "n_offen": 1
+    "zu_ermitteln": 0,
+    "n_gedeckt": 22,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -25466,13 +25531,13 @@
    },
    "rechtsgrundlagen": {
     "artikel": 0,
-    "aufgabe": 2,
+    "aufgabe": 15,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 13,
-    "n_gedeckt": 2,
-    "n_offen": 13
+    "zu_ermitteln": 0,
+    "n_gedeckt": 15,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -26460,13 +26525,13 @@
    },
    "rechtsgrundlagen": {
     "artikel": 3,
-    "aufgabe": 6,
+    "aufgabe": 7,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 1,
-    "n_gedeckt": 9,
-    "n_offen": 1
+    "zu_ermitteln": 0,
+    "n_gedeckt": 10,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {
@@ -26511,14 +26576,14 @@
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 1,
-    "aufgabe": 3,
+    "artikel": 5,
+    "aufgabe": 1,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
-    "zu_ermitteln": 2,
-    "n_gedeckt": 4,
-    "n_offen": 2
+    "zu_ermitteln": 0,
+    "n_gedeckt": 6,
+    "n_offen": 0
    },
    "empfaenger": "FEHLT",
    "aufbewahrung": {

@@ -165,15 +165,22 @@ def xml_spans(path, cap=CAP):
     paragraphs of every article, footnotes (<authorialNote>) removed, inline tags joined without a
     space («<b>Art. 66</b><i>a</i>» is «Art. 66a»). Only a fallback for an article the PDF
     segmentation did not find (lettered numbers set as superscript). cap=None: the whole text
-    (the quote gate of migrate_2026_12_13b.py)."""
+    (the quote gate of migrate_2026_12_13b.py). Only the act's own articles count: the final and
+    transitional provisions (eId «disp_…»: the ZGB Schlusstitel, the wording of earlier provisions it
+    reproduces, the OR Schlussbestimmungen) number from Art. 1 again, so a repealed article of the act
+    must never be filled with the text of a same-numbered provision there (ZGB Art. 180 is repealed;
+    «disp_u2/art_180» is the pre-1988 marital-property text)."""
     import html as H
     x = open(path, encoding="utf-8").read()
     x = re.sub(r"<authorialNote\b.*?</authorialNote>", "", x, flags=re.S)
     inline = lambda t: re.sub(r"</?(?:b|i|sup|sub|span|em|strong|inline)\b[^>]*>", "", t or "")
     txt = lambda t: re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", inline(t)))).strip()
     out = {}
-    for m in re.finditer(r"<article\b[^>]*>(.*?)</article>", x, re.S):
-        body = m.group(1)
+    for m in re.finditer(r"<article\b([^>]*)>(.*?)</article>", x, re.S):
+        eid = re.search(r'\beId="([^"]*)"', m.group(1))
+        if eid and eid.group(1).startswith("disp"):
+            continue                                  # final/transitional provisions: not the act's articles
+        body = m.group(2)
         num = re.search(r"<num\b[^>]*>(.*?)</num>", body, re.S)
         if not num:
             continue

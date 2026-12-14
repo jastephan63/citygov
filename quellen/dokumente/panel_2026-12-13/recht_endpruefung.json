@@ -1,0 +1,238 @@
+{
+ "hinweis": "Endprüfung vom 14.12.2026 nach der Nachprüfung (Rechtsgrundlagen, DVSH-Abgleich 2026-12-13): vier Prüfungen einer Stichprobe von 425 angewandten Änderungen (160 ergänzte Zitierungen, alle 81 bei der Nachprüfung entfernten, alle 100 «zu ermitteln», alle 84 besonders schützenswerten), eine Prüfung des Codes und eine der Dokumentation; jeder Befund von einer zweiten Prüfung zu widerlegen versucht (16 Befunde, 7 bestätigt; hier nur die bestätigten). «korrekturen» sind die bestätigten Befunde an Datenfeldern, je mit dem vollständigen neuen Stand des Felds; sie fliessen über quellen/korrekturen/zitate_abgleich_2026-12-13.json in scripts/migrate_2026_12_13b.py. Befund daten_1#1 betrifft auch Felder ausserhalb der Stichprobe (3598, 3599, 3602 auf Formular 54): gleich behandelt wie 3592/3593. Die bestätigten Befunde zum Code (Schlussbestimmungen im Fedlex-XML, Wiederholbarkeit der Zusammenführung) und zur Dokumentation sind im Code bzw. in den Belegen behoben.",
+ "korrekturen": [
+  {
+   "data_field_id": 3595,
+   "cites": [
+    {
+     "cref": "SR 814.201",
+     "article_no": "Art. 32",
+     "beleg": "In den besonders gefährdeten Bereichen (Art. 29) ist eine Bewilligung nach Artikel 19 Absatz 2 GSchG insbesondere erforderlich"
+    }
+   ],
+   "grund": "BauG Art. 58 entfernt (Unterlagen des Baugesuchs): er regelt die kommunale Baubewilligung beim Gemeinderat, nicht die unverbindliche Vorabklärung beim Kanton («noch keine Bewilligung»); wie 3592/3593. GSchV Art. 32 bleibt.",
+   "name": "Situationsplan 1:500",
+   "basis_typ": null,
+   "basis_begruendung": null
+  },
+  {
+   "data_field_id": 3596,
+   "cites": [
+    {
+     "cref": "SR 814.20",
+     "article_no": "Art. 19",
+     "beleg": "In den besonders gefährdeten Bereichen bedürfen die Erstellung und die Änderung von Bauten und Anlagen sowie Grabungen"
+    }
+   ],
+   "grund": "BauG Art. 54 und 58 entfernt (Bewilligungspflicht, Unterlagen des Baugesuchs): er regelt die kommunale Baubewilligung beim Gemeinderat, nicht die unverbindliche Vorabklärung beim Kanton («noch keine Bewilligung»); wie 3592/3593. GSchG Art. 19 bleibt.",
+   "name": "Art der geplanten Anlage",
+   "basis_typ": null,
+   "basis_begruendung": null
+  },
+  {
+   "data_field_id": 3597,
+   "cites": [
+    {
+     "cref": "SR 814.20",
+     "article_no": "Art. 19",
+     "beleg": "In den besonders gefährdeten Bereichen bedürfen die Erstellung und die Änderung von Bauten und Anlagen sowie Grabungen"
+    }
+   ],
+   "grund": "BauG Art. 55 und 58 entfernt (Bewilligungsvoraussetzungen, Unterlagen des Baugesuchs): er regelt die kommunale Baubewilligung beim Gemeinderat, nicht die unverbindliche Vorabklärung beim Kanton («noch keine Bewilligung»); wie 3592/3593. GSchG Art. 19 bleibt.",
+   "name": "Standort der Anlage",
+   "basis_typ": null,
+   "basis_begruendung": null
+  },
+  {
+   "data_field_id": 3600,
+   "cites": [
+    {
+     "cref": "SR 814.20",
+     "article_no": "Art. 19",
+     "beleg": "und ähnliche Arbeiten einer kantonalen Bewilligung, wenn sie die Gewässer gefährden können"
+    }
+   ],
+   "grund": "BauG Art. 55 und 58 entfernt (Bewilligungsvoraussetzungen, Unterlagen des Baugesuchs): er regelt die kommunale Baubewilligung beim Gemeinderat, nicht die unverbindliche Vorabklärung beim Kanton («noch keine Bewilligung»); wie 3592/3593. GSchG Art. 19 bleibt.",
+   "name": "Angaben zu den Erdkörben",
+   "basis_typ": null,
+   "basis_begruendung": null
+  },
+  {
+   "data_field_id": 3601,
+   "cites": [
+    {
+     "cref": "SR 814.20",
+     "article_no": "Art. 19",
+     "beleg": "und ähnliche Arbeiten einer kantonalen Bewilligung, wenn sie die Gewässer gefährden können"
+    }
+   ],
+   "grund": "BauG Art. 55 und 58 entfernt (Bewilligungsvoraussetzungen, Unterlagen des Baugesuchs): er regelt die kommunale Baubewilligung beim Gemeinderat, nicht die unverbindliche Vorabklärung beim Kanton («noch keine Bewilligung»); wie 3592/3593. GSchG Art. 19 bleibt.",
+   "name": "Angaben zu den Erdkollektoren",
+   "basis_typ": null,
+   "basis_begruendung": null
+  },
+  {
+   "data_field_id": 3598,
+   "cites": [],
+   "basis_typ": "aufgabe",
+   "basis_begruendung": "Die Vorabklärung beim Kanton braucht den Projektverfasser als Empfänger der Stellungnahme; kein Artikel verlangt die Angabe für diesen Schritt.",
+   "grund": "BauG Art. 58 entfernt (Unterlagen des Baugesuchs): er regelt die kommunale Baubewilligung beim Gemeinderat, nicht die unverbindliche Vorabklärung beim Kanton («noch keine Bewilligung»); wie 3592/3593. Kein anderer Artikel verlangt die Angabe für diesen Schritt.",
+   "name": "Projektverfasser"
+  },
+  {
+   "data_field_id": 3599,
+   "cites": [],
+   "basis_typ": "aufgabe",
+   "basis_begruendung": "Die Vorabklärung beim Kanton braucht die Bauherrschaft, um das geplante Vorhaben zuzuordnen; kein Artikel verlangt die Angabe für diesen Schritt.",
+   "grund": "BauG Art. 58 entfernt (Unterlagen des Baugesuchs): er regelt die kommunale Baubewilligung beim Gemeinderat, nicht die unverbindliche Vorabklärung beim Kanton («noch keine Bewilligung»); wie 3592/3593. Kein anderer Artikel verlangt die Angabe für diesen Schritt.",
+   "name": "Bauherrschaft"
+  },
+  {
+   "data_field_id": 3602,
+   "cites": [
+    {
+     "cref": "SR 814.20",
+     "article_no": "Art. 19",
+     "beleg": "In den besonders gefährdeten Bereichen bedürfen die Erstellung und die Änderung von Bauten und Anlagen sowie Grabungen"
+    }
+   ],
+   "grund": "BauG Art. 58 entfernt (Unterlagen des Baugesuchs): er regelt die kommunale Baubewilligung beim Gemeinderat, nicht die unverbindliche Vorabklärung beim Kanton («noch keine Bewilligung»); wie 3592/3593. Der Situationsplan zeigt den Standort; GSchG Art. 19 Abs. 2 gilt für Anlagen in den besonders gefährdeten Bereichen — wie 3597.",
+   "name": "Situationsplan 1:500",
+   "basis_typ": null,
+   "basis_begruendung": null
+  },
+  {
+   "data_field_id": 1213,
+   "cites": [
+    {
+     "cref": "SR 512.21",
+     "article_no": "Art. 90",
+     "beleg": "den Zeitraum, in dem die gesuchstellende Person den Dienst leisten kann"
+    }
+   ],
+   "grund": "MG Art. 144 entfernt: Abs. 1 ermächtigt den Bundesrat, Abs. 2 bezeichnet die Stellen, die über Verschiebungsgesuche entscheiden; der gewünschte Beginn der RS ist dort weder genannt noch massgebend. Die Angabe trägt VMDP Art. 90 Abs. 3 Bst. b («den Zeitraum, in dem die gesuchstellende Person den Dienst leisten kann»).",
+   "name": "RS-Start",
+   "basis_typ": null,
+   "basis_begruendung": null
+  },
+  {
+   "data_field_id": 3138,
+   "cites": [
+    {
+     "cref": "SR 211.412.11",
+     "article_no": "Art. 47",
+     "beleg": "Wird ein landwirtschaftliches Gewerbe veräussert, so hat der Pächter ein Vorkaufsrecht"
+    },
+    {
+     "cref": "SR 211.412.11",
+     "article_no": "Art. 64",
+     "beleg": "ein Gewerbe, das seit langem als Ganzes verpachtet ist, als Pachtbetrieb zu erhalten"
+    }
+   ],
+   "grund": "BGBB Art. 64 Abs. 1 Bst. a ergänzt: ein seit langem als Ganzes verpachtetes Gewerbe ist ein wichtiger Grund für die Bewilligung des Erwerbs ohne Selbstbewirtschaftung (Teil B des Formulars, Erwerb eines Gewerbes). Art. 47 bleibt.",
+   "name": "Gewerbe als Ganzes verpachtet",
+   "basis_typ": null,
+   "basis_begruendung": null
+  },
+  {
+   "data_field_id": 6527,
+   "cites": [
+    {
+     "cref": "SR 823.201",
+     "article_no": "Art. 16c",
+     "beleg": "den Kontakt mit Arbeitgebern, mit schweizerischen oder ausländischen Sozialversicherungsbehörden und mit weiteren Behörden"
+    }
+   ],
+   "grund": "OR Art. 360b entfernt: Abs. 5 gibt den tripartiten Kommissionen ein Recht auf Auskunft und Einsichtnahme in den Betrieben, nennt aber keine Kontaktangaben und macht sie nicht massgebend; ein Zweck allein trägt kein Zitat. EntsV Art. 16c bleibt.",
+   "name": "Telefon",
+   "basis_typ": null,
+   "basis_begruendung": null
+  },
+  {
+   "data_field_id": 6528,
+   "cites": [
+    {
+     "cref": "SR 823.201",
+     "article_no": "Art. 16c",
+     "beleg": "den Kontakt mit Arbeitgebern, mit schweizerischen oder ausländischen Sozialversicherungsbehörden und mit weiteren Behörden"
+    }
+   ],
+   "grund": "OR Art. 360b entfernt: Abs. 5 gibt den tripartiten Kommissionen ein Recht auf Auskunft und Einsichtnahme in den Betrieben, nennt aber keine Kontaktangaben und macht sie nicht massgebend; ein Zweck allein trägt kein Zitat. EntsV Art. 16c bleibt.",
+   "name": "E-Mail",
+   "basis_typ": null,
+   "basis_begruendung": null
+  }
+ ],
+ "befunde": [
+  {
+   "id": "daten_1#1",
+   "schwere": "falsch",
+   "kategorie": "zitat_anderes_verfahren",
+   "data_field_id": 3595,
+   "behauptung": "BauG SH Art. 58 (SHR 700.100) is still cited on the Vorabklärung fields 3595 (Situationsplan 1:500, Erdsonden), 3596, 3597, 3600 and 3601 (Erdkörbe/Erdkollektoren). The review items 33/34/36/38/39 even say «BauG Art. 58 bleibt». The same re-check removed Art. 58 from the matching fields 3592/3593 because Art. 58 governs the Baugesuch at the Gemeinderat, not the Vorabklärung at the canton. So by the panel's own reasoning Art. 58 belongs to another procedure with another addressee here too. The read-only DB shows the problem goes beyond this file. On the Körbe/Kollektoren Vorabklärung (form 54), Projektverfasser 3598 and Bauherrschaft 3599 still carry only SHR 700.100 Art. 58, and so does Situationsplan 3602. These are exactly the fields cleared on the Erdsonden Vorabklärung (3592/3593 now «aufgabe»). BauG Art. 54 (Baubewilligungspflicht) on 3596 and Art. 55 (Bewilligungsvoraussetzungen) on 3597/3600/3601 concern the same municipal Baubewilligung and are in the same position.",
+   "beleg": "SHR 700.100 Art. 58 Abs. 1: «Das Baugesuch hat in doppelter, in den Fällen von Art. 57 in dreifacher Ausführung, die zur Beurteilung des Gesuchs erforderlichen, von der Bauherrschaft oder ihrer bevollmächtigten Vertretung unterzeichneten Unterlagen zu enthalten»; Abs. 4: «Das Baugesuch ist beim Gemeinderat einzureichen.» Formular (both Vorabklärungen): «Diese Vorabklärung dient nur zur Information und ist noch keine Bewilligung!» and «Schritt 1: Vorabklärung (Formular „Vorabklärung“, beim Kanton 1-fach einreichen). Bei einer positiven Vorabklärung Schritt 2: Gesuch (Formular „Gesuch“, bei der zuständigen Standortgemeinde 2-fach einreichen).» Panel grund at 3592 (item 31): «BauG Art. 58 entfernt: regelt die Unterlagen des Baugesuchs beim Gemeinderat, nicht die unverbindliche Vorabklärung beim Kanton, die «noch keine Bewilligung» ist.» Panel grund at 3596 (item 34): «GSchG Art. 19 (einzige DVSH-Grundlage)». DB (mode=ro): 3595 → SHR 700.100 Art. 58; SR 814.201 Art. 32. 3598 Projektverfasser → SHR 700.100 Art. 58 (only). 3599 Bauherrschaft → SHR 700.100 Art. 58 (only). 3602 Situationsplan → SHR 700.100 Art. 58 (only). 3592/3593 → no citation, basis_typ aufgabe.",
+   "vorschlag": "Treat these fields the same way as 3592/3593. Remove SHR 700.100 Art. 58 from 3595, 3596, 3597, 3598, 3599, 3600, 3601 and 3602, and Art. 54/55 from 3596, 3597, 3600 and 3601. Keep GSchG Art. 19 and GSchV Art. 32 where they are already cited. After that, set 3598/3599 to «aufgabe» like 3592/3593. For 3602, check whether GSchG Art. 19 carries the Situationsplan, as GSchV Art. 32 does for 3595; otherwise set «aufgabe».",
+   "urteil_grund": "Ich habe alles nachgeprüft, was der Befund behauptet. (1) DB-Stand (mode=ro): 3595 hat BauG Art. 58 und GSchV Art. 32. 3596 hat BauG Art. 54 und 58 sowie GSchG Art. 19. 3597, 3600 und 3601 haben BauG Art. 55 und 58 sowie GSchG Art. 19. 3598, 3599 und 3602 haben nur SHR 700.100 Art. 58. 3592 und 3593 haben kein Zitat und basis_typ «aufgabe». (2) Formulartexte (pypdf, beide Dateien): «Diese Vorabklärung dient nur zur Information und ist noch keine Bewilligung!» und «Schritt 1: Vorabklärung (Formular „Vorabklärung“, beim Kanton 1-fach einreichen)». Unterschreiben muss jeweils nur «Stempel und Unterschrift Projektverfasser». (3) BauG Art. 58 (Gesetze/700.100-3-2.de.pdf, Stand 1.1.2026) regelt die Unterlagen des Baugesuchs und verlangt: «Das Baugesuch ist beim Gemeinderat einzureichen.» Damit geht es um ein anderes Verfahren bei einer anderen Behörde. Art. 54 (Bewilligungspflicht) und Art. 55 (Bewilligungsvoraussetzungen) betreffen dieselbe kommunale Baubewilligung. Auch BauG Art. 68 (Vorentscheid) trägt die Angaben nicht: Er ist «in gleicher Weise verbindlich» wie eine Bewilligung, die Vorabklärung dagegen ist ausdrücklich unverbindlich. (4) Das Panel widerspricht sich selbst. Bei 3593 schreibt es: «BauG Art. 58 entfernt: nennt die Bauherrschaft als Unterzeichnende der Baugesuchsunterlagen beim Gemeinderat; diese Vorabklärung beim Kanton unterschreibt nur der Projektverfasser». Beim Zwillingsfeld 3599 (Formular 54, gleiche Unterschriftslage) schreibt es: «BauG Art. 58, der die Bauherrschaft nennt, bleibt als Grundlage». Bei 3595 entfernt es GSchVV § 7 als «Gesuch im Schritt 2» und meidet GSchV Art. 32 Abs. 3 als «Unterlagen des späteren Gesuchs», behält aber BauG Art. 58, also genau die Unterlagenliste des späteren kommunalen Gesuchs. Beide Entscheide passen nicht zusammen. (5) DVSH 217 (Formular 54) nennt nur das GSchG, das Panel selbst schreibt «einzige DVSH-Grundlage». Bei 3599 entfernt das Panel das WWG mit «DVSH 217 nennt kein WWG», behält aber das BauG, das DVSH 217 ebenso wenig nennt. DVSH 221 (Formular 53) nennt zwar das «Kantonale Baugesetz», aber kein BauG-Artikel trägt die Daten der Vorabklärung. Dieselbe Folgerung hat das Panel bei 3592/3593 selbst gezogen: «Kein Artikel der DVSH-Gesetze verlangt die Angabe für diesen Schritt». Die DVSH-Gesetze erscheinen ohnehin auf Service-Ebene. Der Vorschlag ist deshalb richtig: Art. 54, 55 und 58 auf 3595–3602 entfernen, GSchG Art. 19 und GSchV Art. 32 behalten, 3598 und 3599 auf «aufgabe» setzen wie 3592 und 3593, bei 3602 GSchG Art. 19 prüfen und sonst «aufgabe» setzen. Zwei Einschränkungen: (a) Der Beleg des Befunds nennt den Gemeinderat-Satz falsch als «Abs. 4». In der gehaltenen Ausgabe steht er in Art. 58 Abs. 3, Abs. 4 betrifft die Weisung des Baudepartements. Der Wortlaut ist aber korrekt zitiert. (b) Die Sweep-Liste vom 13.12. (arbeitsstand/dvsh_sweep_2026-12-13/sweep_dvsh_2026-12-13.md) enthält «Baugesetz-Zitat von 3595 bleibt», «die Baugesetz-Zitate bleiben» und «54 · Recht: Baugesetz SHR 700.100 — Dashboard lassen; dem Amt melden, dass DVSH 217 … das Baugesetz nennen sollte». Diese Punkte sind beim Umsetzen ebenfalls zu bereinigen. Die Meldung an das Amt zu DVSH 217 entfällt, denn nach der Owner-Regel gilt das DVSH als korrekt, und die Liste prüfte die Gesetze nur auf Gesetzesebene, nicht Artikel für Artikel."
+  },
+  {
+   "id": "daten_2#1",
+   "schwere": "zweifel",
+   "kategorie": "kompetenznorm",
+   "data_field_id": 1213,
+   "behauptung": "Item [49] adds MG Art. 144 (SR 510.10) to the field «RS-Start» (the desired RS start, Frühjahr or Sommer). That is the wrong kind of norm. Abs. 1 is a delegation norm. Abs. 2, which the beleg quotes, is a competence norm: it only names the bodies that decide on Verschiebungsgesuche. Neither paragraph names the desired start or makes it decisive. The datum already sits in the existing citation VMDP Art. 90 Abs. 3 lit. b. MG Art. 144 is only the same topic, the RS postponement.",
+   "beleg": "MG Art. 144 (artikeltext): «1 Der Bundesrat erlässt Vorschriften über das Aufgebot und über die Verschiebung von Ausbildungsdiensten. 2 Er bezeichnet nach Anhörung der Kantone die Verwaltungseinheiten des Bundes und der Kantone, die über Gesuche um Verschiebung der Rekrutenschule und von Ausbildungsdiensten entscheiden.» By contrast, VMDP Art. 90 Abs. 3 (DB): «Das Gesuch muss enthalten: … b. den Zeitraum, in dem die gesuchstellende Person den Dienst leisten kann». Formular: «Verschiebung der RS oder des Bef D … RS-Start: £ Frühjahr £ Sommer».",
+   "vorschlag": "Remove SR 510.10 Art. 144 from field 1213 and keep SR 512.21 Art. 90 as the basis. If MG must appear because the DVSH names it, do not record it as relation 'requires'.",
+   "urteil_grund": "Confirmed. Field 1213 «RS-Start» (Formular: «Verschiebung der RS oder des Bef D … RS-Start: Frühjahr / Sommer») cites SR 510.10 Art. 144 (dflb 52325, relation 'requires') next to SR 512.21 Art. 90 (dflb 52324). The held Fedlex XML 510.10 Art. 144 reads: «1 Der Bundesrat erlässt Vorschriften über das Aufgebot und über die Verschiebung von Ausbildungsdiensten. 2 Er bezeichnet nach Anhörung der Kantone die Verwaltungseinheiten des Bundes und der Kantone, die über Gesuche um Verschiebung der Rekrutenschule und von Ausbildungsdiensten entscheiden. 3 … Vereinbarkeit von ziviler Ausbildung und der Rekrutenschule …». Abs. 1 delegates rule-making to the Bundesrat. Abs. 2, the paragraph the beleg quotes, is addressed to the Bundesrat and only names the bodies that decide. Abs. 3 is about compatibility with civil education. No paragraph names the desired RS start or makes it decisive. The panel's own reason («MG Art. 144 Abs. 2 nennt die Verschiebung der Rekrutenschule») only matches the topic, and the review rules exclude both same-topic and competence norms. The datum is carried by VMDP Art. 90 Abs. 3 lit. b (article 14482): «Das Gesuch muss enthalten: … b. den Zeitraum, in dem die gesuchstellende Person den Dienst leisten kann». Removing MG Art. 144 from 1213 still follows the DVSH. DVSH 287 names «Militärgesetz (MG)» with no article, and MG stays cited elsewhere on Formular 181 (Art. 38 on 1205; Art. 144 Abs. 3 on 1214–1216). So the fix is right: remove SR 510.10 Art. 144 from 1213 and keep SR 512.21 Art. 90. Side note, outside this item: fields 1207 and 1212 use the same Abs. 2 beleg. For 1212 («auf nächstes Jahr / innerhalb des Jahres») the same weakness applies."
+  },
+  {
+   "id": "daten_2#2",
+   "schwere": "klein",
+   "kategorie": "fehlendes_zitat",
+   "data_field_id": 3138,
+   "behauptung": "For the field «Gewerbe als Ganzes verpachtet», the cited article BGBB Art. 47 (Vorkaufsrecht des Pächters) is defensible. But an ingested article carries the datum word for word in this same Bewilligung procedure and is not cited. That article is BGBB Art. 64 Abs. 1 lit. a (article id 11676, last_checked 'verified'). Its text_excerpt is empty in the DB, which is probably why the panel never found it by text search. The Fedlex XML of the held edition carries the text.",
+   "beleg": "BGBB Art. 64 Abs. 1 (Gesetze/Bund/211.412.11.xml): «Bei fehlender Selbstbewirtschaftung ist die Bewilligung zu erteilen, wenn der Erwerber einen wichtigen Grund nachweist, namentlich wenn: a. der Erwerb dazu dient, ein Gewerbe, das seit langem als Ganzes verpachtet ist, als Pachtbetrieb zu erhalten, …». Formular, Teil B (Anträge, die ein landwirtschaftliches Gewerbe betreffen): «Ist das Gewerbe als Ganzes verpachtet?  ja  nein». No field of Formular 334 cites Art. 64 (count 0 in data_field_legal_basis).",
+   "vorschlag": "Add SR 211.412.11 Art. 64 to field 3138, with beleg «ein Gewerbe, das seit langem als Ganzes verpachtet ist, als Pachtbetrieb zu erhalten». Keep Art. 47. Fill the empty text_excerpt of article 11676 from the XML.",
+   "urteil_grund": "Confirmed. Field 3138 «Gewerbe als Ganzes verpachtet» is in Teil B of Formular 334 («B. Für Anträge, die ein landwirtschaftliches Gewerbe betreffen: … Ist das Gewerbe als Ganzes verpachtet? ja nein»). Teil B is used for «Erwerb eines landwirtschaftlichen Gewerbes … (BGBB 60 ff.)» and for the Feststellung «ob der Erwerb eines landwirtschaftlichen Gewerbes bewilligt werden kann … (BGBB 61 ff., 84)». The field cites only SR 211.412.11 Art. 47 (dflb 54698). BGBB Art. 64 is ingested: law 428 (slug bgbb, edition 1.1.2014) has article id 11676, 'Art. 64', heading «Ausnahmen vom Prinzip der Selbstbewirtschaftung», last_checked 'verified'. But its text_excerpt is NULL, and Art. 61, 62 and 65 are NULL too. That explains why a DB text search finds only LPG Art. 31. No field in the databank cites article 11676 (count 0). The held XML Gesetze/Bund/211.412.11.xml (dateApplicability 2014-01-01) and the held PDF («Stand am 1. Januar 2014») both read: «1 Bei fehlender Selbstbewirtschaftung ist die Bewilligung zu erteilen, wenn der Erwerber einen wichtigen Grund nachweist, namentlich wenn: a. der Erwerb dazu dient, ein Gewerbe, das seit langem als Ganzes verpachtet ist, als Pachtbetrieb zu erhalten, …». So in this very Erwerbsbewilligung procedure, whether the Gewerbe is leased as a whole decides an exception the Bewilligungsbehörde must grant. This is federal law that the cantonal Landwirtschaftsamt executes. The proposed beleg is verbatim and contiguous in the XML; the footnote mark sits before «der Erwerb dazu dient», outside the quote. The fix is right: add SR 211.412.11 Art. 64 to field 3138 with that beleg and keep Art. 47. Filling the NULL text_excerpt of article 11676 from the held XML is a sound side repair."
+  },
+  {
+   "id": "daten_4#1",
+   "schwere": "zweifel",
+   "kategorie": "hinzu_zitat_traegt_angabe_nicht",
+   "data_field_id": 6528,
+   "behauptung": "Item 37 setzt OR Art. 360b (Abs. 5) auf das Feld «E-Mail» des Betriebs. Der Artikel nennt weder eine E-Mail-Adresse noch sonst Kontaktangaben und verlangt sie auch nicht. Die E-Mail-Adresse ist auch kein Element, das der Artikel entscheidend macht. Abs. 5 ist ein Auskunfts- und Einsichtsrecht der TPK «in den Betrieben», also eine Befugnisnorm für die Untersuchung vor Ort. Das Panel begründet nur mit dem Zweck («Die Angabe dient diesem Kontakt»). Eine Zweckbegründung ist nach der Konvention basis_typ 'aufgabe', nicht 'artikel'. Die Databank behandelt E-Mail-Felder vergleichbarer eFormulare so: 6199 (Dienstverschiebungsgesuch), 6246 (Ratenzahlungsgesuch), 6282 (Forderungseingabe im Konkurs), 6305 und 6310 (Arbeitszeitbewilligung) sind alle 'aufgabe'. Damit fällt die Angabe unter die Ausschlüsse des Prüfmassstabs: nur gleiches Thema, und eine Befugnisnorm.",
+   "beleg": "OR Art. 360b Abs. 5 (Fedlex-XML SR 220, wörtlich): «Um die ihnen übertragenen Aufgaben wahrzunehmen, haben die tripartiten Kommissionen in den Betrieben das Recht auf Auskunft und Einsichtnahme in alle Dokumente, die für die Durchführung der Untersuchung notwendig sind.» Grund des Panels: «bei Schweizer Betrieben stützt OR Art. 360b Abs. 5 die Auskunft im Betrieb. Die Angabe dient diesem Kontakt.» SQL (Lesemodus): data_field 6199/6246/6282/6305/6310 (E-Mail) basis_typ='aufgabe'; 6527 (Telefon) und 6528 (E-Mail) in Formular 541 basis_typ='artikel'.",
+   "vorschlag": "OR Art. 360b bei 6528 entfernen und, falls kein anderes Zitat trägt, basis_typ 'aufgabe' setzen, mit der Begründung des Panels als basis_begruendung. Telefon (6527, gleiche Zitate, nicht in dieser Datei) gleich prüfen.",
+   "urteil_grund": "The facts check out. Item 37 (daten_4.json) adds 'SR 220 Art. 360b' to field 6528 «E-Mail» on Formular 541. The beleg is verbatim in the artikeltext. But Abs. 5 says only «haben die tripartiten Kommissionen in den Betrieben das Recht auf Auskunft und Einsichtnahme in alle Dokumente, die für die Durchführung der Untersuchung notwendig sind». It names no e-mail or contact data, and it does not make contact data decisive. It is a power of the commission. The first panel did not cite it. The re-check added it with a purpose-only reason: «Die Angabe dient diesem Kontakt». In that reason, «diesem Kontakt» means the contact named in EntsV Art. 16c Bst. f Ziff. 2, not anything in OR 360b. The databank handles a broader duty the same way the finder says. AIG Art. 90 obliges people to give «zutreffende und vollständige Angaben» and is cited on Verlängerungsgesuche 508 to 513. Yet all 12 E-Mail and Telefon fields there are 'aufgabe', with «Keine Norm nennt die E-Mail-Adresse» (e.g. 5970, 5996, 6022). Across the databank, 49 of 52 E-Mail fields are 'aufgabe'. The finder's comparison fields 6199/6246/6282/6305/6310 are 'aufgabe', as claimed, though they are Gesuche rather than duty-to-inform procedures. Two older outliers (2473 StG Art. 144, 4939 LwG Art. 183) do not make a reason that rests only on purpose acceptable. The proposed fix is right and is conditional: remove OR Art. 360b from 6528. EntsV Art. 16c stays, with beleg «den Kontakt mit Arbeitgebern…», confirmed by both panels. So 6528 stays 'artikel', and the 'aufgabe' fallback does not apply. Field 6527 «Telefon» has the same two citations and the same reason (zitate_abgleich_2026-12-13.json), so it needs the same change."
+  },
+  {
+   "id": "code#1",
+   "schwere": "falsch",
+   "kategorie": "gate-passes-what-it-should-block",
+   "data_field_id": null,
+   "behauptung": "xml_artikel() (lines 125-131) uses extract_quotes.xml_spans(cap=None), and xml_spans keeps the first article NON-EMPTY text for each number (extract_quotes.py:183 `if no and t and no not in out`). In the main text a repealed article is only <num> plus an authorialNote, which is stripped, so it is skipped. The same number further down, in the ZGB Schlusstitel or in its reproduction of the old law, then fills the key. So artikeltexte('SR 210', 'Art. 180') returns the pre-1988 marital-property text instead of []. The docstring promises the opposite: «an article it lacks or has without text (repealed …) yields [] and cannot carry a citation». The same happens for SR 210 Art. 10, 15, 186 and 194 (main article empty). Art. 50, 51 and the Schlusstitel-only numbers 6a–55a resolve to Schlusstitel articles. The article rows exist with last_checked 'verified' (ids 4328 Art. 10, 4333 Art. 15, 4475 Art. 180 'Vertragsfähigkeit', 4480 Art. 186, 4488 Art. 194; 19776 Art. 6a 'Zentrale Datenbank im Zivilstandswesen', …), so ziel() accepts them. mk_packs_3c.py lines 126-127 use the same reader, so a citation of these repealed articles would not be marked «veraltet». No field cites any of them today (checked read-only), so the databank is not damaged now.",
+   "beleg": "In Gesetze/Bund/210.xml, art_180 is `<num><b>Art. 180</b><authorialNote> Aufgehoben durch Anhang Ziff. 2 des Gerichtsstandsgesetzes vom 24. März 2000 …</authorialNote></num></article>`, while disp_u2/art_180 holds the old wording. Running m.artikeltexte('SR 210','Art. 180') returns ['1 Für Abschluss, Abänderung und Aufhebung eines Ehevertrages bedürfen die Vertragschliessenden der Urteilsfähigkeit. 2 Sind sie unmündig oder entmündigt, so ist …']. Failing input: hinzu {cref 'SR 210', article_no 'Art. 180', beleg 'Sind sie unmündig oder entmündigt, so ist die Zustimmung ihrer gesetzlichen Vertreter erforderlich.'} passes both ziel() (4475, 'verified') and the quote gate. A scan of all 150 XMLs shows SR 210 is the only law affected (EMPTYFIRST Art. 10/15/180/186/194).",
+   "vorschlag": "In xml_spans, record the first occurrence of a number even when its text is empty (so that a repealed article gives None), or key only main-body articles (skip eId under disp_*/annex_*). Then remove the ZGB article rows that were taken from the Schlusstitel or the old law. Add a test with a repealed main article followed by a Schlusstitel article with the same number.",
+   "urteil_grund": "I reproduced it read-only. In Gesetze/Bund/210.xml, art_180 has only <num> and an authorialNote. xml_spans strips the note, so the article is empty and skipped (extract_quotes.py:183 needs non-empty text). disp_u2/art_180 then fills the key. disp_u2 is the 'Wortlaut der früheren Bestimmungen' and sits inside <body>. m.artikeltexte('SR 210','Art. 180') returns the old text '1 Für Abschluss, Abänderung und Aufhebung eines Ehevertrages … 2 Sind sie unmündig oder entmündigt …'. ziel(c,'SR 210','Art. 180') returns (4475,'verified'), so the quote 'Sind sie unmündig oder entmündigt, so ist die Zustimmung ihrer gesetzlichen Vertreter erforderlich.' passes the gate. Art. 10 and 15 give Schlusstitel text (disp_u1); Art. 186 and 194 give old-law text. The rows are 4328, 4333, 4480 and 4488, all 'verified'. This breaks the docstring of artikeltexte, which says a repealed article yields []. tests/test_zitat_gate.py only mocks xml_artikel, so no test covers this. A scan of all 150 XMLs shows SR 210 is the only law with an empty first occurrence followed by a filled one. No table cites these article ids today, so there is no damage yet. mk_packs_3c.py lines 126-127 use the same reader for 'veraltet', so it is affected too. The main fix is right: record the first occurrence even when it is empty. It changes only SR 210 and also stops the Schlusstitel text being used in extract_quotes. One caveat: delete only the rows that collide with repealed main articles (Art. 10, 15, 180, 186, 194). The in-force Schlusstitel-only articles (e.g. 6a) need an owner decision, not automatic deletion."
+  },
+  {
+   "id": "code#3",
+   "schwere": "zweifel",
+   "kategorie": "non-idempotence/data-loss",
+   "data_field_id": null,
+   "behauptung": "The docstring says the inputs are fixed snapshots, so the run is repeatable, and the evidence file is written fresh each run. But f['_sens'] comes from the LIVE repo citygov.db (line 38 c, line 99), not a snapshot. Line 191 `if s1 == f[\"_sens\"] and not s0: pass` drops the sensitiv block whenever the live field already carries the category. After the migration applied, a re-run therefore writes zitate_abgleich_2026-12-13.json without the category and its evidence for every field where the re-check set a category the first panel had not. The databank keeps the category (sensitive is never removed), but its evidence is gone from the file.",
+   "beleg": "There are 7 such entries now: data_field 527 (gesundheit), 1092, 1118, 3426, 5448 (strafen_verfahren), 5303 and 5304 (religion_weltanschauung). In each, the first-panel entry has no sensitiv, erstpanel.db has sensitive NULL, the current citygov.db has the category, and the evidence file has sensitiv {kategorie, beleg}. On a re-run, s1 == _sens and s0 is None, so the branch `pass` is taken and no sensitiv is written.",
+   "vorschlag": "Compare against the snapshot (e1 / head.db sensitive), not the live databank, or keep the sensitiv block whenever s1 is set and s0 is not, so that the output depends only on the fixed inputs.",
+   "urteil_grund": "Confirmed. Line 38 opens the live repo citygov.db as c. Line 99 reads sensitive from it into f['_sens'], and line 191 skips the sensitiv block when s1 == f['_sens'] and s0 is empty. That contradicts the docstring ('Inputs are fixed snapshots, so the run is repeatable'; the file is 'written fresh on every run'). I checked read-only data_fields 527, 1092, 1118, 3426, 5303, 5304 and 5448. For each: the first-panel JSON has no sensitiv, erstpanel.db has sensitive NULL, the live DB has the category, and the current evidence file has sensitiv {kategorie, beleg}. packs/index.json covers all 97 packs from both rounds (fields in packs 4, 16, 17, 31, 92, 96), and the other checks would pass on a re-run. So a re-run would silently write the file without these 7 categories and their evidence, while the DB keeps them. The fix is right: compare against a fixed snapshot (head.db or erstpanel.db) instead of the live DB. Then the skip works as intended, for categories already set before the sweep."
+  },
+  {
+   "id": "docs#3",
+   "schwere": "klein",
+   "kategorie": "regelzitate-fakten",
+   "data_field_id": null,
+   "behauptung": "Laut rechtsmittel_hinweis bleibt bei allen sieben Rechtsmittelregeln der Wortlaut gleich und «nur die an «ATSG» geklebte Fussnotennummer» ändert sich. Bei Regel 89 (IVG Art. 69) ändert sich zusätzlich die an «b.» geklebte Fussnotennummer.",
+   "beleg": "Regel 89 vorher: «… ATSG414 … b.415 Verfügungen der IV-Stelle …»; nachher: «… ATSG415 … b.416 Verfügungen der IV-Stelle …». rechtsmittel_hinweis: «nur die an «ATSG» geklebte Fussnotennummer der PDF ist eine andere».",
+   "vorschlag": "Etwa so formulieren: «nur geklebte Fussnotennummern der PDF sind andere (an «ATSG», bei Regel 89 auch an «b.»)».",
+   "urteil_grund": "Nachgeprüft mit einem Wortvergleich vorher/nachher der sieben Rechtsmittelregeln. Bei 16, 17, 18, 21, 52 und 115 ändert sich nur «ATSGnnn». Bei Regel 89 ändern sich zwei Wörter: «ATSG414»→«ATSG415» und «b.415»→«b.416». Der rechtsmittel_hinweis in regelzitate_2026-12-14.json sagt «nur die an «ATSG» geklebte Fussnotennummer der PDF ist eine andere». Für Regel 89 stimmt das so nicht. Die README-Zeilen und der Docstring sagen allgemein «glued footnote mark» und sind richtig. Der Vorschlag («geklebte Fussnotennummern …, bei Regel 89 auch an «b.»») ist korrekt und genügt."
+  }
+ ]
+}

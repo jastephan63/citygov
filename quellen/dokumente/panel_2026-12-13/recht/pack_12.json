@@ -1,0 +1,202 @@
+{
+ "urteil": {
+  "formulare": [
+   {
+    "form_id": 164,
+    "felder": [
+     {
+      "id": 1110,
+      "name": "Kennzeichnung",
+      "cites": [
+       {
+        "cref": "SHR 455.200",
+        "article_no": "Art. 9",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SHR 455.201",
+        "article_no": "§ 4",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SHR 455.200",
+        "article_no": "Art. 21",
+        "beleg": "Hundehalterinnen und Hundehalter haben ihre Hunde gemäss den einschlägigen Vorschriften der eidgenössischen Tierseuchengesetzgebung sowie den Ausführungsbestimmungen zu diesem Gesetz kennzeichnen und registrieren zu lassen"
+       },
+       {
+        "cref": "SR 916.401",
+        "article_no": "Art. 17",
+        "beleg": "bei dem der Hund geboren wurde, mit einem Mikrochip gekennzeichnet werden"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "geaendert",
+      "grund": "Item i938: TSV Art. 17 ergänzt (Hunde sind mit einem Mikrochip zu kennzeichnen), dazu HundeG Art. 21 (Kennzeichnung nach der eidgenössischen Tierseuchengesetzgebung). Die DVSH nennt die TSV für diesen Dienst. Art. 9 HundeG und § 4 HundeV bleiben."
+     },
+     {
+      "id": 1111,
+      "name": "Kennzeichnungsnummer",
+      "cites": [
+       {
+        "cref": "SHR 455.200",
+        "article_no": "Art. 9",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SHR 455.201",
+        "article_no": "§ 4",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SR 916.401",
+        "article_no": "Art. 17",
+        "beleg": "h. Vorname und Name des kennzeichnenden Tierarztes; i. Datum der Kennzeichnung; j. Mikrochipnummer."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "geaendert",
+      "grund": "Item i938: TSV Art. 17 ergänzt. Abs. 3 Bst. j nennt die Mikrochipnummer als Angabe, die bei der Kennzeichnung erhoben wird. Die Tätowierungsnummer nennt die TSV nicht, sie bleibt über Art. 9 HundeG und § 4 HundeV gestützt."
+     }
+    ]
+   },
+   {
+    "form_id": 168,
+    "felder": []
+   },
+   {
+    "form_id": 561,
+    "felder": []
+   },
+   {
+    "form_id": 562,
+    "felder": []
+   }
+  ],
+  "items": [
+   {
+    "key": "i936",
+    "status": "nicht_umgesetzt",
+    "begruendung": "Die TSchV ist eingelesen (law_id 452), ihre Ausbildungsregeln tragen aber die Felder 1118 (Formular 164), 1144 und 1145 (Formular 168) nicht. Art. 68 (früherer Sachkundenachweis für Hundehaltende) ist seit 1.1.2017 aufgehoben. Art. 191 Abs. 2 betrifft Kurse, die nach festgestellten Mängeln angeordnet werden, und Art. 192/193 nur BLV-anerkannte Ausbildungen, die die TSchV selbst verlangt. Keine Zitierung ergänzt."
+   },
+   {
+    "key": "i937",
+    "status": "umgesetzt",
+    "begruendung": "Das TSG ist eingelesen (law_id 505). Art. 30 hält nur die allgemeine Kennzeichnungspflicht für Hunde fest und überlässt die Regelung dem Bundesrat. Die Felder 1110 und 1111 zitieren deshalb die ausführende TSV Art. 17 (Item i938). Eine direkte TSG-Zitierung ist bei Formular 164 nicht nötig, wie das Item erwartete."
+   },
+   {
+    "key": "i938",
+    "status": "umgesetzt",
+    "begruendung": "Die TSV ist eingelesen (law_id 506). Feld 1110 «Kennzeichnung» erhält TSV Art. 17 (Abs. 1: Kennzeichnung mit Mikrochip) und HundeG Art. 21. Feld 1111 «Kennzeichnungsnummer» erhält TSV Art. 17 (Abs. 3 Bst. j: Mikrochipnummer)."
+   }
+  ],
+  "hinweis": "(1) Hundegesetz Art. 8 verlangt den Nachweis «nach Massgabe der Tierschutzgesetzgebung». Der Sachkundenachweis für Hundehaltende (TSchV Art. 68) ist aber seit 1.1.2017 aufgehoben, damit läuft Art. 8 ins Leere. Die Fachkenntnis-Felder 1144/1145 (Formular 168) stützen sich der Sache nach auf Art. 9 Abs. 4 Bst. b HundeG. Feld 1145 zitiert nur Art. 8 und § 4. Das sollte das Amt bzw. der Gesetzgeber wissen. Geändert habe ich nichts, weil weder ein Item noch (c) dazu Anlass gibt. (2) Feld 1118 «Beizulegende Nachweise» (Formular 164) umfasst den Auszug aus dem Zentralstrafregister, also besonders schützenswerte Personendaten (strafen_verfahren). sensitiv ist nicht gesetzt, und das Feld zitiert nur § 4 HundeV. Art. 9 Abs. 4 HundeG (Bst. a Alter/Wohnsitz, b Fachkenntnisse, c Vorstrafen, d Haftpflicht) nennt diese Nachweise ausdrücklich und wäre die formelle Grundlage nach KDSG Art. 5. Empfohlen ist eine eigene Prüfung; hier nicht geändert, weil kein Item und kein (c)-Fall vorliegt. (3) TSV Art. 17 Abs. 3 nennt auch Name, Geschlecht, Geburtsdatum, Rasse/Rassetyp und Fellfarbe des Hundes sowie die Person, bei der er geboren wurde (Felder 1106, 1107, 1108, 1112, 1113, 1117). Diese Felder haben schon Zitierungen und wurden nicht neu beurteilt. Eine Ergänzung käme in einer späteren Runde in Frage. (4) Die TSV kennt nur die Kennzeichnung mit Mikrochip. Die Angabe «Tätowierung» in 1110/1111 betrifft nur ältere Hunde. (5) Unter (c) geprüft, ohne Änderung: Für 1119, 7235, 6920, 6921 und 6926–6931 nennt keine der DVSH-Erlasse (HundeG, HundeV, TSchG, TSchV, TSG, TSV, SHR 916.431) die Angabe. § 4 Abs. 1 HundeV verlangt Angaben zur gesuchstellenden Person, nicht zur bestätigenden Drittperson."
+ },
+ "zweit": {
+  "formulare": [
+   {
+    "form_id": 164,
+    "felder": [
+     {
+      "id": 1110,
+      "name": "Kennzeichnung",
+      "cites": [
+       {
+        "cref": "SHR 455.200",
+        "article_no": "Art. 9",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SHR 455.201",
+        "article_no": "§ 4",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SHR 455.200",
+        "article_no": "Art. 21",
+        "beleg": "Hundehalterinnen und Hundehalter haben ihre Hunde gemäss den einschlägigen Vorschriften der eidgenössischen Tierseuchengesetzgebung sowie den Ausführungsbestimmungen zu diesem Gesetz kennzeichnen und registrieren zu lassen"
+       },
+       {
+        "cref": "SR 916.401",
+        "article_no": "Art. 17",
+        "beleg": "bei dem der Hund geboren wurde, mit einem Mikrochip gekennzeichnet werden"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "geaendert",
+      "grund": "Item i938: TSV Art. 17 ergänzt (Hunde sind mit einem Mikrochip zu kennzeichnen), dazu HundeG Art. 21 (Kennzeichnung nach der eidgenössischen Tierseuchengesetzgebung). Die DVSH nennt die TSV für diesen Dienst. Art. 9 HundeG und § 4 HundeV bleiben."
+     },
+     {
+      "id": 1111,
+      "name": "Kennzeichnungsnummer",
+      "cites": [
+       {
+        "cref": "SHR 455.200",
+        "article_no": "Art. 9",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SHR 455.201",
+        "article_no": "§ 4",
+        "beleg": "bestehende Zitierung"
+       },
+       {
+        "cref": "SR 916.401",
+        "article_no": "Art. 17",
+        "beleg": "h. Vorname und Name des kennzeichnenden Tierarztes; i. Datum der Kennzeichnung; j. Mikrochipnummer."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "geaendert",
+      "grund": "Item i938: TSV Art. 17 ergänzt. Abs. 3 Bst. j nennt die Mikrochipnummer als Angabe, die bei der Kennzeichnung erhoben wird. Die Tätowierungsnummer nennt die TSV nicht, sie bleibt über Art. 9 HundeG und § 4 HundeV gestützt."
+     }
+    ]
+   },
+   {
+    "form_id": 168,
+    "felder": []
+   },
+   {
+    "form_id": 561,
+    "felder": []
+   },
+   {
+    "form_id": 562,
+    "felder": []
+   }
+  ],
+  "items": [
+   {
+    "key": "i936",
+    "status": "nicht_umgesetzt",
+    "begruendung": "Die TSchV ist eingelesen (law_id 452), ihre Ausbildungsregeln tragen aber die Felder 1118 (Formular 164), 1144 und 1145 (Formular 168) nicht. Art. 68 (laut Übergangstabelle früher «Ausbildung vor/nach dem Erwerb eines Hundes») ist seit 1.1.2017 aufgehoben. Art. 191 Abs. 2 betrifft Kurse, die nach festgestellten Mängeln angeordnet werden, und Art. 192/193 nur BLV-anerkannte Ausbildungen, die die TSchV selbst verlangt. Keine Zitierung ergänzt."
+   },
+   {
+    "key": "i937",
+    "status": "umgesetzt",
+    "begruendung": "Das TSG ist eingelesen (law_id 505). Art. 30 hält nur die allgemeine Kennzeichnungspflicht für Hunde fest und überlässt die Regelung dem Bundesrat. Die Felder 1110 und 1111 zitieren deshalb die ausführende TSV Art. 17 (Item i938). Eine direkte TSG-Zitierung ist bei Formular 164 nicht nötig, wie das Item erwartete."
+   },
+   {
+    "key": "i938",
+    "status": "umgesetzt",
+    "begruendung": "Die TSV ist eingelesen (law_id 506). Feld 1110 «Kennzeichnung» erhält TSV Art. 17 (Abs. 1: Kennzeichnung mit Mikrochip) und HundeG Art. 21. Feld 1111 «Kennzeichnungsnummer» erhält TSV Art. 17 (Abs. 3 Bst. j: Mikrochipnummer)."
+   }
+  ],
+  "hinweis": "KORREKTUREN DER ZWEITPRÜFUNG: am Datensatz keine. Geprüft: Die ergänzten Artikel SHR 455.200 Art. 21 und SR 916.401 Art. 17 sind gültige Ziele (Gesetze-PDF bzw. verified), alle drei Belege stehen wörtlich im amtlichen Text (mit der Normalisierung von migrate_2026_12_13b geprüft). Beide Artikel verlangen die Kennzeichnung bzw. nennen die Mikrochipnummer. Die DVSH nennt die Kennzeichnung nach der eidgenössischen Tierseuchengesetzgebung als Voraussetzung dieses Dienstes. Entfernt wurde nichts. «unbeurteilt» ist in allen vier Formularen leer, und jeder Item-Status wird von seiner Begründung getragen. Geprüft ist auch die TSchV: Art. 68 ist seit 1.1.2017 aufgehoben, die Übergangstabelle nennt ihn mit «Ausbildung vor/nach dem Erwerb eines Hundes», dazu Art. 191–193. Unter (c) ist nichts übersehen: TSchG Art. 5 und SHR 916.431 nennen keine der Angaben 7235, 6920, 6921 und 6926–6931. Nur der Hinweistext ist angepasst: (1) sachlicher formuliert, (2) ergänzt, (5) Grammatik berichtigt. HINWEISE: (1) Hundegesetz Art. 8 verlangt den Nachweis «nach Massgabe der Tierschutzgesetzgebung». Die Ausbildungspflicht für Hundehaltende (TSchV Art. 68) ist aber seit 1.1.2017 aufgehoben, so verweist Art. 8 auf keine geltende TSchV-Regel mehr. Der Sache nach stützen sich die Fachkenntnis-Felder 1144/1145 (Formular 168) auf Art. 9 Abs. 4 Bst. b HundeG. Feld 1145 zitiert nur Art. 8 und § 4. Das sollten das Veterinäramt und der Gesetzgeber wissen. Nicht geändert, weil weder ein Item noch (c) dazu Anlass gibt. (2) Feld 1118 «Beizulegende Nachweise» (Formular 164) umfasst laut Formular (Abschnitt D) den Auszug aus dem Zentralstrafregister, also besonders schützenswerte Personendaten (strafen_verfahren). sensitiv ist nicht gesetzt, und das Feld zitiert nur § 4 HundeV. Die formelle Grundlage nach KDSG Art. 5 wäre Art. 9 Abs. 4 HundeG, der diese Nachweise ausdrücklich nennt (Bst. c: nicht vorbestraft). Die Datenbank behandelt solche Beilagefelder uneinheitlich: Nur 3709 (Formular 62) trägt strafen_verfahren, nicht aber 1118, 1233 (183), 3391 (37), 3426 (40), 4057 (96), 5448 (364) und 5782 (494). Empfohlen ist ein einheitlicher Entscheid durch den Eigentümer. Hier nicht geändert, weil weder ein Item noch ein (c)-Fall vorliegt und der leere Eintrag nach der bisherigen Praxis nicht eindeutig falsch ist. (3) TSV Art. 17 Abs. 3 nennt auch Name, Geschlecht, Geburtsdatum, Rasse/Rassetyp und Fellfarbe des Hundes sowie die Person, bei der er geboren wurde (Felder 1106, 1107, 1108, 1112, 1113, 1117). Diese Felder haben schon Zitierungen und wurden nicht neu beurteilt. Eine Ergänzung käme in einer späteren Runde in Frage. (4) Die TSV kennt nur die Kennzeichnung mit Mikrochip. Die Angabe «Tätowierung» in 1110/1111 betrifft nur ältere Hunde. (5) Unter (c) ohne Änderung geprüft: Für 1119, 7235, 6920, 6921 und 6926–6931 nennt keiner der DVSH-Erlasse (HundeG, HundeV, TSchG, TSchV, TSG, TSV, SHR 916.431) die Angabe. § 4 Abs. 1 HundeV verlangt Angaben zur gesuchstellenden Person, nicht zur bestätigenden Drittperson."
+ }
+}

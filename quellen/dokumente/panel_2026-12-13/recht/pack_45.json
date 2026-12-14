@@ -1,0 +1,1772 @@
+{
+ "urteil": {
+  "formulare": [
+   {
+    "form_id": 478,
+    "felder": [
+     {
+      "id": 5576,
+      "name": "Besteller",
+      "cites": [
+       {
+        "cref": "SR 510.620",
+        "article_no": "Art. 25",
+        "beleg": "die Nutzerin oder der Nutzer registriert ist"
+       },
+       {
+        "cref": "SHR 211.500",
+        "article_no": "Art. 7",
+        "beleg": "Die Einwilligung wird erteilt durch Verfügung, Vertrag oder organisatorische oder technische Zugangskontrollen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Die Bestellung ist die Einwilligung zur Nutzung durch Vertrag (KGeoIG Art. 7 Abs. 2); für Geobasisdaten des Bundesrechts verlangt GeoIV Art. 25 Abs. 2 lit. b die Registrierung der Nutzerin bzw. des Nutzers, also Name und Kontaktangaben des Bestellers."
+     },
+     {
+      "id": 5577,
+      "name": "Rechnungsadresse",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die abweichende Rechnungsadresse erlaubt, die Gebühr für den Geodatenbezug einer anderen zahlenden Stelle in Rechnung zu stellen.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt eine abweichende Rechnungsadresse; sie dient der Gebührenerhebung nach KGeoIG Art. 15 bei einer anderen zahlenden Stelle und ist für die Abwicklung nötig, daher «aufgabe»."
+     },
+     {
+      "id": 5578,
+      "name": "Versand",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Versandwahl bestimmt, an wen das Tiefbauamt die bestellten Geodaten und die Rechnung zustellt.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt die Versandwahl; sie steuert nur die Zustellung von Geodaten und Rechnung und ist für die Ausführung der Bestellung nötig, daher «aufgabe»."
+     },
+     {
+      "id": 5579,
+      "name": "Weitergabe an Subunternehmer",
+      "cites": [
+       {
+        "cref": "SHR 211.500",
+        "article_no": "Art. 7",
+        "beleg": "kann den Zugang zu den Geobasisdaten des kantonalen Rechts sowie deren Nutzung und Weitergabe von einer Einwilligung abhängig machen"
+       },
+       {
+        "cref": "SR 510.620",
+        "article_no": "Art. 25",
+        "beleg": "Daten der Zugangsberechtigungsstufe B auch den Dritten zugänglich gemacht werden dürfen, an welche die Weitergabe vorgesehen ist"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "KGeoIG Art. 7 Abs. 2 erlaubt, Nutzung und Weitergabe von einer Einwilligung abhängig zu machen; GeoIV Art. 25 Abs. 2 lit. e knüpft die Einwilligung an die Dritten, an welche die Weitergabe vorgesehen ist – das ist die Angabe zur Weitergabe an Subunternehmer."
+     },
+     {
+      "id": 5580,
+      "name": "Gemeinde/n",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Gemeinde bzw. die Gemeinden grenzen das Gebiet ein, für das das Tiefbauamt die bestellten Geodaten zusammenstellt.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt die Gemeinde der Bestellung; sie grenzt das Gebiet der abzugebenden Geodaten ein und ist für die Ausführung nötig, daher «aufgabe»."
+     },
+     {
+      "id": 5581,
+      "name": "Perimeter",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Der Perimeter bestimmt den räumlichen Ausschnitt der abzugebenden Geodaten und damit den Lieferumfang der Bestellung.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt den Perimeter; er bestimmt den räumlichen Ausschnitt der Lieferung und ist für die Ausführung der Bestellung nötig, daher «aufgabe»."
+     },
+     {
+      "id": 5582,
+      "name": "Datennutzung",
+      "cites": [
+       {
+        "cref": "SR 510.620",
+        "article_no": "Art. 25",
+        "beleg": "die Nutzerin oder der Nutzer deklariert hat, dass die Nutzung ausschliesslich dem Eigengebrauch dient"
+       },
+       {
+        "cref": "SHR 211.501",
+        "article_no": "§ 18",
+        "beleg": "Der gegenseitige Austausch von Geobasisdaten zwischen dem Kanton und den Schaffhauser Gemeinden ist kostenlos."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GeoIV Art. 25 Abs. 1 lit. b verlangt die Deklaration, dass die Nutzung dem Eigengebrauch dient; KGeoIV § 18 macht den Austausch zwischen Kanton und Gemeinden kostenlos – die Nutzungsart (privat / im Auftrag von Gemeinde oder Kanton) bestimmt Einwilligung und Gebühr."
+     },
+     {
+      "id": 5583,
+      "name": "Zuständige Person der Auftraggeberin",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Kontaktperson bei der privaten Nutzerin, der Gemeinde oder dem Kanton erlaubt dem Tiefbauamt, die angegebene Nutzungsart und den Auftrag zu prüfen.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt die Kontaktperson der Auftraggeberin; sie dient der Prüfung, ob die Daten im Auftrag von Gemeinde oder Kanton genutzt werden (kostenloser Austausch nach KGeoIV § 18), daher «aufgabe»."
+     },
+     {
+      "id": 5584,
+      "name": "Verwendungszweck",
+      "cites": [
+       {
+        "cref": "SR 510.620",
+        "article_no": "Art. 25",
+        "beleg": "die Nutzerin oder der Nutzer Zweck, Intensität und Dauer der gewerblichen Nutzung deklariert hat"
+       },
+       {
+        "cref": "SHR 211.500",
+        "article_no": "Art. 7",
+        "beleg": "kann den Zugang zu den Geobasisdaten des kantonalen Rechts sowie deren Nutzung und Weitergabe von einer Einwilligung abhängig machen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GeoIV Art. 25 Abs. 2 lit. c verlangt die Deklaration von Zweck, Intensität und Dauer der Nutzung (Abs. 4: Beschränkung auf den Zweck); KGeoIG Art. 7 Abs. 2 macht die Nutzung von einer Einwilligung abhängig – die AGB beschränken sie auf den deklarierten Zweck."
+     },
+     {
+      "id": 5585,
+      "name": "Zu bestellende Themen",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Thema und gewünschtes Datenformat bestimmen, welche Geodaten das Tiefbauamt in welcher Form abgibt.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt Thema und Datenformat der Bestellung (KGeoIV § 6 regelt nur das Austauschformat); sie bestimmen den Gegenstand der Lieferung, daher «aufgabe»."
+     },
+     {
+      "id": 5586,
+      "name": "Bemerkungen",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Ergänzungsfeld zur Erläuterung von Besonderheiten der Geodatenbestellung; keine gezielte Zusatzerhebung.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Freiwilliges Bemerkungsfeld – nach der Regel der Databank «aufgabe»."
+     },
+     {
+      "id": 5587,
+      "name": "Datum",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das Datum hält fest, wann die Geodatenbestellung aufgegeben und die AGB für die Nutzung anerkannt wurden.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt das Datum der Bestellung; es hält fest, wann bestellt und die AGB anerkannt wurden, daher «aufgabe»."
+     },
+     {
+      "id": 5588,
+      "name": "Unterschrift",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Unterschrift bestätigt die Bestellung und die Anerkennung der AGB, mit denen die Einwilligung zur Nutzung vertraglich erteilt wird.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm verlangt eine Unterschrift; KGeoIG Art. 7 Abs. 2 nennt den Vertrag, nicht dessen Unterzeichnung. Die Unterschrift bestätigt Bestellung und AGB, daher «aufgabe»."
+     }
+    ]
+   },
+   {
+    "form_id": 479,
+    "felder": [
+     {
+      "id": 5589,
+      "name": "Zuständiges Eichamt",
+      "cites": [
+       {
+        "cref": "SR 941.210",
+        "article_no": "Art. 21",
+        "beleg": "Sie muss der zuständigen Vollzugsbehörde den Einsatz eines neuen Messmittels melden"
+       },
+       {
+        "cref": "SHR 941.292",
+        "article_no": "§ 1",
+        "beleg": "Der Vollzug der Bundesgesetzgebung über das Messwesen obliegt dem Eichamt unter Aufsicht des Volkswirtschaftsdepartements."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "MessMV Art. 21 Abs. 2: Meldung an die zuständige Vollzugsbehörde; im Kanton Schaffhausen obliegt der Vollzug dem Eichamt (SHR 941.292 § 1, vom DVSH genannt) – das Eichamt ist Adressat der Meldekarte."
+     },
+     {
+      "id": 5590,
+      "name": "Aufstellungsort",
+      "cites": [
+       {
+        "cref": "SR 941.210",
+        "article_no": "Art. 21",
+        "beleg": "Sie muss der zuständigen Vollzugsbehörde den Einsatz eines neuen Messmittels melden"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "MessMV Art. 21 Abs. 2 verpflichtet die Verwenderin, den Einsatz eines neuen Messmittels der Vollzugsbehörde zu melden; Firma/Name der Verwenderin und Adresse des Einsatzorts sind Kern dieser Meldung."
+     },
+     {
+      "id": 5591,
+      "name": "Messmittel",
+      "cites": [
+       {
+        "cref": "SR 941.210",
+        "article_no": "Art. 21",
+        "beleg": "ihr jederzeit Auskunft über die von ihr verwendeten Messmittel geben können"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "MessMV Art. 21 Abs. 2: Meldung des neuen Messmittels und jederzeitige Auskunft über die verwendeten Messmittel – Bezeichnung, Typ/Modell, Hersteller, Seriennummer und Messbereich."
+     },
+     {
+      "id": 5592,
+      "name": "Datum der Inbetriebnahme",
+      "cites": [
+       {
+        "cref": "SR 941.210",
+        "article_no": "Art. 21",
+        "beleg": "Sie muss der zuständigen Vollzugsbehörde den Einsatz eines neuen Messmittels melden"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "MessMV Art. 21 Abs. 2 verlangt die Meldung des Einsatzes eines neuen Messmittels; das Datum der Inbetriebnahme bezeichnet diesen Einsatz."
+     },
+     {
+      "id": 5593,
+      "name": "Datum",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das Datum hält fest, wann die Verwenderin den Einsatz des neuen Messmittels dem Eichamt gemeldet hat.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Weder MessMV noch SHR 941.292 nennen das Datum der Meldung; es hält fest, wann die Meldepflicht nach MessMV Art. 21 erfüllt wurde, daher «aufgabe»."
+     },
+     {
+      "id": 5594,
+      "name": "Unterschrift",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Unterschrift bestätigt, dass die Verwenderin selbst den Einsatz des neuen Messmittels meldet.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "MessMV Art. 21 verlangt die Meldung, nicht deren Unterzeichnung (laut Formular auch per E-Mail möglich); die Unterschrift bestätigt die Meldung der Verwenderin, daher «aufgabe»."
+     }
+    ]
+   },
+   {
+    "form_id": 480,
+    "felder": [
+     {
+      "id": 5595,
+      "name": "Kind",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 41",
+        "beleg": "Über jede Patientin und jeden Patienten wird eine Krankengeschichte geführt."
+       },
+       {
+        "cref": "SHR 810.102",
+        "article_no": "§ 7",
+        "beleg": "Sie überwachen den Gesundheitszustand sowie den Impfstatus der Schülerinnen und Schüler"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GesV § 7 Abs. 2: Schulärztinnen und -ärzte überwachen den Impfstatus der Schülerinnen und Schüler; GesG Art. 41 verlangt eine Krankengeschichte je Patientin bzw. Patient – Name und Geburtsdatum identifizieren das Kind (das Geburtsdatum bestimmt auch das HPV-Impfschema)."
+     },
+     {
+      "id": 5596,
+      "name": "Schule",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 28",
+        "beleg": "Der Kanton richtet für alle Schulen einen schulärztlichen Dienst und eine Schulzahnklinik ein."
+       },
+       {
+        "cref": "SHR 810.102",
+        "article_no": "§ 7",
+        "beleg": "Die Schulärztinnen und -ärzte betreuen alle öffentlichen und privaten Kindergärten und Schulen der Primar- und Sekundarstufe I."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 28 richtet den schulärztlichen Dienst für alle Schulen ein; nach GesV § 7 Abs. 1 betreuen die Schulärztinnen und -ärzte die Schulen – Schulhaus, Klasse und Lehrperson ordnen die Impfung in der Schule zu."
+     },
+     {
+      "id": 5597,
+      "name": "Kinderarzt/Kinderärztin",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Der Name der Kinderärztin bzw. des Kinderarztes dient dem schulärztlichen Dienst zur Abstimmung über den Impfstatus und allfällige Nachholimpfungen des Kindes.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt die Kinderärztin bzw. den Kinderarzt (GesV § 7 Abs. 3 lit. c betrifft Empfehlungen an die Eltern); die Angabe dient der Abstimmung über Impfstatus und Nachholimpfungen, daher «aufgabe»."
+     },
+     {
+      "id": 5598,
+      "name": "Sorgeberechtigte Person/en",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 38",
+        "beleg": "Bei urteilsunfähigen Personen sind auch die vertretungsberechtigten Personen zu informieren"
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 40",
+        "beleg": "Hat sich die urteilsunfähige Patientin oder der urteilsunfähige Patient nicht in einer Patientenverfügung geäussert, richtet sich die Behandlung nach Art. 377 ff. ZGB."
+       },
+       {
+        "cref": "SHR 810.102",
+        "article_no": "§ 7",
+        "beleg": "Die Schulärztinnen und -ärzte dokumentieren erhobene Befunde schriftlich zuhanden der Erziehungsberechtigten auf einem Mitteilungsblatt"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Bei Urteilsunfähigkeit des Kindes stimmen die Vertretungsberechtigten zu (GesG Art. 40) und sind zu informieren (Art. 38); nach GesV § 7 Abs. 5 gehen Befunde schriftlich an die Erziehungsberechtigten – daher Name und Kontaktangaben der Sorgeberechtigten."
+     },
+     {
+      "id": 5599,
+      "name": "Keine Impfung gewünscht",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Formular: «Ich möchte keine Impfung für mein Kind» – Angabe über Impfstatus und medizinische Behandlung des Kindes.",
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 37: eine Behandlung (Impfung) nur mit Zustimmung nach Art. 39 oder 40; das Ankreuzfeld hält die verweigerte Zustimmung fest. Angabe über den Impfstatus, daher Gesundheit."
+     },
+     {
+      "id": 5600,
+      "name": "Einwilligung Hepatitis-B-Impfung",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 34",
+        "beleg": "Der Kanton sorgt für die Durchführung der vom Bund empfohlenen oder angeordneten öffentlichen Impfungen."
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Formular: Einverständnis, dass das Kind gegen Hepatitis B geimpft wird – Einwilligung in eine medizinische Behandlung.",
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 34: der Kanton sorgt für die vom Bund empfohlenen öffentlichen Impfungen; Art. 37: Behandlung nur mit Zustimmung nach Art. 39/40 – die Einwilligung in die Hepatitis-B-Impfung ist diese Zustimmung. Gesundheitsangabe."
+     },
+     {
+      "id": 5601,
+      "name": "Einwilligung HPV-Impfung",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 34",
+        "beleg": "Der Kanton sorgt für die Durchführung der vom Bund empfohlenen oder angeordneten öffentlichen Impfungen."
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Formular: Einverständnis, dass das Kind gegen Gebärmutterhalskrebs/Peniskrebs (HPV) geimpft wird – Einwilligung in eine medizinische Behandlung.",
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 34: der Kanton sorgt für die vom Bund empfohlenen öffentlichen Impfungen; Art. 37: Behandlung nur mit Zustimmung nach Art. 39/40 – die Einwilligung in die HPV-Impfung ist diese Zustimmung. Gesundheitsangabe."
+     },
+     {
+      "id": 5602,
+      "name": "Einwilligung Nachholimpfungen",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 34",
+        "beleg": "Der Kanton sorgt für die Durchführung der vom Bund empfohlenen oder angeordneten öffentlichen Impfungen."
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       },
+       {
+        "cref": "SR 818.101",
+        "article_no": "Art. 21",
+        "beleg": "dafür sorgen, dass die von den Impfempfehlungen betroffenen Personen vollständig geimpft sind"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Formular: Einverständnis, dass eventuell fehlende Impfungen nachgeholt werden – die Auswahl zeigt fehlende Impfungen des Kindes.",
+      "aenderung": "neu_beurteilt",
+      "grund": "EpG Art. 21 Abs. 1 lit. c: die Kantone sorgen für vollständige Impfung; GesG Art. 34 (öffentliche Impfungen) und Art. 37 (Zustimmung) – Auswahl der nachzuholenden Impfungen. Gesundheitsangabe (zeigt fehlende Impfungen)."
+     },
+     {
+      "id": 5603,
+      "name": "Bemerkungen",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Ergänzungsfeld der Eltern zu den Impfungen; Inhalt bestimmt die sorgeberechtigte Person selbst, keine gezielte Zusatzerhebung.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Freiwilliges Bemerkungsfeld – nach der Regel der Databank «aufgabe»."
+     },
+     {
+      "id": 5604,
+      "name": "Ort und Datum",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Ort und Datum dokumentieren, wann und wo die Sorgeberechtigten die Einwilligung in die Schulimpfungen erteilt haben.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt Ort und Datum der Einwilligung; sie dokumentieren, wann die Zustimmung nach GesG Art. 37 erteilt wurde, daher «aufgabe»."
+     },
+     {
+      "id": 5605,
+      "name": "Unterschrift Sorgeberechtigte/r",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 40",
+        "beleg": "Hat sich die urteilsunfähige Patientin oder der urteilsunfähige Patient nicht in einer Patientenverfügung geäussert, richtet sich die Behandlung nach Art. 377 ff. ZGB."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 37 verlangt die Zustimmung nach Art. 39 oder 40; ist das Kind urteilsunfähig, stimmen die Vertretungsberechtigten zu (Art. 40) – die Unterschrift ist ihre Zustimmungserklärung."
+     },
+     {
+      "id": 5606,
+      "name": "Unterschrift Schüler/in",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 39",
+        "beleg": "Behandlungen an urteilsfähigen Personen dürfen nur mit deren Zustimmung vorgenommen werden."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 39: Behandlungen an urteilsfähigen Personen nur mit deren Zustimmung (Art. 37) – die Unterschrift der urteilsfähigen Schülerin bzw. des Schülers ist ihre eigene Zustimmung zur Impfung."
+     },
+     {
+      "id": 5607,
+      "name": "Impfausweis",
+      "cites": [
+       {
+        "cref": "SR 818.101",
+        "article_no": "Art. 21",
+        "beleg": "den Impfstatus von Kindern und Jugendlichen während der obligatorischen Schulzeit regelmässig überprüfen"
+       },
+       {
+        "cref": "SHR 810.102",
+        "article_no": "§ 7",
+        "beleg": "Sie überwachen den Gesundheitszustand sowie den Impfstatus der Schülerinnen und Schüler"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Der Impfausweis dokumentiert alle bisherigen Impfungen des Kindes (Angabe über die Gesundheit).",
+      "aenderung": "neu_beurteilt",
+      "grund": "EpG Art. 21 Abs. 1 lit. b: die Kantone überprüfen den Impfstatus während der obligatorischen Schulzeit; GesV § 7 Abs. 2: Schulärztinnen und -ärzte überwachen den Impfstatus – der Impfausweis belegt ihn. Gesundheitsangabe."
+     }
+    ]
+   },
+   {
+    "form_id": 481,
+    "felder": [
+     {
+      "id": 5608,
+      "name": "Kind",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 41",
+        "beleg": "Über jede Patientin und jeden Patienten wird eine Krankengeschichte geführt."
+       },
+       {
+        "cref": "SHR 810.102",
+        "article_no": "§ 7",
+        "beleg": "Sie überwachen den Gesundheitszustand sowie den Impfstatus der Schülerinnen und Schüler"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GesV § 7 Abs. 2: Schulärztinnen und -ärzte überwachen den Impfstatus der Schülerinnen und Schüler; GesG Art. 41 verlangt eine Krankengeschichte je Patientin bzw. Patient – Name und Geburtsdatum identifizieren das Kind (das Geburtsdatum bestimmt auch das HPV-Impfschema)."
+     },
+     {
+      "id": 5609,
+      "name": "Schule",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 28",
+        "beleg": "Der Kanton richtet für alle Schulen einen schulärztlichen Dienst und eine Schulzahnklinik ein."
+       },
+       {
+        "cref": "SHR 810.102",
+        "article_no": "§ 7",
+        "beleg": "Die Schulärztinnen und -ärzte betreuen alle öffentlichen und privaten Kindergärten und Schulen der Primar- und Sekundarstufe I."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 28 richtet den schulärztlichen Dienst für alle Schulen ein; nach GesV § 7 Abs. 1 betreuen die Schulärztinnen und -ärzte die Schulen – Schulhaus, Klasse und Lehrperson ordnen die Impfung in der Schule zu."
+     },
+     {
+      "id": 5610,
+      "name": "Kinderarzt/Kinderärztin",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Der Name der Kinderärztin bzw. des Kinderarztes dient dem schulärztlichen Dienst zur Abstimmung über den Impfstatus und allfällige Nachholimpfungen des Kindes.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt die Kinderärztin bzw. den Kinderarzt (GesV § 7 Abs. 3 lit. c betrifft Empfehlungen an die Eltern); die Angabe dient der Abstimmung über Impfstatus und Nachholimpfungen, daher «aufgabe»."
+     },
+     {
+      "id": 5611,
+      "name": "Sorgeberechtigte Person",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 38",
+        "beleg": "Bei urteilsunfähigen Personen sind auch die vertretungsberechtigten Personen zu informieren"
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 40",
+        "beleg": "Hat sich die urteilsunfähige Patientin oder der urteilsunfähige Patient nicht in einer Patientenverfügung geäussert, richtet sich die Behandlung nach Art. 377 ff. ZGB."
+       },
+       {
+        "cref": "SHR 810.102",
+        "article_no": "§ 7",
+        "beleg": "Die Schulärztinnen und -ärzte dokumentieren erhobene Befunde schriftlich zuhanden der Erziehungsberechtigten auf einem Mitteilungsblatt"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Bei Urteilsunfähigkeit des Kindes stimmen die Vertretungsberechtigten zu (GesG Art. 40) und sind zu informieren (Art. 38); nach GesV § 7 Abs. 5 gehen Befunde schriftlich an die Erziehungsberechtigten – daher Name und Kontaktangaben der Sorgeberechtigten."
+     },
+     {
+      "id": 5612,
+      "name": "Keine Impfung gewünscht",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Formular: «Ich möchte keine Impfung für mein Kind» – Angabe über Impfstatus und medizinische Behandlung des Kindes.",
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 37: eine Behandlung (Impfung) nur mit Zustimmung nach Art. 39 oder 40; das Ankreuzfeld hält die verweigerte Zustimmung fest. Angabe über den Impfstatus, daher Gesundheit."
+     },
+     {
+      "id": 5613,
+      "name": "Einwilligung Hepatitis-B-Impfung",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 34",
+        "beleg": "Der Kanton sorgt für die Durchführung der vom Bund empfohlenen oder angeordneten öffentlichen Impfungen."
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Formular: Einverständnis, dass das Kind gegen Hepatitis B geimpft wird – Einwilligung in eine medizinische Behandlung.",
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 34: der Kanton sorgt für die vom Bund empfohlenen öffentlichen Impfungen; Art. 37: Behandlung nur mit Zustimmung nach Art. 39/40 – die Einwilligung in die Hepatitis-B-Impfung ist diese Zustimmung. Gesundheitsangabe."
+     },
+     {
+      "id": 5614,
+      "name": "Einwilligung HPV-Impfung",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 34",
+        "beleg": "Der Kanton sorgt für die Durchführung der vom Bund empfohlenen oder angeordneten öffentlichen Impfungen."
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Formular: Einverständnis, dass das Kind gegen Gebärmutterhalskrebs/Peniskrebs (HPV) geimpft wird – Einwilligung in eine medizinische Behandlung.",
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 34: der Kanton sorgt für die vom Bund empfohlenen öffentlichen Impfungen; Art. 37: Behandlung nur mit Zustimmung nach Art. 39/40 – die Einwilligung in die HPV-Impfung ist diese Zustimmung. Gesundheitsangabe."
+     },
+     {
+      "id": 5615,
+      "name": "Einwilligung Nachholimpfungen",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 34",
+        "beleg": "Der Kanton sorgt für die Durchführung der vom Bund empfohlenen oder angeordneten öffentlichen Impfungen."
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       },
+       {
+        "cref": "SR 818.101",
+        "article_no": "Art. 21",
+        "beleg": "dafür sorgen, dass die von den Impfempfehlungen betroffenen Personen vollständig geimpft sind"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Formular: Einverständnis, dass eventuell fehlende Impfungen nachgeholt werden – die Auswahl zeigt fehlende Impfungen des Kindes.",
+      "aenderung": "neu_beurteilt",
+      "grund": "EpG Art. 21 Abs. 1 lit. c: die Kantone sorgen für vollständige Impfung; GesG Art. 34 (öffentliche Impfungen) und Art. 37 (Zustimmung) – Auswahl der nachzuholenden Impfungen. Gesundheitsangabe (zeigt fehlende Impfungen)."
+     },
+     {
+      "id": 5616,
+      "name": "Bemerkungen",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Ergänzungsfeld der Eltern zu den Impfungen; Inhalt bestimmt die sorgeberechtigte Person selbst, keine gezielte Zusatzerhebung.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Freiwilliges Bemerkungsfeld – nach der Regel der Databank «aufgabe»."
+     },
+     {
+      "id": 5617,
+      "name": "Ort und Datum",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Ort und Datum dokumentieren, wann und wo die Sorgeberechtigten die Einwilligung in die Schulimpfungen erteilt haben.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt Ort und Datum der Einwilligung; sie dokumentieren, wann die Zustimmung nach GesG Art. 37 erteilt wurde, daher «aufgabe»."
+     },
+     {
+      "id": 5618,
+      "name": "Unterschrift Sorgeberechtigte/r",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 40",
+        "beleg": "Hat sich die urteilsunfähige Patientin oder der urteilsunfähige Patient nicht in einer Patientenverfügung geäussert, richtet sich die Behandlung nach Art. 377 ff. ZGB."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 37 verlangt die Zustimmung nach Art. 39 oder 40; ist das Kind urteilsunfähig, stimmen die Vertretungsberechtigten zu (Art. 40) – die Unterschrift ist ihre Zustimmungserklärung."
+     },
+     {
+      "id": 5619,
+      "name": "Unterschrift Schüler/in",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 39",
+        "beleg": "Behandlungen an urteilsfähigen Personen dürfen nur mit deren Zustimmung vorgenommen werden."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 39: Behandlungen an urteilsfähigen Personen nur mit deren Zustimmung (Art. 37) – die Unterschrift der urteilsfähigen Schülerin bzw. des Schülers ist ihre eigene Zustimmung zur Impfung."
+     },
+     {
+      "id": 5620,
+      "name": "Impfausweis",
+      "cites": [
+       {
+        "cref": "SR 818.101",
+        "article_no": "Art. 21",
+        "beleg": "den Impfstatus von Kindern und Jugendlichen während der obligatorischen Schulzeit regelmässig überprüfen"
+       },
+       {
+        "cref": "SHR 810.102",
+        "article_no": "§ 7",
+        "beleg": "Sie überwachen den Gesundheitszustand sowie den Impfstatus der Schülerinnen und Schüler"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Der Impfausweis dokumentiert alle bisherigen Impfungen des Kindes (Angabe über die Gesundheit).",
+      "aenderung": "neu_beurteilt",
+      "grund": "EpG Art. 21 Abs. 1 lit. b: die Kantone überprüfen den Impfstatus während der obligatorischen Schulzeit; GesV § 7 Abs. 2: Schulärztinnen und -ärzte überwachen den Impfstatus – der Impfausweis belegt ihn. Gesundheitsangabe."
+     }
+    ]
+   }
+  ],
+  "items": [
+   {
+    "key": "i871",
+    "status": "umgesetzt",
+    "begruendung": "Die MessMV (SR 941.210) ist jetzt eingelesen (law_id 514). Die Felder 5589–5592 stützen sich auf MessMV Art. 21 Abs. 2 (Meldung des Einsatzes eines neuen Messmittels an die Vollzugsbehörde, Auskunft über die verwendeten Messmittel). 5589 stützt sich zusätzlich auf SHR 941.292 § 1 (Eichamt). Für 5593 (Datum) und 5594 (Unterschrift) nennt keine Norm die Angabe, deshalb «aufgabe»."
+   },
+   {
+    "key": "i2051",
+    "status": "teilweise",
+    "begruendung": "Die Felder 5595–5607 sind gegen die eingelesenen GesG Art. 28, 34, 37–41, GesV § 7 und EpG Art. 21 beurteilt. Einwilligungen, Verzicht und Impfausweis sind als Gesundheitsangaben markiert; Kinderarzt, Bemerkungen sowie Ort und Datum sind «aufgabe». Die kantonale Epidemienverordnung SHR 818.101 (§ 4) hat keinen law_id und konnte nicht zitiert werden. Ihr Einlesen und die Meldung an den Schulärztlichen Dienst bleiben offen."
+   },
+   {
+    "key": "i2054",
+    "status": "teilweise",
+    "begruendung": "Die Felder 5608–5620 sind gegen die eingelesenen GesG Art. 28, 34, 37–41, GesV § 7 und EpG Art. 21 beurteilt. Einwilligungen, Verzicht und Impfausweis sind als Gesundheitsangaben markiert; Kinderarzt, Bemerkungen sowie Ort und Datum sind «aufgabe». Die kantonale Epidemienverordnung SHR 818.101 (§ 4) hat keinen law_id und konnte nicht zitiert werden. Ihr Einlesen und die Meldung an den Schulärztlichen Dienst bleiben offen."
+   }
+  ],
+  "hinweis": "1) Dienst 556 (Geodaten Tiefbauamt, Formular 478): Der DVSH nennt nur die AGB und kein Gesetz. Die Angaben stützen sich auf KGeoIG (SHR 211.500) Art. 7, KGeoIV (SHR 211.501) § 18 und GeoIV (SR 510.620) Art. 25. GeoIV Art. 25 gilt für die Geobasisdaten des Bundesrechts, für die das Tiefbauamt laut KGeoIV Anhang 2 Datenherr ist. Bitte den DVSH-Modellierenden bzw. dem Tiefbauamt melden. Ausserdem ein Widerspruch im Formular: Die AGB sagen «Die Weitergabe an Dritte ist nicht zulässig», das Formular fragt aber, ob die Daten an Subunternehmer weitergegeben werden (Feld 5579). Das Tiefbauamt soll klären; das Formular wird nicht geändert. 2) Dienste 568/569 (DVSH 322/323, Formulare 480/481): Der DVSH nennt kein Gesetz. Grundlagen sind GesG Art. 28, 34, 37–41, GesV § 7 und EpG Art. 21. Bitte dem Schulärztlichen Dienst bzw. den DVSH-Modellierenden melden. Die kantonale Epidemienverordnung SHR 818.101 (§ 3 Abs. 1 lit. f, § 4 Impfungen in den Schulen) liegt als PDF unter Gesetze vor, ist aber nicht eingelesen. Nach dem Einlesen die Felder 5595–5620 ergänzen. 3) Dienst 561 (Formular 479): Die DVSH-Angaben (SHR 941.292, MessMV) stimmen. Die Meldepflicht steht in MessMV Art. 21 Abs. 2, das zuständige Eichamt in SHR 941.292 § 1. Alle Zitate sind mechanisch gegen die amtlichen Texte geprüft (Normalisierung wie migrate_2026_12_13b), alle Ziele sind gültig."
+ },
+ "zweit": {
+  "formulare": [
+   {
+    "form_id": 478,
+    "felder": [
+     {
+      "id": 5576,
+      "name": "Besteller",
+      "cites": [
+       {
+        "cref": "SR 510.620",
+        "article_no": "Art. 25",
+        "beleg": "die Nutzerin oder der Nutzer registriert ist"
+       },
+       {
+        "cref": "SHR 211.500",
+        "article_no": "Art. 7",
+        "beleg": "Die Einwilligung wird erteilt durch Verfügung, Vertrag oder organisatorische oder technische Zugangskontrollen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Die Bestellung ist die Einwilligung zur Nutzung durch Vertrag (KGeoIG Art. 7 Abs. 2); für Geobasisdaten des Bundesrechts verlangt GeoIV Art. 25 Abs. 2 lit. b die Registrierung der Nutzerin bzw. des Nutzers, also Name und Kontaktangaben des Bestellers."
+     },
+     {
+      "id": 5577,
+      "name": "Rechnungsadresse",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die abweichende Rechnungsadresse erlaubt, die Gebühr für den Geodatenbezug einer anderen zahlenden Stelle in Rechnung zu stellen.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt eine abweichende Rechnungsadresse; sie dient der Gebührenerhebung nach KGeoIG Art. 15 bei einer anderen zahlenden Stelle und ist für die Abwicklung nötig, daher «aufgabe»."
+     },
+     {
+      "id": 5578,
+      "name": "Versand",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Versandwahl bestimmt, an wen das Tiefbauamt die bestellten Geodaten und die Rechnung zustellt.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt die Versandwahl; sie steuert nur die Zustellung von Geodaten und Rechnung und ist für die Ausführung der Bestellung nötig, daher «aufgabe»."
+     },
+     {
+      "id": 5579,
+      "name": "Weitergabe an Subunternehmer",
+      "cites": [
+       {
+        "cref": "SHR 211.500",
+        "article_no": "Art. 7",
+        "beleg": "kann den Zugang zu den Geobasisdaten des kantonalen Rechts sowie deren Nutzung und Weitergabe von einer Einwilligung abhängig machen"
+       },
+       {
+        "cref": "SR 510.620",
+        "article_no": "Art. 25",
+        "beleg": "Daten der Zugangsberechtigungsstufe B auch den Dritten zugänglich gemacht werden dürfen, an welche die Weitergabe vorgesehen ist"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "KGeoIG Art. 7 Abs. 2 erlaubt, Nutzung und Weitergabe von einer Einwilligung abhängig zu machen; GeoIV Art. 25 Abs. 2 lit. e knüpft die Einwilligung an die Dritten, an welche die Weitergabe vorgesehen ist – das ist die Angabe zur Weitergabe an Subunternehmer."
+     },
+     {
+      "id": 5580,
+      "name": "Gemeinde/n",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Gemeinde bzw. die Gemeinden grenzen das Gebiet ein, für das das Tiefbauamt die bestellten Geodaten zusammenstellt.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt die Gemeinde der Bestellung; sie grenzt das Gebiet der abzugebenden Geodaten ein und ist für die Ausführung nötig, daher «aufgabe»."
+     },
+     {
+      "id": 5581,
+      "name": "Perimeter",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Der Perimeter bestimmt den räumlichen Ausschnitt der abzugebenden Geodaten und damit den Lieferumfang der Bestellung.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt den Perimeter; er bestimmt den räumlichen Ausschnitt der Lieferung und ist für die Ausführung der Bestellung nötig, daher «aufgabe»."
+     },
+     {
+      "id": 5582,
+      "name": "Datennutzung",
+      "cites": [
+       {
+        "cref": "SR 510.620",
+        "article_no": "Art. 25",
+        "beleg": "die Nutzerin oder der Nutzer deklariert hat, dass die Nutzung ausschliesslich dem Eigengebrauch dient"
+       },
+       {
+        "cref": "SHR 211.501",
+        "article_no": "§ 18",
+        "beleg": "Der gegenseitige Austausch von Geobasisdaten zwischen dem Kanton und den Schaffhauser Gemeinden ist kostenlos."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GeoIV Art. 25 Abs. 1 lit. b verlangt die Deklaration, dass die Nutzung dem Eigengebrauch dient; KGeoIV § 18 macht den Austausch zwischen Kanton und Gemeinden kostenlos – die Nutzungsart (privat / im Auftrag von Gemeinde oder Kanton) bestimmt Einwilligung und Gebühr."
+     },
+     {
+      "id": 5583,
+      "name": "Zuständige Person der Auftraggeberin",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Kontaktperson bei der privaten Nutzerin, der Gemeinde oder dem Kanton erlaubt dem Tiefbauamt, die angegebene Nutzungsart und den Auftrag zu prüfen.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt die Kontaktperson der Auftraggeberin; sie dient der Prüfung, ob die Daten im Auftrag von Gemeinde oder Kanton genutzt werden (kostenloser Austausch nach KGeoIV § 18), daher «aufgabe»."
+     },
+     {
+      "id": 5584,
+      "name": "Verwendungszweck",
+      "cites": [
+       {
+        "cref": "SR 510.620",
+        "article_no": "Art. 25",
+        "beleg": "die Nutzerin oder der Nutzer Zweck, Intensität und Dauer der gewerblichen Nutzung deklariert hat"
+       },
+       {
+        "cref": "SHR 211.500",
+        "article_no": "Art. 7",
+        "beleg": "kann den Zugang zu den Geobasisdaten des kantonalen Rechts sowie deren Nutzung und Weitergabe von einer Einwilligung abhängig machen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GeoIV Art. 25 Abs. 2 lit. c verlangt die Deklaration von Zweck, Intensität und Dauer der Nutzung (Abs. 4: Beschränkung auf den Zweck); KGeoIG Art. 7 Abs. 2 macht die Nutzung von einer Einwilligung abhängig – die AGB beschränken sie auf den deklarierten Zweck."
+     },
+     {
+      "id": 5585,
+      "name": "Zu bestellende Themen",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Thema und gewünschtes Datenformat bestimmen, welche Geodaten das Tiefbauamt in welcher Form abgibt.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt Thema und Datenformat der Bestellung (KGeoIV § 6 regelt nur das Austauschformat); sie bestimmen den Gegenstand der Lieferung, daher «aufgabe»."
+     },
+     {
+      "id": 5586,
+      "name": "Bemerkungen",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Ergänzungsfeld zur Erläuterung von Besonderheiten der Geodatenbestellung; keine gezielte Zusatzerhebung.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Freiwilliges Bemerkungsfeld – nach der Regel der Databank «aufgabe»."
+     },
+     {
+      "id": 5587,
+      "name": "Datum",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das Datum hält fest, wann die Geodatenbestellung aufgegeben und die AGB für die Nutzung anerkannt wurden.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt das Datum der Bestellung; es hält fest, wann bestellt und die AGB anerkannt wurden, daher «aufgabe»."
+     },
+     {
+      "id": 5588,
+      "name": "Unterschrift",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Unterschrift bestätigt die Bestellung und die Anerkennung der AGB, mit denen die Einwilligung zur Nutzung vertraglich erteilt wird.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm verlangt eine Unterschrift; KGeoIG Art. 7 Abs. 2 nennt den Vertrag, nicht dessen Unterzeichnung. Die Unterschrift bestätigt Bestellung und AGB, daher «aufgabe»."
+     }
+    ]
+   },
+   {
+    "form_id": 479,
+    "felder": [
+     {
+      "id": 5589,
+      "name": "Zuständiges Eichamt",
+      "cites": [
+       {
+        "cref": "SR 941.210",
+        "article_no": "Art. 21",
+        "beleg": "Sie muss der zuständigen Vollzugsbehörde den Einsatz eines neuen Messmittels melden"
+       },
+       {
+        "cref": "SHR 941.292",
+        "article_no": "§ 1",
+        "beleg": "Der Vollzug der Bundesgesetzgebung über das Messwesen obliegt dem Eichamt unter Aufsicht des Volkswirtschaftsdepartements."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "MessMV Art. 21 Abs. 2: Meldung an die zuständige Vollzugsbehörde; im Kanton Schaffhausen obliegt der Vollzug dem Eichamt (SHR 941.292 § 1, vom DVSH genannt) – das Eichamt ist Adressat der Meldekarte."
+     },
+     {
+      "id": 5590,
+      "name": "Aufstellungsort",
+      "cites": [
+       {
+        "cref": "SR 941.210",
+        "article_no": "Art. 21",
+        "beleg": "Sie muss der zuständigen Vollzugsbehörde den Einsatz eines neuen Messmittels melden"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "MessMV Art. 21 Abs. 2 verpflichtet die Verwenderin, den Einsatz eines neuen Messmittels der Vollzugsbehörde zu melden; Firma/Name der Verwenderin und Adresse des Einsatzorts sind Kern dieser Meldung."
+     },
+     {
+      "id": 5591,
+      "name": "Messmittel",
+      "cites": [
+       {
+        "cref": "SR 941.210",
+        "article_no": "Art. 21",
+        "beleg": "ihr jederzeit Auskunft über die von ihr verwendeten Messmittel geben können"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "MessMV Art. 21 Abs. 2: Meldung des neuen Messmittels und jederzeitige Auskunft über die verwendeten Messmittel – Bezeichnung, Typ/Modell, Hersteller, Seriennummer und Messbereich."
+     },
+     {
+      "id": 5592,
+      "name": "Datum der Inbetriebnahme",
+      "cites": [
+       {
+        "cref": "SR 941.210",
+        "article_no": "Art. 21",
+        "beleg": "Sie muss der zuständigen Vollzugsbehörde den Einsatz eines neuen Messmittels melden"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "MessMV Art. 21 Abs. 2 verlangt die Meldung des Einsatzes eines neuen Messmittels; das Datum der Inbetriebnahme bezeichnet diesen Einsatz."
+     },
+     {
+      "id": 5593,
+      "name": "Datum",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Das Datum hält fest, wann die Verwenderin den Einsatz des neuen Messmittels dem Eichamt gemeldet hat.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Weder MessMV noch SHR 941.292 nennen das Datum der Meldung; es hält fest, wann die Meldepflicht nach MessMV Art. 21 erfüllt wurde, daher «aufgabe»."
+     },
+     {
+      "id": 5594,
+      "name": "Unterschrift",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Die Unterschrift bestätigt, dass die Verwenderin selbst den Einsatz des neuen Messmittels meldet.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "MessMV Art. 21 verlangt die Meldung, nicht deren Unterzeichnung (laut Formular auch per E-Mail möglich); die Unterschrift bestätigt die Meldung der Verwenderin, daher «aufgabe»."
+     }
+    ]
+   },
+   {
+    "form_id": 480,
+    "felder": [
+     {
+      "id": 5595,
+      "name": "Kind",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 41",
+        "beleg": "Über jede Patientin und jeden Patienten wird eine Krankengeschichte geführt."
+       },
+       {
+        "cref": "SHR 810.102",
+        "article_no": "§ 7",
+        "beleg": "Sie überwachen den Gesundheitszustand sowie den Impfstatus der Schülerinnen und Schüler"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GesV § 7 Abs. 2: Schulärztinnen und -ärzte überwachen den Impfstatus der Schülerinnen und Schüler; GesG Art. 41 verlangt eine Krankengeschichte je Patientin bzw. Patient – Name und Geburtsdatum identifizieren das Kind (das Geburtsdatum bestimmt auch das HPV-Impfschema)."
+     },
+     {
+      "id": 5596,
+      "name": "Schule",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 28",
+        "beleg": "Der Kanton richtet für alle Schulen einen schulärztlichen Dienst und eine Schulzahnklinik ein."
+       },
+       {
+        "cref": "SHR 810.102",
+        "article_no": "§ 7",
+        "beleg": "Die Schulärztinnen und -ärzte betreuen alle öffentlichen und privaten Kindergärten und Schulen der Primar- und Sekundarstufe I."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 28 richtet den schulärztlichen Dienst für alle Schulen ein; nach GesV § 7 Abs. 1 betreuen die Schulärztinnen und -ärzte die Schulen – Schulhaus, Klasse und Lehrperson ordnen die Impfung in der Schule zu."
+     },
+     {
+      "id": 5597,
+      "name": "Kinderarzt/Kinderärztin",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Der Name der Kinderärztin bzw. des Kinderarztes dient dem schulärztlichen Dienst zur Abstimmung über den Impfstatus und allfällige Nachholimpfungen des Kindes.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt die Kinderärztin bzw. den Kinderarzt (GesV § 7 Abs. 3 lit. c betrifft Empfehlungen an die Eltern); die Angabe dient der Abstimmung über Impfstatus und Nachholimpfungen, daher «aufgabe»."
+     },
+     {
+      "id": 5598,
+      "name": "Sorgeberechtigte Person/en",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 38",
+        "beleg": "Bei urteilsunfähigen Personen sind auch die vertretungsberechtigten Personen zu informieren"
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 40",
+        "beleg": "Hat sich die urteilsunfähige Patientin oder der urteilsunfähige Patient nicht in einer Patientenverfügung geäussert, richtet sich die Behandlung nach Art. 377 ff. ZGB."
+       },
+       {
+        "cref": "SHR 810.102",
+        "article_no": "§ 7",
+        "beleg": "Die Schulärztinnen und -ärzte dokumentieren erhobene Befunde schriftlich zuhanden der Erziehungsberechtigten auf einem Mitteilungsblatt"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Bei Urteilsunfähigkeit des Kindes stimmen die Vertretungsberechtigten zu (GesG Art. 40) und sind zu informieren (Art. 38); nach GesV § 7 Abs. 5 gehen Befunde schriftlich an die Erziehungsberechtigten – daher Name und Kontaktangaben der Sorgeberechtigten."
+     },
+     {
+      "id": 5599,
+      "name": "Keine Impfung gewünscht",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Formular: «Ich möchte keine Impfung für mein Kind» – Angabe über Impfstatus und medizinische Behandlung des Kindes.",
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 37: eine Behandlung (Impfung) nur mit Zustimmung nach Art. 39 oder 40; das Ankreuzfeld hält die verweigerte Zustimmung fest. Angabe über den Impfstatus, daher Gesundheit."
+     },
+     {
+      "id": 5600,
+      "name": "Einwilligung Hepatitis-B-Impfung",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 34",
+        "beleg": "Der Kanton sorgt für die Durchführung der vom Bund empfohlenen oder angeordneten öffentlichen Impfungen."
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Formular: Einverständnis, dass das Kind gegen Hepatitis B geimpft wird – Einwilligung in eine medizinische Behandlung.",
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 34: der Kanton sorgt für die vom Bund empfohlenen öffentlichen Impfungen; Art. 37: Behandlung nur mit Zustimmung nach Art. 39/40 – die Einwilligung in die Hepatitis-B-Impfung ist diese Zustimmung. Gesundheitsangabe."
+     },
+     {
+      "id": 5601,
+      "name": "Einwilligung HPV-Impfung",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 34",
+        "beleg": "Der Kanton sorgt für die Durchführung der vom Bund empfohlenen oder angeordneten öffentlichen Impfungen."
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Formular: Einverständnis, dass das Kind gegen Gebärmutterhalskrebs/Peniskrebs (HPV) geimpft wird – Einwilligung in eine medizinische Behandlung.",
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 34: der Kanton sorgt für die vom Bund empfohlenen öffentlichen Impfungen; Art. 37: Behandlung nur mit Zustimmung nach Art. 39/40 – die Einwilligung in die HPV-Impfung ist diese Zustimmung. Gesundheitsangabe."
+     },
+     {
+      "id": 5602,
+      "name": "Einwilligung Nachholimpfungen",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 34",
+        "beleg": "Der Kanton sorgt für die Durchführung der vom Bund empfohlenen oder angeordneten öffentlichen Impfungen."
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       },
+       {
+        "cref": "SR 818.101",
+        "article_no": "Art. 21",
+        "beleg": "dafür sorgen, dass die von den Impfempfehlungen betroffenen Personen vollständig geimpft sind"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Formular: Einverständnis, dass eventuell fehlende Impfungen nachgeholt werden – die Auswahl zeigt fehlende Impfungen des Kindes.",
+      "aenderung": "neu_beurteilt",
+      "grund": "EpG Art. 21 Abs. 1 lit. c: die Kantone sorgen für vollständige Impfung; GesG Art. 34 (öffentliche Impfungen) und Art. 37 (Zustimmung) – Auswahl der nachzuholenden Impfungen. Gesundheitsangabe (zeigt fehlende Impfungen)."
+     },
+     {
+      "id": 5603,
+      "name": "Bemerkungen",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Ergänzungsfeld der Eltern zu den Impfungen; Inhalt bestimmt die sorgeberechtigte Person selbst, keine gezielte Zusatzerhebung.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Freiwilliges Bemerkungsfeld – nach der Regel der Databank «aufgabe»."
+     },
+     {
+      "id": 5604,
+      "name": "Ort und Datum",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Ort und Datum dokumentieren, wann und wo die Sorgeberechtigten die Einwilligung in die Schulimpfungen erteilt haben.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt Ort und Datum der Einwilligung; sie dokumentieren, wann die Zustimmung nach GesG Art. 37 erteilt wurde, daher «aufgabe»."
+     },
+     {
+      "id": 5605,
+      "name": "Unterschrift Sorgeberechtigte/r",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 40",
+        "beleg": "Hat sich die urteilsunfähige Patientin oder der urteilsunfähige Patient nicht in einer Patientenverfügung geäussert, richtet sich die Behandlung nach Art. 377 ff. ZGB."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 37 verlangt die Zustimmung nach Art. 39 oder 40; ist das Kind urteilsunfähig, stimmen die Vertretungsberechtigten zu (Art. 40) – die Unterschrift ist ihre Zustimmungserklärung."
+     },
+     {
+      "id": 5606,
+      "name": "Unterschrift Schüler/in",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 39",
+        "beleg": "Behandlungen an urteilsfähigen Personen dürfen nur mit deren Zustimmung vorgenommen werden."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 39: Behandlungen an urteilsfähigen Personen nur mit deren Zustimmung (Art. 37) – die Unterschrift der urteilsfähigen Schülerin bzw. des Schülers ist ihre eigene Zustimmung zur Impfung."
+     },
+     {
+      "id": 5607,
+      "name": "Impfausweis",
+      "cites": [
+       {
+        "cref": "SR 818.101",
+        "article_no": "Art. 21",
+        "beleg": "den Impfstatus von Kindern und Jugendlichen während der obligatorischen Schulzeit regelmässig überprüfen"
+       },
+       {
+        "cref": "SHR 810.102",
+        "article_no": "§ 7",
+        "beleg": "Sie überwachen den Gesundheitszustand sowie den Impfstatus der Schülerinnen und Schüler"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Der Impfausweis dokumentiert alle bisherigen Impfungen des Kindes (Angabe über die Gesundheit).",
+      "aenderung": "neu_beurteilt",
+      "grund": "EpG Art. 21 Abs. 1 lit. b: die Kantone überprüfen den Impfstatus während der obligatorischen Schulzeit; GesV § 7 Abs. 2: Schulärztinnen und -ärzte überwachen den Impfstatus – der Impfausweis belegt ihn. Gesundheitsangabe."
+     }
+    ]
+   },
+   {
+    "form_id": 481,
+    "felder": [
+     {
+      "id": 5608,
+      "name": "Kind",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 41",
+        "beleg": "Über jede Patientin und jeden Patienten wird eine Krankengeschichte geführt."
+       },
+       {
+        "cref": "SHR 810.102",
+        "article_no": "§ 7",
+        "beleg": "Sie überwachen den Gesundheitszustand sowie den Impfstatus der Schülerinnen und Schüler"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GesV § 7 Abs. 2: Schulärztinnen und -ärzte überwachen den Impfstatus der Schülerinnen und Schüler; GesG Art. 41 verlangt eine Krankengeschichte je Patientin bzw. Patient – Name und Geburtsdatum identifizieren das Kind (das Geburtsdatum bestimmt auch das HPV-Impfschema)."
+     },
+     {
+      "id": 5609,
+      "name": "Schule",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 28",
+        "beleg": "Der Kanton richtet für alle Schulen einen schulärztlichen Dienst und eine Schulzahnklinik ein."
+       },
+       {
+        "cref": "SHR 810.102",
+        "article_no": "§ 7",
+        "beleg": "Die Schulärztinnen und -ärzte betreuen alle öffentlichen und privaten Kindergärten und Schulen der Primar- und Sekundarstufe I."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 28 richtet den schulärztlichen Dienst für alle Schulen ein; nach GesV § 7 Abs. 1 betreuen die Schulärztinnen und -ärzte die Schulen – Schulhaus, Klasse und Lehrperson ordnen die Impfung in der Schule zu."
+     },
+     {
+      "id": 5610,
+      "name": "Kinderarzt/Kinderärztin",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Der Name der Kinderärztin bzw. des Kinderarztes dient dem schulärztlichen Dienst zur Abstimmung über den Impfstatus und allfällige Nachholimpfungen des Kindes.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt die Kinderärztin bzw. den Kinderarzt (GesV § 7 Abs. 3 lit. c betrifft Empfehlungen an die Eltern); die Angabe dient der Abstimmung über Impfstatus und Nachholimpfungen, daher «aufgabe»."
+     },
+     {
+      "id": 5611,
+      "name": "Sorgeberechtigte Person",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 38",
+        "beleg": "Bei urteilsunfähigen Personen sind auch die vertretungsberechtigten Personen zu informieren"
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 40",
+        "beleg": "Hat sich die urteilsunfähige Patientin oder der urteilsunfähige Patient nicht in einer Patientenverfügung geäussert, richtet sich die Behandlung nach Art. 377 ff. ZGB."
+       },
+       {
+        "cref": "SHR 810.102",
+        "article_no": "§ 7",
+        "beleg": "Die Schulärztinnen und -ärzte dokumentieren erhobene Befunde schriftlich zuhanden der Erziehungsberechtigten auf einem Mitteilungsblatt"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Bei Urteilsunfähigkeit des Kindes stimmen die Vertretungsberechtigten zu (GesG Art. 40) und sind zu informieren (Art. 38); nach GesV § 7 Abs. 5 gehen Befunde schriftlich an die Erziehungsberechtigten – daher Name und Kontaktangaben der Sorgeberechtigten."
+     },
+     {
+      "id": 5612,
+      "name": "Keine Impfung gewünscht",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Formular: «Ich möchte keine Impfung für mein Kind» – Angabe über Impfstatus und medizinische Behandlung des Kindes.",
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 37: eine Behandlung (Impfung) nur mit Zustimmung nach Art. 39 oder 40; das Ankreuzfeld hält die verweigerte Zustimmung fest. Angabe über den Impfstatus, daher Gesundheit."
+     },
+     {
+      "id": 5613,
+      "name": "Einwilligung Hepatitis-B-Impfung",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 34",
+        "beleg": "Der Kanton sorgt für die Durchführung der vom Bund empfohlenen oder angeordneten öffentlichen Impfungen."
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Formular: Einverständnis, dass das Kind gegen Hepatitis B geimpft wird – Einwilligung in eine medizinische Behandlung.",
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 34: der Kanton sorgt für die vom Bund empfohlenen öffentlichen Impfungen; Art. 37: Behandlung nur mit Zustimmung nach Art. 39/40 – die Einwilligung in die Hepatitis-B-Impfung ist diese Zustimmung. Gesundheitsangabe."
+     },
+     {
+      "id": 5614,
+      "name": "Einwilligung HPV-Impfung",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 34",
+        "beleg": "Der Kanton sorgt für die Durchführung der vom Bund empfohlenen oder angeordneten öffentlichen Impfungen."
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Formular: Einverständnis, dass das Kind gegen Gebärmutterhalskrebs/Peniskrebs (HPV) geimpft wird – Einwilligung in eine medizinische Behandlung.",
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 34: der Kanton sorgt für die vom Bund empfohlenen öffentlichen Impfungen; Art. 37: Behandlung nur mit Zustimmung nach Art. 39/40 – die Einwilligung in die HPV-Impfung ist diese Zustimmung. Gesundheitsangabe."
+     },
+     {
+      "id": 5615,
+      "name": "Einwilligung Nachholimpfungen",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 34",
+        "beleg": "Der Kanton sorgt für die Durchführung der vom Bund empfohlenen oder angeordneten öffentlichen Impfungen."
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       },
+       {
+        "cref": "SR 818.101",
+        "article_no": "Art. 21",
+        "beleg": "dafür sorgen, dass die von den Impfempfehlungen betroffenen Personen vollständig geimpft sind"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Formular: Einverständnis, dass eventuell fehlende Impfungen nachgeholt werden – die Auswahl zeigt fehlende Impfungen des Kindes.",
+      "aenderung": "neu_beurteilt",
+      "grund": "EpG Art. 21 Abs. 1 lit. c: die Kantone sorgen für vollständige Impfung; GesG Art. 34 (öffentliche Impfungen) und Art. 37 (Zustimmung) – Auswahl der nachzuholenden Impfungen. Gesundheitsangabe (zeigt fehlende Impfungen)."
+     },
+     {
+      "id": 5616,
+      "name": "Bemerkungen",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Ergänzungsfeld der Eltern zu den Impfungen; Inhalt bestimmt die sorgeberechtigte Person selbst, keine gezielte Zusatzerhebung.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Freiwilliges Bemerkungsfeld – nach der Regel der Databank «aufgabe»."
+     },
+     {
+      "id": 5617,
+      "name": "Ort und Datum",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Ort und Datum dokumentieren, wann und wo die Sorgeberechtigten die Einwilligung in die Schulimpfungen erteilt haben.",
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "Keine eingelesene Norm nennt Ort und Datum der Einwilligung; sie dokumentieren, wann die Zustimmung nach GesG Art. 37 erteilt wurde, daher «aufgabe»."
+     },
+     {
+      "id": 5618,
+      "name": "Unterschrift Sorgeberechtigte/r",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 40",
+        "beleg": "Hat sich die urteilsunfähige Patientin oder der urteilsunfähige Patient nicht in einer Patientenverfügung geäussert, richtet sich die Behandlung nach Art. 377 ff. ZGB."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 37 verlangt die Zustimmung nach Art. 39 oder 40; ist das Kind urteilsunfähig, stimmen die Vertretungsberechtigten zu (Art. 40) – die Unterschrift ist ihre Zustimmungserklärung."
+     },
+     {
+      "id": 5619,
+      "name": "Unterschrift Schüler/in",
+      "cites": [
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 37",
+        "beleg": "informiert worden ist und der Behandlung gemäss Art. 39 oder Art. 40 dieses Gesetzes zugestimmt wird"
+       },
+       {
+        "cref": "SHR 810.100",
+        "article_no": "Art. 39",
+        "beleg": "Behandlungen an urteilsfähigen Personen dürfen nur mit deren Zustimmung vorgenommen werden."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null,
+      "aenderung": "neu_beurteilt",
+      "grund": "GesG Art. 39: Behandlungen an urteilsfähigen Personen nur mit deren Zustimmung (Art. 37) – die Unterschrift der urteilsfähigen Schülerin bzw. des Schülers ist ihre eigene Zustimmung zur Impfung."
+     },
+     {
+      "id": 5620,
+      "name": "Impfausweis",
+      "cites": [
+       {
+        "cref": "SR 818.101",
+        "article_no": "Art. 21",
+        "beleg": "den Impfstatus von Kindern und Jugendlichen während der obligatorischen Schulzeit regelmässig überprüfen"
+       },
+       {
+        "cref": "SHR 810.102",
+        "article_no": "§ 7",
+        "beleg": "Sie überwachen den Gesundheitszustand sowie den Impfstatus der Schülerinnen und Schüler"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": "gesundheit",
+      "sensitiv_beleg": "Der Impfausweis dokumentiert alle bisherigen Impfungen des Kindes (Angabe über die Gesundheit).",
+      "aenderung": "neu_beurteilt",
+      "grund": "EpG Art. 21 Abs. 1 lit. b: die Kantone überprüfen den Impfstatus während der obligatorischen Schulzeit; GesV § 7 Abs. 2: Schulärztinnen und -ärzte überwachen den Impfstatus – der Impfausweis belegt ihn. Gesundheitsangabe."
+     }
+    ]
+   }
+  ],
+  "items": [
+   {
+    "key": "i871",
+    "status": "umgesetzt",
+    "begruendung": "Die MessMV (SR 941.210) ist jetzt eingelesen (law_id 514). Die Felder 5589–5592 stützen sich auf MessMV Art. 21 Abs. 2 (Meldung des Einsatzes eines neuen Messmittels an die Vollzugsbehörde, Auskunft über die verwendeten Messmittel). 5589 stützt sich zusätzlich auf SHR 941.292 § 1 (Eichamt). Für 5593 (Datum) und 5594 (Unterschrift) nennt keine Norm die Angabe, deshalb «aufgabe»."
+   },
+   {
+    "key": "i2051",
+    "status": "teilweise",
+    "begruendung": "Die Felder 5595–5607 sind gegen die eingelesenen GesG Art. 28, 34, 37–41, GesV § 7 und EpG Art. 21 beurteilt. Einwilligungen, Verzicht und Impfausweis sind als Gesundheitsangaben markiert; Kinderarzt, Bemerkungen sowie Ort und Datum sind «aufgabe». Die kantonale Epidemienverordnung SHR 818.101 (§ 4) hat keinen law_id und konnte nicht zitiert werden. Ihr Einlesen und die Meldung an den Schulärztlichen Dienst bleiben offen."
+   },
+   {
+    "key": "i2054",
+    "status": "teilweise",
+    "begruendung": "Die Felder 5608–5620 sind gegen die eingelesenen GesG Art. 28, 34, 37–41, GesV § 7 und EpG Art. 21 beurteilt. Einwilligungen, Verzicht und Impfausweis sind als Gesundheitsangaben markiert; Kinderarzt, Bemerkungen sowie Ort und Datum sind «aufgabe». Die kantonale Epidemienverordnung SHR 818.101 (§ 4) hat keinen law_id und konnte nicht zitiert werden. Ihr Einlesen und die Meldung an den Schulärztlichen Dienst bleiben offen."
+   }
+  ],
+  "hinweis": "1) Dienst 556 (Geodaten Tiefbauamt, Formular 478): Der DVSH nennt nur die AGB und kein Gesetz. Die Angaben stützen sich auf KGeoIG (SHR 211.500) Art. 7, KGeoIV (SHR 211.501) § 18 und GeoIV (SR 510.620) Art. 25. GeoIV Art. 25 gilt für die Geobasisdaten des Bundesrechts, für die das Tiefbauamt laut KGeoIV Anhang 2 Datenherr ist. Bitte den DVSH-Modellierenden bzw. dem Tiefbauamt melden. Ausserdem ein Widerspruch im Formular: Die AGB sagen «Die Weitergabe an Dritte ist nicht zulässig», das Formular fragt aber, ob die Daten an Subunternehmer weitergegeben werden (Feld 5579). Das Tiefbauamt soll klären; das Formular wird nicht geändert. 2) Dienste 568/569 (DVSH 322/323, Formulare 480/481): Der DVSH nennt kein Gesetz. Grundlagen sind GesG Art. 28, 34, 37–41, GesV § 7 und EpG Art. 21. Bitte dem Schulärztlichen Dienst bzw. den DVSH-Modellierenden melden. Die kantonale Epidemienverordnung SHR 818.101 (§ 3 Abs. 1 lit. f, § 4 Impfungen in den Schulen) liegt als PDF unter Gesetze vor, ist aber nicht eingelesen. Nach dem Einlesen die Felder 5595–5620 ergänzen. 3) Dienst 561 (Formular 479): Die DVSH-Angaben (SHR 941.292, MessMV) stimmen. Die Meldepflicht steht in MessMV Art. 21 Abs. 2, das zuständige Eichamt in SHR 941.292 § 1. Alle Zitate sind mechanisch gegen die amtlichen Texte geprüft (Normalisierung wie migrate_2026_12_13b), alle Ziele sind gültig. Korrekturen der Zweitprüfung: keine. Geprüft: Alle 22 verschiedenen Belege stehen wörtlich im jeweiligen Artikel. Geprüft wurde mit artikeltexte/norm aus migrate_2026_12_13b, und alle 14 Ziele lösen mit ziel() eindeutig auf. Alle 45 Felder aus «unbeurteilt» haben einen Eintrag, alle 3 Item-Schlüssel einen Status. Unter (c) fehlt nichts: MessMV und SHR 941.292 nennen weder das Datum noch die Unterschrift der Meldung (5593/5594). Für Dienst 556 nennt der DVSH kein Gesetz, für 568/569 auch nicht. i2051/i2054 bleiben bewusst «teilweise»: Der GesG-Teil des Vorschlags ist umgesetzt, die EPV ist nicht eingelesen. Zur Kenntnis: Auch EpG Art. 21 Abs. 2 lit. a (Impfungen im Rahmen des Schulgesundheitsdienstes) würde die Einwilligungsfelder tragen. Es wurde nicht ergänzt, weil GesG Art. 34/37 genügen."
+ }
+}

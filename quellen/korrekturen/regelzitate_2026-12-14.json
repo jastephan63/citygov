@@ -1,0 +1,91 @@
+{
+ "hinweis": "Am 14.12.2026 wurden die 43 Bundeserlasse, die bisher nur aus ihrer PDF gelesen waren, in der Fassung, die die Databank hält, aus dem Fedlex-Dateispeicher neu bezogen (quellen/gesetze_2026-12-14/fedlex_manifest.json); 35 PDFs wurden durch die Datei ersetzt, die Fedlex heute für diese Fassung ausliefert. Regeln, deren gespeichertes Zitat nicht mehr in der PDF steht, werden hier an deren Wortlaut angepasst; Artikel, Aspekt, Rechtsmittel, Frist und Geltungsbereich bleiben.",
+ "datenregeln_hinweis": "AHVV (SR 831.101) Art. 70 und 209: die bisher gehaltene PDF trug den Stand 1. Januar 2025, enthielt aber noch den Wortlaut vor der Änderung durch Ziff. I der V vom 22. Nov. 2023, in Kraft seit 1. Jan. 2024 (AS 2023 750): «Register der laufenden Geldleistungen» statt «zentrales Rentenregister», «BSV» statt «Bundesamt».",
+ "regeln": [
+  {
+   "id": 34,
+   "gesetz": "SR 831.101",
+   "artikel": "Art. 70",
+   "vorher": {
+    "quote": "Die Ausgleichskassen teilen der Zentralen Ausgleichsstelle die für die Führung des zentralen Rentenregisters nötigen Angaben in geeigneter Weise mit.",
+    "summary": "Die Ausgleichskassen müssen der Zentralen Ausgleichsstelle die für die Führung des zentralen Rentenregisters nötigen Angaben mitteilen."
+   },
+   "nachher": {
+    "quote": "Die Ausgleichskassen teilen der Zentralen Ausgleichsstelle die für die Führung des Registers der laufenden Geldleistungen nötigen Angaben in geeigneter Weise mit.",
+    "summary": "Die Ausgleichskassen müssen der Zentralen Ausgleichsstelle die für die Führung des Registers der laufenden Geldleistungen nötigen Angaben mitteilen."
+   }
+  },
+  {
+   "id": 37,
+   "gesetz": "SR 831.101",
+   "artikel": "Art. 209",
+   "vorher": {
+    "quote": "sind verpflichtet, dem Bundesamt alle Auskünfte zu geben und alle Akten zur Ein- sichtnahme einzusenden, deren dieses zur Durchführung der Aufsicht bedarf",
+    "summary": "Ausgleichskassen, Arbeitgeber und weitere Durchführungsstellen müssen dem Bundesamt alle Auskünfte geben und Akten einsenden, die dieses für die Aufsicht benötigt."
+   },
+   "nachher": {
+    "quote": "sind verpflichtet, dem BSV alle Auskünfte zu geben und alle Akten zur Einsichtnahme einzusenden, deren dieses zur Durchführung der Aufsicht bedarf",
+    "summary": "Ausgleichskassen, Arbeitgeber und weitere Durchführungsstellen müssen dem Bundesamt für Sozialversicherungen (BSV) alle Auskünfte geben und Akten einsenden, die dieses für die Aufsicht benötigt."
+   }
+  }
+ ],
+ "rechtsmittel_hinweis": "Sieben Rechtsmittelregeln zitieren einen Satz, dessen Wortlaut gleich bleibt; nur geklebte Fussnotennummern der PDF sind andere (an «ATSG», z. B. «ATSG290» -> «ATSG297», bei Regel 89 auch an «b.»: «b.415» -> «b.416»). Das neue Zitat ist dieselbe Stelle, wörtlich aus der heutigen PDF. Regel 121 (AIG Art. 65 Abs. 2, Einsprache innert 48 Stunden) bleibt unverändert: der Satz steht wörtlich im Fedlex-XML derselben Fassung, in der PDF trennt ihn ein Seitenumbruch nach «innerhalb».",
+ "rechtsmittel": [
+  {
+   "id": 16,
+   "feld": "quote",
+   "gesetz": "SR 831.10",
+   "artikel": "Art. 52",
+   "vorher": "In Abweichung von Artikel 58 Absatz 1 ATSG290 ist für die Beschwerde das Versi- cherungsgericht des Kantons zuständig, in welchem der Arbeitgeber seinen Wohnsitz hat.",
+   "nachher": "In Abweichung von Artikel 58 Absatz 1 ATSG297 ist für die Beschwerde das Versi- cherungsgericht des Kantons zuständig, in welchem der Arbeitgeber seinen Wohnsitz hat."
+  },
+  {
+   "id": 17,
+   "feld": "quote",
+   "gesetz": "SR 831.10",
+   "artikel": "Art. 84",
+   "vorher": "Über Beschwerden gegen Verfügungen und Einspracheentscheide kantonaler Aus- gleichskassen entscheidet in Abweichung von Artikel 58 Absatz 1 ATSG347 das Ver- sicherungsgericht am Ort der Ausgleichskasse.",
+   "nachher": "Über Beschwerden gegen Verfügungen und Einspracheentscheide kantonaler Aus- gleichskassen entscheidet in Abweichung von Artikel 58 Absatz 1 ATSG387 das Ver- sicherungsgericht am Ort der Ausgleichskasse."
+  },
+  {
+   "id": 18,
+   "feld": "quote",
+   "gesetz": "SR 831.10",
+   "artikel": "Art. 85bis",
+   "vorher": "Über Beschwerden von Personen im Ausland entscheidet in Abweichung von Artikel 58 Absatz 2 ATSG350 das Bundesverwaltungsgericht.",
+   "nachher": "Über Beschwerden von Personen im Ausland entscheidet in Abweichung von Artikel 58 Absatz 2 ATSG390 das Bundesverwaltungsgericht."
+  },
+  {
+   "id": 21,
+   "feld": "quote",
+   "gesetz": "SR 836.2",
+   "artikel": "Art. 22",
+   "vorher": "Über Beschwerden gegen Entscheide der Familienausgleichskassen entscheidet in Abweichung von Artikel 58 Absätze 1 und 2 ATSG41 das Versicherungsgericht des Kantons, dessen Familienzulagenordnung anwendbar ist.",
+   "nachher": "Über Beschwerden gegen Entscheide der Familienausgleichskassen entscheidet in Abweichung von Artikel 58 Absätze 1 und 2 ATSG45 das Versicherungsgericht des Kantons, dessen Familienzulagenordnung anwendbar ist."
+  },
+  {
+   "id": 52,
+   "feld": "quote",
+   "gesetz": "SR 837.0",
+   "artikel": "Art. 101",
+   "vorher": "Gegen Entscheide und Beschwerdeentscheide des SECO sowie gegen Entscheide der Ausgleichsstelle kann in Abweichung von Artikel 58 Absatz 1 ATSG445 beim Bun- desverwaltungsgericht Beschwerde erhoben werden.",
+   "nachher": "Gegen Entscheide und Beschwerdeentscheide des SECO sowie gegen Entscheide der Ausgleichsstelle kann in Abweichung von Artikel 58 Absatz 1 ATSG449 beim Bun- desverwaltungsgericht Beschwerde erhoben werden."
+  },
+  {
+   "id": 89,
+   "feld": "quote",
+   "gesetz": "SR 831.20",
+   "artikel": "Art. 69",
+   "vorher": "In Abweichung von den Artikeln 52 und 58 ATSG414 sind die nachstehenden Ver- fügungen wie folgt anfechtbar: a. Verfügungen der kantonalen IV-Stellen: direkt vor dem Versicherungsgericht am Ort der IV-Stelle; b.415 Verfügungen der IV-Stelle für Versicherte im Ausland: direkt beim Bundes- verwaltungsgericht.",
+   "nachher": "In Abweichung von den Artikeln 52 und 58 ATSG415 sind die nachstehenden Ver- fügungen wie folgt anfechtbar: a. Verfügungen der kantonalen IV-Stellen: direkt vor dem Versicherungsgericht am Ort der IV-Stelle; b.416 Verfügungen der IV-Stelle für Versicherte im Ausland: direkt beim Bundes- verwaltungsgericht."
+  },
+  {
+   "id": 115,
+   "feld": "quote",
+   "gesetz": "SR 832.10",
+   "artikel": "Art. 90a",
+   "vorher": "Über Beschwerden gegen die auf Grund von Artikel 18 Absätze 2bis und 2ter erlasse- nen Verfügungen und Einspracheentscheide der gemeinsamen Einrichtung entschei- det in Abweichung von Artikel 58 Absatz 2 ATSG308 das Bundesverwaltungsgericht.",
+   "nachher": "Über Beschwerden gegen die auf Grund von Artikel 18 Absätze 2bis und 2ter erlasse- nen Verfügungen und Einspracheentscheide der gemeinsamen Einrichtung entschei- det in Abweichung von Artikel 58 Absatz 2 ATSG324 das Bundesverwaltungsgericht."
+  }
+ ]
+}

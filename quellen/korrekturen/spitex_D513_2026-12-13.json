@@ -1,0 +1,188 @@
+{
+ "hinweis": "Entscheid D513 des DVSH-Abgleichs vom 13.12.2026 (docs/abgleich_2026-12-13.md): die Spitex-Ausgabe des «Berichtsformulars Ausbildungsoffensive» wird ein eigenes Formular unter dem Service von DVSH 202 (Service 513); Formular 74 bleibt die Ausgabe Spitäler/Pflegeheime unter Service 74 und gibt ab, was nur die Spitex-Ausgabe hat. Das neue Formular übernimmt scripts/load_uebernahme.py aus quellen/dokumente/uebernahme_2026-12-13.json; es wird hier nur über seine Prüfsumme gefunden, nie über eine feste id.",
+ "anwenden": "python3 scripts/migrate_2026_12_13c.py",
+ "entscheid": "b: Die Spitex-Ausgabe (document 78) wird ein eigenes Formular unter Service 513 (DVSH 202). Bei Formular 559 kommt keine Beilage dazu. Formular 74 behält die Ausgaben Spitäler und Pflegeheime unter Service 74 («nicht im DVSH») und gibt seine zwei Spitex-Teilfelder ab. Dabei wird sein Parteiurteil angepasst. Die stillgelegte Schicht form_field/field_mapping bleibt unberührt.",
+ "begruendung": "Das DVSH führt das «Berichtsformular Ausbildungsoffensive» in DVSH 202 genau wie das «Spitex Kennzahlenset»: als Pflicht-Unterlage mit eigenem Ablaufschritt «… einreichen» (11 bzw. 10) und Frist 31. März beim Gesundheitsamt. Die Databank führt das Kennzahlenset als Formular 559 von Service 513, und der Abgleich vom 13.12.2026 liest solche Unterlagen von DVSH 202 als die Formulare selbst, nicht als Beilagen. Nach «Im Zweifel wie das DVSH» gehört die Spitex-Ausgabe deshalb als eigenes Formular unter 513, nicht zu Service 74, den das DVSH nicht kennt (gegen Option a). Eine zusätzliche Beilage bei 559 (Option c) würde dieselbe Eingabe doppelt führen und sie dem Kennzahlenset unterordnen, das auch selbständige Pflegefachpersonen einreichen. Die Vorbilder 428 und 398 führen die DVSH-Unterlage zwar auch als Beilage am Hauptformular, aber dort geht das Dokument mit dem Hauptformular ein; hier ist es nach DVSH-Ablauf und den «Berichtsfristen 2026» eine getrennte Eingabe mit eigenem Kreis von Absendern. Die drei xlsx sind dieselbe Vorlage, doch die Spitex-Ausgabe ersetzt den Personalbestand durch «VZÄ gesamt» und «Anzahl geleistete KLV-Stunden» (VEG FAP § 5 Abs. 1 Ziff. 2) und hat damit einen eigenen Feldsatz. Formular 74 trägt diese Angaben heute zu Unrecht. Gegenüber dem Vorschlag sind zwei Schritte berichtigt: Das Löschen von form_field scheitert am Fremdschlüssel von field_mapping und ginge ersatzlos verloren, und ohne Anpassung des Parteiurteils von 74 fiele dieses ganz auf Stufe B1 zurück.",
+ "belege": [
+  "dvsh_service 202 (Abzug 26.11.2026), unterlagen: {«hint»: «Erforderlich für alle Spitex-Organisationen mit Standort im Kanton Schaffhausen», «title»: «Berichtsformular Ausbildungsoffensive», «mandatory»: true}, gleich gebaut wie {«hint»: «Erforderlich für alle Spitex-Organisationen und selbständige Pflegefachpersonen», «title»: «Spitex Kennzahlenset», «mandatory»: true}; service_id 513",
+  "dvsh_service 202, ablauf sort 10 «Spitex Kennzahlenset einreichen»: «Alle Spitex-Organisationen und selbständige Pflegefachpersonen müssen das Spitex Kennzahlenset beim Gesundheitsamt einreichen.»; sort 11 «Berichtsformular Ausbildungsoffensive einreichen»: «Alle Spitex-Organisationen mit Standort im Kanton Schaffhausen müssen das Berichtsformular Ausbildungsoffensive beim Gesundheitsamt einreichen.»; fristen: «BFS Spitex Erhebung, Spitex Kennzahlenset und Berichtsformular Ausbildungsoffensive bis 31. März»",
+  "dvsh_service 202, documents: nur «25 Pfl.Fachpersonen Erhebungsformular.xlsx» (9e0bc611… = Formular 439), «25-11-28_Spitex Berichtsfristen 2026.pdf», «Spitex Kennzahlenset 2025 V2.xlsx» (09ab874f… = Formular 559), «24 Brief zum Erhebungsformular kantonale Spitex-Statistik.pdf». Keine der drei Ausbildungsoffensive-Prüfsummen (73584a16…, 5bdb9af5…, d1706f3f…) liegt in DVSH/assets_2026-10-28, assets_2026-11-26 oder in einer dvsh_*.json (selbst geprüft). Sonst nennt nur DVSH 337 die Pflege-Ausbildung, und das sind Beiträge an Studierende, nicht der Bericht.",
+  "«25-11-28_Spitex Berichtsfristen 2026.pdf» (sha d3be408a…, DVSH-202-Begleitdokument), Tabelle: «31.03.2026 Spitex Kennzahlenset für 2025 | Alle Spitex-Organisationen und selbständige Pflegefachpersonen | Gesundheitsamt» und «31.03.2026 Berichtsformular Ausbildungsoffensive | Alle Spitex-Organisationen mit Standort im Kanton Schaffhausen | Gesundheitsamt»",
+  "«25-11-24 Merkblatt Ausbildungsoffensive.pdf»: «Die Einrichtungen erhalten vom Gesundheitsamt ein separates Berichtsformular.»; «berechnet sich für Spitäler und Pflegeheime auf Grundlage von Personalstellen (Vollzeitäquivalente) und für Spitex-Organisationen auf Grundlage abgerechneter Stunden zulasten der OKP»",
+  "VEG FAP (Gesetze/811.111-2-1.de.pdf) § 5 Abs. 1 Ziff. 1: «Spitäler und Pflegeheime: Anzahl aller Vollzeitäquivalente (VZÄ) von Mitarbeitenden mit Abschluss in dem Bildungsgang …»; Ziff. 2: «Organisationen, die Pflegefachpersonen beschäftigen (Spitex-Organisationen): Anzahl der gemäss … (KLV) zulasten der OKP abgerechneten Stunden geteilt durch 1'000 Stunden.»; § 11 Abs. 5: «Der Bericht ist bis zum 31. März … beim Gesundheitsamt einzureichen.»",
+  "xlsx-Vergleich (openpyxl, selbst nachgezählt): alle drei haben dieselben fünf Blätter (Hintergrunddaten verborgen). Spitex gegenüber Spitäler: «Allgemeine Angaben» 14 gemeinsame Texte, je 2 abweichend; «Sekundarstufe» 34 gemeinsam, je 2 abweichend; «Pflege FH-HF» 68 gemeinsam, 13 nur Spitex, 38 nur Spitäler. Spitex B1: «Ausbildungsoffensive: Berichtsformular Ausbildungskapazitäten und -leistung Spitex; GA Schaffhausen, rev. Dez. 2024»; «Pflege FH-HF» B11/C11/D11: «Anzahl VZÄ2) Pflege FH/HF», «VZÄ gesamt», «Anzahl geleistete KLV-Stunden»; Spitäler/Pflegeheime B11–G11: «Anzahl VZÄ3) Pflege FH/HF insgesamt» … «Ist-Wert VZÄ». Spitäler und Pflegeheime unterscheiden sich nur in Titel («… Spitäler; … rev. Dez.2024» / «… KVG-Heime; … rev. Aug.2024»), Einrichtungsliste und Tippfehlern («Nachkommstelle», «Einrichungsfrist»).",
+  "Spitex-xlsx «Pflege FH-HF» AO12: «… gelten nicht als begründeter Fall im Sinne von §13 Abs. 1 VEG FAP. Nachweise sind separat mitzuliefern.»; I12/W12/AN12: «Eintragung gilt als Gesuch um Verzicht auf die Erhebung einer allfälligen Ersatzabgabe gemäss §13 Abs. 3 VEG FAP.»",
+  "Panel 2026-10-28, Verfahren, Zweitprüfung (quellen/dokumente/panel_2026-10-28/verfahren/panel_erst_und_zweit.json, Formular 559), wörtlich: «… «Berichtsformular Ausbildungsoffensive» (a separate Formular of the service). They are parallel filings with their own deadlines, not enclosures.»; Panel recht (panel_erst_und_zweit_2.json): «DVSH 202 führt das Berichtsformular Ausbildungsoffensive im selben Dienst mit gleicher Frist. Es bleibt aber ein eigenes Formular mit eigener Grundlage …»",
+  "Sweep 2026-12-13 (arbeitsstand/dvsh_sweep_2026-12-13/sweep_dvsh_2026-12-13.csv, Service 513): Z. 1315 «Die Unterlage von DVSH 202 ist das Formular 559 «Spitex-Kennzahlenset» selbst.», Z. 1306 «Die Unterlage von DVSH 202 ist das Formular 439 selbst, keine Beilage.» (beide gleich_nur_anders_benannt); Z. 1303 BFS-Erhebung: «Nach «When in doubt, do what the DVSH does» trotzdem erfassen» (Beilage nur, weil die Databank dafür kein Formular hat). sweep_dvsh_2026-12-13.md Z. 122 zu Formular 74: «Spitex-Ausgabe (document 78) gemäss DVSH 202 zu Service 513 stellen.»",
+  "Vorbilder in citygov.db: Formular 428 unter 159 (DVSH 110) und Formular 398 unter 397 (DVSH 309), beide dvsh_abgleich «dvsh_nennt_ohne_datei / ja / behalten». Sie tragen die DVSH-Unterlage aber zusätzlich als Beilage am Hauptformular: beilage 87 (Formular 159) «Jagdursprungsschein/Antragsformular», source dvsh; beilage 705 (Formular 397) «Formular B Gefahrenart», source dvsh. Formulare 266/267/269 wurden am 27.11.2026 «unter «Download Steuersoftware …» gestellt (Entscheid des Inhabers)».",
+  "citygov.db Formular 74: data_field 3856 subfields enthalten «Anzahl VZÄ Pflege FH/HF» (data_subfield 5222, eCH 6472) und «Anzahl geleistete KLV-Stunden» (5226, eSH-0013 klvHoursProvided); datenpunkt_partei (3856, «anzahl geleistete klv stunden»): «Kommt im Formular nicht vor: das Formular hat keine Spalte für geleistete KLV-Stunden …»; data_field 3854 allowed_values enthält die 17 Spitex-Organisationen, aber weder «SSH»/«Belair» noch die Pflegeheime",
+  "citygov/core/common.py:28 «PRAGMA foreign_keys = ON;»; field_mapping.form_field_id «INTEGER NOT NULL UNIQUE REFERENCES form_field(id)» ohne ON DELETE. Alle 280 form_field-Zeilen von Formular 74 haben eine field_mapping-Zeile; die 24 vorgeschlagenen (2386 … 2507) zeigen auf je eine eigene requirement (1818–1822, 1824, 1825, 1841–1857) mit 24 service_requirement-Zeilen bei Service 74. export_json.py: «the retired 2026-06 auto-draft layer (form_field, field_mapping, requirement, requirement_legal_basis, service_requirement) … are not read here». form_field-Zeilen: 559 und 585–601 je 0",
+  "citygov/domain/rollen.py urteil_anwenden(): «A loaded B2 verdict for the current points of its Formular, or None when it no longer covers exactly these points (then B1 applies and the verdict is reported as stale)». partei_urteil 74 (quelle out_74.json, file_hash 73584a16…, 51 Punkte) enthält die Schlüssel «3856|anzahl geleistete klv stunden» und «3856|anzahl vza pflege fh hf»; panel_review partei 74 «bestaetigt»",
+  "kennung: «sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:3:teil:2» (5222) und «…:feld:3:teil:6» (5226) aktiv; «sh:angabe:eSH-0013:klvHoursProvided» aktiv; canonical_attribute 2564 «eSH-0013:klvHoursProvided», n_instances 1 (einzige Einheit: 5226). kennungen.py: «abgelöst durch … is never guessed: it is set only from the reviewed decision file quellen/kennung_abloesungen.json … the old identifier must be «entfallen», the new one active and of the same art»",
+  "begriff_label (6472, «anzahl vzä pflege fh/hf», klasse rolle, rolle «Pflege FH/HF», zweitgeprueft 1) gibt es nur über Teilfeld 5222. Kein anderes Feld trägt diesen Namen. Das Gate prüft nur begriff_vorschlag-Begriffe, und der Begriff von 6472 lautet «Anzahl beschäftigter Personen».",
+  "citygov/load/load_uebernahme.py: pfad gilt «relative to the folder that holds the repository»; Kanal «formular_pdf -> pdf» aus dem DVSH-Modell des Service (513: DVSH 202 endpoint_typ formular_pdf); Slug aus dem Titel = «ausbildungsoffensive-berichtsformular-ausbildungskapazitaten» (nachgerechnet, frei). document wird nur in checks/load/migrate gelesen, in keinem export-/present-Modul"
+ ],
+ "neues_formular": {
+  "file_hash": "5bdb9af5c60b072108541b7a8cb349ed1b6f63226d6b49d8b93fda18881a451b",
+  "service_id": 513,
+  "publisher_dienststelle": "Gesundheitsamt",
+  "beleg": "xlsx B1 «… GA Schaffhausen, rev. Dez. 2024»; DVSH 202 dienststelle «Gesundheitsamt»; gleich wie Formular 74"
+ },
+ "dokument": {
+  "id": 78,
+  "vorher_form_id": 74,
+  "source_file": "../Verwaltung/Department des Innern/Gesundheitsamt/Ausbildungsoffensive Berichtsformular Spitex.xlsx",
+  "classification_note": {
+   "vorher": "auto-klassifiziert (conv 7).",
+   "nachher": "auto-klassifiziert (conv 7). [2026-12-13: eigenes Formular unter Service 513 (DVSH 202), Entscheid D513; vorher als Ausgabe bei Formular 74]"
+  }
+ },
+ "partei_urteil": {
+  "form_id": 74,
+  "file_hash": "73584a166cbfadc4967a3d630e0449f1071dd1c35193a1718ec0877257b2d734",
+  "entfernen_keys": [
+   "3856|anzahl geleistete klv stunden",
+   "3856|anzahl vza pflege fh hf"
+  ],
+  "grund": "rollen.urteil_anwenden() verwirft ein B2-Urteil, dessen Punkte nicht genau die aktuellen Datenpunkte sind; ohne diesen Schritt fällt Formular 74 mit allen 49 verbleibenden Punkten auf Stufe B1 zurück (nur als «veraltet» gemeldet)"
+ },
+ "teilfelder_weg": [
+  {
+   "id": 5226,
+   "data_field_id": 3856,
+   "form_id": 74,
+   "name": "Anzahl geleistete KLV-Stunden",
+   "grund": "nur Spitex-Ausgabe, Blatt «Pflege FH-HF» D11; Spitäler/Pflegeheime haben keine KLV-Spalte (VEG FAP § 5 Abs. 1 Ziff. 1 vs. Ziff. 2)"
+  },
+  {
+   "id": 5222,
+   "data_field_id": 3856,
+   "form_id": 74,
+   "name": "Anzahl VZÄ Pflege FH/HF",
+   "grund": "Spitex-Beschriftung B11 «Anzahl VZÄ2) Pflege FH/HF»; Spitäler/Pflegeheime haben nur «Anzahl VZÄ3) Pflege FH/HF insgesamt» = Teilfeld 5221"
+  }
+ ],
+ "datenpunkt_partei_weg": [
+  {
+   "data_field_id": 3856,
+   "teil": "anzahl geleistete klv stunden",
+   "form_id": 74
+  },
+  {
+   "data_field_id": 3856,
+   "teil": "anzahl vza pflege fh hf",
+   "form_id": 74
+  }
+ ],
+ "felder": [
+  {
+   "id": 3856,
+   "feld": "subfields",
+   "vorher": [
+    {
+     "name": "Anzahl VZÄ Pflege FH/HF insgesamt"
+    },
+    {
+     "name": "Anzahl VZÄ Pflege FH/HF"
+    },
+    {
+     "name": "VZÄ Pflege FH/HF ohne Pflegeaufgaben"
+    },
+    {
+     "name": "VZÄ für sonstige Lernbegleitung (tertiär)"
+    },
+    {
+     "name": "Funktion"
+    },
+    {
+     "name": "Anzahl geleistete KLV-Stunden"
+    }
+   ],
+   "nachher": [
+    {
+     "name": "Anzahl VZÄ Pflege FH/HF insgesamt"
+    },
+    {
+     "name": "VZÄ Pflege FH/HF ohne Pflegeaufgaben"
+    },
+    {
+     "name": "VZÄ für sonstige Lernbegleitung (tertiär)"
+    },
+    {
+     "name": "Funktion"
+    }
+   ]
+  },
+  {
+   "id": 3856,
+   "feld": "source_widgets",
+   "entfernen": [
+    "Personalbestand1) und KLV-Stunden im Berichtsjahr",
+    "Anzahl VZÄ2) Pflege FH/HF",
+    "VZÄ gesamt",
+    "Anzahl geleistete KLV-Stunden"
+   ]
+  },
+  {
+   "id": 3862,
+   "feld": "source_widgets",
+   "entfernen": [
+    "Anzahl der VZÄ aller Mitarbeitenden in Pflege und Betreuung"
+   ],
+   "grund": "Spitex-Erläuterung C12 zu «VZÄ gesamt»"
+  },
+  {
+   "id": 3854,
+   "feld": "allowed_values",
+   "entfernen": [
+    "Spitex Schaffhausen",
+    "Spitex NH a. Rhf.",
+    "Spitex Thayngen",
+    "Spitex Bezirk Stein",
+    "Spitex Klettgau-Randen",
+    "Spitex SPUR",
+    "Spitex Buchberg",
+    "Spitex Schönbühl",
+    "SEOP, Krebsliga",
+    "Alpha-Team",
+    "Libra",
+    "As Fam",
+    "Lungenliga",
+    "Pflegeteam 2000",
+    "Sana-Team",
+    "Vedanta Care",
+    "Plena Cura"
+   ],
+   "grund": "Einrichtungsliste der Spitex-Ausgabe (Blatt «Hintergrunddaten» D5–D21); sie geht an Formular <neu>"
+  }
+ ],
+ "abgleich_umgesetzt": {
+  "art": "formular",
+  "ref_id": 74,
+  "vorschlag": "entscheid_noetig",
+  "text": "2026-12-13: Spitex-Ausgabe (document 78) als eigenes Formular <neu> unter Service 513 (DVSH 202) übernommen; Formular 74 bleibt die Ausgabe Spitäler/Pflegeheime unter Service 74 (nicht im DVSH); keine Beilage bei 559 (Entscheid D513)"
+ },
+ "abgleich_neu": {
+  "art": "formular",
+  "ref_id": "<neu>",
+  "grund": "dvsh_nennt_ohne_datei",
+  "korrekt": "ja",
+  "vorschlag": "behalten",
+  "dvsh_id": 202,
+  "ziel_service_id": 513,
+  "abzug": "2026-11-26",
+  "befund": "DVSH 202 verlangt das «Berichtsformular Ausbildungsoffensive» von allen Spitex-Organisationen mit Standort im Kanton als Pflicht-Unterlage und eigenen Ablaufschritt 11, Frist 31. März, bietet aber keine Datei an. Diese Datei ist die Spitex-Ausgabe; sie erhebt die KLV-Stunden nach VEG FAP § 5 Abs. 1 Ziff. 2 und gehört deshalb als eigenes Formular in das Verfahren von DVSH 202, wie das Spitex-Kennzahlenset (Formular 559).",
+  "beleg": "dvsh_service 202 unterlagen/ablauf sort 11/fristen; sha 5bdb9af5c60b bei keinem DVSH-Modell; xlsx B1 «… -leistung Spitex; GA Schaffhausen, rev. Dez. 2024»; Berichtsfristen 2026 (DVSH-202-Begleitdokument): «Berichtsformular Ausbildungsoffensive | Alle Spitex-Organisationen mit Standort im Kanton Schaffhausen | Gesundheitsamt»"
+ },
+ "nicht_angefasst": {
+  "form_id": 74,
+  "nicht_anfassen": [
+   "form_field 2386, 2387, 2388, 2389, 2411, 2431, 2455, 2491–2507",
+   "field_mapping derselben ids",
+   "requirement 1818–1822, 1824, 1825, 1841–1857",
+   "service_requirement (74, dieselben requirement)"
+  ],
+  "grund": "stillgelegte Auto-Entwurf-Schicht von 2026-06, nicht exportiert (export_json.py); ein DELETE auf form_field scheitert mit foreign_keys=ON (core/common.py) an field_mapping.form_field_id; neue Formulare erhalten keine form_field-Zeilen (559 und 585–601: 0), die Roh-Widgets kämen also nicht wieder",
+  "falls_der_inhaber_bereinigen_will": "eigener Entscheid; Reihenfolge wie migrate_2026_11_27b.py: field_mapping, dann form_field, dann service_requirement (service 74), dann requirement"
+ }
+}
