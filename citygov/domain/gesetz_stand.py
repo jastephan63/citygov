@@ -13,8 +13,9 @@ Evidence, in the order it counts:
              pdf_kopf         the «(Stand …)» / «(Stand am …)» printed in the head of the PDF
                               (cantonal: the file ingest_laws.py and extract_quotes.py take from
                               inventory/gesetze_index.json — the last entry of an SHR number, or
-                              the file law.source_note names; federal: ../Gesetze/Bund/<SR>.pdf,
-                              which extract_quotes.py reads the article texts from)
+                              the file law.source_note names; federal: ../Gesetze/Bund/<SR>.pdf;
+                              extract_quotes.py reads the article texts from the Fedlex XML
+                              of the same Stand next to it, else from this PDF)
              index_titel      the «(Stand …)» in the title inventory/gesetze_index.json recorded
                               from the same file when the index was built
   The file is tied to the row by its SHA-256, and a text comparison says whether it is the

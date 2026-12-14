@@ -1296,7 +1296,7 @@ def build(conn):
                 "law_title": lb["title"], "sr_number": lb["sr_number"], "cantonal_ref": lb["cantonal_ref"],
                 "celex": lb["celex"],
                 "article_no": lb["article_no"], "article_heading": lb["heading"],
-                "quote": (lb["text_excerpt"] or "")[:1600],
+                "quote": lb["text_excerpt"] or "",       # whole; extract_quotes.kappen() shortens
                 "last_checked": lb["last_checked"], "relation": lb["relation"]})
         ech, ech_std = {}, {}
         try:

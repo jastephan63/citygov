@@ -227,10 +227,13 @@ python3 scripts/ingest_fed.py <SR>=<pdf|xml>=<title>=<short> ... [--out <dir>] [
                                                   # earlier wording it reproduces) are no articles of the act (2026-12-14)
 python3 scripts/ingest_eu.py <cellar folder> [<CELEX> ...]   # EU acts the DVSH names (level 'eu'), German XHTML from Cellar; widens law's CHECK once
 python3 scripts/ingest_bigcode.py <SR>=<pdf>=<title>=<short> ... [--out <dir>]   # ZGB/OR/StGB-sized codes (page streaming)
-python3 scripts/extract_quotes.py ../Gesetze/Bund # article.text_excerpt for every cited article (federal PDFs in
-                                                  # <dir>, cantonal via inventory/gesetze_index.json from ../Gesetze);
-                                                  # a federal article the PDF segmentation misses («Art. 66a» with a
-                                                  # superscript letter) comes from the Fedlex XML <dir>/<SR>.xml if present;
+python3 scripts/extract_quotes.py ../Gesetze/Bund # article.text_excerpt, the whole article without footnotes, for
+                                                  # every cited article and every one that already holds a text:
+                                                  # federal from the Fedlex XML <dir>/<SR>.xml when it is the edition
+                                                  # of <dir>/<SR>.pdf (else from the PDF, and the run says so), cantonal
+                                                  # via inventory/gesetze_index.json from ../Gesetze, page by page without
+                                                  # running header, page number and footnotes (rumpf()); only a text over
+                                                  # 6,000 characters is shortened, after a paragraph, marked «[…]»;
                                                   # a line that only continues a sentence («Art. 269–279 sowie …»,
                                                   # «Art. 65 sinngemäss.») is text, not an article start (verweiszeile())
 
@@ -821,7 +824,8 @@ that the export reads the vault and the trend notes from the repository root, th
 (one template; each resolves to its module, runs it as `__main__` with the arguments untouched,
 and an import gets the module; every wrapper a loader starts as a subprocess exists),
 the two law readers on the line sequences of their known traps (`ingest_laws.articles_text`,
-`extract_quotes.spans_aus_zeilen`),
+`extract_quotes.spans_aus_zeilen`), the footnotes, page heads and whole articles of
+`extract_quotes` (`rumpf`, `xml_spans`, `kappen`),
 `theme.check()` and `theme.problems()`, the files under `citygov/present/assets/` (the byte
 rules, `template()`, `fill()`, and `node --check` on the scripts, skipped without Node) and
 the entry point. They copy `citygov.db` and `schema.sql` into a temporary folder, read-only,

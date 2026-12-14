@@ -18,7 +18,7 @@ claim has its evidence, and nothing is typed from memory.
   and Word Formulare are read with `textutil`; on another system `ingest_laws.py`, `ingest_fed.py`
   (from a PDF; from the Fedlex XML it reads anywhere), `gesetz_stand.py`, `load_data_rules.py`,
   `load_rechtsmittel.py`, `load_themenkatalog.py` and the migrations that read law text find no
-  text (`extract_quotes.py` reads the PDFs with pypdf). The build itself
+  text (`extract_quotes.py` reads the cantonal PDFs with pypdf). The build itself
   (`./build.sh`) runs anywhere with Python 3.11+.
 * **Python.** One virtual environment with the pinned packages:
   ```bash
@@ -220,6 +220,10 @@ Traps that each cost a rerun:
   article, so a stored quote can belong to another article even when the heading is right —
   compare `text_excerpt` with the heading and the PDF before judging a citation by its quote.
   It fills only cited articles: an uncited article (PolG Art. 25) has no quote by design.
+* Federal quotes come from the Fedlex XML next to the PDF (`../Gesetze/Bund/<SR>.xml`, same edition:
+  fetch both). Until 2026-12-14 they came from the PDF with its footnotes in the middle of a sentence
+  (KVG Art. 39 «… gewährleisten; 112 Fassung gemäss …») and every quote broke off after 1,600
+  characters: a verdict given before that may rest on a text whose later paragraphs were missing.
 * Remedy reasons ≤ 400 characters, without «Kandidat», «Zweitprüfung», «im Material», «Regel N».
 
 ## 7. Recurring checks
