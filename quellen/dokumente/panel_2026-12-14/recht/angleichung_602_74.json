@@ -1,0 +1,1613 @@
+{
+ "hinweis": "Angleichung der Rechtsgrundlagen der beiden Ausgaben des «Berichtsformulars Ausbildungsoffensive» (Formular 602 Spitex, Formular 74 Spitäler/Pflegeheime) nach Entscheid D513, Panel 14.12.2026: Vorschlag («erst») und skeptische Zweitprüfung («zweit», angewendet mit scripts/apply_panel.py ersetzen).",
+ "hinweis_erst": "Gelesen: EG FAP SHR 811.100 und VEG FAP SHR 811.111 ganz, AbPG Art. 8, AbPV § 3, § 19 und § 27, KVG Art. 35–39, FAP SR 811.22 Art. 2–5, Spitalgesetz SHR 813.100 Art. 5 (aus dem PDF; die Datenbank enthält es nicht). Die kantonalen KVG-Erlasse 832.100 und 832.111, die die DVSH nennt, enthalten nichts zu Ausbildung, VZÄ oder KLV.\n\nWas sich ändert:\n- Formular 74 bekommt EG FAP Art. 9 bei Einrichtung und Berichtszeitraum.\n- Formular 74 bekommt VEG FAP § 11, EG FAP Art. 8 und Art. 3 bei den HF- und FH-Verträgen.\n- Formular 74 bekommt VEG FAP § 12 bei den Ausbildungswochen HF und FH.\n- Beide Formulare bekommen VEG FAP § 14 bei den Ausbildungswochen HF und FH, weil er die gemeldete Ausbildungsleistung nennt.\n- Die Kommentarfelder bleiben auf beiden 'aufgabe', die Begründungen sind jetzt gleich gebaut.\n\nGewollt verschieden, weil formularspezifisch:\n- Der Personalbestand bei der Spitex: «VZÄ gesamt» und KLV-Stunden, belegt mit § 5 Abs. 1 Ziff. 2 und § 10 Abs. 2 VEG FAP sowie Art. 8 AbPG und § 27 AbPV. AbPG und AbPV gelten nicht für Spitäler.\n- Der KVG-Beleg nach Art der Einrichtung: Art. 36a Abs. 3 für Spitex-Organisationen, Art. 39 Abs. 1bis für Spitäler.\n\nZu ermitteln: Das Spitalgesetz SHR 813.100 Art. 5 Abs. 3 (Spitalliste abhängig von der Beteiligung an der Ausbildung und der Bereitstellung von Daten) ist auf Formular 74 aufgedruckt, aber nicht eingelesen. Es stützt die Spital-Ausgabe zusätzlich, doch kein Feld hängt allein davon ab. Bei einem Einlesen wäre es bei den Ausbildungsleistungsfeldern von Formular 74 zu prüfen.\n\nNicht aufgeführt, weil es kein Gegenstück gibt: 7663 Nachweise (nur 602) und 3864 Bildungsgang (Sekundarstufe) (nur 74).\n\nNur gemeldet, nicht geändert:\n- Formular 74 hat kein Nachweise-Feld, obwohl die Zelle AR12 separat mitzuliefernde Nachweise verlangt.\n- Bei 3857 stammen die Teilfelder «Bildungsgang der Lernbegleitung» und «Ist-Wert VZÄ» aus den Personalbestand-Spalten F und G.\n- Bei 3862 stammen die Teilfelder «Abzugsfähige VZÄ (sonstige Lernbegleitung)», «Bildungsgang der Lernbegleitung» und «Funktion» aus dem Beispiel auf dem Blatt FH-HF. Das Blatt Sekundarstufe fragt nur «Beschäftigte VZÄ im Berichtsjahr».\n- Bei 3854 und 7655 steht in der Definition «das Gesuch einreicht», es geht aber um einen Bericht.\n- Die Auswahlliste von Formular 74 nennt nur Spitäler (SSH, Belair), keine Pflegeheime.\n- Keine Angabe ist besonders schützenswert, sensitiv ist überall null.",
+ "hinweis_zweit": "Zweitprüfung. Selbst gelesen habe ich EG FAP SHR 811.100 und VEG FAP SHR 811.111 ganz, dazu AbPG Art. 1, 4 und 8, AbPV § 3, § 10 und § 27, KVG Art. 35–39, FAP SR 811.22 Art. 2–5 und Spitalgesetz SHR 813.100 Art. 5 (aus dem PDF). Die kantonalen KVG-Erlasse 832.100 und 832.111 habe ich durchsucht: Sie sagen nichts zu Ausbildung, Pflegefachpersonen oder KLV. Alle Zitate sind gültige Ziele (Gesetze-PDF oder verified). Die Gruppen sind vollständig: 19 Felder aus 602 und 11 aus 74, jedes genau einmal.\n\nMeine Korrekturen am Vorschlag. Kein Zitat wird hinzugefügt oder gestrichen.\n- Personalbestand (Begründung): Der Satz «AbPG und AbPV gelten nicht für Spitäler» war zu weit, denn Art. 1 lit. a AbPG nennt die Pflege von Betagten in Spitälern. Er ist ersetzt durch: Art. 8 AbPG erfasst nur Heime und Organisationen, § 27 AbPV nur Pflegeheime, Organisationen der Hilfe und Pflege zu Hause und selbständige Pflegefachpersonen. Ausserdem fragt die Spital-Ausgabe keine KLV-Stunden ab. Der Unterschied bleibt damit begründet.\n- Ausbildungsleistung HF und FH (7659, 3858, 7661, 3860): Der Beleg zu EG FAP Art. 3 hatte Abs. 4 vor Abs. 3 gesetzt. Er steht jetzt in der Reihenfolge des Gesetzes, mit Auslassungszeichen.\n- Einrichtung (Begründung): Statt «Spitex-Organisationen» steht jetzt der Wortlaut von Art. 3 Abs. 1 EG FAP, «Organisationen, die Pflegefachpersonen beschäftigen». Der Ausdruck «Spitex-Organisationen» stammt aus § 5 VEG FAP.\n- Spitalgesetz Art. 5 Abs. 3 genauer: Die Aufnahme auf die Spitalliste kann abhängig gemacht werden von der Beteiligung an der Aus-, Weiter- und Fortbildung und von der Bereitstellung von Daten zur Überprüfung von Qualität und Wirtschaftlichkeit. Es geht also nicht um Ausbildungsdaten.\n\nBestätigt habe ich:\n- alle übrigen Zitate, einschliesslich der Ergänzungen bei Formular 74 (Art. 9, § 11, Art. 8, Art. 3, § 12) und § 14 auf beiden Formularen;\n- die Zuordnung der KVG-Belege nach Art der Einrichtung. Art. 35 Abs. 2 lit. dbis KVG lautet «Pflegefachpersonen und Organisationen, die Pflegefachpersonen beschäftigen». Art. 39 Abs. 1bis gilt für den Leistungsauftrag auf der Spitalliste, und die Auswahlliste von Formular 74 nennt nur SSH und Belair;\n- die Ausnahmen: 7663 Nachweise und 3864 Bildungsgang (Sekundarstufe) haben kein Gegenstück als Feld;\n- sensitiv ist überall null.\n\nZu ermitteln: Das Spitalgesetz SHR 813.100 ist nicht eingelesen. Es stützt die Spital-Ausgabe höchstens zusätzlich, kein Feld hängt allein davon ab.\n\nNur gemeldet, nicht geändert (zusätzlich zu den Hinweisen des Erstprüfers, die zutreffen):\n- 3863 hat das Teilfeld «Ausbildungskapazitäten». Es stammt aus dem Beispiel G41 auf dem Blatt FH-HF, nicht vom Blatt Sekundarstufe. Dafür fehlt die Spalte K «… davon mit Anschlussbeschäftigung in der eigenen Einrichtung».\n- Die Teilfelder von 3860 bilden den berechneten Gesamtblock AK–AO ab und nicht die FH-Eingabespalten AC–AH.\n- Beide Formulare beschriften den Kommentar unter den Praktikumsverträgen FH mit «Kommentar Ausbildungsleistung FH» (602 T20, 74 W28). Das passt nicht zum Abschnitt.",
+ "gruppen": [
+  {
+   "gruppe": "Einrichtung",
+   "gleiche_angabe": true,
+   "erst": {
+    "gruppe": "Einrichtung",
+    "gleiche_angabe": true,
+    "begruendung": "Eine Angabe: beide Ausgaben fragen auf dem Blatt «Allgemeine Angaben» (C3) die meldende Einrichtung per Auswahlliste ab. Gleiches Urteil auf beiden Formularen: § 11 Abs. 1 VEG FAP verpflichtet die Einrichtungen nach Art. 3 Abs. 1 EG FAP zum jährlichen Bericht, Art. 3 EG FAP umschreibt die Einrichtungen (Spitex-Organisationen, Spitäler, Pflegeheime) und legt die Verpflichtung je Einrichtung fest, Art. 9 EG FAP macht die Einrichtung selbst zur Auskunftspflichtigen. Art. 9 fehlte bisher nur beim Formular 74 und wird dort ergänzt.",
+    "felder": [
+     {
+      "id": 7655,
+      "name": "Einrichtung",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Einrichtungen nach Art. 3 Abs. 1 EG FAP erstatten dem Gesundheitsamt jährlich Bericht."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Organisationen, die Pflegefachpersonen beschäftigen sowie Spitäler und Pflegeheime mit Sitz im Kanton Schaffhausen (Einrichtungen) sind verpflichtet, sich angemessen an der praktischen Ausbildung von Pflegefachpersonen ... zu beteiligen. Das Gesundheitsamt legt für jede Einrichtung den Umfang der Ausbildungsverpflichtung pro Kalenderjahr fest."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "Die Einrichtungen sind verpflichtet, dem Gesundheitsamt die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3854,
+      "name": "Einrichtung",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Einrichtungen nach Art. 3 Abs. 1 EG FAP erstatten dem Gesundheitsamt jährlich Bericht."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Organisationen, die Pflegefachpersonen beschäftigen sowie Spitäler und Pflegeheime mit Sitz im Kanton Schaffhausen (Einrichtungen) sind verpflichtet, sich angemessen an der praktischen Ausbildung von Pflegefachpersonen ... zu beteiligen. Das Gesundheitsamt legt für jede Einrichtung den Umfang der Ausbildungsverpflichtung pro Kalenderjahr fest."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "Die Einrichtungen sind verpflichtet, dem Gesundheitsamt die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ]
+   },
+   "zweit": {
+    "felder": [
+     {
+      "id": 7655,
+      "name": "Einrichtung",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Einrichtungen nach Art. 3 Abs. 1 EG FAP erstatten dem Gesundheitsamt jährlich Bericht."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Organisationen, die Pflegefachpersonen beschäftigen sowie Spitäler und Pflegeheime mit Sitz im Kanton Schaffhausen (Einrichtungen) sind verpflichtet, sich angemessen an der praktischen Ausbildung von Pflegefachpersonen ... zu beteiligen. Das Gesundheitsamt legt für jede Einrichtung den Umfang der Ausbildungsverpflichtung pro Kalenderjahr fest."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "Die Einrichtungen sind verpflichtet, dem Gesundheitsamt die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3854,
+      "name": "Einrichtung",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Einrichtungen nach Art. 3 Abs. 1 EG FAP erstatten dem Gesundheitsamt jährlich Bericht."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Organisationen, die Pflegefachpersonen beschäftigen sowie Spitäler und Pflegeheime mit Sitz im Kanton Schaffhausen (Einrichtungen) sind verpflichtet, sich angemessen an der praktischen Ausbildung von Pflegefachpersonen ... zu beteiligen. Das Gesundheitsamt legt für jede Einrichtung den Umfang der Ausbildungsverpflichtung pro Kalenderjahr fest."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "Die Einrichtungen sind verpflichtet, dem Gesundheitsamt die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ],
+    "begruendung": "Eine Angabe: Beide Ausgaben fragen auf dem Blatt «Allgemeine Angaben» (C3) die meldende Einrichtung per Auswahlliste ab. Gleiches Urteil auf beiden Formularen: § 11 Abs. 1 VEG FAP verpflichtet die Einrichtungen nach Art. 3 Abs. 1 EG FAP zum jährlichen Bericht. Art. 3 EG FAP umschreibt die Einrichtungen (Organisationen, die Pflegefachpersonen beschäftigen, Spitäler und Pflegeheime) und legt die Verpflichtung je Einrichtung fest. Art. 9 EG FAP macht die Einrichtung selbst auskunftspflichtig. Art. 9 fehlte bisher nur beim Formular 74 und wird dort ergänzt."
+   }
+  },
+  {
+   "gruppe": "Berichtszeitraum (Kalenderjahr)",
+   "gleiche_angabe": true,
+   "erst": {
+    "gruppe": "Berichtszeitraum (Kalenderjahr)",
+    "gleiche_angabe": true,
+    "begruendung": "Eine Angabe: beide Ausgaben fragen in C4 das Kalenderjahr per Auswahlliste ab. Gleiches Urteil: § 11 Abs. 5 VEG FAP knüpft die Frist an den Berichtszeitraum, Art. 3 Abs. 2 EG FAP legt die Verpflichtung pro Kalenderjahr fest, Art. 9 EG FAP verlangt die Daten jährlich. Art. 9 wird beim Formular 74 ergänzt.",
+    "felder": [
+     {
+      "id": 7656,
+      "name": "Berichtszeitraum (Kalenderjahr)",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Der Bericht ist bis zum 31. März des auf den Berichtszeitraum folgenden Kalenderjahres beim Gesundheitsamt einzureichen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Das Gesundheitsamt legt für jede Einrichtung den Umfang der Ausbildungsverpflichtung pro Kalenderjahr fest."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3855,
+      "name": "Berichtszeitraum (Kalenderjahr)",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Der Bericht ist bis zum 31. März des auf den Berichtszeitraum folgenden Kalenderjahres beim Gesundheitsamt einzureichen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Das Gesundheitsamt legt für jede Einrichtung den Umfang der Ausbildungsverpflichtung pro Kalenderjahr fest."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ]
+   },
+   "zweit": {
+    "felder": [
+     {
+      "id": 7656,
+      "name": "Berichtszeitraum (Kalenderjahr)",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Der Bericht ist bis zum 31. März des auf den Berichtszeitraum folgenden Kalenderjahres beim Gesundheitsamt einzureichen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Das Gesundheitsamt legt für jede Einrichtung den Umfang der Ausbildungsverpflichtung pro Kalenderjahr fest."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3855,
+      "name": "Berichtszeitraum (Kalenderjahr)",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Der Bericht ist bis zum 31. März des auf den Berichtszeitraum folgenden Kalenderjahres beim Gesundheitsamt einzureichen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Das Gesundheitsamt legt für jede Einrichtung den Umfang der Ausbildungsverpflichtung pro Kalenderjahr fest."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ],
+    "begruendung": "Eine Angabe: Beide Ausgaben fragen in C4 das Kalenderjahr per Auswahlliste ab. Gleiches Urteil: § 11 Abs. 5 VEG FAP knüpft die Frist an den Berichtszeitraum, Art. 3 Abs. 2 EG FAP legt die Verpflichtung pro Kalenderjahr fest, und Art. 9 EG FAP verlangt die Daten jährlich. Art. 9 wird beim Formular 74 ergänzt."
+   }
+  },
+  {
+   "gruppe": "Personalbestand Pflegefachpersonen FH/HF",
+   "gleiche_angabe": false,
+   "erst": {
+    "gruppe": "Personalbestand Pflegefachpersonen FH/HF",
+    "gleiche_angabe": false,
+    "begruendung": "Gleicher Block mit unterschiedlichem Inhalt. Gemeinsam ist die Zahl der VZÄ Pflege FH/HF. Spitäler melden zusätzlich die abzugsfähigen VZÄ (ohne Pflegeaufgaben, sonstige Lernbegleitung, Funktion) für den Ist-Wert nach § 5 Abs. 1 Ziff. 1 VEG FAP. Die Spitex meldet dazu «VZÄ gesamt» und «Anzahl geleistete KLV-Stunden», weil ihr Ist-Wert nach § 5 Abs. 1 Ziff. 2 aus den KLV-Stunden folgt. Gemeinsame Belege auf beiden: § 5 und § 11 Abs. 2 lit. d VEG FAP, Art. 4 und Art. 9 EG FAP. Nur bei der Spitex bleiben, weil formularspezifisch: § 10 Abs. 2 VEG FAP (Anteil über 50 Prozent, nur mit «VZÄ gesamt» berechenbar), Art. 8 AbPG und § 27 AbPV (KLV-Stunden als erbrachte Leistungen, die von Spitex-Organisationen gemeldet werden; AbPG und AbPV gelten nicht für Spitäler, und die AbPV ist das von der DVSH für Service 513 genannte Recht).",
+    "felder": [
+     {
+      "id": 7657,
+      "name": "Personalbestand und KLV-Stunden im Berichtsjahr",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Es werden insbesondere die folgenden Informationen erhoben: ... d) Anzahl VZÄ pro Bildungsabschluss"
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 5",
+        "beleg": "2. Organisationen, die Pflegefachpersonen beschäftigen (Spitex-Organisationen): Anzahl der gemäss ... KLV zulasten der OKP abgerechneten Stunden geteilt durch 1'000 Stunden. ... Bei der Ermittlung der VZÄ wird kaufmännisch auf eine Nachkommastelle gerundet. Bei der Ermittlung der KLV-Stunden wird kaufmännisch auf volle Stunden gerundet."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 10",
+        "beleg": "Abs. 1 gilt nicht für Einrichtungen mit mehr als 50 Prozent der Mitarbeitenden mit Bildungsabschlüssen gemäss Art. 1 Abs. 2 EG FAP respektive Art. 8 GesBAV."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 4",
+        "beleg": "Der Regierungsrat legt die Kriterien für die Berechnung der Ausbildungskapazitäten der Einrichtungen fest. Er stützt sich dabei insbesondere auf die Anzahl der Angestellten, die Struktur und das Leistungsangebot der Einrichtungen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "Die Einrichtungen sind verpflichtet, dem Gesundheitsamt die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen."
+       },
+       {
+        "cref": "SHR 813.500",
+        "article_no": "Art. 8",
+        "beleg": "Heime und Organisationen, die unter Beizug von Kostenbeiträgen der bundesrechtlichen Sozialversicherungen, des Kantons oder der Gemeinden finanziert werden, haben dem Kanton jährlich über die erbrachten Leistungen ... zu berichten."
+       },
+       {
+        "cref": "SHR 813.501",
+        "article_no": "§ 27",
+        "beleg": "Pflegeheime, Organisationen der Hilfe und Pflege zu Hause ... stellen dem Gesundheitsamt nach dessen Weisungen folgende Unterlagen zu: ... b) Statistik der erbrachten Leistungen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3856,
+      "name": "Personalbestand Pflegefachpersonen FH/HF",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Es werden insbesondere die folgenden Informationen erhoben: ... d) Anzahl VZÄ pro Bildungsabschluss"
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 5",
+        "beleg": "1. Spitäler und Pflegeheime: Anzahl aller Vollzeitäquivalente (VZÄ) von Mitarbeitenden mit Abschluss in dem Bildungsgang, für den ein Vorgabewert festgelegt wird. ... c) Nicht einberechnet wird Personal in Funktionsbereichen ohne praktischen Bezug zu den Lernfeldern der Ausbildung oder mit sonstigen, im Umfang vergleichbaren Ausbildungstätigkeiten auf der gleichen Bildungsstufe."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 4",
+        "beleg": "Der Regierungsrat legt die Kriterien für die Berechnung der Ausbildungskapazitäten der Einrichtungen fest. Er stützt sich dabei insbesondere auf die Anzahl der Angestellten, die Struktur und das Leistungsangebot der Einrichtungen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "Die Einrichtungen sind verpflichtet, dem Gesundheitsamt die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ]
+   },
+   "zweit": {
+    "felder": [
+     {
+      "id": 7657,
+      "name": "Personalbestand und KLV-Stunden im Berichtsjahr",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Es werden insbesondere die folgenden Informationen erhoben: ... d) Anzahl VZÄ pro Bildungsabschluss"
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 5",
+        "beleg": "2. Organisationen, die Pflegefachpersonen beschäftigen (Spitex-Organisationen): Anzahl der gemäss ... KLV zulasten der OKP abgerechneten Stunden geteilt durch 1'000 Stunden. ... Bei der Ermittlung der VZÄ wird kaufmännisch auf eine Nachkommastelle gerundet. Bei der Ermittlung der KLV-Stunden wird kaufmännisch auf volle Stunden gerundet."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 10",
+        "beleg": "Abs. 1 gilt nicht für Einrichtungen mit mehr als 50 Prozent der Mitarbeitenden mit Bildungsabschlüssen gemäss Art. 1 Abs. 2 EG FAP respektive Art. 8 GesBAV."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 4",
+        "beleg": "Der Regierungsrat legt die Kriterien für die Berechnung der Ausbildungskapazitäten der Einrichtungen fest. Er stützt sich dabei insbesondere auf die Anzahl der Angestellten, die Struktur und das Leistungsangebot der Einrichtungen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "Die Einrichtungen sind verpflichtet, dem Gesundheitsamt die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen."
+       },
+       {
+        "cref": "SHR 813.500",
+        "article_no": "Art. 8",
+        "beleg": "Heime und Organisationen, die unter Beizug von Kostenbeiträgen der bundesrechtlichen Sozialversicherungen, des Kantons oder der Gemeinden finanziert werden, haben dem Kanton jährlich über die erbrachten Leistungen ... zu berichten."
+       },
+       {
+        "cref": "SHR 813.501",
+        "article_no": "§ 27",
+        "beleg": "Pflegeheime, Organisationen der Hilfe und Pflege zu Hause ... stellen dem Gesundheitsamt nach dessen Weisungen folgende Unterlagen zu: ... b) Statistik der erbrachten Leistungen"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3856,
+      "name": "Personalbestand Pflegefachpersonen FH/HF",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Es werden insbesondere die folgenden Informationen erhoben: ... d) Anzahl VZÄ pro Bildungsabschluss"
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 5",
+        "beleg": "1. Spitäler und Pflegeheime: Anzahl aller Vollzeitäquivalente (VZÄ) von Mitarbeitenden mit Abschluss in dem Bildungsgang, für den ein Vorgabewert festgelegt wird. ... c) Nicht einberechnet wird Personal in Funktionsbereichen ohne praktischen Bezug zu den Lernfeldern der Ausbildung oder mit sonstigen, im Umfang vergleichbaren Ausbildungstätigkeiten auf der gleichen Bildungsstufe."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 4",
+        "beleg": "Der Regierungsrat legt die Kriterien für die Berechnung der Ausbildungskapazitäten der Einrichtungen fest. Er stützt sich dabei insbesondere auf die Anzahl der Angestellten, die Struktur und das Leistungsangebot der Einrichtungen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "Die Einrichtungen sind verpflichtet, dem Gesundheitsamt die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ],
+    "begruendung": "Derselbe Block mit formularspezifischem Inhalt, daher nicht dieselbe Angabe. Gemeinsam ist die Zahl der VZÄ Pflege FH/HF. Spitäler melden zusätzlich die nicht einzurechnenden VZÄ (ohne Pflegeaufgaben, sonstige Lernbegleitung, Funktion) für den Ist-Wert nach § 5 Abs. 1 Ziff. 1 lit. c VEG FAP. Die Spitex meldet dazu «VZÄ gesamt» und «Anzahl geleistete KLV-Stunden», weil ihr Ist-Wert nach § 5 Abs. 1 Ziff. 2 aus den KLV-Stunden folgt. Gemeinsame Belege auf beiden Formularen: § 5 und § 11 Abs. 2 lit. d VEG FAP, Art. 4 und Art. 9 EG FAP. Nur bei der Spitex, weil formularspezifisch: § 10 Abs. 2 VEG FAP (Anteil über 50 Prozent, nur mit «VZÄ gesamt» berechenbar) sowie Art. 8 AbPG und § 27 Abs. 1 lit. b AbPV (KLV-Stunden als erbrachte Leistungen). Art. 8 AbPG erfasst nur Heime und Organisationen. § 27 AbPV erfasst nur Pflegeheime, Organisationen der Hilfe und Pflege zu Hause und selbständige Pflegefachpersonen. Spitäler fallen unter keine der beiden Bestimmungen, und die Spital-Ausgabe fragt keine KLV-Stunden ab. Die AbPV ist zudem das Recht, das die DVSH für Service 513 nennt."
+   }
+  },
+  {
+   "gruppe": "Ausbildungsverträge Pflegefachpersonen HF",
+   "gleiche_angabe": true,
+   "erst": {
+    "gruppe": "Ausbildungsverträge Pflegefachpersonen HF",
+    "gleiche_angabe": true,
+    "begruendung": "Eine Angabe: identische Spalten in beiden Ausgaben (beginnende Verträge regulär/verkürzt, abgebrochene oder nicht angetretene Verträge, geplante Praktikumswochen nach Abbruch, die laut Formular als Gesuch nach § 13 Abs. 3 VEG FAP gelten, Name der Einrichtung im Verbund). Gleiches Urteil: Art. 9 EG FAP und § 11 Abs. 1 VEG FAP (Bericht in der vom Gesundheitsamt festgelegten Art), § 13 VEG FAP (Abbruch und Nichtantritt als begründete Fälle, Gesuch zeitgleich mit dem Bericht), Art. 8 Abs. 3 EG FAP (Gesuch um Verzicht) und Art. 3 Abs. 4 EG FAP (Erfüllung durch andere Einrichtungen, daher der Name der Vertragseinrichtung). Beim Formular 74 werden § 11, Art. 8 und Art. 3 ergänzt.",
+    "felder": [
+     {
+      "id": 7658,
+      "name": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+      "cites": [
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "Die Einrichtungen sind verpflichtet, dem Gesundheitsamt die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Einrichtungen nach Art. 3 Abs. 1 EG FAP erstatten dem Gesundheitsamt jährlich Bericht. Das Gesundheitsamt legt die Art und Weise der Berichterstattung fest."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 13",
+        "beleg": "a) Die auszubildende Person kündigt den Ausbildungsvertrag kurz vor Beginn der Ausbildung und es kann kein Ersatz gefunden werden b) Die auszubildende Person bricht die Ausbildung ab ... Ein Gesuch um Verzicht auf die Erhebung von Ersatzgaben ist zeitgleich mit dem jährlichen Bericht nach § 11 einzureichen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 8",
+        "beleg": "Auf Gesuch hin kann in begründeten Fällen die Ersatzabgabe reduziert oder ganz auf sie verzichtet werden."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Die Einrichtungen können die Ausbildungsverpflichtung selbst oder durch im Kanton Schaffhausen gelegene Einrichtungen erfüllen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3857,
+      "name": "Ausbildungsverträge Pflege Höhere Fachschule (HF)",
+      "cites": [
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "Die Einrichtungen sind verpflichtet, dem Gesundheitsamt die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Einrichtungen nach Art. 3 Abs. 1 EG FAP erstatten dem Gesundheitsamt jährlich Bericht. Das Gesundheitsamt legt die Art und Weise der Berichterstattung fest."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 13",
+        "beleg": "a) Die auszubildende Person kündigt den Ausbildungsvertrag kurz vor Beginn der Ausbildung und es kann kein Ersatz gefunden werden b) Die auszubildende Person bricht die Ausbildung ab ... Ein Gesuch um Verzicht auf die Erhebung von Ersatzgaben ist zeitgleich mit dem jährlichen Bericht nach § 11 einzureichen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 8",
+        "beleg": "Auf Gesuch hin kann in begründeten Fällen die Ersatzabgabe reduziert oder ganz auf sie verzichtet werden."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Die Einrichtungen können die Ausbildungsverpflichtung selbst oder durch im Kanton Schaffhausen gelegene Einrichtungen erfüllen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ]
+   },
+   "zweit": {
+    "felder": [
+     {
+      "id": 7658,
+      "name": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+      "cites": [
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "Die Einrichtungen sind verpflichtet, dem Gesundheitsamt die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Einrichtungen nach Art. 3 Abs. 1 EG FAP erstatten dem Gesundheitsamt jährlich Bericht. Das Gesundheitsamt legt die Art und Weise der Berichterstattung fest."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 13",
+        "beleg": "a) Die auszubildende Person kündigt den Ausbildungsvertrag kurz vor Beginn der Ausbildung und es kann kein Ersatz gefunden werden b) Die auszubildende Person bricht die Ausbildung ab ... Ein Gesuch um Verzicht auf die Erhebung von Ersatzgaben ist zeitgleich mit dem jährlichen Bericht nach § 11 einzureichen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 8",
+        "beleg": "Auf Gesuch hin kann in begründeten Fällen die Ersatzabgabe reduziert oder ganz auf sie verzichtet werden."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Die Einrichtungen können die Ausbildungsverpflichtung selbst oder durch im Kanton Schaffhausen gelegene Einrichtungen erfüllen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3857,
+      "name": "Ausbildungsverträge Pflege Höhere Fachschule (HF)",
+      "cites": [
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "Die Einrichtungen sind verpflichtet, dem Gesundheitsamt die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Einrichtungen nach Art. 3 Abs. 1 EG FAP erstatten dem Gesundheitsamt jährlich Bericht. Das Gesundheitsamt legt die Art und Weise der Berichterstattung fest."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 13",
+        "beleg": "a) Die auszubildende Person kündigt den Ausbildungsvertrag kurz vor Beginn der Ausbildung und es kann kein Ersatz gefunden werden b) Die auszubildende Person bricht die Ausbildung ab ... Ein Gesuch um Verzicht auf die Erhebung von Ersatzgaben ist zeitgleich mit dem jährlichen Bericht nach § 11 einzureichen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 8",
+        "beleg": "Auf Gesuch hin kann in begründeten Fällen die Ersatzabgabe reduziert oder ganz auf sie verzichtet werden."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Die Einrichtungen können die Ausbildungsverpflichtung selbst oder durch im Kanton Schaffhausen gelegene Einrichtungen erfüllen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ],
+    "begruendung": "Eine Angabe: Beide Ausgaben drucken dieselben Spalten. Das sind beginnende Verträge regulär und verkürzt, abgebrochene oder nicht angetretene Verträge, die geplanten Praktikumswochen nach Abbruch (laut Formular ein Gesuch nach § 13 Abs. 3 VEG FAP) und der Name der Einrichtung im Verbund. Gleiches Urteil: Art. 9 EG FAP und § 11 Abs. 1 VEG FAP (Bericht in der Art, die das Gesundheitsamt festlegt), § 13 VEG FAP (Abbruch und Nichtantritt als begründete Fälle, Gesuch zeitgleich mit dem Bericht), Art. 8 Abs. 3 EG FAP (Gesuch um Verzicht) und Art. 3 Abs. 4 EG FAP (Erfüllung durch andere Einrichtungen, daher der Name der Vertragseinrichtung). Beim Formular 74 werden § 11, Art. 8 und Art. 3 ergänzt."
+   }
+  },
+  {
+   "gruppe": "Ausbildungsleistung Pflegefachpersonen HF",
+   "gleiche_angabe": true,
+   "erst": {
+    "gruppe": "Ausbildungsleistung Pflegefachpersonen HF",
+    "gleiche_angabe": true,
+    "begruendung": "Eine Angabe: identische Spalten (selbst, für andere und durch andere erbrachte praktische Ausbildungswochen HF mit den Namen der beteiligten Einrichtungen). Gleiches kantonales Urteil: § 11 Abs. 2 lit. a–c VEG FAP nennt genau diese drei Grössen; § 12 (Untererfüllung) und § 14 (Übererfüllung) knüpfen an die gemeldete Ausbildungsleistung an; § 17 bemisst die Beiträge pro Ausbildungswoche nach dem Bericht; Art. 3 EG FAP (Erfüllung durch andere Einrichtungen, Anrechnung der tatsächlichen Ausbildungsleistung) und Art. 9 EG FAP. Ergänzt werden § 14 auf beiden Formularen und § 12 beim Formular 74. Der KVG-Beleg bleibt formularspezifisch, weil er von der Art der Einrichtung abhängt: Art. 36a Abs. 3 KVG gilt für Organisationen nach Art. 35 Abs. 2 lit. dbis (Spitex), Art. 39 Abs. 1bis KVG für Spitäler.",
+    "felder": [
+     {
+      "id": 7659,
+      "name": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "a) Zur Erfüllung des eigenen Vorgabewerts selbst erbrachte Ausbildungsleistungen b) Erbrachte Ausbildungsleistungen für Dritte c) Erbrachte Ausbildungsleistungen durch Dritte"
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 12",
+        "beleg": "Ist die im jährlichen Bericht nach § 11 gemeldete Ausbildungsleistung kleiner als der nach § 4 berechnete Vorgabewert (Untererfüllung), ist eine Ersatzabgabe zu entrichten."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 14",
+        "beleg": "Ist die im jährlichen Bericht nach § 11 gemeldete Ausbildungsleistung höher als der nach § 4 berechnete Vorgabewert, liegt eine Übererfüllung vor."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 17",
+        "beleg": "Der Pauschalbetrag nach Art. 6 Abs. 1 EG FAP beträgt Fr. 450.-- pro praktischer Ausbildungswoche und auszubildender Person. Das Gesundheitsamt gewährt die Beiträge jährlich und nach Massgabe des Berichts nach § 11"
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Die Einrichtungen können die Ausbildungsverpflichtung selbst oder durch im Kanton Schaffhausen gelegene Einrichtungen erfüllen; die Differenz zwischen der tatsächlichen Ausbildungsleistung und der festgelegten Ausbildungsverpflichtung"
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen"
+       },
+       {
+        "cref": "SR 832.10",
+        "article_no": "Art. 36a",
+        "beleg": "Die Zulassung der Organisationen nach Artikel 35 Absatz 2 Buchstabe dbis setzt einen kantonalen Leistungsauftrag voraus. Der Kanton legt im Leistungsauftrag insbesondere die zu erbringenden Ausbildungsleistungen fest"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3858,
+      "name": "Ausbildungsleistung Pflege HF (praktische Ausbildungswochen)",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "a) Zur Erfüllung des eigenen Vorgabewerts selbst erbrachte Ausbildungsleistungen b) Erbrachte Ausbildungsleistungen für Dritte c) Erbrachte Ausbildungsleistungen durch Dritte"
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 12",
+        "beleg": "Ist die im jährlichen Bericht nach § 11 gemeldete Ausbildungsleistung kleiner als der nach § 4 berechnete Vorgabewert (Untererfüllung), ist eine Ersatzabgabe zu entrichten."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 14",
+        "beleg": "Ist die im jährlichen Bericht nach § 11 gemeldete Ausbildungsleistung höher als der nach § 4 berechnete Vorgabewert, liegt eine Übererfüllung vor."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 17",
+        "beleg": "Der Pauschalbetrag nach Art. 6 Abs. 1 EG FAP beträgt Fr. 450.-- pro praktischer Ausbildungswoche und auszubildender Person. Das Gesundheitsamt gewährt die Beiträge jährlich und nach Massgabe des Berichts nach § 11"
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Die Einrichtungen können die Ausbildungsverpflichtung selbst oder durch im Kanton Schaffhausen gelegene Einrichtungen erfüllen; die Differenz zwischen der tatsächlichen Ausbildungsleistung und der festgelegten Ausbildungsverpflichtung"
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen"
+       },
+       {
+        "cref": "SR 832.10",
+        "article_no": "Art. 39",
+        "beleg": "Der Kanton legt im Leistungsauftrag nach Absatz 1 Buchstabe e insbesondere die zu erbringenden Ausbildungsleistungen im Bereich der praktischen Ausbildung von Pflegefachpersonen fest."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ]
+   },
+   "zweit": {
+    "felder": [
+     {
+      "id": 7659,
+      "name": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "a) Zur Erfüllung des eigenen Vorgabewerts selbst erbrachte Ausbildungsleistungen b) Erbrachte Ausbildungsleistungen für Dritte c) Erbrachte Ausbildungsleistungen durch Dritte"
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 12",
+        "beleg": "Ist die im jährlichen Bericht nach § 11 gemeldete Ausbildungsleistung kleiner als der nach § 4 berechnete Vorgabewert (Untererfüllung), ist eine Ersatzabgabe zu entrichten."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 14",
+        "beleg": "Ist die im jährlichen Bericht nach § 11 gemeldete Ausbildungsleistung höher als der nach § 4 berechnete Vorgabewert, liegt eine Übererfüllung vor."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 17",
+        "beleg": "Der Pauschalbetrag nach Art. 6 Abs. 1 EG FAP beträgt Fr. 450.-- pro praktischer Ausbildungswoche und auszubildender Person. Das Gesundheitsamt gewährt die Beiträge jährlich und nach Massgabe des Berichts nach § 11"
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "die Differenz zwischen der tatsächlichen Ausbildungsleistung und der festgelegten Ausbildungsverpflichtung ... Die Einrichtungen können die Ausbildungsverpflichtung selbst oder durch im Kanton Schaffhausen gelegene Einrichtungen erfüllen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich ... zur Verfügung zu stellen"
+       },
+       {
+        "cref": "SR 832.10",
+        "article_no": "Art. 36a",
+        "beleg": "Die Zulassung der Organisationen nach Artikel 35 Absatz 2 Buchstabe dbis setzt einen kantonalen Leistungsauftrag voraus. Der Kanton legt im Leistungsauftrag insbesondere die zu erbringenden Ausbildungsleistungen fest"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3858,
+      "name": "Ausbildungsleistung Pflege HF (praktische Ausbildungswochen)",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "a) Zur Erfüllung des eigenen Vorgabewerts selbst erbrachte Ausbildungsleistungen b) Erbrachte Ausbildungsleistungen für Dritte c) Erbrachte Ausbildungsleistungen durch Dritte"
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 12",
+        "beleg": "Ist die im jährlichen Bericht nach § 11 gemeldete Ausbildungsleistung kleiner als der nach § 4 berechnete Vorgabewert (Untererfüllung), ist eine Ersatzabgabe zu entrichten."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 14",
+        "beleg": "Ist die im jährlichen Bericht nach § 11 gemeldete Ausbildungsleistung höher als der nach § 4 berechnete Vorgabewert, liegt eine Übererfüllung vor."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 17",
+        "beleg": "Der Pauschalbetrag nach Art. 6 Abs. 1 EG FAP beträgt Fr. 450.-- pro praktischer Ausbildungswoche und auszubildender Person. Das Gesundheitsamt gewährt die Beiträge jährlich und nach Massgabe des Berichts nach § 11"
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "die Differenz zwischen der tatsächlichen Ausbildungsleistung und der festgelegten Ausbildungsverpflichtung ... Die Einrichtungen können die Ausbildungsverpflichtung selbst oder durch im Kanton Schaffhausen gelegene Einrichtungen erfüllen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich ... zur Verfügung zu stellen"
+       },
+       {
+        "cref": "SR 832.10",
+        "article_no": "Art. 39",
+        "beleg": "Der Kanton legt im Leistungsauftrag nach Absatz 1 Buchstabe e insbesondere die zu erbringenden Ausbildungsleistungen im Bereich der praktischen Ausbildung von Pflegefachpersonen fest."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ],
+    "begruendung": "Eine Angabe: Beide Ausgaben drucken dieselben Spalten, nämlich die selbst, für andere und durch andere erbrachten praktischen Ausbildungswochen HF mit den Namen der beteiligten Einrichtungen. Gleiches kantonales Urteil: § 11 Abs. 2 lit. a–c VEG FAP nennt genau diese drei Grössen. § 12 (Untererfüllung) und § 14 (Übererfüllung) knüpfen an die gemeldete Ausbildungsleistung an. § 17 bemisst die Beiträge pro Ausbildungswoche nach dem Bericht. Dazu kommen Art. 3 EG FAP (Anrechnung der tatsächlichen Ausbildungsleistung nach Abs. 3, Erfüllung durch andere Einrichtungen nach Abs. 4) und Art. 9 EG FAP. Ergänzt werden § 14 auf beiden Formularen und § 12 beim Formular 74. Der KVG-Beleg bleibt formularspezifisch, weil er von der Art der Einrichtung abhängt: Art. 36a Abs. 3 KVG gilt für Organisationen nach Art. 35 Abs. 2 lit. dbis (Organisationen, die Pflegefachpersonen beschäftigen, also die Spitex), Art. 39 Abs. 1bis KVG gilt für Spitäler auf der Spitalliste (Auswahlliste von Formular 74: SSH, Belair)."
+   }
+  },
+  {
+   "gruppe": "Praktikumsverträge Pflegefachpersonen FH",
+   "gleiche_angabe": true,
+   "erst": {
+    "gruppe": "Praktikumsverträge Pflegefachpersonen FH",
+    "gleiche_angabe": true,
+    "begruendung": "Eine Angabe: identische Spalten in beiden Ausgaben (beginnende Praktikumsvereinbarungen FH, abgebrochene oder nicht angetretene Praktika und Verträge, geplante Praktikumswochen nach Abbruch als Gesuch nach § 13 Abs. 3 VEG FAP, Name der Einrichtung). Die schmaleren Teilfelder von 3859 in der Datenbank ändern nichts daran, dass das Formular 74 dieselben Spalten druckt. Gleiches Urteil wie bei den HF-Verträgen: Art. 9 EG FAP, § 11 Abs. 1 VEG FAP, § 13 VEG FAP, Art. 8 Abs. 3 EG FAP und Art. 3 Abs. 4 EG FAP. Beim Formular 74 werden § 11, Art. 8 und Art. 3 ergänzt.",
+    "felder": [
+     {
+      "id": 7660,
+      "name": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+      "cites": [
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "Die Einrichtungen sind verpflichtet, dem Gesundheitsamt die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Einrichtungen nach Art. 3 Abs. 1 EG FAP erstatten dem Gesundheitsamt jährlich Bericht. Das Gesundheitsamt legt die Art und Weise der Berichterstattung fest."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 13",
+        "beleg": "a) Die auszubildende Person kündigt den Ausbildungsvertrag kurz vor Beginn der Ausbildung und es kann kein Ersatz gefunden werden b) Die auszubildende Person bricht die Ausbildung ab ... Ein Gesuch um Verzicht auf die Erhebung von Ersatzgaben ist zeitgleich mit dem jährlichen Bericht nach § 11 einzureichen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 8",
+        "beleg": "Auf Gesuch hin kann in begründeten Fällen die Ersatzabgabe reduziert oder ganz auf sie verzichtet werden."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Die Einrichtungen können die Ausbildungsverpflichtung selbst oder durch im Kanton Schaffhausen gelegene Einrichtungen erfüllen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3859,
+      "name": "Praktikumsverträge Pflege Fachhochschule (FH)",
+      "cites": [
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "Die Einrichtungen sind verpflichtet, dem Gesundheitsamt die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Einrichtungen nach Art. 3 Abs. 1 EG FAP erstatten dem Gesundheitsamt jährlich Bericht. Das Gesundheitsamt legt die Art und Weise der Berichterstattung fest."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 13",
+        "beleg": "a) Die auszubildende Person kündigt den Ausbildungsvertrag kurz vor Beginn der Ausbildung und es kann kein Ersatz gefunden werden b) Die auszubildende Person bricht die Ausbildung ab ... Ein Gesuch um Verzicht auf die Erhebung von Ersatzgaben ist zeitgleich mit dem jährlichen Bericht nach § 11 einzureichen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 8",
+        "beleg": "Auf Gesuch hin kann in begründeten Fällen die Ersatzabgabe reduziert oder ganz auf sie verzichtet werden."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Die Einrichtungen können die Ausbildungsverpflichtung selbst oder durch im Kanton Schaffhausen gelegene Einrichtungen erfüllen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ]
+   },
+   "zweit": {
+    "felder": [
+     {
+      "id": 7660,
+      "name": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+      "cites": [
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "Die Einrichtungen sind verpflichtet, dem Gesundheitsamt die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Einrichtungen nach Art. 3 Abs. 1 EG FAP erstatten dem Gesundheitsamt jährlich Bericht. Das Gesundheitsamt legt die Art und Weise der Berichterstattung fest."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 13",
+        "beleg": "a) Die auszubildende Person kündigt den Ausbildungsvertrag kurz vor Beginn der Ausbildung und es kann kein Ersatz gefunden werden b) Die auszubildende Person bricht die Ausbildung ab ... Ein Gesuch um Verzicht auf die Erhebung von Ersatzgaben ist zeitgleich mit dem jährlichen Bericht nach § 11 einzureichen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 8",
+        "beleg": "Auf Gesuch hin kann in begründeten Fällen die Ersatzabgabe reduziert oder ganz auf sie verzichtet werden."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Die Einrichtungen können die Ausbildungsverpflichtung selbst oder durch im Kanton Schaffhausen gelegene Einrichtungen erfüllen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3859,
+      "name": "Praktikumsverträge Pflege Fachhochschule (FH)",
+      "cites": [
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "Die Einrichtungen sind verpflichtet, dem Gesundheitsamt die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Einrichtungen nach Art. 3 Abs. 1 EG FAP erstatten dem Gesundheitsamt jährlich Bericht. Das Gesundheitsamt legt die Art und Weise der Berichterstattung fest."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 13",
+        "beleg": "a) Die auszubildende Person kündigt den Ausbildungsvertrag kurz vor Beginn der Ausbildung und es kann kein Ersatz gefunden werden b) Die auszubildende Person bricht die Ausbildung ab ... Ein Gesuch um Verzicht auf die Erhebung von Ersatzgaben ist zeitgleich mit dem jährlichen Bericht nach § 11 einzureichen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 8",
+        "beleg": "Auf Gesuch hin kann in begründeten Fällen die Ersatzabgabe reduziert oder ganz auf sie verzichtet werden."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Die Einrichtungen können die Ausbildungsverpflichtung selbst oder durch im Kanton Schaffhausen gelegene Einrichtungen erfüllen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ],
+    "begruendung": "Eine Angabe: Beide Ausgaben drucken dieselben Spalten. Das sind beginnende Praktikumsvereinbarungen FH, abgebrochene oder nicht angetretene Praktika und Verträge, die geplanten Praktikumswochen nach Abbruch (als Gesuch nach § 13 Abs. 3 VEG FAP) und der Name der Einrichtung. In der Datenbank hat 3859 weniger Teilfelder, doch Formular 74 druckt dieselben Spalten W–AA. Gleiches Urteil wie bei den HF-Verträgen: Art. 9 EG FAP, § 11 Abs. 1 VEG FAP, § 13 VEG FAP, Art. 8 Abs. 3 EG FAP und Art. 3 Abs. 4 EG FAP. Beim Formular 74 werden § 11, Art. 8 und Art. 3 ergänzt."
+   }
+  },
+  {
+   "gruppe": "Ausbildungsleistung Pflegefachpersonen FH",
+   "gleiche_angabe": true,
+   "erst": {
+    "gruppe": "Ausbildungsleistung Pflegefachpersonen FH",
+    "gleiche_angabe": true,
+    "begruendung": "Eine Angabe: identische Spalten (selbst, für andere und durch andere erbrachte praktische Ausbildungswochen FH mit den Namen der beteiligten Einrichtungen). Gleiches kantonales Urteil wie bei HF: § 11 Abs. 2 lit. a–c, § 12, § 14 und § 17 VEG FAP sowie Art. 3 und Art. 9 EG FAP. Ergänzt werden § 14 auf beiden Formularen und § 12 beim Formular 74. Der KVG-Beleg bleibt formularspezifisch: Art. 36a Abs. 3 KVG für Spitex-Organisationen (Art. 35 Abs. 2 lit. dbis), Art. 39 Abs. 1bis KVG für Spitäler.",
+    "felder": [
+     {
+      "id": 7661,
+      "name": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "a) Zur Erfüllung des eigenen Vorgabewerts selbst erbrachte Ausbildungsleistungen b) Erbrachte Ausbildungsleistungen für Dritte c) Erbrachte Ausbildungsleistungen durch Dritte"
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 12",
+        "beleg": "Ist die im jährlichen Bericht nach § 11 gemeldete Ausbildungsleistung kleiner als der nach § 4 berechnete Vorgabewert (Untererfüllung), ist eine Ersatzabgabe zu entrichten."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 14",
+        "beleg": "Ist die im jährlichen Bericht nach § 11 gemeldete Ausbildungsleistung höher als der nach § 4 berechnete Vorgabewert, liegt eine Übererfüllung vor."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 17",
+        "beleg": "Der Pauschalbetrag nach Art. 6 Abs. 1 EG FAP beträgt Fr. 450.-- pro praktischer Ausbildungswoche und auszubildender Person. Das Gesundheitsamt gewährt die Beiträge jährlich und nach Massgabe des Berichts nach § 11"
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Die Einrichtungen können die Ausbildungsverpflichtung selbst oder durch im Kanton Schaffhausen gelegene Einrichtungen erfüllen; die Differenz zwischen der tatsächlichen Ausbildungsleistung und der festgelegten Ausbildungsverpflichtung"
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen"
+       },
+       {
+        "cref": "SR 832.10",
+        "article_no": "Art. 36a",
+        "beleg": "Die Zulassung der Organisationen nach Artikel 35 Absatz 2 Buchstabe dbis setzt einen kantonalen Leistungsauftrag voraus. Der Kanton legt im Leistungsauftrag insbesondere die zu erbringenden Ausbildungsleistungen fest"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3860,
+      "name": "Ausbildungsleistung Pflege FH (praktische Ausbildungswochen)",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "a) Zur Erfüllung des eigenen Vorgabewerts selbst erbrachte Ausbildungsleistungen b) Erbrachte Ausbildungsleistungen für Dritte c) Erbrachte Ausbildungsleistungen durch Dritte"
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 12",
+        "beleg": "Ist die im jährlichen Bericht nach § 11 gemeldete Ausbildungsleistung kleiner als der nach § 4 berechnete Vorgabewert (Untererfüllung), ist eine Ersatzabgabe zu entrichten."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 14",
+        "beleg": "Ist die im jährlichen Bericht nach § 11 gemeldete Ausbildungsleistung höher als der nach § 4 berechnete Vorgabewert, liegt eine Übererfüllung vor."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 17",
+        "beleg": "Der Pauschalbetrag nach Art. 6 Abs. 1 EG FAP beträgt Fr. 450.-- pro praktischer Ausbildungswoche und auszubildender Person. Das Gesundheitsamt gewährt die Beiträge jährlich und nach Massgabe des Berichts nach § 11"
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "Die Einrichtungen können die Ausbildungsverpflichtung selbst oder durch im Kanton Schaffhausen gelegene Einrichtungen erfüllen; die Differenz zwischen der tatsächlichen Ausbildungsleistung und der festgelegten Ausbildungsverpflichtung"
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich, unentgeltlich und unaufgefordert zur Verfügung zu stellen"
+       },
+       {
+        "cref": "SR 832.10",
+        "article_no": "Art. 39",
+        "beleg": "Der Kanton legt im Leistungsauftrag nach Absatz 1 Buchstabe e insbesondere die zu erbringenden Ausbildungsleistungen im Bereich der praktischen Ausbildung von Pflegefachpersonen fest."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ]
+   },
+   "zweit": {
+    "felder": [
+     {
+      "id": 7661,
+      "name": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "a) Zur Erfüllung des eigenen Vorgabewerts selbst erbrachte Ausbildungsleistungen b) Erbrachte Ausbildungsleistungen für Dritte c) Erbrachte Ausbildungsleistungen durch Dritte"
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 12",
+        "beleg": "Ist die im jährlichen Bericht nach § 11 gemeldete Ausbildungsleistung kleiner als der nach § 4 berechnete Vorgabewert (Untererfüllung), ist eine Ersatzabgabe zu entrichten."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 14",
+        "beleg": "Ist die im jährlichen Bericht nach § 11 gemeldete Ausbildungsleistung höher als der nach § 4 berechnete Vorgabewert, liegt eine Übererfüllung vor."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 17",
+        "beleg": "Der Pauschalbetrag nach Art. 6 Abs. 1 EG FAP beträgt Fr. 450.-- pro praktischer Ausbildungswoche und auszubildender Person. Das Gesundheitsamt gewährt die Beiträge jährlich und nach Massgabe des Berichts nach § 11"
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "die Differenz zwischen der tatsächlichen Ausbildungsleistung und der festgelegten Ausbildungsverpflichtung ... Die Einrichtungen können die Ausbildungsverpflichtung selbst oder durch im Kanton Schaffhausen gelegene Einrichtungen erfüllen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich ... zur Verfügung zu stellen"
+       },
+       {
+        "cref": "SR 832.10",
+        "article_no": "Art. 36a",
+        "beleg": "Die Zulassung der Organisationen nach Artikel 35 Absatz 2 Buchstabe dbis setzt einen kantonalen Leistungsauftrag voraus. Der Kanton legt im Leistungsauftrag insbesondere die zu erbringenden Ausbildungsleistungen fest"
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3860,
+      "name": "Ausbildungsleistung Pflege FH (praktische Ausbildungswochen)",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "a) Zur Erfüllung des eigenen Vorgabewerts selbst erbrachte Ausbildungsleistungen b) Erbrachte Ausbildungsleistungen für Dritte c) Erbrachte Ausbildungsleistungen durch Dritte"
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 12",
+        "beleg": "Ist die im jährlichen Bericht nach § 11 gemeldete Ausbildungsleistung kleiner als der nach § 4 berechnete Vorgabewert (Untererfüllung), ist eine Ersatzabgabe zu entrichten."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 14",
+        "beleg": "Ist die im jährlichen Bericht nach § 11 gemeldete Ausbildungsleistung höher als der nach § 4 berechnete Vorgabewert, liegt eine Übererfüllung vor."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 17",
+        "beleg": "Der Pauschalbetrag nach Art. 6 Abs. 1 EG FAP beträgt Fr. 450.-- pro praktischer Ausbildungswoche und auszubildender Person. Das Gesundheitsamt gewährt die Beiträge jährlich und nach Massgabe des Berichts nach § 11"
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 3",
+        "beleg": "die Differenz zwischen der tatsächlichen Ausbildungsleistung und der festgelegten Ausbildungsverpflichtung ... Die Einrichtungen können die Ausbildungsverpflichtung selbst oder durch im Kanton Schaffhausen gelegene Einrichtungen erfüllen."
+       },
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 9",
+        "beleg": "die für die Ermittlung und die Kontrolle der Ausbildungsverpflichtung erforderlichen Daten jährlich ... zur Verfügung zu stellen"
+       },
+       {
+        "cref": "SR 832.10",
+        "article_no": "Art. 39",
+        "beleg": "Der Kanton legt im Leistungsauftrag nach Absatz 1 Buchstabe e insbesondere die zu erbringenden Ausbildungsleistungen im Bereich der praktischen Ausbildung von Pflegefachpersonen fest."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ],
+    "begruendung": "Eine Angabe: Beide Ausgaben drucken dieselben Spalten, nämlich die selbst, für andere und durch andere erbrachten praktischen Ausbildungswochen FH mit den Namen der beteiligten Einrichtungen. Gleiches kantonales Urteil wie bei HF: § 11 Abs. 2 lit. a–c, § 12, § 14 und § 17 VEG FAP sowie Art. 3 Abs. 3 und 4 und Art. 9 EG FAP. Ergänzt werden § 14 auf beiden Formularen und § 12 beim Formular 74. Der KVG-Beleg bleibt formularspezifisch: Art. 36a Abs. 3 KVG für Organisationen nach Art. 35 Abs. 2 lit. dbis (Spitex), Art. 39 Abs. 1bis KVG für Spitäler."
+   }
+  },
+  {
+   "gruppe": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe",
+   "gleiche_angabe": true,
+   "erst": {
+    "gruppe": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe",
+    "gleiche_angabe": true,
+    "begruendung": "Eine Angabe: Block «Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe» mit der Anzahl untererfüllter Wochen und der «Begründung der Ausnahme» (Spitex AN/AO, Spitäler AQ/AR). 7662 bildet beides ab, 3861 den Begründungsteil. Die beiden Felder hatten schon dasselbe Urteil, das bestätigt wird: Art. 8 Abs. 3 EG FAP (Verzicht auf Gesuch hin in begründeten Fällen) und § 13 VEG FAP (begründete Fälle, Gesuch zeitgleich mit dem Bericht).",
+    "felder": [
+     {
+      "id": 7662,
+      "name": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe",
+      "cites": [
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 8",
+        "beleg": "Auf Gesuch hin kann in begründeten Fällen die Ersatzabgabe reduziert oder ganz auf sie verzichtet werden."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 13",
+        "beleg": "Als begründete Fälle zur Ausnahme von der Ersatzabgabe im Sinne von Art. 8 Abs. 3 EG FAP gelten insbesondere: ... Ein Gesuch um Verzicht auf die Erhebung von Ersatzgaben ist zeitgleich mit dem jährlichen Bericht nach § 11 einzureichen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3861,
+      "name": "Begründung der Ausnahme / Erläuterung",
+      "cites": [
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 8",
+        "beleg": "Auf Gesuch hin kann in begründeten Fällen die Ersatzabgabe reduziert oder ganz auf sie verzichtet werden."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 13",
+        "beleg": "Als begründete Fälle zur Ausnahme von der Ersatzabgabe im Sinne von Art. 8 Abs. 3 EG FAP gelten insbesondere: ... Ein Gesuch um Verzicht auf die Erhebung von Ersatzgaben ist zeitgleich mit dem jährlichen Bericht nach § 11 einzureichen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ]
+   },
+   "zweit": {
+    "felder": [
+     {
+      "id": 7662,
+      "name": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe",
+      "cites": [
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 8",
+        "beleg": "Auf Gesuch hin kann in begründeten Fällen die Ersatzabgabe reduziert oder ganz auf sie verzichtet werden."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 13",
+        "beleg": "Als begründete Fälle zur Ausnahme von der Ersatzabgabe im Sinne von Art. 8 Abs. 3 EG FAP gelten insbesondere: ... Ein Gesuch um Verzicht auf die Erhebung von Ersatzgaben ist zeitgleich mit dem jährlichen Bericht nach § 11 einzureichen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3861,
+      "name": "Begründung der Ausnahme / Erläuterung",
+      "cites": [
+       {
+        "cref": "SHR 811.100",
+        "article_no": "Art. 8",
+        "beleg": "Auf Gesuch hin kann in begründeten Fällen die Ersatzabgabe reduziert oder ganz auf sie verzichtet werden."
+       },
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 13",
+        "beleg": "Als begründete Fälle zur Ausnahme von der Ersatzabgabe im Sinne von Art. 8 Abs. 3 EG FAP gelten insbesondere: ... Ein Gesuch um Verzicht auf die Erhebung von Ersatzgaben ist zeitgleich mit dem jährlichen Bericht nach § 11 einzureichen."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ],
+    "begruendung": "Eine Angabe: Beide Ausgaben haben den Block «Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe» mit der Anzahl untererfüllter Wochen und der «Begründung der Ausnahme» (Spitex AN/AO, Spitäler AQ/AR). 7662 bildet beides ab, 3861 den Begründungsteil. Die beiden Felder hatten schon dasselbe Urteil, und es wird bestätigt: Art. 8 Abs. 3 EG FAP (Verzicht auf Gesuch hin in begründeten Fällen) und § 13 VEG FAP (begründete Fälle, Gesuch zeitgleich mit dem Bericht). Die Begründung ist ein betrieblicher Umstand der Einrichtung und keine besonders schützenswerte Kategorie."
+   }
+  },
+  {
+   "gruppe": "Personalbestand Sekundarstufe",
+   "gleiche_angabe": true,
+   "erst": {
+    "gruppe": "Personalbestand Sekundarstufe",
+    "gleiche_angabe": true,
+    "begruendung": "Eine Angabe: Auf dem Blatt «Sekundarstufe» fragen beide Ausgaben die «Beschäftigte VZÄ im Berichtsjahr» je Berufsabschluss (AGS EBA, FaBe EFZ, FaGe EFZ) ab. Das bisherige Urteil war schon gleich und wird bestätigt: § 11 Abs. 2 lit. d VEG FAP (VZÄ pro Bildungsabschluss) und § 11 Abs. 4 (Berufsgruppen ohne Ausbildungsverpflichtung). Art. 9 EG FAP greift nicht, weil für die Sekundarstufe keine Ausbildungsverpflichtung besteht.",
+    "felder": [
+     {
+      "id": 7671,
+      "name": "Personalbestand Sekundarstufe",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "d) Anzahl VZÄ pro Bildungsabschluss ... Das Gesundheitsamt kann auch Informationen über Berufsgruppen abfragen, für die keine Ausbildungsverpflichtung besteht."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3862,
+      "name": "Personalbestand Sekundarstufe",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "d) Anzahl VZÄ pro Bildungsabschluss ... Das Gesundheitsamt kann auch Informationen über Berufsgruppen abfragen, für die keine Ausbildungsverpflichtung besteht."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ]
+   },
+   "zweit": {
+    "felder": [
+     {
+      "id": 7671,
+      "name": "Personalbestand Sekundarstufe",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "d) Anzahl VZÄ pro Bildungsabschluss ... Das Gesundheitsamt kann auch Informationen über Berufsgruppen abfragen, für die keine Ausbildungsverpflichtung besteht."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3862,
+      "name": "Personalbestand Sekundarstufe",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "d) Anzahl VZÄ pro Bildungsabschluss ... Das Gesundheitsamt kann auch Informationen über Berufsgruppen abfragen, für die keine Ausbildungsverpflichtung besteht."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ],
+    "begruendung": "Eine Angabe: Auf dem Blatt «Sekundarstufe» fragen beide Ausgaben nur die «Beschäftigte VZÄ im Berichtsjahr» je Berufsabschluss ab (AGS EBA, FaBe EFZ, FaGe EFZ). Das bisherige Urteil war schon gleich und wird bestätigt: § 11 Abs. 2 lit. d VEG FAP (VZÄ pro Bildungsabschluss) und § 11 Abs. 4 (Berufsgruppen ohne Ausbildungsverpflichtung). Art. 9 EG FAP greift nicht, weil für die Sekundarstufe keine Ausbildungsverpflichtung besteht (Art. 3 Abs. 5 EG FAP ist nicht ausgeschöpft)."
+   }
+  },
+  {
+   "gruppe": "Ausbildungsleistung Sekundarstufe",
+   "gleiche_angabe": true,
+   "erst": {
+    "gruppe": "Ausbildungsleistung Sekundarstufe",
+    "gleiche_angabe": true,
+    "begruendung": "Eine Angabe: In beiden Ausgaben gibt es dieselben Spalten E–Q (abgeschlossene Verträge, Lernende nach Lehrjahr, Abschlüsse mit Anschlussbeschäftigung oder Studium, Abbrüche, Grund des Abbruchs). Das bisherige Urteil war schon gleich und wird bestätigt: § 11 Abs. 4 VEG FAP erlaubt dem Gesundheitsamt, Informationen über Berufsgruppen ohne Ausbildungsverpflichtung abzufragen. Der Abbruchgrund ist eine betriebliche Angabe je Bildungsgang und keine besonders schützenswerte Kategorie.",
+    "felder": [
+     {
+      "id": 7672,
+      "name": "Ausbildungsleistung Sekundarstufe",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Das Gesundheitsamt kann auch Informationen über Berufsgruppen abfragen, für die keine Ausbildungsverpflichtung besteht."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3863,
+      "name": "Ausbildungsleistung Sekundarstufe",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Das Gesundheitsamt kann auch Informationen über Berufsgruppen abfragen, für die keine Ausbildungsverpflichtung besteht."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ]
+   },
+   "zweit": {
+    "felder": [
+     {
+      "id": 7672,
+      "name": "Ausbildungsleistung Sekundarstufe",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Das Gesundheitsamt kann auch Informationen über Berufsgruppen abfragen, für die keine Ausbildungsverpflichtung besteht."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 3863,
+      "name": "Ausbildungsleistung Sekundarstufe",
+      "cites": [
+       {
+        "cref": "SHR 811.111",
+        "article_no": "§ 11",
+        "beleg": "Das Gesundheitsamt kann auch Informationen über Berufsgruppen abfragen, für die keine Ausbildungsverpflichtung besteht."
+       }
+      ],
+      "over_collection": false,
+      "basis_typ": null,
+      "basis_begruendung": null,
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ],
+    "begruendung": "Eine Angabe: Beide Ausgaben haben dieselben Spalten E–Q. Das sind abgeschlossene Verträge, Lernende nach Lehrjahr, Abschlüsse mit Anschlussbeschäftigung oder Studium, Abbrüche und der Grund des Abbruchs. Das bisherige Urteil war schon gleich und wird bestätigt: § 11 Abs. 4 VEG FAP erlaubt dem Gesundheitsamt, Informationen über Berufsgruppen ohne Ausbildungsverpflichtung abzufragen. Der Abbruchgrund wird je Bildungsgang als betriebliche Angabe erfragt und ist keine besonders schützenswerte Kategorie."
+   }
+  },
+  {
+   "gruppe": "Kommentarfelder",
+   "gleiche_angabe": true,
+   "erst": {
+    "gruppe": "Kommentarfelder",
+    "gleiche_angabe": true,
+    "begruendung": "Dieselben neun freiwilligen Kommentarfelder in beiden Ausgaben (Personalbestand, Ausbildungsverträge HF, Ausbildungsleistung HF, Praktikumsverträge FH, Ausbildungsleistung FH, Allgemeine Bemerkungen, Gesuch, Beschäftigte und Ausbildungsleistung Sekundarstufe). Formular 74 fasst sie in 3865 zusammen, Formular 602 führt sie einzeln. Gleiches Urteil: keine eingelesene Norm nennt sie, freiwillige Bemerkungsfelder sind immer 'aufgabe'. Die Begründungen sind jetzt gleich gebaut, nämlich als Erläuterung im jährlichen Bericht nach § 11 VEG FAP.",
+    "felder": [
+     {
+      "id": 3865,
+      "name": "Kommentare / Bemerkungen",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwillige Kommentarfelder, mit denen die Einrichtung ihre Personal- und Ausbildungszahlen und das Verzichtsgesuch im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt sie, die Berichtsaufgabe braucht sie.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7664,
+      "name": "Kommentar Personalbestand",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Kommentarfeld, mit dem die Einrichtung ihre Angaben zu VZÄ und KLV-Stunden im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt es, die Berichtsaufgabe braucht es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7665,
+      "name": "Kommentar Ausbildungsverträge HF",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Kommentarfeld, mit dem die Einrichtung ihre Angaben zu den Ausbildungsverträgen HF im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt es, die Berichtsaufgabe braucht es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7666,
+      "name": "Kommentar Ausbildungsleistung HF",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Kommentarfeld, mit dem die Einrichtung ihre Angaben zu den Ausbildungswochen HF im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt es, die Berichtsaufgabe braucht es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7667,
+      "name": "Kommentar Ausbildungsleistung FH",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Kommentarfeld, mit dem die Einrichtung ihre Angaben zu den Praktikumsverträgen FH im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt es, die Berichtsaufgabe braucht es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7668,
+      "name": "Kommentar Ausbildungsleistung Pflege FH",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Kommentarfeld, mit dem die Einrichtung ihre Angaben zu den Ausbildungswochen FH im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt es, die Berichtsaufgabe braucht es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7669,
+      "name": "Kommentar Allgemeine Bemerkungen",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Kommentarfeld, mit dem die Einrichtung die gesamte Ausbildungsleistung FH/HF im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt es, die Berichtsaufgabe braucht es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7670,
+      "name": "Kommentar Gesuch",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Kommentarfeld, mit dem die Einrichtung ihr Gesuch um Verzicht auf die Ersatzabgabe im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt es, die Berichtsaufgabe braucht es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7673,
+      "name": "Kommentar Beschäftigte",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Kommentarfeld, mit dem die Einrichtung ihre Angaben zu den VZÄ auf Sekundarstufe im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt es, die Berichtsaufgabe braucht es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7674,
+      "name": "Kommentar Ausbildungsleistung",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Kommentarfeld, mit dem die Einrichtung ihre Ausbildungsleistung auf Sekundarstufe im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt es, die Berichtsaufgabe braucht es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ]
+   },
+   "zweit": {
+    "felder": [
+     {
+      "id": 3865,
+      "name": "Kommentare / Bemerkungen",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwillige Kommentarfelder, mit denen die Einrichtung ihre Personal- und Ausbildungszahlen und das Verzichtsgesuch im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt sie, die Berichtsaufgabe braucht sie.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7664,
+      "name": "Kommentar Personalbestand",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Kommentarfeld, mit dem die Einrichtung ihre Angaben zu VZÄ und KLV-Stunden im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt es, die Berichtsaufgabe braucht es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7665,
+      "name": "Kommentar Ausbildungsverträge HF",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Kommentarfeld, mit dem die Einrichtung ihre Angaben zu den Ausbildungsverträgen HF im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt es, die Berichtsaufgabe braucht es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7666,
+      "name": "Kommentar Ausbildungsleistung HF",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Kommentarfeld, mit dem die Einrichtung ihre Angaben zu den Ausbildungswochen HF im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt es, die Berichtsaufgabe braucht es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7667,
+      "name": "Kommentar Ausbildungsleistung FH",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Kommentarfeld, mit dem die Einrichtung ihre Angaben zu den Praktikumsverträgen FH im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt es, die Berichtsaufgabe braucht es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7668,
+      "name": "Kommentar Ausbildungsleistung Pflege FH",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Kommentarfeld, mit dem die Einrichtung ihre Angaben zu den Ausbildungswochen FH im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt es, die Berichtsaufgabe braucht es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7669,
+      "name": "Kommentar Allgemeine Bemerkungen",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Kommentarfeld, mit dem die Einrichtung die gesamte Ausbildungsleistung FH/HF im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt es, die Berichtsaufgabe braucht es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7670,
+      "name": "Kommentar Gesuch",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Kommentarfeld, mit dem die Einrichtung ihr Gesuch um Verzicht auf die Ersatzabgabe im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt es, die Berichtsaufgabe braucht es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7673,
+      "name": "Kommentar Beschäftigte",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Kommentarfeld, mit dem die Einrichtung ihre Angaben zu den VZÄ auf Sekundarstufe im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt es, die Berichtsaufgabe braucht es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     },
+     {
+      "id": 7674,
+      "name": "Kommentar Ausbildungsleistung",
+      "cites": [],
+      "over_collection": true,
+      "basis_typ": "aufgabe",
+      "basis_begruendung": "Freiwilliges Kommentarfeld, mit dem die Einrichtung ihre Ausbildungsleistung auf Sekundarstufe im jährlichen Bericht nach § 11 VEG FAP erläutern kann; keine Norm nennt es, die Berichtsaufgabe braucht es.",
+      "sensitiv": null,
+      "sensitiv_beleg": null
+     }
+    ],
+    "begruendung": "Beide Ausgaben haben dieselben neun freiwilligen Kommentarfelder: Personalbestand, Ausbildungsverträge HF, Ausbildungsleistung HF, Praktikumsverträge FH, Ausbildungsleistung FH, Allgemeine Bemerkungen, Gesuch, Beschäftigte und Ausbildungsleistung Sekundarstufe. Formular 74 fasst sie in 3865 zusammen, Formular 602 führt sie einzeln. Gleiches Urteil: Keine eingelesene Norm nennt sie, und freiwillige Bemerkungsfelder sind immer 'aufgabe'. Die Begründungen sind gleich gebaut, nämlich als Erläuterung im jährlichen Bericht nach § 11 VEG FAP."
+   }
+  }
+ ]
+}

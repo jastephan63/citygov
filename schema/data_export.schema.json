@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "data_export.json",
- "description": "Struktur von data_export.json, Version 4.4.0. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
+ "description": "Struktur von data_export.json, Version 4.5.0. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
  "$ref": "#/$defs/datei",
  "$defs": {
   "datei": {
@@ -91,10 +91,7 @@
       "type": "object",
       "properties": {
        "angabe_kennung": {
-        "type": [
-         "string",
-         "null"
-        ],
+        "type": "string",
         "pattern": "^sh:angabe:e(?:CH|SH)-[0-9]{4}:[A-Za-z0-9_.-]+(?::[A-Za-z0-9_]+)?(?:~[0-9]+)?$"
        },
        "begruendung": {
@@ -9872,10 +9869,7 @@
               "type": "string"
              },
              "dvsh_id": {
-              "type": [
-               "integer",
-               "null"
-              ]
+              "type": "null"
              },
              "grund": {
               "type": "string"

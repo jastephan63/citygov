@@ -1,0 +1,1333 @@
+{
+ "hinweis": "Neuerfassung Formular 74 (beide Ausgaben: Spitäler, KVG-Heime) vom 14.12.2026 nach der Endprüfung von Entscheid D513: Erstprüfung und skeptische Zweitprüfung. Geladen ist nur «zweit» (felder/74.json). «ports» ordnet jedes Feld und jeden Teil des alten Wörterbuchs (Felder 3854–3865, Teile 5221–5267) dem neuen Feld oder Teil derselben Angabe zu oder sagt, warum es keinen Nachfolger gibt.",
+ "erst": {
+  "form_id": 74,
+  "data_fields": [
+   {
+    "name": "Einrichtung",
+    "definition": "Name der meldenden Einrichtung, die den jährlichen Bericht einreicht.",
+    "data_type": "enum",
+    "required": true,
+    "allowed_values": [
+     "SSH",
+     "Belair",
+     "Kirchhofplatz",
+     "Emmersberg",
+     "Breite",
+     "Neuhausen",
+     "Thayngen",
+     "La Résidence",
+     "Schönbühl",
+     "Früeling",
+     "Sonnmatt",
+     "Stein am Rhein",
+     "Casa Viva Chiäggi",
+     "Schleitheim",
+     "Ramsen",
+     "Wilchingen",
+     "Frohberg",
+     "Ilgenpark",
+     "Lindli Huus"
+    ],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Berichtszeitraum (Kalenderjahr)",
+    "definition": "Kalenderjahr, auf das sich die Meldung bezieht.",
+    "data_type": "enum",
+    "required": true,
+    "allowed_values": [
+     "2023",
+     "2024",
+     "2025",
+     "2026",
+     "2027",
+     "2028",
+     "2029",
+     "2030",
+     "2031",
+     "2032"
+    ],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+    "definition": "Angaben zum beschäftigten Pflegefachpersonal FH/HF oder gleichwertig in Vollzeitäquivalenten im Berichtsjahr, zu den davon nicht in Pflege und Betreuung tätigen VZÄ je Funktion und zu den für sonstige Lernbegleitung auf der Tertiärstufe eingesetzten VZÄ je Bildungsgang.",
+    "data_type": "composite",
+    "required": true,
+    "allowed_values": [],
+    "subfields": [
+     "Anzahl VZÄ Pflege FH/HF insgesamt",
+     "VZÄ Pflege FH/HF ohne Pflegeaufgaben",
+     "Funktion",
+     "VZÄ für sonstige Lernbegleitung (tertiär)",
+     "Bildungsgang der Lernbegleitung"
+    ],
+    "format": "VZÄ: kaufmännische Rundung auf eine Nachkommastelle; VZÄ ohne Pflegeaufgaben mit Funktion und VZÄ für sonstige Lernbegleitung mit Bildungsgang: bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Funktionsbereich bzw. Ausbildung)"
+   },
+   {
+    "name": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+    "definition": "Angaben zu den im Berichtsjahr beginnenden sowie abgebrochenen oder nicht angetretenen Ausbildungsverträgen für Pflegefachpersonen HF und zu den deswegen nicht erbrachten Praktikumswochen je Einrichtung.",
+    "data_type": "composite",
+    "required": true,
+    "allowed_values": [],
+    "subfields": [
+     "Anzahl beginnende Ausbildungsverträge Pflege HF regulär (3-jährig)",
+     "Anzahl beginnende Ausbildungsverträge Pflege HF verkürzt (2-jährig)",
+     "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge",
+     "Anzahl geplante Praktikumswochen nach Abbruch oder Nichtantritt",
+     "Name der Einrichtung"
+    ],
+    "format": "Praktikumswochen nach Abbruch oder Nichtantritt mit Name der Einrichtung: wenn zutreffend, bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Vertrag), kaufmännische Rundung auf volle Wochen"
+   },
+   {
+    "name": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+    "definition": "Angaben zu selbst und für/durch andere erbrachten praktischen Ausbildungswochen für Pflege HF.",
+    "data_type": "composite",
+    "required": true,
+    "allowed_values": [],
+    "subfields": [
+     "Anzahl selbst erbrachte praktische Ausbildungswochen",
+     "Anzahl für andere erbrachte praktische Ausbildungswochen",
+     "Name der Einrichtung, für die die Ausbildungsleistung erbracht wurde",
+     "Anzahl durch andere erbrachte praktische Ausbildungwochen",
+     "Name der erbringenden Einrichtung"
+    ],
+    "format": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Einrichtung)"
+   },
+   {
+    "name": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+    "definition": "Angaben zu den beginnenden sowie abgebrochenen oder nicht angetretenen Praktikumsvereinbarungen Pflege FH, zu den abgebrochenen oder nicht angetretenen Ausbildungsverträgen und zu den deswegen nicht erbrachten Praktikumswochen je Einrichtung.",
+    "data_type": "composite",
+    "required": true,
+    "allowed_values": [],
+    "subfields": [
+     "Anzahl beginnende Praktikumsvereinbarungen Pflege FH",
+     "Anzahl abgebrochene oder nicht angetretene Praktika FH",
+     "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge",
+     "Anzahl geplante Praktikumswochen nach Abbruch oder Nichtantritt",
+     "Name der Einrichtung"
+    ],
+    "format": "Praktikumswochen nach Abbruch oder Nichtantritt mit Name der Einrichtung: wenn zutreffend, bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Vertrag), kaufmännische Rundung auf volle Wochen"
+   },
+   {
+    "name": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+    "definition": "Angaben zu den in der Einrichtung erbrachten praktischen Ausbildungswochen für Pflege FH inklusive Eigen- und Fremderbringung.",
+    "data_type": "composite",
+    "required": true,
+    "allowed_values": [],
+    "subfields": [
+     "Anzahl selbst erbrachte praktische Ausbildungswochen",
+     "Anzahl für andere erbrachte praktische Ausbildungswochen",
+     "Name der Einrichtung, für die die Ausbuiildungsleistung erbracht wurde",
+     "Anzahl durch andere erbrachte praktische Ausbildungwochen",
+     "Name der erbringenden Einrichtung"
+    ],
+    "format": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Einrichtung)"
+   },
+   {
+    "name": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe",
+    "definition": "Gesuch nach §13 VEG FAP, für eine Anzahl untererfüllter Ausbildungswochen keine Ersatzabgabe zu erheben, mit der Begründung der Ausnahme je Ursache.",
+    "data_type": "composite",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [
+     "Anzahl untererfüllter Wochen, für die keine Ersatzabgabe erhoben werden soll",
+     "Begründung der Ausnahme"
+    ],
+    "format": "bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Ursache); kaufmännische Rundung auf volle Wochen"
+   },
+   {
+    "name": "Nachweise",
+    "definition": "Separat mitzuliefernde Nachweise des besonderen Umstands, der zur Untererfüllung der Ausbildungsvorgabe führt und mit dem das Gesuch um Verzicht auf die Ersatzabgabe begründet wird.",
+    "data_type": "attachment",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Kommentar Personalbestand",
+    "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Personalbestand Pflegefachpersonen FH/HF oder gleichwertig».",
+    "data_type": "text",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Kommentar Ausbildungsverträge HF",
+    "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Ausbildungsverträge Pflegefachpersonen Höhere Fachschule».",
+    "data_type": "text",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Kommentar Ausbildungsleistung HF",
+    "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Ausbildungsleistung Pflegefachpersonen Höhere Fachschule».",
+    "data_type": "text",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Kommentar Ausbildungsleistung FH",
+    "definition": "Freitext-Kommentar nach Bedarf, der im Formular unter dem Abschnitt «Praktikumsverträge Pflegefachpersonen Fachhochschule» steht.",
+    "data_type": "text",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Kommentar Ausbildungsleistung Pflege FH",
+    "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Ausbildungsleistung Pflegefachpersonen Fachhochschule».",
+    "data_type": "text",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Kommentar Allgemeine Bemerkungen",
+    "definition": "Freitext für allgemeine Bemerkungen nach Bedarf unter dem Abschnitt «Ausbildungsleistung Pflegefachpersonen FH/HF gesamt».",
+    "data_type": "text",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Kommentar Gesuch",
+    "definition": "Freitext-Kommentar nach Bedarf zum Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe.",
+    "data_type": "text",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Personalbestand Sekundarstufe",
+    "definition": "Beschäftigte Vollzeitäquivalente auf Sekundarstufe im Berichtsjahr je Berufsabschluss.",
+    "data_type": "composite",
+    "required": true,
+    "allowed_values": [],
+    "subfields": [
+     "Beschäftigte VZÄ im Berichtsjahr"
+    ],
+    "format": "3 Zeilen (Assistent/in Gesundheit und Soziales EBA; Fachfrau/Fachmann Betreuung EFZ; Fachfrau/Fachmann Gesundheit EFZ); kaufmännische Rundung auf eine Nachkommastelle"
+   },
+   {
+    "name": "Ausbildungsleistung Sekundarstufe",
+    "definition": "Angaben zu Ausbildungsverträgen, Lernenden, Abschlüssen mit Anschlussbeschäftigung oder Studium und Abbrüchen auf Sekundarstufe je Bildungsgang und Lehrjahr.",
+    "data_type": "composite",
+    "required": true,
+    "allowed_values": [],
+    "subfields": [
+     "Abgeschlossene Ausbildungsverträge",
+     "Lernende im Betrieb 1. Lehrjahr",
+     "Lernende im Betrieb 2. Lehrjahr",
+     "Lernende im Betrieb 3. Lehrjahr",
+     "Anzahl Abschlüsse",
+     "davon mit Anschlussbeschäftigung in der eigenen Einrichtung",
+     "davon mit anschliessendem Studium Pflege FH/HF",
+     "Abgebrochende Ausbildungen 1. Lehrjahr",
+     "Abgebrochende Ausbildungen 2. Lehrjahr",
+     "Abgebrochende Ausbildungen 3. Lehrjahr",
+     "Grund des Abbruchs"
+    ],
+    "format": "3 Zeilen (Assistent/in Gesundheit und Soziales EBA; Fachfrau/Fachmann Betreuung EFZ; Fachfrau/Fachmann Gesundheit EFZ)"
+   },
+   {
+    "name": "Kommentar Beschäftigte",
+    "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Personalbestand Sekundarstufe».",
+    "data_type": "text",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Kommentar Ausbildungsleistung",
+    "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Ausbildungsleistung Sekundarstufe».",
+    "data_type": "text",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   }
+  ],
+  "hinweis": "Formular 74 gibt es in zwei Ausgaben mit gleichem Aufbau: «Spitäler» (Quelldatei, Dokument 79, «rev. Dez.2024») und «KVG-Heime» (Dokument 77, «rev. Aug.2024»). Ein Wörterbuch deckt beide ab. Die Ausgaben unterscheiden sich in diesen Punkten: Auswahlliste «Einrichtung» (Spitäler: SSH, Belair; KVG-Heime: 17 Heime; im Feld steht die Vereinigung beider Listen ohne «bitte auswählen»), Revisionsvermerk, Zahl der Eingabezeilen in den mehrzeiligen Spalten (Spitäler Zeilen 14–27 = 14 Zeilen, KVG-Heime Zeilen 14–19 = 6 Zeilen), Fussnote 6 (KVG-Heime mit dem Zusatz «und hier nicht einzutragen») sowie Tippfehler. Das Formular folgt derselben Vorlage wie Formular 602 (Spitex). Gleichlautende Angaben sind wörtlich aus 602 übernommen. Einzige Abweichung: Statt des KLV-Blocks von 602 hat 74 den Block «Personalbestand Pflegefachpersonen FH/HF oder gleichwertig» (B11–F11). Eingereicht wird der jährliche Bericht (VEG FAP § 11 Abs. 1). Die Frist ist gedruckt: «jährlich 31. März». Das Gesuch um Verzicht auf die Ersatzabgabe (§ 13 VEG FAP) ist ein Teil davon, der nur bei Bedarf auszufüllen ist (violett markiert). Auch Eintragungen in den Spalten L und Z «gelten als Gesuch» nach § 13 Abs. 3 VEG FAP. Die Nachweise sind laut AR12 «separat mitzuliefern»; dafür gibt es das Feld «Nachweise» (Beilage, freiwillig wie das Gesuch). Keine Felder der meldenden Einrichtung sind: die Einreichungsfrist; die «Beiarbeitungshinweise» (Blatt «Allgemeine Angaben» B7–B10, auf den übrigen Blättern B7); die «Rechtsgrundlagen der Erhebung» (EG FAP Art. 3, 4 und 9; VEG FAP § 11; AbPG Art. 8; Spitalgesetz Art. 5; KVG Art. 36a Abs. 3 und Art. 39 Abs. 1bis); die Zeilen «Erläuterung» (12) und «Anleitung zur Eintragung» (13); die Fussnoten 1) bis 6); das Blatt «Erläuterungen» (Auszug GesBAV); das ausgeblendete Blatt «Hintergrunddaten» (Quellen der Auswahllisten); die per Formel wiederholten Angaben Einrichtung und Berichtszeitraum auf den Folgeblättern und in Spalte A; die vorgedruckten Zeilen A14–A16 der Sekundarstufe (die drei Bildungsgänge, im Format vermerkt); der ganze Block «Beispiel» (Spitäler Zeilen 39–43, KVG-Heime Zeilen 31–35, mit «Beispieleinrichtung», «Spitex ABC» usw.). Ebenfalls keine Angaben sind die Zellen, die das Formular selbst rechnet («Wird automatisch berechnet.»): G «Ist-Wert VZÄ», R und AF «Summe in der Einrichtung erbrachte praktische Ausbildungswochen», U und AI «Erfüllung der Ausbildungsvorgabe», der ganze Block AK–AO «Ausbildungsleistung Pflegefachpersonen FH/HF gesamt» und auf dem Blatt «Sekundarstufe» die Spalten I und P «Gesamt». Unstimmigkeiten im Formular (nur melden, das Formular nicht ändern): (1) In der Ausgabe Spitäler fehlt 2025 in der Auswahlliste «Berichtszeitraum (Kalenderjahr)»; sie enthält nur 2023, 2024 und 2026–2032 (Hintergrunddaten E4:E13). Ein Spital kann also das Berichtsjahr 2025 (Frist 31. März 2026) nicht wählen. Die Ausgabe KVG-Heime führt 2023–2032. (2) Das Eingabefeld zu «Kommentar Allgemeine Bemerkungen» (AL28:AO28 bzw. AL20:AO20) ist durch den Blattschutz gesperrt und lässt sich nicht ausfüllen, obwohl es beschriftet ist (ebenso in Formular 602). (3) Die Beschriftung «Kommentar Ausbildungsleistung FH» steht unter dem Block «Praktikumsverträge Pflegefachpersonen Fachhochschule». (4) Der Beispielblock beschriftet Spalte E als «Abzugsfähige VZÄ (sonstige Lernbegleitung)» und Spalte G als «Ausbildungskapazitäten». Die Spaltenköpfe des Formulars lauten aber E11 «VZÄ für sonstige Lernbegleitung (tertiär)» und G11 «Ist-Wert VZÄ». (5) AE12 verweist auf «Spalte P» statt auf AD. AR13 verlangt «eigene Spalten», AQ13 dagegen eigene Zeilen. Blatt «Allgemeine Angaben» B9 nennt das Tabellenblatt «Pflegefachpersonen FH-HF», es heisst aber «Pflege FH-HF». Fussnote 2) (Stichtag 31.12. für 2023) hat auf dem Blatt «Pflege FH-HF» kein Verweiszeichen. (6) Tippfehler, die in den Namen der Teilfelder wörtlich übernommen sind: «Ausbuiildungsleistung» (AE11), «Ausbildungwochen» (S11, AG11), «Abgebrochende» (Sekundarstufe M11). Weitere Tippfehler: «Beiarbeitungshinweise», «Textgeingabe», «Rekruiterungsbemühungen», «Bezeichung», «besetze», «gleichgesetellte», «Dezmber»; in der Ausgabe KVG-Heime zusätzlich «Einrichungsfrist» und «Nachkommstelle».",
+  "ports": [
+   {
+    "alt_art": "feld",
+    "alt_id": 3854,
+    "neu_feld": "Einrichtung",
+    "neu_teil": "",
+    "grund": "Gleiche Angabe: Auswahlzelle C3 «Einrichtung» (Blatt «Allgemeine Angaben»); Werte neu aus den Auswahllisten beider Ausgaben statt aus der Beispielzeile."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3855,
+    "neu_feld": "Berichtszeitraum (Kalenderjahr)",
+    "neu_teil": "",
+    "grund": "Gleiche Angabe: Auswahlzelle C4 «Berichtszeitraum (Kalenderjahr)»; Werte neu aus der Auswahlliste (Jahre) statt «Kalenderjahr»."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3856,
+    "neu_feld": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+    "neu_teil": "",
+    "grund": "Gleicher Block B11–F11 (Überschrift B9), umbenannt auf die gedruckte Überschrift; die berechnete Spalte G gehört nicht dazu."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5221,
+    "neu_feld": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+    "neu_teil": "Anzahl VZÄ Pflege FH/HF insgesamt",
+    "grund": "Gleiche Zelle B11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5223,
+    "neu_feld": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+    "neu_teil": "VZÄ Pflege FH/HF ohne Pflegeaufgaben",
+    "grund": "Gleiche Spalte C11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5224,
+    "neu_feld": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+    "neu_teil": "VZÄ für sonstige Lernbegleitung (tertiär)",
+    "grund": "Gleiche Spalte E11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5225,
+    "neu_feld": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+    "neu_teil": "Funktion",
+    "grund": "Gleiche Spalte D11."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3857,
+    "neu_feld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+    "neu_teil": "",
+    "grund": "Gleicher Block I11–M11 (Überschrift I9 «Ausbildungsverträge Pflegefachpersonen Höhere Fachschule»), umbenannt; die fälschlich zugeordneten Spalten F11/G11 sind ausgegliedert."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5227,
+    "neu_feld": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+    "neu_teil": "Bildungsgang der Lernbegleitung",
+    "grund": "Gleiche Spalte F11, in den richtigen Block verschoben: gehört zum Personalbestand (B9–G10), nicht zu den Ausbildungsverträgen HF."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5228,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: G11 «Ist-Wert VZÄ» ist eine berechnete Zelle (G13 «Wird automatisch berechnet.», G14 =B14-(SUM(C14:C27))-(SUM(E14:E27))), keine Angabe."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5229,
+    "neu_feld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+    "neu_teil": "Anzahl beginnende Ausbildungsverträge Pflege HF regulär (3-jährig)",
+    "grund": "«Start im Berichtsjahr.» ist die Erläuterung I12 der Spalte I11; die gleichlautende Erläuterung J12 gehört zur neuen, bisher fehlenden Spalte J11 (verkürzt, 2-jährig)."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5230,
+    "neu_feld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+    "neu_teil": "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge",
+    "grund": "«Abbruch oder Nichtantritt im Berichtsjahr.» ist die Erläuterung K12 der Spalte K11."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3858,
+    "neu_feld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+    "neu_teil": "",
+    "grund": "Gleicher Block O11–T11 (Überschrift O9), umbenannt; berechnete Spalten R11 und U11 gehören nicht dazu."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5231,
+    "neu_feld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+    "neu_teil": "Name der Einrichtung",
+    "grund": "Gleiche Spalte M11 «Name der Einrichtung», in den richtigen Block verschoben: gehört zu den Ausbildungsverträgen HF (I9–M10), nicht zur Ausbildungsleistung HF."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5232,
+    "neu_feld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+    "neu_teil": "Anzahl selbst erbrachte praktische Ausbildungswochen",
+    "grund": "Gleiche Spalte O11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5233,
+    "neu_feld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+    "neu_teil": "Anzahl für andere erbrachte praktische Ausbildungswochen",
+    "grund": "Gleiche Spalte P11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5234,
+    "neu_feld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+    "neu_teil": "Anzahl durch andere erbrachte praktische Ausbildungwochen",
+    "grund": "Gleiche Spalte S11, Name wie gedruckt («Ausbildungwochen»)."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5235,
+    "neu_feld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+    "neu_teil": "Name der erbringenden Einrichtung",
+    "grund": "Gleiche Spalte T11."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3859,
+    "neu_feld": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+    "neu_teil": "",
+    "grund": "Gleicher Block W11–AA11 (Überschrift W9), umbenannt."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5236,
+    "neu_feld": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+    "neu_teil": "Anzahl beginnende Praktikumsvereinbarungen Pflege FH",
+    "grund": "Gleiche Spalte W11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5237,
+    "neu_feld": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+    "neu_teil": "Anzahl abgebrochene oder nicht angetretene Praktika FH",
+    "grund": "Gleiche Spalte X11."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3860,
+    "neu_feld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+    "neu_teil": "",
+    "grund": "Gleicher Block AC11–AH11 (Überschrift AC9), umbenannt; seine bisherigen Teile aus dem berechneten Block AK–AO entfallen."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5238,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: AK11 «Ausbildungswochen in der Einrichtung gesamt» ist berechnet (AK13 «Wird automatisch berechnet.», AK14 =R14+AF14), keine Angabe."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5239,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: AL11 «…davon Ausbildungswochen für die eigene Einrichtung» ist berechnet (AL14 =O14+AC14), keine Angabe."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5240,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: AM11 «…davon Ausbildungswochen für andere Einrichtungen» ist berechnet (AM14 =SUM(P)+SUM(AD)), keine Angabe."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5241,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: AN11 «Ausbildungswochen durch andere» ist berechnet (AN14 =SUM(S)+SUM(AG)), keine Angabe."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5242,
+    "neu_feld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+    "neu_teil": "Name der Einrichtung, für die die Ausbuiildungsleistung erbracht wurde",
+    "grund": "«Abnehmende Einrichtung» ist die Erläuterung AE12 der Spalte AE11 im FH-Block; Name wie gedruckt («Ausbuiildungsleistung»)."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5243,
+    "neu_feld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+    "neu_teil": "Name der erbringenden Einrichtung",
+    "grund": "«Erbringende Einrichtung» ist die Erläuterung AH12 der Spalte AH11 im FH-Block."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3861,
+    "neu_feld": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe",
+    "neu_teil": "",
+    "grund": "Gleiche Zelle AR11 «Begründung der Ausnahme», jetzt Teil «Begründung der Ausnahme» des Blocks AQ11–AR11 (Überschrift AQ9); «Erläuterung» war nur die Zeilenbeschriftung A12."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3862,
+    "neu_feld": "Personalbestand Sekundarstufe",
+    "neu_teil": "",
+    "grund": "Gleicher Block B11 (Überschrift B9, Blatt «Sekundarstufe»)."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5244,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: «Funktion» stammt aus dem Beispielkopf D41 des Blatts «Pflege FH-HF»; auf dem Blatt «Sekundarstufe» nicht gefragt (Spalte D wird über Teil 5225 fortgeführt)."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5245,
+    "neu_feld": "Personalbestand Sekundarstufe",
+    "neu_teil": "Beschäftigte VZÄ im Berichtsjahr",
+    "grund": "Gleiche Spalte B11 (Blatt «Sekundarstufe»)."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5246,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: «Abzugsfähige VZÄ (sonstige Lernbegleitung)» ist der Beispielkopf E41 des Blatts «Pflege FH-HF»; auf dem Blatt «Sekundarstufe» nicht gefragt (Spalte E wird über Teil 5224 fortgeführt)."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5247,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: «Bildungsgang der Lernbegleitung» stammt aus dem Beispielkopf F41 des Blatts «Pflege FH-HF»; auf dem Blatt «Sekundarstufe» nicht gefragt (Spalte F wird über Teil 5227 fortgeführt)."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3863,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "",
+    "grund": "Gleicher Block E11–Q11 (Überschrift E9, Blatt «Sekundarstufe»)."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5248,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "Abgeschlossene Ausbildungsverträge",
+    "grund": "Gleiche Spalte E11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5249,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "Lernende im Betrieb 1. Lehrjahr",
+    "grund": "Gruppenkopf F11:I11 «Lernende im Betrieb» beginnt in Spalte F (1. Lehrjahr); G/H werden über die Teile 5256/5257 fortgeführt, I «Gesamt» ist berechnet."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5250,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: «Ausbildungskapazitäten» ist der Beispielkopf G41 des Blatts «Pflege FH-HF» (Spalte G berechnet); auf dem Blatt «Sekundarstufe» nicht gefragt."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5251,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "Anzahl Abschlüsse",
+    "grund": "Gleiche Spalte J11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5252,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "davon mit anschliessendem Studium Pflege FH/HF",
+    "grund": "Gleiche Spalte L11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5253,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "Abgebrochende Ausbildungen 1. Lehrjahr",
+    "grund": "Gruppenkopf M11:P11 «Abgebrochende Ausbildungen» beginnt in Spalte M (1. Lehrjahr); N/O sind neue Teile, P «Gesamt» ist berechnet."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5254,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "Grund des Abbruchs",
+    "grund": "Gleiche Spalte Q11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5255,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "Lernende im Betrieb 1. Lehrjahr",
+    "grund": "Unterkopf F13 «1. Lehrjahr» der Gruppe «Lernende im Betrieb» (Kennung Lernende), Spalte F."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5256,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "Lernende im Betrieb 2. Lehrjahr",
+    "grund": "Unterkopf G13 «2. Lehrjahr» der Gruppe «Lernende im Betrieb», Spalte G."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5257,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "Lernende im Betrieb 3. Lehrjahr",
+    "grund": "Unterkopf H13 «3. Lehrjahr» der Gruppe «Lernende im Betrieb», Spalte H."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5258,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: I13/P13 «Gesamt» sind berechnete Zellen (I14 =SUM(F14:H14), P14 =SUM(M14:O14)), keine Angabe."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3864,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: die drei Bildungsgänge sind vorgedruckte Zeilenbeschriftungen A14–A16 des Blatts «Sekundarstufe», keine Eingabe; sie sind im Format der beiden Sekundarstufe-Blöcke vermerkt."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3865,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger als Ganzes: Sammelfeld ohne eigene Zelle; jeder der neun Kommentare ist ein eigenes Feld und wird über sein Teilfeld (5259–5267) fortgeführt."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5259,
+    "neu_feld": "Kommentar Personalbestand",
+    "neu_teil": "",
+    "grund": "Gleiche Kommentarzelle B28/C28 (KVG-Heime B20/C20), jetzt eigenes Freitextfeld."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5260,
+    "neu_feld": "Kommentar Ausbildungsverträge HF",
+    "neu_teil": "",
+    "grund": "Gleiche Kommentarzelle I28/J28 (KVG-Heime I20/J20), jetzt eigenes Freitextfeld."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5261,
+    "neu_feld": "Kommentar Ausbildungsleistung HF",
+    "neu_teil": "",
+    "grund": "Gleiche Kommentarzelle O28/P28 (KVG-Heime O20/P20), jetzt eigenes Freitextfeld."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5262,
+    "neu_feld": "Kommentar Ausbildungsleistung FH",
+    "neu_teil": "",
+    "grund": "Gleiche Kommentarzelle W28/X28 (KVG-Heime W20/X20), jetzt eigenes Freitextfeld."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5263,
+    "neu_feld": "Kommentar Ausbildungsleistung Pflege FH",
+    "neu_teil": "",
+    "grund": "Gleiche Kommentarzelle AC28/AD28 (KVG-Heime AC20/AD20), jetzt eigenes Freitextfeld."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5264,
+    "neu_feld": "Kommentar Beschäftigte",
+    "neu_teil": "",
+    "grund": "Gleiche Kommentarzelle B17/C17 Blatt «Sekundarstufe», jetzt eigenes Freitextfeld."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5265,
+    "neu_feld": "Kommentar Ausbildungsleistung",
+    "neu_teil": "",
+    "grund": "Gleiche Kommentarzelle E17/F17 Blatt «Sekundarstufe», jetzt eigenes Freitextfeld."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5266,
+    "neu_feld": "Kommentar Allgemeine Bemerkungen",
+    "neu_teil": "",
+    "grund": "Gleiche Kommentarzelle AK28/AL28 (KVG-Heime AK20/AL20), jetzt eigenes Freitextfeld."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5267,
+    "neu_feld": "Kommentar Gesuch",
+    "neu_teil": "",
+    "grund": "Gleiche Kommentarzelle AQ28/AR28 (KVG-Heime AQ20/AR20), jetzt eigenes Freitextfeld."
+   }
+  ]
+ },
+ "zweit": {
+  "form_id": 74,
+  "data_fields": [
+   {
+    "name": "Einrichtung",
+    "definition": "Name der meldenden Einrichtung, die den jährlichen Bericht einreicht.",
+    "data_type": "enum",
+    "required": true,
+    "allowed_values": [
+     "SSH",
+     "Belair",
+     "Kirchhofplatz",
+     "Emmersberg",
+     "Breite",
+     "Neuhausen",
+     "Thayngen",
+     "La Résidence",
+     "Schönbühl",
+     "Früeling",
+     "Sonnmatt",
+     "Stein am Rhein",
+     "Casa Viva Chiäggi",
+     "Schleitheim",
+     "Ramsen",
+     "Wilchingen",
+     "Frohberg",
+     "Ilgenpark",
+     "Lindli Huus"
+    ],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Berichtszeitraum (Kalenderjahr)",
+    "definition": "Kalenderjahr, auf das sich die Meldung bezieht.",
+    "data_type": "enum",
+    "required": true,
+    "allowed_values": [
+     "2023",
+     "2024",
+     "2025",
+     "2026",
+     "2027",
+     "2028",
+     "2029",
+     "2030",
+     "2031",
+     "2032"
+    ],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+    "definition": "Angaben zum beschäftigten Pflegefachpersonal FH/HF oder gleichwertig in Vollzeitäquivalenten im Berichtsjahr, zu den davon nicht in Pflege und Betreuung tätigen VZÄ je Funktion und zu den für sonstige Lernbegleitung auf der Tertiärstufe eingesetzten VZÄ je Bildungsgang.",
+    "data_type": "composite",
+    "required": true,
+    "allowed_values": [],
+    "subfields": [
+     "Anzahl VZÄ Pflege FH/HF insgesamt",
+     "VZÄ Pflege FH/HF ohne Pflegeaufgaben",
+     "Funktion",
+     "VZÄ für sonstige Lernbegleitung (tertiär)",
+     "Bildungsgang der Lernbegleitung"
+    ],
+    "format": "VZÄ: kaufmännische Rundung auf eine Nachkommastelle; VZÄ ohne Pflegeaufgaben mit Funktion und VZÄ für sonstige Lernbegleitung mit Bildungsgang: bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Funktionsbereich bzw. Ausbildung)"
+   },
+   {
+    "name": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+    "definition": "Angaben zu den im Berichtsjahr beginnenden sowie abgebrochenen oder nicht angetretenen Ausbildungsverträgen für Pflegefachpersonen HF und zu den deswegen nicht erbrachten Praktikumswochen je Einrichtung.",
+    "data_type": "composite",
+    "required": true,
+    "allowed_values": [],
+    "subfields": [
+     "Anzahl beginnende Ausbildungsverträge Pflege HF regulär (3-jährig)",
+     "Anzahl beginnende Ausbildungsverträge Pflege HF verkürzt (2-jährig)",
+     "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge",
+     "Anzahl geplante Praktikumswochen nach Abbruch oder Nichtantritt",
+     "Name der Einrichtung"
+    ],
+    "format": "Praktikumswochen nach Abbruch oder Nichtantritt mit Name der Einrichtung: wenn zutreffend, bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Vertrag), kaufmännische Rundung auf volle Wochen"
+   },
+   {
+    "name": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+    "definition": "Angaben zu selbst und für/durch andere erbrachten praktischen Ausbildungswochen für Pflege HF.",
+    "data_type": "composite",
+    "required": true,
+    "allowed_values": [],
+    "subfields": [
+     "Anzahl selbst erbrachte praktische Ausbildungswochen",
+     "Anzahl für andere erbrachte praktische Ausbildungswochen",
+     "Name der Einrichtung, für die die Ausbildungsleistung erbracht wurde",
+     "Anzahl durch andere erbrachte praktische Ausbildungwochen",
+     "Name der erbringenden Einrichtung"
+    ],
+    "format": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Einrichtung)"
+   },
+   {
+    "name": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+    "definition": "Angaben zu den beginnenden sowie abgebrochenen oder nicht angetretenen Praktikumsvereinbarungen Pflege FH, zu den abgebrochenen oder nicht angetretenen Ausbildungsverträgen und zu den deswegen nicht erbrachten Praktikumswochen je Einrichtung.",
+    "data_type": "composite",
+    "required": true,
+    "allowed_values": [],
+    "subfields": [
+     "Anzahl beginnende Praktikumsvereinbarungen Pflege FH",
+     "Anzahl abgebrochene oder nicht angetretene Praktika FH",
+     "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge",
+     "Anzahl geplante Praktikumswochen nach Abbruch oder Nichtantritt",
+     "Name der Einrichtung"
+    ],
+    "format": "Praktikumswochen nach Abbruch oder Nichtantritt mit Name der Einrichtung: wenn zutreffend, bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Vertrag), kaufmännische Rundung auf volle Wochen"
+   },
+   {
+    "name": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+    "definition": "Angaben zu den in der Einrichtung erbrachten praktischen Ausbildungswochen für Pflege FH inklusive Eigen- und Fremderbringung.",
+    "data_type": "composite",
+    "required": true,
+    "allowed_values": [],
+    "subfields": [
+     "Anzahl selbst erbrachte praktische Ausbildungswochen",
+     "Anzahl für andere erbrachte praktische Ausbildungswochen",
+     "Name der Einrichtung, für die die Ausbuiildungsleistung erbracht wurde",
+     "Anzahl durch andere erbrachte praktische Ausbildungwochen",
+     "Name der erbringenden Einrichtung"
+    ],
+    "format": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Einrichtung)"
+   },
+   {
+    "name": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe",
+    "definition": "Gesuch nach §13 VEG FAP, für eine Anzahl untererfüllter Ausbildungswochen keine Ersatzabgabe zu erheben, mit der Begründung der Ausnahme je Ursache.",
+    "data_type": "composite",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [
+     "Anzahl untererfüllter Wochen, für die keine Ersatzabgabe erhoben werden soll",
+     "Begründung der Ausnahme"
+    ],
+    "format": "bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Ursache); kaufmännische Rundung auf volle Wochen"
+   },
+   {
+    "name": "Nachweise",
+    "definition": "Separat mitzuliefernde Nachweise des besonderen Umstands, der zur Untererfüllung der Ausbildungsvorgabe führt und mit dem das Gesuch um Verzicht auf die Ersatzabgabe begründet wird.",
+    "data_type": "attachment",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Kommentar Personalbestand",
+    "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Personalbestand Pflegefachpersonen FH/HF oder gleichwertig».",
+    "data_type": "text",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Kommentar Ausbildungsverträge HF",
+    "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Ausbildungsverträge Pflegefachpersonen Höhere Fachschule».",
+    "data_type": "text",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Kommentar Ausbildungsleistung HF",
+    "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Ausbildungsleistung Pflegefachpersonen Höhere Fachschule».",
+    "data_type": "text",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Kommentar Ausbildungsleistung FH",
+    "definition": "Freitext-Kommentar nach Bedarf, der im Formular unter dem Abschnitt «Praktikumsverträge Pflegefachpersonen Fachhochschule» steht.",
+    "data_type": "text",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Kommentar Ausbildungsleistung Pflege FH",
+    "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Ausbildungsleistung Pflegefachpersonen Fachhochschule».",
+    "data_type": "text",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Kommentar Allgemeine Bemerkungen",
+    "definition": "Freitext für allgemeine Bemerkungen nach Bedarf unter dem Abschnitt «Ausbildungsleistung Pflegefachpersonen FH/HF gesamt».",
+    "data_type": "text",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Kommentar Gesuch",
+    "definition": "Freitext-Kommentar nach Bedarf zum Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe.",
+    "data_type": "text",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Personalbestand Sekundarstufe",
+    "definition": "Beschäftigte Vollzeitäquivalente auf Sekundarstufe im Berichtsjahr je Berufsabschluss.",
+    "data_type": "composite",
+    "required": true,
+    "allowed_values": [],
+    "subfields": [
+     "Beschäftigte VZÄ im Berichtsjahr"
+    ],
+    "format": "3 Zeilen (Assistent/in Gesundheit und Soziales EBA; Fachfrau/Fachmann Betreuung EFZ; Fachfrau/Fachmann Gesundheit EFZ); kaufmännische Rundung auf eine Nachkommastelle"
+   },
+   {
+    "name": "Ausbildungsleistung Sekundarstufe",
+    "definition": "Angaben zu Ausbildungsverträgen, Lernenden, Abschlüssen mit Anschlussbeschäftigung oder Studium und Abbrüchen auf Sekundarstufe je Bildungsgang und Lehrjahr.",
+    "data_type": "composite",
+    "required": true,
+    "allowed_values": [],
+    "subfields": [
+     "Abgeschlossene Ausbildungsverträge",
+     "Lernende im Betrieb 1. Lehrjahr",
+     "Lernende im Betrieb 2. Lehrjahr",
+     "Lernende im Betrieb 3. Lehrjahr",
+     "Anzahl Abschlüsse",
+     "davon mit Anschlussbeschäftigung in der eigenen Einrichtung",
+     "davon mit anschliessendem Studium Pflege FH/HF",
+     "Abgebrochende Ausbildungen 1. Lehrjahr",
+     "Abgebrochende Ausbildungen 2. Lehrjahr",
+     "Abgebrochende Ausbildungen 3. Lehrjahr",
+     "Grund des Abbruchs"
+    ],
+    "format": "3 Zeilen (Assistent/in Gesundheit und Soziales EBA; Fachfrau/Fachmann Betreuung EFZ; Fachfrau/Fachmann Gesundheit EFZ)"
+   },
+   {
+    "name": "Kommentar Beschäftigte",
+    "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Personalbestand Sekundarstufe».",
+    "data_type": "text",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   },
+   {
+    "name": "Kommentar Ausbildungsleistung",
+    "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Ausbildungsleistung Sekundarstufe».",
+    "data_type": "text",
+    "required": false,
+    "allowed_values": [],
+    "subfields": [],
+    "format": ""
+   }
+  ],
+  "ports": [
+   {
+    "alt_art": "feld",
+    "alt_id": 3854,
+    "neu_feld": "Einrichtung",
+    "neu_teil": "",
+    "grund": "Gleiche Angabe: Auswahlzelle C3 «Einrichtung» (Blatt «Allgemeine Angaben»); Werte neu aus den Auswahllisten beider Ausgaben statt aus der Beispielzeile."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3855,
+    "neu_feld": "Berichtszeitraum (Kalenderjahr)",
+    "neu_teil": "",
+    "grund": "Gleiche Angabe: Auswahlzelle C4 «Berichtszeitraum (Kalenderjahr)»; Werte neu aus der Auswahlliste (Jahre) statt «Kalenderjahr»."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3856,
+    "neu_feld": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+    "neu_teil": "",
+    "grund": "Gleicher Block B11–F11 (Überschrift B9), umbenannt auf die gedruckte Überschrift; die berechnete Spalte G gehört nicht dazu."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5221,
+    "neu_feld": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+    "neu_teil": "Anzahl VZÄ Pflege FH/HF insgesamt",
+    "grund": "Gleiche Zelle B11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5223,
+    "neu_feld": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+    "neu_teil": "VZÄ Pflege FH/HF ohne Pflegeaufgaben",
+    "grund": "Gleiche Spalte C11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5224,
+    "neu_feld": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+    "neu_teil": "VZÄ für sonstige Lernbegleitung (tertiär)",
+    "grund": "Gleiche Spalte E11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5225,
+    "neu_feld": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+    "neu_teil": "Funktion",
+    "grund": "Gleiche Spalte D11."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3857,
+    "neu_feld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+    "neu_teil": "",
+    "grund": "Gleicher Block I11–M11 (Überschrift I9 «Ausbildungsverträge Pflegefachpersonen Höhere Fachschule»), umbenannt; die fälschlich zugeordneten Spalten F11/G11 sind ausgegliedert."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5227,
+    "neu_feld": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+    "neu_teil": "Bildungsgang der Lernbegleitung",
+    "grund": "Gleiche Spalte F11, in den richtigen Block verschoben: gehört zum Personalbestand (B9–G10), nicht zu den Ausbildungsverträgen HF."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5228,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: G11 «Ist-Wert VZÄ» ist eine berechnete Zelle (G13 «Wird automatisch berechnet.», G14 =B14-(SUM(C14:C27))-(SUM(E14:E27))), keine Angabe."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5229,
+    "neu_feld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+    "neu_teil": "Anzahl beginnende Ausbildungsverträge Pflege HF regulär (3-jährig)",
+    "grund": "«Start im Berichtsjahr.» ist die Erläuterung I12 der Spalte I11; die gleichlautende Erläuterung J12 gehört zur neuen, bisher fehlenden Spalte J11 (verkürzt, 2-jährig)."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5230,
+    "neu_feld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+    "neu_teil": "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge",
+    "grund": "«Abbruch oder Nichtantritt im Berichtsjahr.» ist die Erläuterung K12 der Spalte K11."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3858,
+    "neu_feld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+    "neu_teil": "",
+    "grund": "Gleicher Block O11–T11 (Überschrift O9), umbenannt; berechnete Spalten R11 und U11 gehören nicht dazu."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5231,
+    "neu_feld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+    "neu_teil": "Name der Einrichtung",
+    "grund": "Gleiche Spalte M11 «Name der Einrichtung», in den richtigen Block verschoben: gehört zu den Ausbildungsverträgen HF (I9–M10), nicht zur Ausbildungsleistung HF."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5232,
+    "neu_feld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+    "neu_teil": "Anzahl selbst erbrachte praktische Ausbildungswochen",
+    "grund": "Gleiche Spalte O11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5233,
+    "neu_feld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+    "neu_teil": "Anzahl für andere erbrachte praktische Ausbildungswochen",
+    "grund": "Gleiche Spalte P11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5234,
+    "neu_feld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+    "neu_teil": "Anzahl durch andere erbrachte praktische Ausbildungwochen",
+    "grund": "Gleiche Spalte S11, Name wie gedruckt («Ausbildungwochen»)."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5235,
+    "neu_feld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+    "neu_teil": "Name der erbringenden Einrichtung",
+    "grund": "Gleiche Spalte T11."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3859,
+    "neu_feld": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+    "neu_teil": "",
+    "grund": "Gleicher Block W11–AA11 (Überschrift W9), umbenannt."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5236,
+    "neu_feld": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+    "neu_teil": "Anzahl beginnende Praktikumsvereinbarungen Pflege FH",
+    "grund": "Gleiche Spalte W11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5237,
+    "neu_feld": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+    "neu_teil": "Anzahl abgebrochene oder nicht angetretene Praktika FH",
+    "grund": "Gleiche Spalte X11."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3860,
+    "neu_feld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+    "neu_teil": "",
+    "grund": "Gleicher Block AC11–AH11 (Überschrift AC9), umbenannt; seine bisherigen Teile aus dem berechneten Block AK–AO entfallen."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5238,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: AK11 «Ausbildungswochen in der Einrichtung gesamt» ist berechnet (AK13 «Wird automatisch berechnet.», AK14 =R14+AF14), keine Angabe."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5239,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: AL11 «…davon Ausbildungswochen für die eigene Einrichtung» ist berechnet (AL14 =O14+AC14), keine Angabe."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5240,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: AM11 «…davon Ausbildungswochen für andere Einrichtungen» ist berechnet (AM13 «Wird automatisch berechnet.», AM14 =(SUM(P14:P27))+(SUM(AD14:AD27)), in der Ausgabe KVG-Heime bis Zeile 19), keine Angabe."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5241,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: AN11 «Ausbildungswochen durch andere» ist berechnet (AN13 «Wird automatisch berechnet.», AN14 =(SUM(S14:S27))+(SUM(AG14:AG27)), in der Ausgabe KVG-Heime bis Zeile 19), keine Angabe."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5242,
+    "neu_feld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+    "neu_teil": "Name der Einrichtung, für die die Ausbuiildungsleistung erbracht wurde",
+    "grund": "«Abnehmende Einrichtung» ist die Erläuterung AE12 der Spalte AE11 im FH-Block; Name wie gedruckt («Ausbuiildungsleistung»)."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5243,
+    "neu_feld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+    "neu_teil": "Name der erbringenden Einrichtung",
+    "grund": "«Erbringende Einrichtung» ist die Erläuterung AH12 der Spalte AH11 im FH-Block."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3861,
+    "neu_feld": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe",
+    "neu_teil": "",
+    "grund": "Gleiche Zelle AR11 «Begründung der Ausnahme», jetzt Teil «Begründung der Ausnahme» des Blocks AQ11–AR11 (Überschrift AQ9); «Erläuterung» war nur die Zeilenbeschriftung A12."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3862,
+    "neu_feld": "Personalbestand Sekundarstufe",
+    "neu_teil": "",
+    "grund": "Gleicher Block B11 (Überschrift B9, Blatt «Sekundarstufe»)."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5244,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: «Funktion» ist eine Spalte des Blatts «Pflege FH-HF» (Spaltenkopf D11, Beispielkopf D41); auf dem Blatt «Sekundarstufe» nicht gefragt. Spalte D wird über Teil 5225 fortgeführt."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5245,
+    "neu_feld": "Personalbestand Sekundarstufe",
+    "neu_teil": "Beschäftigte VZÄ im Berichtsjahr",
+    "grund": "Gleiche Spalte B11 (Blatt «Sekundarstufe»)."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5246,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: «Abzugsfähige VZÄ (sonstige Lernbegleitung)» ist der Beispielkopf E41 des Blatts «Pflege FH-HF»; auf dem Blatt «Sekundarstufe» nicht gefragt (Spalte E wird über Teil 5224 fortgeführt)."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5247,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: «Bildungsgang der Lernbegleitung» ist eine Spalte des Blatts «Pflege FH-HF» (Spaltenkopf F11, Beispielkopf F41); auf dem Blatt «Sekundarstufe» nicht gefragt. Spalte F wird über Teil 5227 fortgeführt."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3863,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "",
+    "grund": "Gleicher Block E11–Q11 (Überschrift E9, Blatt «Sekundarstufe»)."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5248,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "Abgeschlossene Ausbildungsverträge",
+    "grund": "Gleiche Spalte E11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5249,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "Lernende im Betrieb 1. Lehrjahr",
+    "grund": "Gruppenkopf F11:I11 «Lernende im Betrieb» beginnt in Spalte F (1. Lehrjahr); G/H werden über die Teile 5256/5257 fortgeführt, I «Gesamt» ist berechnet."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5250,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: «Ausbildungskapazitäten» ist der Beispielkopf G41 des Blatts «Pflege FH-HF» (Spalte G berechnet); auf dem Blatt «Sekundarstufe» nicht gefragt."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5251,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "Anzahl Abschlüsse",
+    "grund": "Gleiche Spalte J11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5252,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "davon mit anschliessendem Studium Pflege FH/HF",
+    "grund": "Gleiche Spalte L11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5253,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "Abgebrochende Ausbildungen 1. Lehrjahr",
+    "grund": "Gruppenkopf M11:P11 «Abgebrochende Ausbildungen» beginnt in Spalte M (1. Lehrjahr); N/O sind neue Teile, P «Gesamt» ist berechnet."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5254,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "Grund des Abbruchs",
+    "grund": "Gleiche Spalte Q11."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5255,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "Lernende im Betrieb 1. Lehrjahr",
+    "grund": "Unterkopf F13 «1. Lehrjahr» der Gruppe «Lernende im Betrieb» (Kennung Lernende), Spalte F."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5256,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "Lernende im Betrieb 2. Lehrjahr",
+    "grund": "Unterkopf G13 «2. Lehrjahr» der Gruppe «Lernende im Betrieb», Spalte G."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5257,
+    "neu_feld": "Ausbildungsleistung Sekundarstufe",
+    "neu_teil": "Lernende im Betrieb 3. Lehrjahr",
+    "grund": "Unterkopf H13 «3. Lehrjahr» der Gruppe «Lernende im Betrieb», Spalte H."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5258,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: I13/P13 «Gesamt» sind berechnete Zellen (I14 =SUM(F14:H14), P14 =SUM(M14:O14)), keine Angabe."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3864,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger: die drei Bildungsgänge sind vorgedruckte Zeilenbeschriftungen A14–A16 des Blatts «Sekundarstufe», keine Eingabe; sie sind im Format der beiden Sekundarstufe-Blöcke vermerkt."
+   },
+   {
+    "alt_art": "feld",
+    "alt_id": 3865,
+    "neu_feld": "",
+    "neu_teil": "",
+    "grund": "Kein Nachfolger als Ganzes: Sammelfeld ohne eigene Zelle; jeder der neun Kommentare ist ein eigenes Feld und wird über sein Teilfeld (5259–5267) fortgeführt."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5259,
+    "neu_feld": "Kommentar Personalbestand",
+    "neu_teil": "",
+    "grund": "Gleiche Kommentarzelle B28/C28 (KVG-Heime B20/C20), jetzt eigenes Freitextfeld."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5260,
+    "neu_feld": "Kommentar Ausbildungsverträge HF",
+    "neu_teil": "",
+    "grund": "Gleiche Kommentarzelle I28/J28 (KVG-Heime I20/J20), jetzt eigenes Freitextfeld."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5261,
+    "neu_feld": "Kommentar Ausbildungsleistung HF",
+    "neu_teil": "",
+    "grund": "Gleiche Kommentarzelle O28/P28 (KVG-Heime O20/P20), jetzt eigenes Freitextfeld."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5262,
+    "neu_feld": "Kommentar Ausbildungsleistung FH",
+    "neu_teil": "",
+    "grund": "Gleiche Kommentarzelle W28/X28 (KVG-Heime W20/X20), jetzt eigenes Freitextfeld."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5263,
+    "neu_feld": "Kommentar Ausbildungsleistung Pflege FH",
+    "neu_teil": "",
+    "grund": "Gleiche Kommentarzelle AC28/AD28 (KVG-Heime AC20/AD20), jetzt eigenes Freitextfeld."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5264,
+    "neu_feld": "Kommentar Beschäftigte",
+    "neu_teil": "",
+    "grund": "Gleiche Kommentarzelle B17/C17 Blatt «Sekundarstufe», jetzt eigenes Freitextfeld."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5265,
+    "neu_feld": "Kommentar Ausbildungsleistung",
+    "neu_teil": "",
+    "grund": "Gleiche Kommentarzelle E17/F17 Blatt «Sekundarstufe», jetzt eigenes Freitextfeld."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5266,
+    "neu_feld": "Kommentar Allgemeine Bemerkungen",
+    "neu_teil": "",
+    "grund": "Gleiche Kommentarzelle AK28/AL28 (KVG-Heime AK20/AL20), jetzt eigenes Freitextfeld."
+   },
+   {
+    "alt_art": "teilfeld",
+    "alt_id": 5267,
+    "neu_feld": "Kommentar Gesuch",
+    "neu_teil": "",
+    "grund": "Gleiche Kommentarzelle AQ28/AR28 (KVG-Heime AQ20/AR20), jetzt eigenes Freitextfeld."
+   }
+  ],
+  "hinweis": "Formular 74 gibt es in zwei Ausgaben mit gleichem Aufbau: «Spitäler» (Quelldatei, Dokument 79, «rev. Dez.2024») und «KVG-Heime» (Dokument 77, «rev. Aug.2024»). Ein Wörterbuch deckt beide ab. Die Ausgaben unterscheiden sich in diesen Punkten: Auswahlliste «Einrichtung» (Spitäler: SSH, Belair; KVG-Heime: 17 Heime; im Feld steht die Vereinigung beider Listen ohne «bitte auswählen»), Auswahlliste «Berichtszeitraum (Kalenderjahr)» (in der Ausgabe Spitäler fehlt 2025, siehe Unstimmigkeit 1), Revisionsvermerk, Zahl der Eingabezeilen in den mehrzeiligen Spalten (Spitäler Zeilen 14–27 = 14 Zeilen, KVG-Heime Zeilen 14–19 = 6 Zeilen; die Zeilen darunter verschieben sich entsprechend), Fussnote 6 (KVG-Heime mit dem Zusatz «und hier nicht einzutragen») sowie Tippfehler. Das Formular folgt derselben Vorlage wie Formular 602 (Spitex). Gleichlautende Angaben sind wörtlich aus 602 übernommen. Abweichungen von 602: Statt des KLV-Blocks von 602 hat 74 den Block «Personalbestand Pflegefachpersonen FH/HF oder gleichwertig» (B11–F11), und «Kommentar Personalbestand» verweist auf diesen Block; die Definition von «Einrichtung» nennt den jährlichen Bericht statt eines Gesuchs; die Auswahlwerte sind die von 74; im Format stehen die Zeilenzahlen beider Ausgaben. Eingereicht wird der jährliche Bericht (VEG FAP § 11 Abs. 1). Die Frist ist gedruckt: «jährlich 31. März». Das Gesuch um Verzicht auf die Ersatzabgabe (§ 13 VEG FAP) ist ein Teil davon, der nur bei Bedarf auszufüllen ist (violett markiert). Auch zu den Spalten L und Z heisst es in L12/Z12: «Eintragung gilt als Gesuch um Verzicht auf die Erhebung einer allfälligen Ersatzabgabe» (§ 13 Abs. 3 VEG FAP). Die Nachweise sind laut AR12 «separat mitzuliefern»; dafür gibt es das Feld «Nachweise» (Beilage, freiwillig wie das Gesuch). Keine Felder der meldenden Einrichtung sind: die Einreichungsfrist; die «Beiarbeitungshinweise» (Blatt «Allgemeine Angaben» B7–B10) und die Ausfüllhinweise in B7 der übrigen Blätter; die «Rechtsgrundlagen der Erhebung» (EG FAP Art. 3, 4 und 9; VEG FAP § 11; AbPG Art. 8; Spitalgesetz Art. 5; KVG Art. 36a Abs. 3 und Art. 39 Abs. 1bis); die Zeilen «Erläuterung» (12) und «Anleitung zur Eintragung» (13); die Fussnoten 1) bis 6); das Blatt «Erläuterungen» (Auszug GesBAV); das ausgeblendete Blatt «Hintergrunddaten» (Quellen der Auswahllisten); die per Formel wiederholten Angaben Einrichtung und Berichtszeitraum auf den Folgeblättern und in Spalte A; die vorgedruckten Zeilen A14–A16 der Sekundarstufe (die drei Bildungsgänge, im Format vermerkt); der ganze Block «Beispiel» (Spitäler Zeilen 39–43, KVG-Heime Zeilen 31–35, mit «Beispieleinrichtung», «Spitex ABC» usw.). Ebenfalls keine Angaben sind die Zellen, die das Formular selbst rechnet («Wird automatisch berechnet.»): G «Ist-Wert VZÄ», R und AF «Summe in der Einrichtung erbrachte praktische Ausbildungswochen», U und AI «Erfüllung der Ausbildungsvorgabe», der ganze Block AK–AO «Ausbildungsleistung Pflegefachpersonen FH/HF gesamt» und auf dem Blatt «Sekundarstufe» die Spalten I und P «Gesamt». Unstimmigkeiten im Formular (nur melden, das Formular nicht ändern): (1) In der Ausgabe Spitäler fehlt 2025 in der Auswahlliste «Berichtszeitraum (Kalenderjahr)»; sie enthält nur 2023, 2024 und 2026–2032 (Hintergrunddaten E4:E13), und die Auswahl lässt keine anderen Werte zu (Fehlermeldung aktiv). Ein Spital kann also das Berichtsjahr 2025 (Frist 31. März 2026) nicht wählen. Die Ausgabe KVG-Heime führt 2023–2032. (2) Das Eingabefeld zu «Kommentar Allgemeine Bemerkungen» (AL28:AO28 bzw. AL20:AO20) ist durch den Blattschutz gesperrt und lässt sich nicht ausfüllen, obwohl es beschriftet ist (ebenso in Formular 602, AI20:AL20). (3) Die Beschriftung «Kommentar Ausbildungsleistung FH» steht unter dem Block «Praktikumsverträge Pflegefachpersonen Fachhochschule». (4) Der Beispielblock beschriftet Spalte E als «Abzugsfähige VZÄ (sonstige Lernbegleitung)» und Spalte G als «Ausbildungskapazitäten». Die Spaltenköpfe des Formulars lauten aber E11 «VZÄ für sonstige Lernbegleitung (tertiär)» und G11 «Ist-Wert VZÄ». (5) AE12 verweist auf «Spalte P» statt auf AD. AR13 verlangt «eigene Spalten», AQ13 dagegen eigene Zeilen. Blatt «Allgemeine Angaben» B9 nennt das Tabellenblatt «Pflegefachpersonen FH-HF», es heisst aber «Pflege FH-HF». Fussnote 2) (Stichtag 31.12. für 2023) hat auf dem Blatt «Pflege FH-HF» kein Verweiszeichen. (6) Tippfehler, die in den Namen der Teilfelder wörtlich übernommen sind: «Ausbuiildungsleistung» (AE11), «Ausbildungwochen» (S11, AG11), «Abgebrochende» (Sekundarstufe M11). Weitere Tippfehler: «Beiarbeitungshinweise», «Textgeingabe», «Rekruiterungsbemühungen», «Bezeichung», «besetze», «gleichgesetellte», «Beschäftige» (Fussnote 1), «Dezmber»; in der Ausgabe KVG-Heime zusätzlich «Einrichungsfrist» und «Nachkommstelle». Korrekturen (Zweitprüfung): (a) Hinweis: das Zitat zu den Spalten L/Z ist jetzt wörtlich («Eintragung gilt als Gesuch …» statt «gelten als Gesuch»). (b) Hinweis: «Einzige Abweichung» von 602 war zu eng; jetzt sind alle Abweichungen genannt (Definition «Einrichtung», Verweis von «Kommentar Personalbestand», Auswahlwerte, Zeilenzahlen). (c) Hinweis: die abweichende Jahresliste ist jetzt unter den Unterschieden der Ausgaben genannt; geprüft, dass die Auswahl keine anderen Werte zulässt. (d) Hinweis: «Beiarbeitungshinweise» steht nur auf «Allgemeine Angaben»; B7 der übrigen Blätter heisst jetzt Ausfüllhinweis. (e) Hinweis: Tippfehler «Beschäftige» (Fussnote 1) ergänzt; die Sperre des Bemerkungsfelds in 602 (AI20:AL20) ist geprüft und belegt. (f) Ports 5240/5241: die Formeln AM14/AN14 sind jetzt wörtlich. (g) Ports 5244/5247: die Herkunft ist genau angegeben (Spaltenköpfe D11/F11 und Beispielköpfe D41/F41 des Blatts «Pflege FH-HF», nicht nur der Beispielkopf). Felder, Teile, Datentypen, Pflichtangaben, Auswahlwerte, Formate und alle Port-Ziele sind unverändert. Geprüft in beiden Ausgaben: alle entsperrten Eingabespalten sind abgedeckt (C3, C4; 27 Spalten auf «Pflege FH-HF»; 12 auf «Sekundarstufe»; dazu 9 Kommentare); keine Beispiel- oder Formelzelle ist Feld oder Teil; die Auswahlwerte entsprechen genau den Hintergrunddaten (NFC, ohne Leerzeichen); alle 12 alten Felder und 45 alten Teile sind genau einmal portiert, jeweils auf die richtige Spalte."
+ }
+}

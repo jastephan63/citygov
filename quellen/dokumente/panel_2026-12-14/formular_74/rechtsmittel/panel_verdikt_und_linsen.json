@@ -1,0 +1,33 @@
+{
+ "hinweis": "Rechtsmittel-Urteil zu Formular 74 mit drei Linsen (norm, entscheid, praxis), keine widerlegt: «offen» wie Formular 602. NICHT geladen: load_rechtsmittel_verdicts.py nimmt ein Urteil nur für ein Formular mit Verfahrens-Ergebnis (form_outcome) an, und Formular 74 hat keines — load_verfahren.py hält die Entscheidart nur mit einem Beleg aus dem DVSH-Text oder von services.sh.ch fest, und Service 74 hat weder ein DVSH-Modell noch eine Seite auf services.sh.ch (verfahren/outcomes.json: «unbekannt», vom Lader abgewiesen). Wie die 263 anderen Formulare ohne Ergebnis bleibt die Rechtsmittelfrage damit ungeprüft. Das Urteil liegt hier als Beleg, für den Fall, dass Service 74 ein Ergebnis erhält.",
+ "rechtsmittel": [
+  {
+   "form_id": 74,
+   "verdikt": {
+    "quelle": "offen",
+    "regel_id": null,
+    "begruendung": "Wie 602: Massgebend wäre EG FAP Art. 17 (Einsprache beim Departement innert 20 Tagen, dann Rekurs an den Regierungsrat) gegen Verfügungen des Gesundheitsamts zu Ersatzabgabe und Verzicht (§ 13 Abs. 3 VEG FAP, im Formular als Gesuch); dafür fehlt eine Regel. KVG Art. 53 nennt zwar Art. 39, erfasst aber nur Regierungsbeschlüsse (Spitalliste); Art. 85, 86, 90a und 1 betreffen Versicherer bzw. ATSG."
+   },
+   "linsen": [
+    {
+     "lens": "norm",
+     "refuted": false,
+     "besser": null,
+     "grund": "Hält. Nach § 13 Abs. 4 und § 14 Abs. 4 VEG FAP (PDF geprüft) setzt das Gesundheitsamt Ersatzabgabe und Übererfüllungsanspruch aus dem Bericht per Verfügung fest. Dagegen gilt Art. 17 EG FAP (Einsprache beim Departement, 20 Tage, dann Rekurs an den RR); diese Regel fehlt unter den Kandidaten. Regel 114 deckt nur Beschlüsse der Kantonsregierung (Leistungsauftrag nach Art. 39 Abs. 1bis KVG), keine Verfügung des Amts. Regeln 111–113 und 115 betreffen Versicherer bzw. das ATSG."
+    },
+    {
+     "lens": "entscheid",
+     "refuted": false,
+     "besser": null,
+     "grund": "Hält. Das Formular nimmt ein Gesuch um Verzicht auf die Ersatzabgabe entgegen (§ 13 Abs. 3 VEG FAP). Das Gesundheitsamt legt die Höhe der Abgabe (§ 13 Abs. 4) und den Anspruch bei Übererfüllung (§ 14 Abs. 4) durch Verfügung fest, die Pflicht selbst nach Art. 3 Abs. 2 EG FAP. Dagegen gilt Art. 17 EG FAP (PDF geprüft); dafür fehlt eine Regel. Regel 114 erfasst Spitallistenbeschlüsse, keine Verfügungen des Amts."
+    },
+    {
+     "lens": "praxis",
+     "refuted": false,
+     "besser": null,
+     "grund": "Konsistent. 602 (gleiches Verfahren, gleiches Amt, gleiche Gesetze EG FAP/VEG FAP/KVG) ist mit «offen» entschieden, aus demselben Grund. Fehlt die eigene Rechtsmittelnorm des massgebenden Gesetzes unter den Kandidaten, gilt «offen» (572, 179). EG FAP Art. 17 «Rechtsschutz» steht ohne Regel in der DB. Das Formular enthält das Verzichtsgesuch nach § 13 Abs. 3. Der Unterschied Art. 39 statt 36a KVG ändert nichts: Regel 114 erfasst nur Regierungsbeschlüsse."
+    }
+   ]
+  }
+ ]
+}

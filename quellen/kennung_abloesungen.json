@@ -72,7 +72,7 @@
  {
   "alt": "sh:service:identitatskarte-alleine-bestellen",
   "neu": "sh:service:antrag-um-einen-biometrischen-pass-und-eine-identitatskarte",
-  "grund": "Entscheid des Inhabers vom 27.11.2026 (quellen/korrekturen/formulare_ohne_service_2026-11-27.json): kein eigener Service; Das Verfahren fehlt nicht im DVSH, es ist dort neu geschnitten. Die eigene Leistung 236 wurde am 04.11.2026 gelöscht und liegt im Papierkorb; am 11.11.2026 wurde DVSH 234 zu «…oder nur den Schweizer Pass oder nur die Identitätskarte beantragen» erweitert, die Identitätskarte allein läuft jetzt über schweizerpass.ch oder den Schalter des Passbüros. Auch das Live-Portal hat die eigene Seite entfernt und führt das Verfahren unter 491, deshalb ist die Zeile 492 mit in_dvsh=1 üb"
+  "grund": "Entscheid des Inhabers vom 27.11.2026 (quellen/korrekturen/formulare_ohne_service_2026-11-27.json): kein eigener Service; Das Verfahren fehlt nicht im DVSH, es ist dort neu geschnitten. Die eigene Leistung 236 wurde am 04.11.2026 gelöscht und liegt im Papierkorb; am 11.11.2026 wurde DVSH 234 zu «…oder nur den Schweizer Pass oder nur die Identitätskarte beantragen» erweitert, die Identitätskarte allein läuft jetzt über schweizerpass.ch oder den Schalter des Passbüros. Auch das Live-Portal hat die eigene Seite entfernt und führt das Verfahren unter 491, deshalb ist die Zeile 492 mit in_dvsh=1 überholt und gehört in Service 491."
  },
  {
   "alt": "sh:formular:energiefachstelle-ew-vorabklaerung-erdsonden-form",
@@ -248,5 +248,65 @@
   "alt": "sh:formular:arbeitsamt-zustimmung-ka-716-315-d-ausfuellbar-form:feld:5:teil:2",
   "neu": "sh:formular:arbeitsamt-voranmeldung-und-zustimmung-kae-form:feld:15:teil:2",
   "grund": "Entscheid vom 13.12.2026 (quellen/korrekturen/entfernt_2026-12-13.json): inhaltsgleiches Duplikat von Formular 425."
+ },
+ {
+  "alt": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:3:teil:2",
+  "neu": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:3:teil:1",
+  "grund": "Entscheid D513 vom 13.12.2026 (quellen/korrekturen/spitex_D513_2026-12-13.json): ein Teil nur der Spitex-Ausgabe; diese ist seither ein eigenes Formular unter Service 513 (DVSH 202), und Formular 74 hat den Teil abgegeben."
+ },
+ {
+  "alt": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:3:teil:6",
+  "neu": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:3:teil:3",
+  "grund": "Entscheid D513 vom 13.12.2026 (quellen/korrekturen/spitex_D513_2026-12-13.json): ein Teil nur der Spitex-Ausgabe; diese ist seither ein eigenes Formular unter Service 513 (DVSH 202), und Formular 74 hat den Teil abgegeben."
+ },
+ {
+  "alt": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:4:teil:1",
+  "neu": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:3:teil:7",
+  "grund": "Neuerfassung von Formular 74 am 14.12.2026 (Endprüfung von Entscheid D513, quellen/dokumente/panel_2026-12-14/formular_74/felder_erst_und_zweit.json, Port teilfeld 5227): Gleiche Spalte F11, in den richtigen Block verschoben: gehört zum Personalbestand (B9–G10), nicht zu den Ausbildungsverträgen HF."
+ },
+ {
+  "alt": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:4:teil:3",
+  "neu": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:4:teil:5",
+  "grund": "Neuerfassung von Formular 74 am 14.12.2026 (Endprüfung von Entscheid D513, quellen/dokumente/panel_2026-12-14/formular_74/felder_erst_und_zweit.json, Port teilfeld 5229): «Start im Berichtsjahr.» ist die Erläuterung I12 der Spalte I11; die gleichlautende Erläuterung J12 gehört zur neuen, bisher fehlenden Spalte J11 (verkürzt, 2-jährig)."
+ },
+ {
+  "alt": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:4:teil:4",
+  "neu": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:4:teil:7",
+  "grund": "Neuerfassung von Formular 74 am 14.12.2026 (Endprüfung von Entscheid D513, quellen/dokumente/panel_2026-12-14/formular_74/felder_erst_und_zweit.json, Port teilfeld 5230): «Abbruch oder Nichtantritt im Berichtsjahr.» ist die Erläuterung K12 der Spalte K11."
+ },
+ {
+  "alt": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:5:teil:1",
+  "neu": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:4:teil:9",
+  "grund": "Neuerfassung von Formular 74 am 14.12.2026 (Endprüfung von Entscheid D513, quellen/dokumente/panel_2026-12-14/formular_74/felder_erst_und_zweit.json, Port teilfeld 5231): Gleiche Spalte M11 «Name der Einrichtung», in den richtigen Block verschoben: gehört zu den Ausbildungsverträgen HF (I9–M10), nicht zur Ausbildungsleistung HF."
+ },
+ {
+  "alt": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:7:teil:5",
+  "neu": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:7:teil:9",
+  "grund": "Neuerfassung von Formular 74 am 14.12.2026 (Endprüfung von Entscheid D513, quellen/dokumente/panel_2026-12-14/formular_74/felder_erst_und_zweit.json, Port teilfeld 5242): «Abnehmende Einrichtung» ist die Erläuterung AE12 der Spalte AE11 im FH-Block; Name wie gedruckt («Ausbuiildungsleistung»)."
+ },
+ {
+  "alt": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:7:teil:6",
+  "neu": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:7:teil:11",
+  "grund": "Neuerfassung von Formular 74 am 14.12.2026 (Endprüfung von Entscheid D513, quellen/dokumente/panel_2026-12-14/formular_74/felder_erst_und_zweit.json, Port teilfeld 5243): «Erbringende Einrichtung» ist die Erläuterung AH12 der Spalte AH11 im FH-Block."
+ },
+ {
+  "alt": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:8",
+  "neu": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:13",
+  "grund": "Neuerfassung von Formular 74 am 14.12.2026 (Endprüfung von Entscheid D513, quellen/dokumente/panel_2026-12-14/formular_74/felder_erst_und_zweit.json, Port feld 3861): Gleiche Zelle AR11 «Begründung der Ausnahme», jetzt Teil «Begründung der Ausnahme» des Blocks AQ11–AR11 (Überschrift AQ9); «Erläuterung» war nur die Zeilenbeschriftung A12."
+ },
+ {
+  "alt": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:8",
+  "neu": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:12",
+  "grund": "Neuerfassung von Formular 74 am 14.12.2026 (Endprüfung von Entscheid D513, quellen/dokumente/panel_2026-12-14/formular_74/felder_erst_und_zweit.json, Port teilfeld 5255): Unterkopf F13 «1. Lehrjahr» der Gruppe «Lernende im Betrieb» (Kennung Lernende), Spalte F."
+ },
+ {
+  "alt": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:9",
+  "neu": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:13",
+  "grund": "Neuerfassung von Formular 74 am 14.12.2026 (Endprüfung von Entscheid D513, quellen/dokumente/panel_2026-12-14/formular_74/felder_erst_und_zweit.json, Port teilfeld 5256): Unterkopf G13 «2. Lehrjahr» der Gruppe «Lernende im Betrieb», Spalte G."
+ },
+ {
+  "alt": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:10",
+  "neu": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:14",
+  "grund": "Neuerfassung von Formular 74 am 14.12.2026 (Endprüfung von Entscheid D513, quellen/dokumente/panel_2026-12-14/formular_74/felder_erst_und_zweit.json, Port teilfeld 5257): Unterkopf H13 «3. Lehrjahr» der Gruppe «Lernende im Betrieb», Spalte H."
  }
 ]

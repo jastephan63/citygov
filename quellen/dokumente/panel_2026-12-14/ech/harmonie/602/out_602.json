@@ -1,0 +1,310 @@
+{
+ "hinweis": "eCH-Angleichung der beiden Ausgaben des «Berichtsformulars Ausbildungsoffensive» (Entscheid D513), Formular 602, panel_2026-12-14, Zweitprüfung angewendet",
+ "anwenden": "python3 scripts/load_ech_verdicts_new.py quellen/dokumente/panel_2026-12-14/ech/harmonie/602 --nur=602",
+ "urteile": [
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Name der berichtenden Einrichtung (Dropdown C3). eCH-0098 organisationName (organisationIdentificationType, unitNameType) ist der Name der Organisation, eCH-0098 ist genehmigt. Gleich wie auf Formular 74, bleibt.",
+   "feld": "Einrichtung"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard mit eSH-0001 reportingYear. Nachgeprüft im ganzen Katalog (reportingYear, referenceYear, reportingPeriod, referencePeriod, surveyYear, calendarYear, fiscalYear, period*). Gefunden wurden nur eCH-0217 reportingPeriodFrom/Till (Datumspaar der MWST-Abrechnung), eCH-0119/0229 periodFrom/To (Steuerperiode), year in datePartiallyKnownType sowie eCH-0260 examYear/startYear. Keines davon ist das Berichtsjahr einer Erhebung.",
+   "feld": "Berichtszeitraum (Kalenderjahr)"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Zusammengesetztes Feld, darauf gehört das Container-Element. otherProfessionDetails (contractFormType, Typ «Weitere Angaben zum Lehrbetrieb») enthält workweekPercentage, das Element der VZÄ Pflege FH/HF. Bleibt.",
+   "feld": "Personalbestand und KLV-Stunden im Berichtsjahr"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "workweekPercentage (otherProfessionDetailsType, xs:int) heisst laut XSD «Total Stellenprozente aller Fachleute im Betrieb, die für die Höchstzahl der Lernenden massgeblich ist». Das ist dieselbe Grösse in Stellenprozenten (VZÄ x 100, 12,5 VZÄ = 1250) mit demselben Zweck, der Bemessung der Ausbildungspflicht. Ein VZÄ-Wert mit einer Nachkommastelle ergibt immer ganze Stellenprozente, xs:int passt also. Bleibt.",
+   "elternfeld": "Personalbestand und KLV-Stunden im Berichtsjahr",
+   "teilfeld": "Anzahl VZÄ Pflege FH/HF"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Container für die gezählten Verträge. educationContract (contractPartType) heisst laut XSD «Bildungsvertrag (Lehr-/Praktikumsvertrag)». Gleich wie auf Formular 74, bleibt.",
+   "feld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Gezählt werden Bildungsverträge, darum educationContract («Bildungsvertrag (Lehr-/Praktikumsvertrag)»). Ein Zähl-Element gibt es im Katalog nicht: numberOpenings/numberPlannedOpenings sind offene Lehrstellen, startDate und beginDate sind Daten. Bleibt.",
+   "elternfeld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl beginnende Ausbildungsverträge Pflege HF regulär (3-jährig)"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Gezählt werden verkürzte Bildungsverträge, darum educationContract. isShortenedVET (baseEducationType, xs:boolean) ist ein Ja/Nein-Wert und kann keine Anzahl aufnehmen. Bleibt.",
+   "elternfeld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl beginnende Ausbildungsverträge Pflege HF verkürzt (2-jährig)"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Gezählt werden die im Berichtsjahr aufgelösten oder nicht angetretenen Verträge. terminationEducationRelation heisst laut XSD «Auflösung Bildungsverhältnis» (Typ: «Auflösung Bildungsverhältnis / Lehrvertrag»). Gleich wie auf Formular 74, bleibt.",
+   "elternfeld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte J11, die Einrichtung, bei der der abgebrochene oder nicht angetretene Vertrag bestand, also ein Ausbildungsbetrieb. organisationName (hostCompanyType, «Name des Unternehmens») passt. Gleich wie auf Formular 74, bleibt.",
+   "elternfeld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Name der Einrichtung"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard. Nachgeprüft im Katalog (week, Woche, intern, practic, Praktik, trainee, placement, training): eCH-0260 hat nur hoursPerWeek, workingDaysPerWeek, perMonthWeekHour* und trainingLocation. Es gibt weder ein Element noch einen Container für Ausbildungswochen.",
+   "feld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard. Im Katalog gibt es kein Element für Ausbildungswochen, eCH-0260 hat nur hoursPerWeek und workingDaysPerWeek.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl selbst erbrachte praktische Ausbildungswochen"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard. Im Katalog gibt es kein Element für Ausbildungswochen.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl für andere erbrachte praktische Ausbildungswochen"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard. Im Katalog gibt es kein Element für Ausbildungswochen.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl durch andere erbrachte praktische Ausbildungwochen"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Name des Ausbildungsbetriebs, der die Wochen erbracht hat: organisationName (hostCompanyType, «Name des Unternehmens»). Gleich wie auf Formular 74, bleibt.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Name der erbringenden Einrichtung"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "educationContract heisst laut XSD «Bildungsvertrag (Lehr-/Praktikumsvertrag)» und deckt damit Praktikumsvereinbarungen ab. Gleich wie auf Formular 74, bleibt.",
+   "feld": "Praktikumsverträge Pflegefachpersonen Fachhochschule"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Gezählt werden die Praktikumsvereinbarungen mit Start im Berichtsjahr, also Bildungsverträge (Lehr-/Praktikumsvertrag): educationContract. Bleibt.",
+   "elternfeld": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl beginnende Praktikumsvereinbarungen Pflege FH"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Anzahl aufgelöster oder nicht angetretener Praktika: terminationEducationRelation («Auflösung Bildungsverhältnis»). Gleich wie auf Formular 74, bleibt.",
+   "elternfeld": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl abgebrochene oder nicht angetretene Praktika FH"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard. Im Katalog gibt es weder ein Element noch einen Container für Ausbildungswochen.",
+   "feld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard. Im Katalog gibt es kein Element für Ausbildungswochen.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl selbst erbrachte praktische Ausbildungswochen"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard. Im Katalog gibt es kein Element für Ausbildungswochen.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl für andere erbrachte praktische Ausbildungswochen"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Name der abnehmenden Partnereinrichtung, also eines Ausbildungsbetriebs: organisationName (hostCompanyType). Gleich wie auf Formular 74, bleibt.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Name der Einrichtung, für die die Ausbuiildungsleistung erbracht wurde"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard. Im Katalog gibt es kein Element für Ausbildungswochen.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl durch andere erbrachte praktische Ausbildungwochen"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Name des erbringenden Ausbildungsbetriebs: organisationName (hostCompanyType). Gleich wie auf Formular 74, bleibt.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Name der erbringenden Einrichtung"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard. Nachgeprüft im ganzen Katalog (justif, reason, remark, motivation, explanation, exception, waiver, exempt). Gefunden wurden nur fachfremde Elemente: eCH-0258 justification (Fristerstreckung im Steuerverfahren), eCH-0235 reason/justifyDemand (Versicherer), eCH-0216 reason (GWR-Anträge), Liquidations- und Löschungsgründe sowie eCH-0260 educationMutationReason (Code einer Mutation des Bildungsverhältnisses). Keines ist die Begründung eines Verzichts auf eine Ersatzabgabe.",
+   "elternfeld": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe",
+   "teilfeld": "Begründung der Ausnahme"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar: comment («Bemerkungen», commentType). Gleich wie das Teilfeld auf Formular 74, bleibt.",
+   "feld": "Kommentar Personalbestand"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar: comment («Bemerkungen», commentType). Gleich wie das Teilfeld auf Formular 74, bleibt.",
+   "feld": "Kommentar Ausbildungsverträge HF"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar: comment («Bemerkungen», commentType). Gleich wie das Teilfeld auf Formular 74, bleibt.",
+   "feld": "Kommentar Ausbildungsleistung HF"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar: comment («Bemerkungen», commentType). Gleich wie das Teilfeld auf Formular 74, bleibt.",
+   "feld": "Kommentar Ausbildungsleistung FH"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar: comment («Bemerkungen», commentType). Gleich wie das Teilfeld auf Formular 74, bleibt.",
+   "feld": "Kommentar Ausbildungsleistung Pflege FH"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar: comment («Bemerkungen», commentType). Gleich wie das Teilfeld auf Formular 74, bleibt.",
+   "feld": "Kommentar Allgemeine Bemerkungen"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar: comment («Bemerkungen», commentType). Gleich wie das Teilfeld auf Formular 74, bleibt.",
+   "feld": "Kommentar Gesuch"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar: comment («Bemerkungen», commentType). Gleich wie das Teilfeld auf Formular 74, bleibt.",
+   "feld": "Kommentar Beschäftigte"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar: comment («Bemerkungen», commentType). Gleich wie das Teilfeld auf Formular 74, bleibt.",
+   "feld": "Kommentar Ausbildungsleistung"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Zusammengesetztes Feld: VZÄ je Berufsabschluss (EBA, FaBe EFZ, FaGe EFZ). Der Container otherProfessionDetails («Weitere Angaben zum Lehrbetrieb») enthält workweekPercentage. Bleibt.",
+   "feld": "Personalbestand Sekundarstufe"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "workweekPercentage («Total Stellenprozente aller Fachleute im Betrieb, die für die Höchstzahl der Lernenden massgeblich ist», xs:int) ist dieselbe Grösse in Stellenprozenten (VZÄ x 100). Bei einer Nachkommastelle ergibt das immer ganze Zahlen. Bleibt.",
+   "elternfeld": "Personalbestand Sekundarstufe",
+   "teilfeld": "Beschäftigte VZÄ im Berichtsjahr"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "educationRelation («Bildungsverhältnis») umfasst die Lehrverhältnisse, die der Block zählt: Verträge, Lernende, Abschlüsse und Abbrüche. Gleich wie auf Formular 74, bleibt.",
+   "feld": "Ausbildungsleistung Sekundarstufe"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Gezählt werden Bildungsverträge: educationContract («Bildungsvertrag (Lehr-/Praktikumsvertrag)»). Bleibt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Abgeschlossene Ausbildungsverträge"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Anzahl der Lernenden im 1. Lehrjahr. Gezählt wird die lernende Person: apprentice («Lernende Person»). Bleibt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Lernende im Betrieb 1. Lehrjahr"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Anzahl der Lernenden im 2. Lehrjahr. Gezählt wird die lernende Person: apprentice. Bleibt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Lernende im Betrieb 2. Lehrjahr"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Anzahl der Lernenden im 3. Lehrjahr. Gezählt wird die lernende Person: apprentice. Bleibt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Lernende im Betrieb 3. Lehrjahr"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "examElementFinal (QPgradesType, Typ «QV-Noten») umfasst die Prüfungselemente des Qualifikationsverfahrens, examType 1 ist der Lehrabschluss. Ein genaueres Element gibt es nicht: endDate ist ein Datum, examYear ein Jahr, ein Element für ein bestandenes QV fehlt. Bleibt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Anzahl Abschlüsse"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard. Nachgeprüft im ganzen Katalog (study, student, tertiary, subsequent, followUp, graduat, educat, furtherEducation). Gefunden wurden nur eCH-0260 education/firstOccupation (Bildungstyp bzw. Vorbildung der Lehre) sowie Weiterbildungskosten und Kinderabzug im Steuerrecht (eCH-0119/0278). Für eine anschliessende Tertiärausbildung oder deren Anzahl gibt es kein Element.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "davon mit anschliessendem Studium Pflege FH/HF"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Anzahl der Abbrüche im 1. Lehrjahr: terminationEducationRelation («Auflösung Bildungsverhältnis»). Bleibt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Abgebrochende Ausbildungen 1. Lehrjahr"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Anzahl der Abbrüche im 2. Lehrjahr: terminationEducationRelation. Bleibt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Abgebrochende Ausbildungen 2. Lehrjahr"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Anzahl der Abbrüche im 3. Lehrjahr: terminationEducationRelation. Bleibt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Abgebrochende Ausbildungen 3. Lehrjahr"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "terminationEducationRelationType hat kein Element für den Grund, nur ID, Ja/Nein und Datum der Auflösung. educationMutationReason («Mutationsgrund», ein Code, bei «Anderer Grund» mit comment) ist das einzige Grund-Element zum Bildungsverhältnis. Bleibt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Grund des Abbruchs"
+  }
+ ]
+}

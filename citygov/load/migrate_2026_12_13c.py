@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """One-off data correction of 2026-12-13 — the DVSH sweep, decision D513 (the Spitex edition of the
 «Berichtsformular Ausbildungsoffensive»), with its evidence, applied staging -> validate -> swap.
-Idempotent: a second run changes nothing and reports so.
+Idempotent until Formular 74 is read afresh (2026-12-14, migrate_2026_12_14d.py): that re-read replaced the
+fields 3854, 3856 and 3862 this migration changes, so since then a rerun stops at its gates and writes nothing.
 
 The DVSH (service 202, «Kantonale Spitex-Erhebung») demands the «Berichtsformular Ausbildungsoffensive»
 from every Spitex organisation as a mandatory document with its own step and deadline, just like the

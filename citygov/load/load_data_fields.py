@@ -69,6 +69,11 @@ def main():
             conn.close(); os.remove(staging); sys.exit(1)
         conn.execute("DELETE FROM data_field_legal_basis WHERE data_field_id IN "
                      "(SELECT id FROM data_field WHERE form_id=?)", [fid])
+        # the second opinions on the basis and the subject belong to the fields being replaced
+        # (panel_review has no foreign key; validate_db refuses rows that point at no field)
+        if conn.execute("SELECT 1 FROM sqlite_master WHERE name='panel_review'").fetchone():
+            conn.execute("DELETE FROM panel_review WHERE kind IN ('basis','subjekt') AND item_id IN "
+                         "(SELECT id FROM data_field WHERE form_id=?)", [fid])
         try:
             conn.execute("DELETE FROM data_field WHERE form_id=?", [fid])   # replace
         except sqlite3.IntegrityError as e:
@@ -88,7 +93,7 @@ def main():
                  dt, 0 if d.get("required") is False else 1,
                  json.dumps(d.get("allowed_values") or [], ensure_ascii=False),
                  json.dumps(d.get("subfields") or [], ensure_ascii=False),
-                 (d.get("format") or "").strip()[:80],
+                 (d.get("format") or "").strip()[:400],
                  json.dumps(d.get("source_widgets") or [], ensure_ascii=False), "agent"])
             nfields += 1
         nforms += 1

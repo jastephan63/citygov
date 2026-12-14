@@ -1,0 +1,405 @@
+{
+ "hinweis": "eCH-Urteile Formular 74, formular_74, Zweitprüfung angewendet",
+ "anwenden": "python3 scripts/load_ech_verdicts_new.py quellen/dokumente/panel_2026-12-14/formular_74/ech/74 --nur-offene=74",
+ "urteile": [
+  {
+   "art": "feld",
+   "urteil": "besser",
+   "grund": "Name der berichtenden Einrichtung (Auswahl C3 «Allgemeine Angaben»; Spitäler SSH/Belair, KVG-Heime 17 Heime). Die Zeile hat nach der Neuerfassung kein Element und keinen Status. Es ist dieselbe Angabe wie bei Formular 602 «Einrichtung», dort geprüft: eCH-0098 organisationName (organisationIdentificationType, unitNameType), der Name der Organisation. eCH-0098 V6.1.0 ist genehmigt.",
+   "feld": "Einrichtung",
+   "standard": "eCH-0098",
+   "element": "organisationName"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Kalenderjahr der Meldung (Auswahl C4). Das von 602 kopierte kein_standard ist bestätigt. Im ganzen Katalog gesucht nach reportingYear, referenceYear, reportingPeriod, surveyYear, calendarYear, fiscalYear, year und period. Gefunden nur eCH-0217 reportingPeriodFrom/Till (MWST-Abrechnung), eCH-0119 taxPeriod und eCH-0119/0229 periodFrom/To (Steuerperiode), eCH-0216 currentYear/previousYear (Jahr der Bauausgaben im Gebäuderegister) und eCH-0260 examYear/startYear (Prüfungs- bzw. Lehrstellenjahr). Keines davon ist das Berichtsjahr einer Erhebung. Gleich wie 602.",
+   "feld": "Berichtszeitraum (Kalenderjahr)"
+  },
+  {
+   "art": "feld",
+   "urteil": "besser",
+   "grund": "Zusammengesetztes Feld (Block B11–F11, Überschrift B9), die Zeile hat bisher kein Element. Auf das Feld gehört der Container otherProfessionDetails (contractFormType, Typ «Weitere Angaben zum Lehrbetrieb»). Er enthält workweekPercentage, das Element des Teils «Anzahl VZÄ Pflege FH/HF insgesamt». Gleich wie 602 «Personalbestand und KLV-Stunden im Berichtsjahr» und «Personalbestand Sekundarstufe» auf beiden Formularen. Die Teile C–F sind kein_standard. Der Container stützt sich damit nur noch auf B11; die frühere Begründung mit occupation für «Funktion» trägt nicht mehr.",
+   "feld": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+   "standard": "eCH-0260",
+   "element": "otherProfessionDetails"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Block I11–M11 (Überschrift I9) mit den gezählten HF-Ausbildungsverträgen. Container educationContract (contractPartType, «Bildungsvertrag (Lehr-/Praktikumsvertrag)»). Gleich wie 602, bestätigt.",
+   "feld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Block O11–T11 mit praktischen Ausbildungswochen HF; R11 und U11 sind Formeln. Das kein_standard ist bestätigt. Katalogsuche nach week, Woche, intern, practic, Praktik, trainee, placement und training: eCH-0260 hat nur hoursPerWeek, workingDaysPerWeek, perMonthWeekHour* und trainingLocation. Es gibt weder ein Element noch einen Container für Ausbildungswochen. Gleich wie 602.",
+   "feld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Block W11–AA11 (Überschrift W9). educationContract («Bildungsvertrag (Lehr-/Praktikumsvertrag)») deckt die Praktikumsvereinbarungen FH ab. Gleich wie 602, bestätigt.",
+   "feld": "Praktikumsverträge Pflegefachpersonen Fachhochschule"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Block AC11–AH11 mit praktischen Ausbildungswochen FH; AF11 und AI11 sind Formeln. Das kein_standard ist bestätigt. Die Katalogsuche (week, Woche, intern, practic, Praktik, trainee, placement, training) fand nur hoursPerWeek und workingDaysPerWeek, kein Element für Ausbildungswochen. Gleich wie 602.",
+   "feld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Block AQ11–AR11, das Gesuch nach § 13 VEG FAP. Das kein_standard ist bestätigt. Im ganzen Katalog gesucht nach waiver, exempt, levy, justif, reason und remark. Gefunden nur fachfremde Elemente: eCH-0258 justification (Fristerstreckung Steuer), eCH-0173 justification (Datenabfrage), eCH-0098 foundationReason und liquidationReason, eCH-0108 cessationReason sowie eCH-0260 educationMutationReason (3-stelliger Mutationscode). Kein Container für einen Verzicht auf eine Ersatzabgabe.",
+   "feld": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Beilage der laut AR12 «separat mitzuliefernden» Nachweise des besonderen Umstands. eCH-0039 document (contentType, documentType) ist das Dokument in der Dossier- und Dokumentenschnittstelle. eCH-0039 V3.1 ist genehmigt. Gleich wie 602, bestätigt.",
+   "feld": "Nachweise"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar B28 (KVG-Heime B20). In 74 bezieht er sich auf den Block «Personalbestand Pflegefachpersonen FH/HF oder gleichwertig», in 602 auf den Block mit KLV-Stunden. Die Angabe ist aber dieselbe, ein Freitext-Kommentar: eCH-0260 comment (commentType, «Bemerkungen»). Bestätigt.",
+   "feld": "Kommentar Personalbestand"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar I28 (KVG-Heime I20) zu den HF-Verträgen: eCH-0260 comment (commentType, «Bemerkungen»). Gleich wie 602, bestätigt.",
+   "feld": "Kommentar Ausbildungsverträge HF"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar O28 (KVG-Heime O20) zur Ausbildungsleistung HF: eCH-0260 comment. Gleich wie 602, bestätigt.",
+   "feld": "Kommentar Ausbildungsleistung HF"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar W28 (KVG-Heime W20) unter den Praktikumsverträgen FH: eCH-0260 comment. Gleich wie 602, bestätigt.",
+   "feld": "Kommentar Ausbildungsleistung FH"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar AC28 (KVG-Heime AC20) zur Ausbildungsleistung FH: eCH-0260 comment. Gleich wie 602, bestätigt.",
+   "feld": "Kommentar Ausbildungsleistung Pflege FH"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Freitext für allgemeine Bemerkungen AK28 (KVG-Heime AK20). Die Eingabezelle AL28 ist durch den Blattschutz gesperrt (nachgeprüft: locked, während C28, J28, P28, X28, AD28 und AR28 entsperrt sind). Das wird nur als Unstimmigkeit gemeldet; die Angabe bleibt ein Freitext: eCH-0260 comment. Gleich wie 602, bestätigt.",
+   "feld": "Kommentar Allgemeine Bemerkungen"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar AQ28 (KVG-Heime AQ20) zum Gesuch um Verzicht: eCH-0260 comment. Gleich wie 602, bestätigt.",
+   "feld": "Kommentar Gesuch"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Block B11 des Blatts «Sekundarstufe»: VZÄ je Berufsabschluss (EBA, FaBe EFZ, FaGe EFZ). Auf das zusammengesetzte Feld gehört der Container otherProfessionDetails («Weitere Angaben zum Lehrbetrieb»), der workweekPercentage enthält. Gleich wie 602, bestätigt.",
+   "feld": "Personalbestand Sekundarstufe"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Block E11–Q11 des Blatts «Sekundarstufe» mit den gezählten Lehrverhältnissen (Verträge, Lernende, Abschlüsse, Abbrüche). Container educationRelation («Bildungsverhältnis»). Gleich wie 602, bestätigt.",
+   "feld": "Ausbildungsleistung Sekundarstufe"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar B17 des Blatts «Sekundarstufe»: eCH-0260 comment. Gleich wie 602, bestätigt.",
+   "feld": "Kommentar Beschäftigte"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar E17 des Blatts «Sekundarstufe»: eCH-0260 comment. Gleich wie 602, bestätigt.",
+   "feld": "Kommentar Ausbildungsleistung"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Spalte B11 in beiden Ausgaben: Summe aller VZÄ der Mitarbeitenden mit Abschluss Pflege HF/FH oder gleichgestelltem Abschluss, eine Nachkommastelle (Beispiel B42: 9.3). Laut Fussnote 1 sind «sämtliche Beschäftigte unabhängig von der Funktion» anzugeben. Die Zeile hat bisher kein Element. Eine VZÄ ist ein Pensum und keine Kopfzahl, darum nicht numberQualifiedPersons (xs:int ohne Beschreibung). workweekPercentage (otherProfessionDetailsType, xs:int) heisst laut XSD «Total Stellenprozente aller Fachleute im Betrieb, die für die Höchstzahl der Lernenden massgeblich ist». B11 ist dieses Total aller Fachleute in Stellenprozenten (9,3 VZÄ = 930; bei einer Nachkommastelle immer ganzzahlig). Gleich wie 602 «Anzahl VZÄ Pflege FH/HF» und «Beschäftigte VZÄ im Berichtsjahr» beider Formulare. Das Formular zieht davon in C (Personen ohne Pflege- und Betreuungsaufgaben, z.B. nur Verwaltung) und in E (sonstige Lernbegleitung) wieder ab. Erst der berechnete Ist-Wert G11 bemisst die Ausbildungspflicht; er ist eine Formel und hat keine Zeile. Das ändert die Abgrenzung, nicht die Angabe; so hat es auch die Harmonie mit 602 entschieden. Die Stellenprozente des Berichtsjahrs sind der Bezugszeitraum des ganzen Berichts und kein früherer oder geänderter Wert.",
+   "elternfeld": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+   "teilfeld": "Anzahl VZÄ Pflege FH/HF insgesamt",
+   "standard": "eCH-0260",
+   "element": "workweekPercentage"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "kein_standard",
+   "grund": "Spalte C11: VZÄ der Mitarbeitenden aus B, die nicht in Pflege und Betreuung arbeiten und nicht an (Mindest-)Stellenpläne angerechnet werden (C12, Fussnote 5; Beispiel C42: 1.4 «nur Verwaltung»). Sie werden abgezogen (G14 =B14-SUM(C)-SUM(E)). Für alle VZÄ-Teile beider Ausgaben gilt eine Regel. (1) VZÄ sind Pensen, darum nie numberQualifiedPersons (Kopfzahl). (2) workweekPercentage ist laut XSD das «Total Stellenprozente aller Fachleute im Betrieb» und gehört nur auf dieses Total: 74 B11, 602 B11 und «Beschäftigte VZÄ im Berichtsjahr» beider Formulare. Ein Total, das auch Nicht-Fachleute enthält (602 «VZÄ gesamt»), oder ein Teilbetrag des Totals, den das Formular abzieht (wie hier), ist eine andere Angabe. Sonst stünden im selben Bericht mehrere Werte für dasselbe Element, die gegenläufig in die Berechnung eingehen. Im ganzen Katalog gesucht nach fte, fullTime, equivalent, percent, workload, staff, employ, personnel, workforce und Pensum. Gefunden nur eCH-0260 workweekPercentage/numberQualifiedPersons, eCH-0108 sizeClassFte (Grössenklasse), eCH-0278 employmentPercentage (Pensum einer Person in der Steuererklärung), eCH-0119 expenseNursingStaff (Steuerabzug) und eCH-0129 percentage (Gebäudeversicherung). Keines davon ist ein abzuziehender Teil der Fachleute-Pensen.",
+   "elternfeld": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+   "teilfeld": "VZÄ Pflege FH/HF ohne Pflegeaufgaben"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "kein_standard",
+   "grund": "Spalte D11, «Texteingabe» (D13): Funktionsbereich der in C abgezogenen VZÄ (D12; Beispiel «nur Verwaltung», «nur Institutsleitung»), eine Zeile je Bereich. Die alte Zuordnung eCH-0260 occupation (otherProfessionDetailsType, Token bis 50 Zeichen) heisst laut XSD «Berufsbildner/in Beruf». Das ist der Beruf der Berufsbildnerin und nicht der Funktionsbereich nicht ausbildender Pflegefachpersonen. Im ganzen Katalog gesucht nach function, Funktion, role, position, jobTitle, department, occupation, activity und task. Gefunden: eCH-0021 jobTitle (Berufsbezeichnung einer Person im Personenregister), eCH-0261 personFunction (Funktion einer Person in einer Landwirtschaftseinheit), eCH-0260 VETtrainerRoleId (Beschreibung der Berufsbildner-Rolle, Zahlencode), eCH-0098/0108 activityDescription (Tätigkeit des Unternehmens), eCH-0211 specialistDepartment (Fachstelle) und eCH-0229 role (Organmitglied). Keines davon bezeichnet den Funktionsbereich einer Gruppe von Stellenprozenten.",
+   "elternfeld": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+   "teilfeld": "Funktion"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "kein_standard",
+   "grund": "Spalte E11: Summe der VZÄ von Mitarbeitenden aus B, die für die praktische Lernbegleitung in anderen Bildungsgängen der Tertiärstufe eingesetzt werden (E12, Fussnote 6), eine Nachkommastelle (Beispiel E42: 0.2). Sie wird von B abgezogen (G14). Es gilt dieselbe VZÄ-Regel wie bei C11: Ein Pensum ist nicht numberQualifiedPersons, und ein abgezogener Teilbetrag ist nicht das «Total Stellenprozente aller Fachleute im Betrieb», also nicht workweekPercentage. eCH-0260 VETtrainerType (Berufsbildner/in) hat kein Pensum-Element. Katalogsuche wie bei C11 (fte, percent, workload, staff, employ …), dazu trainer, tutor, mentor, instruct und teach: nur VETtrainer*, handingOverTeacher und die bei C11 genannten Pensum-Elemente. Keines davon ist das Pensum einer Lernbegleitung.",
+   "elternfeld": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+   "teilfeld": "VZÄ für sonstige Lernbegleitung (tertiär)"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "kein_standard",
+   "grund": "Spalte F11, «Texteingabe» (F13): Bezeichnung der Bildungsgänge aus Spalte E (F12; Beispiel F42 «B.Sc. Soziale Arbeit», F43 «NDS IP»). eCH-0260 education heisst laut XSD «Bildungstyp» und ist ein xs:token der Länge 3, also ein Code der Lehre selbst. Ein Freitext-Bildungsgang der Tertiärstufe passt nicht; aus demselben Grund ist «davon mit anschliessendem Studium Pflege FH/HF» kein_standard. eCH-0260 profession (professionId/professionVariant) ist eine Berufsnummer der beruflichen Grundbildung. Im ganzen Katalog gesucht nach educat, course, program, degree, diploma, study, qualification, training, curricul und tertiar. Sonst gefunden nur eCH-0260 branchCoursesOrganisationId (Organisation der überbetrieblichen Kurse), eCH-0278 educationType (Weiterbildungskosten in der Steuererklärung), eCH-0278 nameOfEducation (nicht verwendete Prüfungsbeiträge, Steuer) und eCH-0108 qualification (ausländische Organisation). Keines davon ist der Bildungsgang einer Lernbegleitung.",
+   "elternfeld": "Personalbestand Pflegefachpersonen FH/HF oder gleichwertig",
+   "teilfeld": "Bildungsgang der Lernbegleitung"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte I11, «Start im Berichtsjahr» (I12), eine Anzahl (Beispiel I42: 2). Gezählt wird der Bildungsvertrag, darum educationContract («Bildungsvertrag (Lehr-/Praktikumsvertrag)»). Ein Zähl-Element hat eCH-0260 nicht: numberOpenings/numberPlannedOpenings sind offene Lehrstellen, startDate und beginDate sind Daten. Gleich wie 602, bestätigt.",
+   "elternfeld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl beginnende Ausbildungsverträge Pflege HF regulär (3-jährig)"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte J11, «Start im Berichtsjahr» (J12), eine Anzahl verkürzter Verträge: educationContract. isShortenedVET (xs:boolean) ist ein Ja/Nein-Wert und nimmt keine Anzahl auf. Gleich wie 602, bestätigt.",
+   "elternfeld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl beginnende Ausbildungsverträge Pflege HF verkürzt (2-jährig)"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte K11, «Abbruch oder Nichtantritt im Berichtsjahr» (K12). Gezählt werden die aufgelösten oder nicht angetretenen Verträge: terminationEducationRelation («Auflösung Bildungsverhältnis»). Gleich wie 602, bestätigt.",
+   "elternfeld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte L11: nicht erbrachte Ausbildungswochen nach Studienabbruch oder Nichtantritt; die Eintragung gilt als Gesuch nach § 13 Abs. 3 VEG FAP. Das kein_standard ist bestätigt. Die Katalogsuche (week, Woche, Praktik, intern, trainee, training) fand nur hoursPerWeek, workingDaysPerWeek und perMonthWeekHour*, kein Element für Ausbildungswochen.",
+   "elternfeld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl geplante Praktikumswochen nach Abbruch oder Nichtantritt"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte M11, «Name der Einrichtung, bei der der Vertrag aus Spalte L bestanden hat» (M12), also ein Ausbildungsbetrieb: eCH-0260 organisationName (hostCompanyType). Gleich wie 602 J11, bestätigt.",
+   "elternfeld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Name der Einrichtung"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte O11, Wochen auf volle Wochen gerundet. Das kein_standard ist bestätigt: Im Katalog gibt es kein Element für Ausbildungswochen (Suche: week, Woche, Praktik, intern, trainee, training; eCH-0260 hat nur hoursPerWeek und workingDaysPerWeek). Gleich wie 602.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl selbst erbrachte praktische Ausbildungswochen"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte P11, für andere Einrichtungen erbrachte Wochen. Das kein_standard ist bestätigt, denn der Katalog hat kein Element für Ausbildungswochen (gleiche Suche wie O11). Gleich wie 602.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl für andere erbrachte praktische Ausbildungswochen"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte Q11, «Abnehmende Einrichtung aus Spalte P» (Q12), Texteingabe, ein Ausbildungsbetrieb: eCH-0260 organisationName (hostCompanyType). Gleich wie 602 N11, bestätigt.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Name der Einrichtung, für die die Ausbildungsleistung erbracht wurde"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte S11 (gedruckt «Ausbildungwochen»), durch andere Einrichtungen erbrachte Wochen. Das kein_standard ist bestätigt, denn der Katalog hat kein Element für Ausbildungswochen. Gleich wie 602.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl durch andere erbrachte praktische Ausbildungwochen"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte T11, «Erbringende Einrichtung aus Spalte S» (T12), ein Ausbildungsbetrieb: eCH-0260 organisationName (hostCompanyType). Gleich wie 602, bestätigt.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Name der erbringenden Einrichtung"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte W11, «Start im Berichtsjahr» (W12), eine Anzahl (Beispiel W42: 0). Gezählt wird die Praktikumsvereinbarung, also ein Bildungsvertrag (Lehr-/Praktikumsvertrag): educationContract. Gleich wie 602, bestätigt.",
+   "elternfeld": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl beginnende Praktikumsvereinbarungen Pflege FH"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte X11, Anzahl abgebrochener oder nicht angetretener Praktika: terminationEducationRelation («Auflösung Bildungsverhältnis»). Die Erläuterung X12 «Start im Berichtsjahr» ist aus der Nachbarspalte kopiert und wird nur als Unstimmigkeit gemeldet; massgebend ist der Spaltenkopf. Gleich wie 602, bestätigt.",
+   "elternfeld": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl abgebrochene oder nicht angetretene Praktika FH"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte Y11, «Abbruch oder Nichtantritt im Berichtsjahr» (Y12): terminationEducationRelation («Auflösung Bildungsverhältnis»). Gleich wie 602 V11, bestätigt.",
+   "elternfeld": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte Z11: nicht erbrachte Ausbildungswochen nach Abbruch oder Nichtantritt (Gesuch nach § 13 Abs. 3 VEG FAP). Das kein_standard ist bestätigt, denn der Katalog hat kein Element für Ausbildungswochen (gleiche Suche wie L11).",
+   "elternfeld": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl geplante Praktikumswochen nach Abbruch oder Nichtantritt"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte AA11, «Name der Einrichtung, bei der der Vertrag aus Spalte Z bestanden hat» (AA12), ein Ausbildungsbetrieb: eCH-0260 organisationName (hostCompanyType). Gleich wie 602 X11, bestätigt.",
+   "elternfeld": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Name der Einrichtung"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte AC11, selbst erbrachte Wochen FH. Das kein_standard ist bestätigt, denn der Katalog hat kein Element für Ausbildungswochen (Suche: week, Woche, Praktik, intern, trainee, training). Gleich wie 602.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl selbst erbrachte praktische Ausbildungswochen"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte AD11, für andere erbrachte Wochen FH. Das kein_standard ist bestätigt, denn der Katalog hat kein Element für Ausbildungswochen. Gleich wie 602.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl für andere erbrachte praktische Ausbildungswochen"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte AE11 (gedruckt «Ausbuiildungsleistung»), die abnehmende Einrichtung, ein Ausbildungsbetrieb: eCH-0260 organisationName (hostCompanyType). Gleich wie 602 AB11, bestätigt.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Name der Einrichtung, für die die Ausbuiildungsleistung erbracht wurde"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte AG11, durch andere erbrachte Wochen FH. Das kein_standard ist bestätigt, denn der Katalog hat kein Element für Ausbildungswochen. Gleich wie 602.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl durch andere erbrachte praktische Ausbildungwochen"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte AH11, «Erbringende Einrichtung aus Spalte AG» (AH12): eCH-0260 organisationName (hostCompanyType). Gleich wie 602, bestätigt.",
+   "elternfeld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Name der erbringenden Einrichtung"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte AQ11, Anzahl untererfüllter Ausbildungswochen je Ursache (§ 13 Abs. 3 VEG FAP). Das kein_standard ist bestätigt. Die Katalogsuche nach week, Woche, waiver, exempt und levy fand weder ein Element für Ausbildungswochen noch eines für einen Abgabeverzicht.",
+   "elternfeld": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe",
+   "teilfeld": "Anzahl untererfüllter Wochen, für die keine Ersatzabgabe erhoben werden soll"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte AR11, Freitext zum besonderen Umstand nach § 13 Abs. 1 VEG FAP. Das kein_standard ist bestätigt. Im ganzen Katalog gesucht nach justif, reason, remark, waiver und exempt. Gefunden nur eCH-0258 justification (Fristerstreckung Steuer), eCH-0173 justification, eCH-0235 justifyDemand/reason und eCH-0260 educationMutationReason (3-stelliger Mutationscode). Keines davon begründet einen Verzicht auf eine Ersatzabgabe. Gleich wie 602.",
+   "elternfeld": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe",
+   "teilfeld": "Begründung der Ausnahme"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte B11 des Blatts «Sekundarstufe»: «Summe der VZÄ aller Mitarbeitenden mit den jeweiligen Berufsabschlüssen», eine Nachkommastelle, je EBA/FaBe EFZ/FaGe EFZ. Nach der VZÄ-Regel (siehe C11 des Personalbestands Pflege) ist das ein Pensum, also nicht numberQualifiedPersons. Es ist das Total der Stellenprozente der Fachleute eines Berufs, also workweekPercentage («Total Stellenprozente aller Fachleute im Betrieb, die für die Höchstzahl der Lernenden massgeblich ist»), in Stellenprozenten ganzzahlig. Die «effektiv im Berichtszeitraum besetzten Stellenprozente» (Fussnote 2) sind der Bezugszeitraum des Berichts und kein früherer Wert. Gleich wie 602, bestätigt.",
+   "elternfeld": "Personalbestand Sekundarstufe",
+   "teilfeld": "Beschäftigte VZÄ im Berichtsjahr"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte E11, «Anzahl im Berichtsjahr neu abgeschlossenen Ausbildungsverträge mit Start im Folgejahr» (E12). Gezählt wird der Bildungsvertrag: educationContract. Gleich wie 602, bestätigt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Abgeschlossene Ausbildungsverträge"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte F (Kopf F11 «Lernende im Betrieb», Unterkopf F13 «1. Lehrjahr»): Anzahl der begonnenen bzw. laufenden Ausbildungen im 1. Lehrjahr (F12). Gezählt wird die lernende Person: apprentice. Für das Lehrjahr als Ordnungszahl hat eCH-0260 kein Element (schoolYear ist das Schuljahr YYYY/YYYY). Gleich wie 602, bestätigt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Lernende im Betrieb 1. Lehrjahr"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte G (Unterkopf G13 «2. Lehrjahr»): Anzahl Lernender im 2. Lehrjahr, gezählt wird die lernende Person: apprentice. Gleich wie 602, bestätigt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Lernende im Betrieb 2. Lehrjahr"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte H (Unterkopf H13 «3. Lehrjahr»): Anzahl Lernender im 3. Lehrjahr, gezählt wird die lernende Person: apprentice. Gleich wie 602, bestätigt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Lernende im Betrieb 3. Lehrjahr"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte J11, «Anzahl der mit Berufsabschluss im Berichtsjahr beendeten Ausbildungen» (J12). Das kein_standard aus der Endprüfung vom 14.12.2026 ist bestätigt. examElementFinal (QPgradesType, maxOccurs unbounded) ist ein einzelnes Prüfungsfach mit Code und Note; gezählt würden Fächer, nicht abgeschlossene Ausbildungen. QPgradesType («QV-Noten») selbst ist kein Element im Katalog. Gesucht nach graduat, complet, passed, finish, certif, diplom und qualif sowie in QPgradesType und educationDetailsType (endDate ist ein Datum, examYear ein Jahr): kein Element für das abgeschlossene Bildungsverhältnis.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Anzahl Abschlüsse"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte K11, Anzahl der Absolventinnen und Absolventen aus J mit Folgeanstellung (K12). Das kein_standard ist bestätigt. Gesucht nach employment, employee, followUp, subsequent und graduat: nur eCH-0278 dependentEmployment/employmentStartDate (Steuererklärung) und eCH-0021 jobData/kindOfEmployment (Erwerbsart einer Person im Register). Kein Element für eine Anzahl weiterbeschäftigter Absolventen. Gleich wie 602.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "davon mit Anschlussbeschäftigung in der eigenen Einrichtung"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte L11, Anzahl der Absolventinnen und Absolventen aus J, die danach ein Studium Pflege FH/HF begonnen haben (L12). Das kein_standard ist bestätigt. eCH-0260 education ist der 3-stellige «Bildungstyp» der Lehre selbst. Die Suche nach study, student, tertiary, subsequent, followUp, graduat und educat fand nur eCH-0278 isInEducation/educationInstitutionName (Kinderabzug, Steuer). Gleich wie 602.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "davon mit anschliessendem Studium Pflege FH/HF"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte M (Kopf M11 «Abgebrochende Ausbildungen», Unterkopf M13 «1. Lehrjahr»): Anzahl der im Berichtsjahr abgebrochenen Ausbildungen im 1. Lehrjahr (M12): terminationEducationRelation («Auflösung Bildungsverhältnis»). Gleich wie 602, bestätigt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Abgebrochende Ausbildungen 1. Lehrjahr"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte N (Unterkopf N13 «2. Lehrjahr»): Anzahl der Abbrüche im 2. Lehrjahr: terminationEducationRelation. Gleich wie 602, bestätigt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Abgebrochende Ausbildungen 2. Lehrjahr"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte O (Unterkopf O13 «3. Lehrjahr»): Anzahl der Abbrüche im 3. Lehrjahr: terminationEducationRelation. Gleich wie 602, bestätigt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Abgebrochende Ausbildungen 3. Lehrjahr"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Spalte Q11, «Bitte angeben, aus welchen Gründen die Zusammenarbeit beendet wurde. Texteingabe.» (Q12). Das kein_standard aus der Endprüfung vom 14.12.2026 ist bestätigt. educationMutationReason ist ein xs:token der Länge 3 und gehört zu mutationEducationRelationType. terminationEducationRelationType hat nur educationRelationId, terminateEducationRelation (Ja/Nein), contractPartId und contractTerminationDate, kein Element für einen Grund. Die Suche nach reason, justif und remark fand nur fachfremde Elemente.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Grund des Abbruchs"
+  }
+ ]
+}

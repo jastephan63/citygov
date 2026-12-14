@@ -1070,7 +1070,9 @@ _STAND_KLAR = re.compile(
     r"(?<![" + _B + r"])(?:(?i:(?:zuletzt|letztmals) (?:angepasst|geändert|aktualisiert|überarbeitet)(?: am)?|"
     r"letzte Änderung|(?:aus)?gedruckt am|Druckdatum|Neuausgabe|Freigabedatum|Erscheinungsdatum)\s?:?\s?" + _DATUM + _ENDE +
     r"|(?i:Erscheinungsjahr)\s?:?\s?" + _JAHR + r"(?!\d)"
-    r"|" + _D_VOLL + r" Ersetzt (?:Dokument|Version|Ausgabe) vom(?: " + _D_VOLL + r")?)")
+    r"|" + _D_VOLL + r" Ersetzt (?:Dokument|Version|Ausgabe) vom(?: " + _D_VOLL + r")?"
+    # «…; GA Schaffhausen, rev. Dez. 2024» at the end of a title line (Excel Formulare 74, 602)
+    r"|(?<=[,;] )[Rr]ev\. ?(?i:" + _MONATE + r") ?" + _JAHR + r"(?!\d)(?=\s*$))")
 # 1b. key words that also occur in running text: only on a footer-like line
 _SW_DATUM = r"Stand|STAND|Fassung|[Gg]ültig ab|Freigabe"
 _SW_VERSION = r"Version|VERSION|Vers\.|Ausgabe|Rev\.|Revision"
@@ -1560,7 +1562,11 @@ def _selbsttest():
             ("AG an AN gemäss Zusatzabkommen FR_de_01-2025", "FR_de_01-2025"),
             ("2025-10-02 - Gesuch Händlerschild Formular.docx Seite 1 / 2", "2025-10-02 - Gesuch Händlerschild Formular.docx"),
             ("info@seco.admin.ch | Erscheinungsjahr: 2019", "Erscheinungsjahr: 2019"),
-            ("ausgedruckt am: 02.03.2018 Seite 1 von 2 Datei GD.xls", "ausgedruckt am: 02.03.2018")]:
+            ("ausgedruckt am: 02.03.2018 Seite 1 von 2 Datei GD.xls", "ausgedruckt am: 02.03.2018"),
+            ("Ausbildungsoffensive: Berichtsformular Ausbildungskapazitäten und -leistung Spitex; GA Schaffhausen, "
+             "rev. Dez. 2024", "rev. Dez. 2024"),
+            ("Berichtsformular Ausbildungskapazitäten und -leistung KVG-Heime; GA Schaffhausen, rev. Aug.2024",
+             "rev. Aug.2024")]:
         gleich(stand(zeile), text, zeile)
     for zeile in ["Ort, Datum: ______________", "Datum: 16. März bis 28. März 2026", "am 31.12.2021", "31.12.2021",
                   "Ein Anspruch besteht bei einem Verdienst ab CHF 630.- pro Monat (Stand: 01.01.2025).",
@@ -1570,7 +1576,8 @@ def _selbsttest():
                   "Steuerperiode 2024", "Ziffer 180: Veteranenfahrzeug: Km-Stand: ____________ Datum: ____________",
                   "in der Fassung vom 12. Dezember 2014 oder eine gleichwertige Ausbildung",
                   "A1 Anmeldung bis Ende Mai 2025", "Muster Engineering 2009", "Messprotokoll_SH-2019-1.doc Seite 1",
-                  "Pflanzenschutzgeräteprüfung Obst-/Weinbau 2026", "ausgedruckt am: ____________"]:
+                  "Pflanzenschutzgeräteprüfung Obst-/Weinbau 2026", "ausgedruckt am: ____________",
+                  "die rev. Dez. 2024 eingereichte Fassung", "Abschnitt rev. 3, Dez. 2024"]:
         gleich(stand(zeile), None, zeile)
     gleich(stand("Januar 2025", "Februar 2025", "März 2025"), None, "Tabelle von Daten")
     gleich(stand("März 2021", "Form. bei02 02.23", "Version 2024"), "Version 2024", "Stichwort vor Code vor Datum")

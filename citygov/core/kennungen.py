@@ -51,8 +51,11 @@ How a run recognises «the same object» again (deterministic, no judgement):
                   eSH key; a field without one only with the same non-empty
                   definition / allowed values — the row id is never evidence here;
        Teilfeld   same parent and position, and the same eCH element or eSH key; a
-                  part that had none only when the Datenfeld still has as many parts
-                  as before (so no position can have shifted);
+                  part that had none — or whose element another part of the same
+                  Datenfeld also carries, before or now — only when the positions stand
+                  still: the same positions as before, each still with its element, and
+                  no part matched by its name moved (strong evidence, not proof: two
+                  parts that swap places unseen go through quellen/kennung_trennungen.json);
        others     same parent and same merkmal, plus the same row id where the
                   table keeps its row ids (service, form, law, article; data_rule
                   is rebuilt wholesale, there the evidence must be unique instead).
@@ -66,6 +69,10 @@ How a run recognises «the same object» again (deterministic, no judgement):
 «abgelöst durch …» is never guessed: it is set only from the reviewed decision
 file quellen/kennung_abloesungen.json ([{"alt", "neu", "grund"}], optional): the
 old identifier must be «entfallen», the new one active and of the same art.
+The reverse, «does NOT continue in that object», comes from the reviewed file
+quellen/kennung_trennungen.json ([{"kennung", "grund"}], optional): a listed
+identifier never follows a rename (step 2), e.g. where a re-read found that the old
+part was another Angabe than the new one in its slot.
 
 Measured on the committed states 16.09. -> 04.10.2026 (seven builds replayed):
 1,430 and then 1,910 canonical_attribute numbers changed meaning, no identifier
@@ -115,6 +122,7 @@ from citygov.core.common import ROOT, norm_label
 BASIS_URI = None
 
 ABLOESUNGEN = os.path.join(ROOT, "quellen", "kennung_abloesungen.json")
+TRENNUNGEN = os.path.join(ROOT, "quellen", "kennung_trennungen.json")
 # the published file whose identifiers must never be lost (CITYGOV_EXPORTE points at
 # another folder of published files, e.g. for a test; unset = the repository's own)
 VEROEFFENTLICHT = os.path.join(os.environ.get("CITYGOV_EXPORTE") or ROOT, "data_export.json")
@@ -392,9 +400,10 @@ def _praefix(art, eltern):
             "angabe": "sh:angabe:"}.get(art) or f"{eltern}:"
 
 
-def _abgleichen(c, art, objs, datum, stat):
+def _abgleichen(c, art, objs, datum, stat, gesperrt=frozenset()):
     """Match the current objects of one art against its identifiers and write the
-    changes. Returns {ziel_id: kennung} of the active identifiers of this art."""
+    changes. Returns {ziel_id: kennung} of the active identifiers of this art.
+    gesperrt: identifiers that never follow a rename (quellen/kennung_trennungen.json)."""
     cfg = ARTEN[art]
     alt = _rows(c, "SELECT kennung, ziel_id, schluessel, merkmal, status FROM kennung "
                    "WHERE art = ? AND status IN ('aktiv','entfallen') ORDER BY kennung", [art])
@@ -440,14 +449,37 @@ def _abgleichen(c, art, objs, datum, stat):
 
     # 2. a renamed object keeps its identifier only on unambiguous evidence
     if art != "angabe":
-        akt = [a for a in frei_alt.values() if a["status"] == "aktiv" and a["merkmal"] is not None]
-        teile_vorher, teile_jetzt = {}, {}
+        akt = [a for a in frei_alt.values() if a["status"] == "aktiv" and a["merkmal"] is not None
+               and a["kennung"] not in gesperrt]
+        stellen_vorher, stellen_jetzt, el_vorher, el_jetzt, verschoben = {}, {}, {}, {}, set()
         if art == "teilfeld":
             for a in alt:
-                if a["status"] == "aktiv":
-                    teile_vorher[a["eltern"]] = teile_vorher.get(a["eltern"], 0) + 1
+                if a["status"] != "aktiv":
+                    continue
+                if a["merkmal"] is None:          # position unknown: nothing about the others is provable
+                    verschoben.add(a["eltern"])
+                    continue
+                pos, el = a["merkmal"].split("|", 1)
+                stellen_vorher.setdefault(a["eltern"], []).append((pos, el))
+                el_vorher[(a["eltern"], el)] = el_vorher.get((a["eltern"], el), 0) + 1
             for o in objs:
-                teile_jetzt[o["eltern"]] = teile_jetzt.get(o["eltern"], 0) + 1
+                pos, el = o["merkmal"].split("|", 1)
+                stellen_jetzt.setdefault(o["eltern"], []).append((pos, el))
+                el_jetzt[(o["eltern"], el)] = el_jetzt.get((o["eltern"], el), 0) + 1
+            # a part already matched by its name that now stands elsewhere: the positions moved
+            verschoben |= {a["eltern"] for a, o, _ in paare if a["status"] == "aktiv" and a["merkmal"] is not None
+                           and a["merkmal"].split("|", 1)[0] != o["merkmal"].split("|", 1)[0]}
+
+        def stehen_still(eltern):
+            """Strong evidence that no position of this Datenfeld shifted: the same positions as before,
+            every position that carried an element still carries it, and no part matched by its name moved.
+            An equal NUMBER of parts is not enough (one part dropped, another inserted). Not proof: two
+            parts that swap their contents in place leave no trace — quellen/kennung_trennungen.json."""
+            v, j = stellen_vorher.get(eltern, []), stellen_jetzt.get(eltern, [])
+            dv, dj = dict(v), dict(j)
+            return (eltern not in verschoben and len(dv) == len(v) and len(dj) == len(j) and set(dv) == set(dj)
+                    and all(el == OHNE or dj[pos] == el for pos, el in dv.items()))
+
         for a in sorted(akt, key=lambda a: a["kennung"]):
             if a["kennung"] not in frei_alt:
                 continue
@@ -460,11 +492,16 @@ def _abgleichen(c, art, objs, datum, stat):
                     if pos_x != pos_o:
                         return False
                     if el_x != OHNE:              # it had an element: only the same element
-                        return el_x == el_o
-                    # an element-less part: only when no position can have shifted (the Datenfeld
-                    # still has as many parts) — then the slot is the same part, also when it
-                    # got its first element in the same run
-                    return teile_vorher.get(x["eltern"]) == teile_jetzt.get(x["eltern"])
+                        if el_x != el_o:
+                            return False
+                        # an element several parts of this Datenfeld carry (two «Name der
+                        # Einrichtung» parts, giving and receiving) does not tell them apart:
+                        # then the position alone decides, and only if the positions stand still
+                        geteilt = el_vorher.get((x["eltern"], el_x), 0) > 1 or el_jetzt.get((x["eltern"], el_x), 0) > 1
+                        return not geteilt or stehen_still(x["eltern"])
+                    # an element-less part: only when the positions stand still — then the slot is
+                    # the same part, also when it got its first element in the same run
+                    return stehen_still(x["eltern"])
                 if art == "feld":
                     # never the row id: load_data_fields.py deletes and re-inserts a Formular's
                     # fields, and SQLite hands out the ids of the highest deleted rows again
@@ -556,9 +593,16 @@ def _abgleichen(c, art, objs, datum, stat):
     return karte
 
 
+def grund_abgebrochen(text):
+    """True when a reason breaks off inside «…» or (…) — cut at an ordinal, e.g. «Unterkopf F13 «1.»."""
+    t = text or ""
+    return t.count("«") != t.count("»") or t.count("(") != t.count(")")
+
+
 def _abloesungen_anwenden(c, pfad, datum, stat):
     """Reviewed «abgelöst durch» decisions: the old identifier must be «entfallen»,
-    the new one active and of the same art, and the reason must be stated."""
+    the new one active and of the same art, and the reason must be stated in whole sentences.
+    A corrected reason of a decision already applied is taken over."""
     if not pfad or not os.path.exists(pfad):
         return
     with open(pfad, encoding="utf-8") as fh:
@@ -569,9 +613,13 @@ def _abloesungen_anwenden(c, pfad, datum, stat):
         rn = c.execute("SELECT art, status FROM kennung WHERE kennung=?", [neu]).fetchone()
         if not ra or not rn or not grund:
             raise RuntimeError(f"Ablösung {i}: alt/neu unbekannt oder Grund fehlt ({alt} -> {neu})")
+        if grund_abgebrochen(grund):
+            raise RuntimeError(f"Ablösung {i}: der Grund bricht mitten im Satz ab ({alt}): …{grund[-40:]!r}")
         if ra[1] == "abgeloest":
             if ra[2] != neu:
                 raise RuntimeError(f"Ablösung {i}: {alt} ist bereits durch {ra[2]} abgelöst")
+            if c.execute("UPDATE kennung SET grund=? WHERE kennung=? AND grund IS NOT ?", [grund, alt, grund]).rowcount:
+                stat["grund"] += 1
             continue                         # already applied (idempotent)
         if ra[1] != "entfallen" or rn[1] != "aktiv" or ra[0] != rn[0] or alt == neu:
             raise RuntimeError(f"Ablösung {i}: {alt} muss entfallen, {neu} aktiv und von derselben Art sein")
@@ -593,9 +641,24 @@ ENTFALLEN_GRUND = "das Objekt steht nicht mehr in der Databank"
 ENTFALLEN_ALT = "Objekt nicht mehr in der Databank (Lauf %)"
 
 
-def abgleich(c, datum, abloesungen=ABLOESUNGEN):
+def _trennungen(c, pfad):
+    """Reviewed «does not continue» decisions: every entry names a known identifier and a reason."""
+    if not pfad or not os.path.exists(pfad):
+        return frozenset()
+    with open(pfad, encoding="utf-8") as fh:
+        liste = json.load(fh)
+    for i, e in enumerate(liste):
+        k, grund = e.get("kennung"), (e.get("grund") or "").strip()
+        bekannt = _has(c, "kennung") and c.execute("SELECT 1 FROM kennung WHERE kennung=?", [k]).fetchone()
+        if not k or len(grund) < 8 or not bekannt:
+            raise RuntimeError(f"Trennung {i}: Kennung unbekannt oder Grund fehlt ({k})")
+    return frozenset(e["kennung"] for e in liste)
+
+
+def abgleich(c, datum, abloesungen=ABLOESUNGEN, trennungen=TRENNUNGEN):
     """Bring the identifiers in line with the database (in a transaction on c)."""
     vorher = _ddl_stand(c)
+    gesperrt = _trennungen(c, trennungen)
     c.executescript(DDL)
     stat = {k: 0 for k in ("neu", "entfallen", "umbenannt", "reaktiviert", "umgehaengt", "merkmal", "abgeloest",
                            "schema", "grund")}
@@ -606,7 +669,7 @@ def abgleich(c, datum, abloesungen=ABLOESUNGEN):
     for art in REIHENFOLGE:
         eltern = ARTEN[art]["eltern"]
         objs = objekte(c, art, karten.get(eltern))
-        karten[art] = _abgleichen(c, art, objs, datum, stat)
+        karten[art] = _abgleichen(c, art, objs, datum, stat, gesperrt)
     _abloesungen_anwenden(c, abloesungen, datum, stat)
     return stat, karten
 

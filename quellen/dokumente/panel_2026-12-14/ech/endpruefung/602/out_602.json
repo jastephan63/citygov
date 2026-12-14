@@ -1,0 +1,20 @@
+{
+ "hinweis": "eCH-Urteile Formular 602 aus der Endprüfung D513 vom 14.12.2026 (Prüfer und Gegenprüfer, quellen/korrekturen/d513_endpruefung_2026-12-14.json, Befunde daten602#2 und daten602#3, beide bestätigt). Gleiches gilt für dieselben Angaben der Neuerfassung von Formular 74.",
+ "anwenden": "python3 scripts/load_ech_verdicts_new.py quellen/dokumente/panel_2026-12-14/ech/endpruefung/602 --nur=602",
+ "urteile": [
+  {
+   "art": "teilfeld",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Anzahl Abschlüsse",
+   "urteil": "kein_standard",
+   "grund": "eCH-0260 examElementFinal ist ein einzelnes Prüfungsfach des Qualifikationsverfahrens (Code und Note, je QV beliebig oft); gezählt würden Fächer, nicht die mit Berufsabschluss beendeten Ausbildungen (Spalte J). Ein Element für das abgeschlossene Bildungsverhältnis hat eCH-0260 nicht."
+  },
+  {
+   "art": "teilfeld",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Grund des Abbruchs",
+   "urteil": "kein_standard",
+   "grund": "eCH-0260 educationMutationReason ist ein dreistelliger Code (xs:token, Länge 3) und gehört zur Mutation eines Bildungsverhältnisses; das Formular verlangt hier Freitext zur Auflösung (Spalte Q, «Texteingabe»). terminationEducationRelationType hat kein Element für einen Grund."
+  }
+ ]
+}

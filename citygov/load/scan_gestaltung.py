@@ -21,8 +21,9 @@ Who measures what
   word   gestaltung_office.messen_docx()  -> 'word' | 'nicht_messbar' (.doc, damaged)
   excel  gestaltung_office.messen_xlsx()  -> 'excel' | 'nicht_messbar' (.xls, damaged)
   The module docstrings define every value of the profil. Each module gets
-  service.dienststelle of the Formular's service (elemente.absender asks
-  whether page 1 names it) and form.title, the name of the Formular
+  service.dienststelle of the Formular's service — for a Formular in a category
+  without a service the office that publishes it, form.publisher_dienststelle, as
+  export_json does — (elemente.absender asks whether page 1 names it) and form.title, the name of the Formular
   (barrierefrei.titel_art asks whether the document title names it). The 42
   eFormulare have no file and get no row.
 
@@ -144,7 +145,8 @@ def selbsttests():
 def formulare(conn):
     """Every Formular with a file: id, file, type, the databank's hash, the Dienststelle."""
     return conn.execute(
-        "SELECT f.id, f.source_file, f.file_type, f.file_hash, f.title, s.dienststelle "
+        "SELECT f.id, f.source_file, f.file_type, f.file_hash, f.title, "
+        "COALESCE(s.dienststelle, f.publisher_dienststelle) AS dienststelle "
         "FROM form f LEFT JOIN service s ON s.id = f.service_id "
         "WHERE f.source_file IS NOT NULL AND f.source_file != '' ORDER BY f.id").fetchall()
 

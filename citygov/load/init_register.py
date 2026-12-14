@@ -116,6 +116,14 @@ PROSE_MAP = [
     ("anzahl", "number"), ("liter", "number"), ("aren", "number"), ("minuten", "number"),
 ]
 
+# «chf» only as a word of its own: «Fachfrau» contains the letters c-h-f (Formular 602, 2026-12-14)
+_WORT = re.compile(r"(?<![a-zäöüß])chf(?![a-zäöüß])")
+
+
+def prose_trifft(key, f):
+    """Does the lowercased format hint f contain the PROSE_MAP key?"""
+    return bool(_WORT.search(f)) if key == "chf" else key in f
+
 
 def main():
     st = DB_PATH + ".staging"
@@ -144,7 +152,7 @@ def main():
     n_fmt, unmatched = 0, Counter()
     for r in c.execute("SELECT id, format FROM data_field WHERE format IS NOT NULL AND format!=''").fetchall():
         f = r["format"].lower()
-        code = next((cd for key, cd in PROSE_MAP if key in f), None)
+        code = next((cd for key, cd in PROSE_MAP if prose_trifft(key, f)), None)
         if code:
             c.execute("UPDATE data_field SET format_code=? WHERE id=?", [code, r["id"]])
             n_fmt += 1

@@ -1,0 +1,322 @@
+{
+ "hinweis": "eCH-Angleichung der beiden Ausgaben des «Berichtsformulars Ausbildungsoffensive» (Entscheid D513), Formular 74, panel_2026-12-14, Zweitprüfung angewendet",
+ "anwenden": "python3 scripts/load_ech_verdicts_new.py quellen/dokumente/panel_2026-12-14/ech/harmonie/74 --nur=74",
+ "urteile": [
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Name der berichtenden Einrichtung (Dropdown C3, Auswahl SSH/Belair). eCH-0098 organisationName passt und steht gleich auf Formular 602, bleibt.",
+   "feld": "Einrichtung"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard mit eSH-0001 reportingYear, gleich wie auf Formular 602. Auch bei der Nachprüfung fand sich im Katalog kein Element für das Berichtsjahr einer Erhebung.",
+   "feld": "Berichtszeitraum (Kalenderjahr)"
+  },
+  {
+   "art": "feld",
+   "urteil": "besser",
+   "grund": "Zusammengesetztes Feld mit VZÄ-Teilen und «Funktion». Bisher steht darauf das atomare numberQualifiedPersons, eine Kopfzahl (xs:int, in der XSD ohne Beschreibung) und kein Container. Der Container otherProfessionDetails («Weitere Angaben zum Lehrbetrieb») enthält numberQualifiedPersons, workweekPercentage und occupation, also alle Elemente der Teile. Gleich wie auf Formular 602.",
+   "feld": "Personalbestand Pflegefachpersonen FH/HF",
+   "standard": "eCH-0260",
+   "element": "otherProfessionDetails"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Gefragt sind Vollzeitäquivalente mit einer Nachkommastelle (Beispiel B42: 9.3). numberQualifiedPersons (xs:int, in der XSD ohne Beschreibung) zählt Personen und keine Pensen: 3 Personen à 50 % sind 1,5 VZÄ, und 9,3 passt nicht in xs:int. workweekPercentage («Total Stellenprozente aller Fachleute im Betrieb») ist dieselbe Grösse in Stellenprozenten (9,3 VZÄ = 930). Nachgeprüft im ganzen Katalog (fte, fullTime, equivalent, percent, workload, staff, employee, personnel, employment): sonst gibt es nur eCH-0108 sizeClassFte (Grössenklasse, kein Wert) und eCH-0278 employmentPercentage (Pensum einer Person). Gleich wie auf Formular 602.",
+   "elternfeld": "Personalbestand Pflegefachpersonen FH/HF",
+   "teilfeld": "Anzahl VZÄ Pflege FH/HF insgesamt",
+   "standard": "eCH-0260",
+   "element": "workweekPercentage"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "educationContract («Bildungsvertrag (Lehr-/Praktikumsvertrag)») ist der Container für die Ausbildungsverträge HF. Gleich wie auf Formular 602, bleibt.",
+   "feld": "Ausbildungsverträge Pflege Höhere Fachschule (HF)"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Das Teilfeld steht für die Spalten I11/J11 «Anzahl beginnende Ausbildungsverträge Pflege HF regulär/verkürzt», sein Name ist die Erläuterung I12/J12. Bisher steht darauf beginDate (educationDetailsType, xs:date, «Ausbildungsbeginn»). Das ist ein Datum und nur das Auswahlkriterium. Eingetragen wird aber eine Anzahl (Beispiel I42: 2). Gezählt wird der Bildungsvertrag, darum educationContract, gleich wie auf Formular 602.",
+   "elternfeld": "Ausbildungsverträge Pflege Höhere Fachschule (HF)",
+   "teilfeld": "Start im Berichtsjahr",
+   "standard": "eCH-0260",
+   "element": "educationContract"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Steht für die Spalte K11 «Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge». terminationEducationRelation («Auflösung Bildungsverhältnis») passt. Gleich wie auf Formular 602, bleibt.",
+   "elternfeld": "Ausbildungsverträge Pflege Höhere Fachschule (HF)",
+   "teilfeld": "Abbruch oder Nichtantritt im Berichtsjahr"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Wortlaut und Position (Teil 0, vor Spalte O) zeigen auf Spalte M11 «Name der Einrichtung» der HF-Verträge, nicht auf Q11. organisationName (hostCompanyType, «Name des Unternehmens») passt für beide Lesarten. Gleich wie auf Formular 602, bleibt.",
+   "elternfeld": "Ausbildungsleistung Pflege HF (praktische Ausbildungswochen)",
+   "teilfeld": "Name der Einrichtung"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard mit eSH-0013 nursingTrainingWeeksHf. Im Katalog gibt es kein Element für Ausbildungswochen.",
+   "feld": "Ausbildungsleistung Pflege HF (praktische Ausbildungswochen)"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard mit eSH-0013 trainingWeeksSelfProvided. Im Katalog gibt es kein Element für Ausbildungswochen.",
+   "elternfeld": "Ausbildungsleistung Pflege HF (praktische Ausbildungswochen)",
+   "teilfeld": "Anzahl selbst erbrachte praktische Ausbildungswochen"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard mit eSH-0013 trainingWeeksProvidedForOthers. Im Katalog gibt es kein Element für Ausbildungswochen.",
+   "elternfeld": "Ausbildungsleistung Pflege HF (praktische Ausbildungswochen)",
+   "teilfeld": "Anzahl für andere erbrachte praktische Ausbildungswochen"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard mit eSH-0013 trainingWeeksProvidedByOthers. Im Katalog gibt es kein Element für Ausbildungswochen.",
+   "elternfeld": "Ausbildungsleistung Pflege HF (praktische Ausbildungswochen)",
+   "teilfeld": "Anzahl durch andere erbrachte praktische Ausbildungswochen"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "organisationName (hostCompanyType) für den Namen der erbringenden Einrichtung. Gleich wie auf Formular 602, bleibt.",
+   "elternfeld": "Ausbildungsleistung Pflege HF (praktische Ausbildungswochen)",
+   "teilfeld": "Name der erbringenden Einrichtung"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "educationContract («Bildungsvertrag (Lehr-/Praktikumsvertrag)») ist der Container für die Praktikumsvereinbarungen FH. Gleich wie auf Formular 602, bleibt.",
+   "feld": "Praktikumsverträge Pflege Fachhochschule (FH)"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Bisher steht darauf beginDate (educationDetailsType, xs:date, «Ausbildungsbeginn»). Eingetragen wird aber eine Anzahl (Beispiel W42: 0) und kein Datum. Gezählt wird der Praktikumsvertrag, darum educationContract («Bildungsvertrag (Lehr-/Praktikumsvertrag)»), gleich wie auf Formular 602.",
+   "elternfeld": "Praktikumsverträge Pflege Fachhochschule (FH)",
+   "teilfeld": "Anzahl beginnende Praktikumsvereinbarungen Pflege FH",
+   "standard": "eCH-0260",
+   "element": "educationContract"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "terminationEducationRelation («Auflösung Bildungsverhältnis») passt für die Anzahl abgebrochener oder nicht angetretener Praktika. Gleich wie auf Formular 602, bleibt.",
+   "elternfeld": "Praktikumsverträge Pflege Fachhochschule (FH)",
+   "teilfeld": "Anzahl abgebrochene oder nicht angetretene Praktika FH"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard mit eSH-0013 nursingTrainingWeeksFh. Im Katalog gibt es kein Element für Ausbildungswochen.",
+   "feld": "Ausbildungsleistung Pflege FH (praktische Ausbildungswochen)"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard (eSH-0013 trainingWeeksForOwnInstitution). Der Teil gibt die Formelspalte AL wieder (Summe HF+FH) und nicht die FH-Eingabespalte AC. Im Katalog gibt es ohnehin kein Element für Ausbildungswochen.",
+   "elternfeld": "Ausbildungsleistung Pflege FH (praktische Ausbildungswochen)",
+   "teilfeld": "davon Ausbildungswochen für die eigene Einrichtung"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard (eSH-0013 trainingWeeksProvidedForOthers). Der Teil gibt die Formelspalte AM wieder (Summe HF+FH) und nicht die FH-Eingabespalte AD. Im Katalog gibt es kein Element für Ausbildungswochen.",
+   "elternfeld": "Ausbildungsleistung Pflege FH (praktische Ausbildungswochen)",
+   "teilfeld": "davon Ausbildungswochen für andere Einrichtungen"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Name der abnehmenden Einrichtung (Spalte AE): organisationName (hostCompanyType). Gleich wie auf Formular 602, bleibt.",
+   "elternfeld": "Ausbildungsleistung Pflege FH (praktische Ausbildungswochen)",
+   "teilfeld": "Abnehmende Einrichtung"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard (eSH-0013 trainingWeeksProvidedByOthers). Der Teil gibt die Formelspalte AN wieder (Summe HF+FH) und nicht die FH-Eingabespalte AG. Im Katalog gibt es kein Element für Ausbildungswochen.",
+   "elternfeld": "Ausbildungsleistung Pflege FH (praktische Ausbildungswochen)",
+   "teilfeld": "Ausbildungswochen durch andere"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Name der erbringenden Einrichtung (Spalte AH): organisationName (hostCompanyType). Gleich wie auf Formular 602, bleibt.",
+   "elternfeld": "Ausbildungsleistung Pflege FH (praktische Ausbildungswochen)",
+   "teilfeld": "Erbringende Einrichtung"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "Bleibt kein_standard mit eSH-0001 exceptionJustification. Die Katalogsuche fand nur fachfremde Begründungs- und Bemerkungselemente. Gleich wie auf Formular 602.",
+   "feld": "Begründung der Ausnahme / Erläuterung"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar: comment («Bemerkungen», commentType). Gleich wie das Feld auf Formular 602, bleibt.",
+   "elternfeld": "Kommentare / Bemerkungen",
+   "teilfeld": "Kommentar Personalbestand"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar: comment («Bemerkungen», commentType). Gleich wie das Feld auf Formular 602, bleibt.",
+   "elternfeld": "Kommentare / Bemerkungen",
+   "teilfeld": "Kommentar Ausbildungsverträge HF"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar: comment («Bemerkungen», commentType). Gleich wie das Feld auf Formular 602, bleibt.",
+   "elternfeld": "Kommentare / Bemerkungen",
+   "teilfeld": "Kommentar Ausbildungsleistung HF"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar: comment («Bemerkungen», commentType). Gleich wie das Feld auf Formular 602, bleibt.",
+   "elternfeld": "Kommentare / Bemerkungen",
+   "teilfeld": "Kommentar Ausbildungsleistung FH"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar: comment («Bemerkungen», commentType). Gleich wie das Feld auf Formular 602, bleibt.",
+   "elternfeld": "Kommentare / Bemerkungen",
+   "teilfeld": "Kommentar Ausbildungsleistung Pflege FH"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar: comment («Bemerkungen», commentType). Gleich wie das Feld auf Formular 602, bleibt.",
+   "elternfeld": "Kommentare / Bemerkungen",
+   "teilfeld": "Kommentar Allgemeine Bemerkungen"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar: comment («Bemerkungen», commentType). Gleich wie das Feld auf Formular 602, bleibt.",
+   "elternfeld": "Kommentare / Bemerkungen",
+   "teilfeld": "Kommentar Gesuch"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar: comment («Bemerkungen», commentType). Gleich wie das Feld auf Formular 602, bleibt.",
+   "elternfeld": "Kommentare / Bemerkungen",
+   "teilfeld": "Kommentar Beschäftigte"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Freitext-Kommentar: comment («Bemerkungen», commentType). Gleich wie das Feld auf Formular 602, bleibt.",
+   "elternfeld": "Kommentare / Bemerkungen",
+   "teilfeld": "Kommentar Ausbildungsleistung"
+  },
+  {
+   "art": "feld",
+   "urteil": "besser",
+   "grund": "Bisher steht darauf das atomare numberQualifiedPersons, eine Kopfzahl (xs:int) und kein Container. Auf das zusammengesetzte Feld gehört der Container otherProfessionDetails, der workweekPercentage, numberQualifiedPersons und occupation enthält. Gleich wie auf Formular 602.",
+   "feld": "Personalbestand Sekundarstufe",
+   "standard": "eCH-0260",
+   "element": "otherProfessionDetails"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Bisher steht darauf numberQualifiedPersons (xs:int, ohne Beschreibung), also eine Anzahl Personen. Gefragt ist aber die Summe der VZÄ mit einer Nachkommastelle, und eine Kopfzahl gibt keine Pensen wieder. workweekPercentage («Total Stellenprozente aller Fachleute im Betrieb») ist dieselbe Grösse. Ein anderes FTE-Element hat der Katalog nicht. Gleich wie auf Formular 602.",
+   "elternfeld": "Personalbestand Sekundarstufe",
+   "teilfeld": "Beschäftigte VZÄ im Berichtsjahr",
+   "standard": "eCH-0260",
+   "element": "workweekPercentage"
+  },
+  {
+   "art": "feld",
+   "urteil": "korrekt",
+   "grund": "educationRelation («Bildungsverhältnis») ist der passende Container für die gezählten Lehrverhältnisse. Gleich wie auf Formular 602, bleibt.",
+   "feld": "Ausbildungsleistung Sekundarstufe"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "educationContract («Bildungsvertrag (Lehr-/Praktikumsvertrag)») passt für die Anzahl neu abgeschlossener Verträge. Bleibt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Abgeschlossene Ausbildungsverträge"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Überschrift F11, die Anzahl der begonnenen bzw. laufenden Ausbildungen nach Lehrjahr. Gezählt wird die lernende Person: apprentice. Gleich wie auf Formular 602, bleibt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Lernende im Betrieb"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Unterspalte «1. Lehrjahr» (F13, auch M13). Bisher steht darauf schoolYear (schoolYearDetailsType, xs:token), laut XSD das «Schuljahr (im Format YYYY/YYYY)», also ein Kalender-Schuljahr. Das ist weder ein Lehrjahr noch eine Anzahl. Eingetragen wird die Anzahl Lernender im 1. Lehrjahr, darum apprentice, gleich wie «Lernende im Betrieb 1. Lehrjahr» auf Formular 602.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "1. Lehrjahr",
+   "standard": "eCH-0260",
+   "element": "apprentice"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Unterspalte «2. Lehrjahr» (G13, auch N13). schoolYear ist das Kalender-Schuljahr YYYY/YYYY und weder Lehrjahr noch Anzahl. Eingetragen wird die Anzahl Lernender im 2. Lehrjahr, darum apprentice, gleich wie auf Formular 602.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "2. Lehrjahr",
+   "standard": "eCH-0260",
+   "element": "apprentice"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "besser",
+   "grund": "Unterspalte «3. Lehrjahr» (H13, auch O13). schoolYear ist das Kalender-Schuljahr YYYY/YYYY und weder Lehrjahr noch Anzahl. Eingetragen wird die Anzahl Lernender im 3. Lehrjahr, darum apprentice, gleich wie auf Formular 602.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "3. Lehrjahr",
+   "standard": "eCH-0260",
+   "element": "apprentice"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "examElementFinal (Prüfungselemente des QV, examType 1 = Lehrabschluss) ist das nächstliegende Element zum Berufsabschluss. Gleich wie auf Formular 602, bleibt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Anzahl Abschlüsse"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "kein_standard",
+   "grund": "Bisher steht darauf eCH-0260 education (eduSpecificationsType). Das ist laut XSD der «Bildungstyp» der Lehre selbst, ein 3-stelliger Code. Es beschreibt keine Anschlussausbildung und kann keine Anzahl aufnehmen. Die Suche im ganzen Katalog ergab kein passendes Element. Gleich wie auf Formular 602.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "davon mit anschliessendem Studium Pflege FH/HF"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "Anzahl der im Berichtsjahr abgebrochenen Ausbildungen: terminationEducationRelation («Auflösung Bildungsverhältnis»). Gleich wie auf Formular 602, bleibt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Abgebrochene Ausbildungen"
+  },
+  {
+   "art": "teilfeld",
+   "urteil": "korrekt",
+   "grund": "educationMutationReason («Mutationsgrund») ist das einzige Grund-Element zum Bildungsverhältnis. Gleich wie auf Formular 602, bleibt.",
+   "elternfeld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Grund des Abbruchs"
+  }
+ ]
+}

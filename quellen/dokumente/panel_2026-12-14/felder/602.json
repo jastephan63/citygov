@@ -1,0 +1,260 @@
+{
+ "form_id": 602,
+ "data_fields": [
+  {
+   "name": "Einrichtung",
+   "definition": "Name der meldenden Einrichtung, die das Gesuch einreicht.",
+   "data_type": "enum",
+   "required": true,
+   "allowed_values": [
+    "Spitex Schaffhausen",
+    "Spitex NH a. Rhf.",
+    "Spitex Thayngen",
+    "Spitex Bezirk Stein",
+    "Spitex Klettgau-Randen",
+    "Spitex SPUR",
+    "Spitex Buchberg",
+    "Pflegeteam 2000",
+    "Sana-Team",
+    "Vedanta Care",
+    "Plena Cura",
+    "Spitex Schönbühl",
+    "SEOP, Krebsliga",
+    "Alpha-Team",
+    "Libra",
+    "AsFam",
+    "Lungenliga"
+   ],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Berichtszeitraum (Kalenderjahr)",
+   "definition": "Kalenderjahr, auf das sich die Meldung bezieht.",
+   "data_type": "enum",
+   "required": true,
+   "allowed_values": [
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "2032"
+   ],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Personalbestand und KLV-Stunden im Berichtsjahr",
+   "definition": "Angaben zum beschäftigten Pflegefachpersonal FH/HF und zu allen Mitarbeitenden in Pflege und Betreuung in Vollzeitäquivalenten sowie zu den nach KLV zulasten der obligatorischen Krankenpflegeversicherung abgerechneten Stunden im Berichtsjahr.",
+   "data_type": "composite",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [
+    "Anzahl VZÄ Pflege FH/HF",
+    "VZÄ gesamt",
+    "Anzahl geleistete KLV-Stunden"
+   ],
+   "format": "VZÄ: kaufmännische Rundung auf eine Nachkommastelle; KLV-Stunden: kaufmännische Rundung auf volle Std."
+  },
+  {
+   "name": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+   "definition": "Angaben zu den im Berichtsjahr beginnenden sowie abgebrochenen oder nicht angetretenen Ausbildungsverträgen für Pflegefachpersonen HF und zu den deswegen nicht erbrachten Praktikumswochen je Einrichtung.",
+   "data_type": "composite",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [
+    "Anzahl beginnende Ausbildungsverträge Pflege HF regulär (3-jährig)",
+    "Anzahl beginnende Ausbildungsverträge Pflege HF verkürzt (2-jährig)",
+    "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge",
+    "Anzahl geplante Praktikumswochen nach Abbruch oder Nichtantritt",
+    "Name der Einrichtung"
+   ],
+   "format": "Praktikumswochen nach Abbruch oder Nichtantritt mit Name der Einrichtung: wenn zutreffend, bis 6 Zeilen (eine je Vertrag), kaufmännische Rundung auf volle Wochen"
+  },
+  {
+   "name": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "definition": "Angaben zu selbst und für/durch andere erbrachten praktischen Ausbildungswochen für Pflege HF.",
+   "data_type": "composite",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [
+    "Anzahl selbst erbrachte praktische Ausbildungswochen",
+    "Anzahl für andere erbrachte praktische Ausbildungswochen",
+    "Name der Einrichtung, für die die Ausbildungsleistung erbracht wurde",
+    "Anzahl durch andere erbrachte praktische Ausbildungwochen",
+    "Name der erbringenden Einrichtung"
+   ],
+   "format": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 6 Zeilen (eine je Einrichtung)"
+  },
+  {
+   "name": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+   "definition": "Angaben zu den beginnenden sowie abgebrochenen oder nicht angetretenen Praktikumsvereinbarungen Pflege FH, zu den abgebrochenen oder nicht angetretenen Ausbildungsverträgen und zu den deswegen nicht erbrachten Praktikumswochen je Einrichtung.",
+   "data_type": "composite",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [
+    "Anzahl beginnende Praktikumsvereinbarungen Pflege FH",
+    "Anzahl abgebrochene oder nicht angetretene Praktika FH",
+    "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge",
+    "Anzahl geplante Praktikumswochen nach Abbruch oder Nichtantritt",
+    "Name der Einrichtung"
+   ],
+   "format": "Praktikumswochen nach Abbruch oder Nichtantritt mit Name der Einrichtung: wenn zutreffend, bis 6 Zeilen (eine je Vertrag), kaufmännische Rundung auf volle Wochen"
+  },
+  {
+   "name": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "definition": "Angaben zu selbst und für/durch andere erbrachten praktischen Ausbildungswochen für Pflege FH.",
+   "data_type": "composite",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [
+    "Anzahl selbst erbrachte praktische Ausbildungswochen",
+    "Anzahl für andere erbrachte praktische Ausbildungswochen",
+    "Name der Einrichtung, für die die Ausbuiildungsleistung erbracht wurde",
+    "Anzahl durch andere erbrachte praktische Ausbildungwochen",
+    "Name der erbringenden Einrichtung"
+   ],
+   "format": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 6 Zeilen (eine je Einrichtung)"
+  },
+  {
+   "name": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe",
+   "definition": "Gesuch nach §13 VEG FAP, für eine Anzahl untererfüllter Ausbildungswochen keine Ersatzabgabe zu erheben, mit der Begründung der Ausnahme je Ursache.",
+   "data_type": "composite",
+   "required": false,
+   "allowed_values": [],
+   "subfields": [
+    "Anzahl untererfüllter Wochen, für die keine Ersatzabgabe erhoben werden soll",
+    "Begründung der Ausnahme"
+   ],
+   "format": "bis 6 Zeilen (eine je Ursache); kaufmännische Rundung auf volle Wochen"
+  },
+  {
+   "name": "Nachweise",
+   "definition": "Separat mitzuliefernde Nachweise des besonderen Umstands, der zur Untererfüllung der Ausbildungsvorgabe führt und mit dem das Gesuch um Verzicht auf die Ersatzabgabe begründet wird.",
+   "data_type": "attachment",
+   "required": false,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Kommentar Personalbestand",
+   "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Personalbestand und KLV-Stunden im Berichtsjahr».",
+   "data_type": "text",
+   "required": false,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Kommentar Ausbildungsverträge HF",
+   "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Ausbildungsverträge Pflegefachpersonen Höhere Fachschule».",
+   "data_type": "text",
+   "required": false,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Kommentar Ausbildungsleistung HF",
+   "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Ausbildungsleistung Pflegefachpersonen Höhere Fachschule».",
+   "data_type": "text",
+   "required": false,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Kommentar Ausbildungsleistung FH",
+   "definition": "Freitext-Kommentar nach Bedarf, der im Formular unter dem Abschnitt «Praktikumsverträge Pflegefachpersonen Fachhochschule» steht.",
+   "data_type": "text",
+   "required": false,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Kommentar Ausbildungsleistung Pflege FH",
+   "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Ausbildungsleistung Pflegefachpersonen Fachhochschule».",
+   "data_type": "text",
+   "required": false,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Kommentar Allgemeine Bemerkungen",
+   "definition": "Freitext für allgemeine Bemerkungen nach Bedarf unter dem Abschnitt «Ausbildungsleistung Pflegefachpersonen FH/HF gesamt».",
+   "data_type": "text",
+   "required": false,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Kommentar Gesuch",
+   "definition": "Freitext-Kommentar nach Bedarf zum Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe.",
+   "data_type": "text",
+   "required": false,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Personalbestand Sekundarstufe",
+   "definition": "Beschäftigte Vollzeitäquivalente auf Sekundarstufe im Berichtsjahr je Berufsabschluss.",
+   "data_type": "composite",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [
+    "Beschäftigte VZÄ im Berichtsjahr"
+   ],
+   "format": "3 Zeilen (Assistent/in Gesundheit und Soziales EBA; Fachfrau/Fachmann Betreuung EFZ; Fachfrau/Fachmann Gesundheit EFZ); kaufmännische Rundung auf eine Nachkommastelle"
+  },
+  {
+   "name": "Ausbildungsleistung Sekundarstufe",
+   "definition": "Angaben zu Ausbildungsverträgen, Lernenden, Abschlüssen mit Anschlussbeschäftigung oder Studium und Abbrüchen auf Sekundarstufe je Bildungsgang und Lehrjahr.",
+   "data_type": "composite",
+   "required": true,
+   "allowed_values": [],
+   "subfields": [
+    "Abgeschlossene Ausbildungsverträge",
+    "Lernende im Betrieb 1. Lehrjahr",
+    "Lernende im Betrieb 2. Lehrjahr",
+    "Lernende im Betrieb 3. Lehrjahr",
+    "Anzahl Abschlüsse",
+    "davon mit Anschlussbeschäftigung in der eigenen Einrichtung",
+    "davon mit anschliessendem Studium Pflege FH/HF",
+    "Abgebrochende Ausbildungen 1. Lehrjahr",
+    "Abgebrochende Ausbildungen 2. Lehrjahr",
+    "Abgebrochende Ausbildungen 3. Lehrjahr",
+    "Grund des Abbruchs"
+   ],
+   "format": "3 Zeilen (Assistent/in Gesundheit und Soziales EBA; Fachfrau/Fachmann Betreuung EFZ; Fachfrau/Fachmann Gesundheit EFZ)"
+  },
+  {
+   "name": "Kommentar Beschäftigte",
+   "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Personalbestand Sekundarstufe».",
+   "data_type": "text",
+   "required": false,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  },
+  {
+   "name": "Kommentar Ausbildungsleistung",
+   "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Ausbildungsleistung Sekundarstufe».",
+   "data_type": "text",
+   "required": false,
+   "allowed_values": [],
+   "subfields": [],
+   "format": ""
+  }
+ ],
+ "hinweis": "Korrekturen: keine. Ich habe alle 21 [berichtigt 14.12.2026: 20, Endprüfung code_belege#7] Felder gegen die Zellen und den Blattschutz der xlsx geprüft. Die Blätter sind mit selectLockedCells geschützt, also sind nur die entsperrten Zellen Eingabezellen. Das sind: Allgemeine Angaben C3 und C4 (Drop-downs aus Hintergrunddaten D4:D21 und E4:E14; der Platzhalter «bitte auswählen» ist kein Wert). Pflege FH-HF B14:D14, F14:H14, I14:J19, L14, M14:N19, P14:Q19, T14:V14, W14:X19, Z14, AA14:AB19, AD14:AE19 und AN14:AO19. Die Spalten AN:AO sind violett, laut B7 «violett bedarfsweise», darum ist das Gesuch required false. Dazu kommen die Kommentarboxen in Zeile 20. Sekundarstufe B14:Q16 ohne die Gesamt-Spalten, Kommentare in C17 und F17:Q17. Alles ist abgedeckt, nichts ist erfunden, die Reihenfolge stimmt. Bewusst anders als bei Formular 74: Die Feldnamen bleiben die gedruckten Abschnittstitel. Beide Editionen drucken sie gleich. Die Namen in 74, z. B. «Ausbildungsverträge Pflege Höhere Fachschule (HF)», sind so nicht gedruckt. Die Tippfehler der Spaltentitel bleiben wörtlich («Ausbildungwochen», «Ausbuiildungsleistung», «Abgebrochende»). Spalten, die 74 als Teile führt, die aber berechnet werden (Ausbildungswochen in der Einrichtung gesamt usw.), sind hier keine Felder. Keine Felder der Person sind: die Einreichungsfrist «jährlich 31. März» (gedruckt als «Einrichungsfrist»), die Bearbeitungshinweise und die Rechtsgrundlagen (EG FAP Art. 3, 4, 9; VEG FAP §11 und §13; AbPG Art. 8; Spitalgesetz Art. 5; KVG Art. 36a Abs. 3 und Art. 39 Abs. 1bis). Ebenso keine Felder: die Fussnoten, das Blatt Erläuterungen (Bild mit Auszug GesBAV), das versteckte Blatt Hintergrunddaten und die Formeln, die Einrichtung und Berichtszeitraum auf den Blättern 2 und 3 nur wiederholen. Ebenso die berechneten Spalten «Summe in der Einrichtung erbrachte praktische Ausbildungswochen» und «Erfüllung der Ausbildungsvorgabe» (HF und FH), der ganze Block «Ausbildungsleistung Pflegefachpersonen FH/HF gesamt» und die Spalten «Gesamt» bei Lernenden und Abbrüchen. Das Formular druckt keine Unterschrift, keine Kontaktperson und keine Ortsangabe. Unstimmigkeiten im Formular, nur zu melden, nicht zu ändern: (1) Die Eingabebox zu «Kommentar Allgemeine Bemerkungen» (AI20:AL20) ist gesperrt und wegen des Blattschutzes nicht beschreibbar. In der Spitäler-Edition ist es gleich (AL28). Das Feld bleibt trotzdem drin, weil das Formular diesen Kommentar anbietet. (2) Die Spaltenverweise wurden aus der Spitäler-Edition übernommen und nicht nachgeführt; sie sind um 3 Spalten verschoben. J12 sagt «Spalte L» statt I, N12 «Spalte P» statt M, Q12 «Spalte S» statt P, X12 «Spalte Z» statt W, AB12 «Spalte P» statt AA, AE12 «Spalte AG» statt AD, AN13 «Spalte AR» statt AO und AO13 «Spalte AQ» statt AN. (3) B7 auf Pflege FH-HF verweist auf ein «Beispiel unten», das in der Spitex-Edition fehlt. (4) Allgemeine Angaben B9 nennt das Blatt «Pflegefachpersonen FH-HF», es heisst aber «Pflege FH-HF». (5) Der Revisionsvermerk ist uneinheitlich: «rev. Dez. 2024» auf Allgemeine Angaben, «rev. Aug.2024» auf den anderen Blättern. Hinweis zu Formular 74, nicht Teil dieses Auftrags: Dort stimmen die allowed_values nicht mit den gedruckten Drop-down-Werten. Bei Einrichtung stehen Beispielnamen statt der Liste SSH/Belair. Bei Berichtszeitraum steht «Kalenderjahr», das ist nur der Listenkopf. Die Liste der Spitäler-Edition lautet 2023, 2024, 2026–2032; 2025 fehlt."
+}

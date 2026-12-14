@@ -1,0 +1,681 @@
+{
+ "datum": "2026-12-14",
+ "hinweis": "Endprüfung von Entscheid D513 (Formulare 602 und 74): je Prüfgegenstand ein Prüfer, dann ein Gegenprüfer, der jeden Befund zu widerlegen versuchte. 29 Befunde bestätigt, 1 unklar (ausgabe#7), 1 widerlegt (code_belege#9, nicht aufgeführt). «befunde» sagt, was aus jedem wurde. Die übrigen Listen sind Korrekturen von Werten der Databank mit Zustand vorher/nachher, angewendet mit scripts/migrate_2026_12_14c.py; Formular 74 nach seiner Neuerfassung: quellen/korrekturen/d513_formular74_2026-12-14.json mit scripts/migrate_2026_12_14d.py. «nachpruefung» führt die zweite Prüfrunde desselben Tages auf (vier Prüfer, je ein Gegenprüfer) und was aus jedem bestätigten Befund wurde.",
+ "befunde": [
+  {
+   "id": "daten602#1",
+   "befund": "format_code «money.chf» auf 7671/7672 («Fachfrau» enthält «chf»)",
+   "umgang": "init_register.py vergleicht «chf» nur als Wort (tests/test_formate.py); hier: format_codes"
+  },
+  {
+   "id": "daten602#2",
+   "befund": "9291 «Grund des Abbruchs»: Freitext auf einem dreistelligen Code",
+   "umgang": "kein_standard (panel_2026-12-14/ech/endpruefung/602); auf 74 in der Neuerfassung gleich"
+  },
+  {
+   "id": "daten602#3",
+   "befund": "9285 «Anzahl Abschlüsse»: examElementFinal ist ein Prüfungsfach",
+   "umgang": "kein_standard (ebenda)"
+  },
+  {
+   "id": "daten602#4",
+   "befund": "Zweck von 602 stützt die Erfüllungsprüfung auf Personalbestand und KLV-Stunden",
+   "umgang": "hier: zwecke"
+  },
+  {
+   "id": "daten602#5",
+   "befund": "Definition von «Einrichtung» nennt das Gesuch statt des Berichts",
+   "umgang": "hier: definitionen (74: Neuerfassung)"
+  },
+  {
+   "id": "daten602#6",
+   "befund": "Zweitmeinungen zur Grundlage brechen an «Art.»/«Abs.» ab",
+   "umgang": "hier: review_gruende; neue Sperre gegen Gründe, die auf einer Abkürzung enden"
+  },
+  {
+   "id": "daten602#7",
+   "befund": "eSH fehlt auf 602, wo dieselbe Angabe auf 74 eSH trägt",
+   "umgang": "hier: esh"
+  },
+  {
+   "id": "formular74#1",
+   "befund": "Auswahlwerte von 74 sind Namen der Beispielzeilen",
+   "umgang": "Neuerfassung von 74 (panel_2026-12-14/formular_74)"
+  },
+  {
+   "id": "formular74#2",
+   "befund": "VZÄ-Teile von 74 uneinheitlich (Anzahl Personen statt Stellenprozente)",
+   "umgang": "eCH-Prüfung der Neuerfassung"
+  },
+  {
+   "id": "formular74#3",
+   "befund": "Feldmodell von 74 passt nicht zur Arbeitsmappe",
+   "umgang": "Neuerfassung von 74"
+  },
+  {
+   "id": "formular74#4",
+   "befund": "EG FAP/VEG FAP ohne Artikeltext, KVG Art. 39 aus älterer Fassung",
+   "umgang": "extract_quotes.py, gesetz_stand.py, load_rechtsmittel.py"
+  },
+  {
+   "id": "formular74#5",
+   "befund": "Verfahren von 74 fehlt (Nachweise, Ergebnis, Rechtsmittel, Zweck)",
+   "umgang": "Schichten der Neuerfassung"
+  },
+  {
+   "id": "formular74#6",
+   "befund": "eSH der Ausgaben weicht ab",
+   "umgang": "602: hier; 74: propagate_ech_names.py hat beim Neuladen das Element von 602 übernommen, die eCH-Zweitprüfung hat es bestätigt"
+  },
+  {
+   "id": "formular74#7",
+   "befund": "Gründe von 74 abgeschnitten oder «bestätigt» trotz geändertem Urteil",
+   "umgang": "entfällt mit der Neuerfassung; die 74-Einträge sind aus d513_basis_2026-12-14.json entfernt"
+  },
+  {
+   "id": "code_belege#1",
+   "befund": "10 Zweitmeinungen in d513_basis abgeschnitten",
+   "umgang": "602: hier; 74: Neuerfassung"
+  },
+  {
+   "id": "code_belege#2",
+   "befund": "3 Gründe von 74 widersprechen dem Urteil",
+   "umgang": "entfällt mit der Neuerfassung"
+  },
+  {
+   "id": "code_belege#3",
+   "befund": "Teil KLV-Stunden verlor eSH-0013 beim Wechsel von 74 zu 602",
+   "umgang": "hier: esh (Teilfeld 9257)"
+  },
+  {
+   "id": "code_belege#4",
+   "befund": "Statusabsatz in docs/abgleich_2026-12-13.md zu absolut (KVG Art. 36a/39)",
+   "umgang": "Text berichtigt"
+  },
+  {
+   "id": "code_belege#5",
+   "befund": "load_data_fields.py schneidet das Format bei 80 Zeichen ab",
+   "umgang": "Loader: 400 Zeichen; hier: formate (602); 47 ältere Felder bleiben gekürzt (Nachtrag)"
+  },
+  {
+   "id": "code_belege#6",
+   "befund": "«korrekt» bestätigte Zeilen blieben «propagiert»",
+   "umgang": "load_ech_verdicts_new.py setzt «zweitgeprüft»; 602 neu geladen"
+  },
+  {
+   "id": "code_belege#7",
+   "befund": "Hinweis in felder/602.json nennt 21 statt 20 Felder",
+   "umgang": "im Beleg vermerkt"
+  },
+  {
+   "id": "code_belege#8",
+   "befund": "Bemerkung zum Verlauf 2026-12-14 lässt «selbst» weg",
+   "umgang": "Text berichtigt"
+  },
+  {
+   "id": "ausgabe#1",
+   "befund": "Rechtsmittel-Urteil von 602 verdeckt",
+   "umgang": "dashboard.js und export_dossiers.py zeigen den Prüfvermerk"
+  },
+  {
+   "id": "ausgabe#2",
+   "befund": "Abgleich Service 74 ohne «umgesetzt»",
+   "umgang": "hier: abgleich"
+  },
+  {
+   "id": "ausgabe#3",
+   "befund": "Begriffe zu Element 6244 widersprechen der eCH-Angleichung",
+   "umgang": "hier: vorschlaege, begriffe"
+  },
+  {
+   "id": "ausgabe#4",
+   "befund": "eSH der Ausgaben weicht ab (Ausgabe)",
+   "umgang": "wie formular74#6"
+  },
+  {
+   "id": "ausgabe#5",
+   "befund": "Spitex-Werte noch auf 74",
+   "umgang": "Neuerfassung von 74"
+  },
+  {
+   "id": "ausgabe#6",
+   "befund": "Beilage «Nachweise» nur auf 602",
+   "umgang": "Schichten der Neuerfassung"
+  },
+  {
+   "id": "ausgabe#7",
+   "befund": "Service 513 zeigt nur DVSH 203 (unklar)",
+   "umgang": "gemeldet, nicht geändert"
+  },
+  {
+   "id": "ausgabe#8",
+   "befund": "Stand-Angabe «rev. …» nicht erkannt",
+   "umgang": "gestaltung_text.py erkennt «rev. Mon. JJJJ» am Ende der Titelzeile; scan_gestaltung.py für 74 und 602 und für 52 Formulare, deren Service seither eine andere oder keine Dienststelle nennt"
+  }
+ ],
+ "review_gruende": [
+  {
+   "id": 7655,
+   "form_id": 602,
+   "name": "Einrichtung",
+   "urteil": "bestaetigt",
+   "vorher": "Eine Angabe: Beide Ausgaben fragen auf dem Blatt «Allgemeine Angaben» (C3) die meldende Einrichtung per Auswahlliste ab. Gleiches Urteil auf beiden Formularen: § 11 Abs. 1 VEG FAP verpflichtet die Einrichtungen nach Art. 3 Abs. 1 EG FAP zum jährlichen Bericht. Art.",
+   "nachher": "Gleiches Urteil wie auf Formular 74 (Auswahl C3, dieselbe Angabe): § 11 Abs. 1 VEG FAP verpflichtet die Einrichtungen nach Art. 3 Abs. 1 EG FAP zum jährlichen Bericht. Art. 3 EG FAP umschreibt die Einrichtungen und legt die Verpflichtung je Einrichtung fest. Art. 9 EG FAP macht die Einrichtung selbst auskunftspflichtig.",
+   "quelle": "gekürzt aus quellen/dokumente/panel_2026-12-14/recht/angleichung_602_74.json, gruppen[].zweit.begruendung, an Satzgrenzen statt an Abkürzungen"
+  },
+  {
+   "id": 7658,
+   "form_id": 602,
+   "name": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+   "urteil": "bestaetigt",
+   "vorher": "Eine Angabe: Beide Ausgaben drucken dieselben Spalten. Das sind beginnende Verträge regulär und verkürzt, abgebrochene oder nicht angetretene Verträge, die geplanten Praktikumswochen nach Abbruch (laut Formular ein Gesuch nach § 13 Abs. 3 VEG FAP) und der Name der Einrichtung im Verbund. Gleiches Urteil: Art. 9 EG FAP und § 11 Abs.",
+   "nachher": "Gleiches Urteil wie auf Formular 74 (dieselben Spalten): Art. 9 EG FAP und § 11 Abs. 1 VEG FAP (Bericht in der Art, die das Gesundheitsamt festlegt), § 13 VEG FAP (Abbruch und Nichtantritt als begründete Fälle), Art. 8 Abs. 3 EG FAP (Gesuch um Verzicht) und Art. 3 Abs. 4 EG FAP (Erfüllung durch andere Einrichtungen, daher der Name der Vertragseinrichtung).",
+   "quelle": "gekürzt aus quellen/dokumente/panel_2026-12-14/recht/angleichung_602_74.json, gruppen[].zweit.begruendung, an Satzgrenzen statt an Abkürzungen"
+  },
+  {
+   "id": 7662,
+   "form_id": 602,
+   "name": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe",
+   "urteil": "bestaetigt",
+   "vorher": "Eine Angabe: Beide Ausgaben haben den Block «Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe» mit der Anzahl untererfüllter Wochen und der «Begründung der Ausnahme» (Spitex AN/AO, Spitäler AQ/AR). 7662 bildet beides ab, 3861 den Begründungsteil. Die beiden Felder hatten schon dasselbe Urteil, und es wird bestätigt: Art. 8 Abs.",
+   "nachher": "Gleiches Urteil wie auf Formular 74 (Block «Gesuch um Verzicht»: Anzahl untererfüllter Wochen und Begründung): Art. 8 Abs. 3 EG FAP (Verzicht auf Gesuch hin in begründeten Fällen) und § 13 VEG FAP (begründete Fälle, Gesuch zeitgleich mit dem Bericht). Die Begründung ist ein betrieblicher Umstand der Einrichtung, keine besonders schützenswerte Kategorie.",
+   "quelle": "gekürzt aus quellen/dokumente/panel_2026-12-14/recht/angleichung_602_74.json, gruppen[].zweit.begruendung, an Satzgrenzen statt an Abkürzungen"
+  },
+  {
+   "id": 7671,
+   "form_id": 602,
+   "name": "Personalbestand Sekundarstufe",
+   "urteil": "bestaetigt",
+   "vorher": "Eine Angabe: Auf dem Blatt «Sekundarstufe» fragen beide Ausgaben nur die «Beschäftigte VZÄ im Berichtsjahr» je Berufsabschluss ab (AGS EBA, FaBe EFZ, FaGe EFZ). Das bisherige Urteil war schon gleich und wird bestätigt: § 11 Abs. 2 lit. d VEG FAP (VZÄ pro Bildungsabschluss) und § 11 Abs. 4 (Berufsgruppen ohne Ausbildungsverpflichtung). Art.",
+   "nachher": "Gleiches Urteil wie auf Formular 74 (nur «Beschäftigte VZÄ im Berichtsjahr» je Berufsabschluss): § 11 Abs. 2 lit. d VEG FAP (VZÄ pro Bildungsabschluss) und § 11 Abs. 4 VEG FAP (Berufsgruppen ohne Ausbildungsverpflichtung). Art. 9 EG FAP greift nicht, weil für die Sekundarstufe keine Ausbildungsverpflichtung besteht.",
+   "quelle": "gekürzt aus quellen/dokumente/panel_2026-12-14/recht/angleichung_602_74.json, gruppen[].zweit.begruendung, an Satzgrenzen statt an Abkürzungen"
+  },
+  {
+   "id": 7672,
+   "form_id": 602,
+   "name": "Ausbildungsleistung Sekundarstufe",
+   "urteil": "bestaetigt",
+   "vorher": "Eine Angabe: Beide Ausgaben haben dieselben Spalten E–Q. Das sind abgeschlossene Verträge, Lernende nach Lehrjahr, Abschlüsse mit Anschlussbeschäftigung oder Studium, Abbrüche und der Grund des Abbruchs. Das bisherige Urteil war schon gleich und wird bestätigt: § 11 Abs.",
+   "nachher": "Gleiches Urteil wie auf Formular 74 (dieselben Spalten E–Q): § 11 Abs. 4 VEG FAP erlaubt dem Gesundheitsamt, Informationen über Berufsgruppen ohne Ausbildungsverpflichtung abzufragen. Der Abbruchgrund wird je Bildungsgang als betriebliche Angabe erfragt und ist keine besonders schützenswerte Kategorie.",
+   "quelle": "gekürzt aus quellen/dokumente/panel_2026-12-14/recht/angleichung_602_74.json, gruppen[].zweit.begruendung, an Satzgrenzen statt an Abkürzungen"
+  },
+  {
+   "id": 7660,
+   "form_id": 602,
+   "name": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+   "urteil": "bestaetigt",
+   "vorher": "Eine Angabe: Beide Ausgaben drucken dieselben Spalten. Das sind beginnende Praktikumsvereinbarungen FH, abgebrochene oder nicht angetretene Praktika und Verträge, die geplanten Praktikumswochen nach Abbruch (als Gesuch nach § 13 Abs. 3 VEG FAP) und der Name der Einrichtung. In der Datenbank hat 3859 weniger Teilfelder, doch Formular 74 druckt dieselben Spalten W–AA.",
+   "nachher": "Eine Angabe: Beide Ausgaben drucken dieselben Spalten. Das sind beginnende Praktikumsvereinbarungen FH, abgebrochene oder nicht angetretene Praktika und Verträge, die geplanten Praktikumswochen nach Abbruch (als Gesuch nach § 13 Abs. 3 VEG FAP) und der Name der Einrichtung.",
+   "quelle": "Nachprüfung F6: der letzte Satz beschrieb Formular 74 vor seiner Neuerfassung und ist überholt; recht/angleichung_602_74.json behält ihn als Beleg des damaligen Urteils"
+  },
+  {
+   "id": 7656,
+   "form_id": 602,
+   "name": "Berichtszeitraum (Kalenderjahr)",
+   "urteil": "bestaetigt",
+   "vorher": "Eine Angabe: Beide Ausgaben fragen in C4 das Kalenderjahr per Auswahlliste ab. Gleiches Urteil: § 11 Abs. 5 VEG FAP knüpft die Frist an den Berichtszeitraum, Art. 3 Abs. 2 EG FAP legt die Verpflichtung pro Kalenderjahr fest, und Art. 9 EG FAP verlangt die Daten jährlich. Art. 9 wird beim Formular 74 ergänzt.",
+   "nachher": "Eine Angabe: Beide Ausgaben fragen in C4 das Kalenderjahr per Auswahlliste ab. Gleiches Urteil: § 11 Abs. 5 VEG FAP knüpft die Frist an den Berichtszeitraum, Art. 3 Abs. 2 EG FAP legt die Verpflichtung pro Kalenderjahr fest, und Art. 9 EG FAP verlangt die Daten jährlich.",
+   "quelle": "Nachprüfung F6: der letzte Satz beschrieb Formular 74 vor seiner Neuerfassung und ist überholt; recht/angleichung_602_74.json behält ihn als Beleg des damaligen Urteils"
+  }
+ ],
+ "definitionen": [
+  {
+   "id": 7655,
+   "form_id": 602,
+   "name": "Einrichtung",
+   "vorher": "Name der meldenden Einrichtung, die das Gesuch einreicht.",
+   "nachher": "Name der meldenden Einrichtung, die den jährlichen Bericht einreicht.",
+   "grund": "Eingereicht wird der jährliche Bericht (§ 11 Abs. 1 VEG FAP); das Gesuch um Verzicht ist ein freiwilliger Teil davon (Feld «Gesuch um Verzicht …», required 0, violett «bedarfsweise»). Befund daten602#5."
+  },
+  {
+   "id": 7661,
+   "form_id": 602,
+   "name": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "vorher": "Angaben zu den in der Einrichtung erbrachten praktischen Ausbildungswochen für Pflege FH inklusive Eigen- und Fremderbringung.",
+   "nachher": "Angaben zu selbst und für/durch andere erbrachten praktischen Ausbildungswochen für Pflege FH.",
+   "grund": "Nachprüfung F3: «in der Einrichtung erbracht … inklusive Fremderbringung» widersprach sich; mit Fremderbringung meint das Formular Ausbildungswochen in anderen Einrichtungen. Wortlaut wie beim gleich gebauten Feld für Pflege HF."
+  }
+ ],
+ "zwecke": [
+  {
+   "form_id": 602,
+   "vorher": "Prüfung der Erfüllung der Ausbildungsvorgabe (Pflege HF/FH) anhand von Personalbestand, KLV-Stunden und Ausbildungswochen, Beurteilung von Gesuchen um Verzicht auf eine Ersatzabgabe sowie Feststellung der Ausbildungsleistung auf Sekundarstufe.",
+   "nachher": "Ermittlung des Ist-Werts für die Ausbildungsverpflichtung (Pflege HF/FH) aus den KLV-Stunden, Erhebung des Personalbestands in Pflege und Betreuung, Prüfung der Erfüllung anhand der gemeldeten praktischen Ausbildungswochen als Grundlage für Ersatzabgabe und Beiträge an die praktische Ausbildung, Beurteilung von Gesuchen um Verzicht auf eine Ersatzabgabe sowie Erhebung der Ausbildungsleistung auf Sekundarstufe.",
+   "grund": "Befund daten602#4, berichtigt nach der Nachprüfung (F2): bei Spitex-Organisationen ist der Ist-Wert allein die Zahl der zulasten der OKP abgerechneten KLV-Stunden, geteilt durch 1'000 (§ 5 Abs. 1 Ziff. 2 VEG FAP; Vollzeitäquivalente zählen nur nach Ziff. 1 für Spitäler und Pflegeheime); der Personalbestand gehört zum Bericht (§ 11 Abs. 2 lit. d VEG FAP); die Erfüllung wird an den gemeldeten Ausbildungswochen gemessen (§ 12 Abs. 1 VEG FAP); Beiträge richten sich «nach Massgabe des Berichts nach § 11» (§ 17 Abs. 2 VEG FAP)."
+  }
+ ],
+ "formate": [
+  {
+   "id": 7657,
+   "form_id": 602,
+   "name": "Personalbestand und KLV-Stunden im Berichtsjahr",
+   "vorher": "VZÄ: kaufmännische Rundung auf eine Nachkommastelle; KLV-Stunden: kaufmännische ",
+   "nachher": "VZÄ: kaufmännische Rundung auf eine Nachkommastelle; KLV-Stunden: kaufmännische Rundung auf volle Std.",
+   "grund": "Befund code_belege#5: load_data_fields.py schnitt das Format bei 80 Zeichen ab; der volle Text steht in quellen/dokumente/panel_2026-12-14/felder/602.json."
+  },
+  {
+   "id": 7658,
+   "form_id": 602,
+   "name": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+   "vorher": "Praktikumswochen nach Abbruch oder Nichtantritt mit Name der Einrichtung: wenn z",
+   "nachher": "Praktikumswochen nach Abbruch oder Nichtantritt mit Name der Einrichtung: wenn zutreffend, bis 6 Zeilen (eine je Vertrag), kaufmännische Rundung auf volle Wochen",
+   "grund": "Befund code_belege#5: load_data_fields.py schnitt das Format bei 80 Zeichen ab; der volle Text steht in quellen/dokumente/panel_2026-12-14/felder/602.json."
+  },
+  {
+   "id": 7659,
+   "form_id": 602,
+   "name": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "vorher": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Woche",
+   "nachher": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 6 Zeilen (eine je Einrichtung)",
+   "grund": "Befund code_belege#5: load_data_fields.py schnitt das Format bei 80 Zeichen ab; der volle Text steht in quellen/dokumente/panel_2026-12-14/felder/602.json."
+  },
+  {
+   "id": 7660,
+   "form_id": 602,
+   "name": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+   "vorher": "Praktikumswochen nach Abbruch oder Nichtantritt mit Name der Einrichtung: wenn z",
+   "nachher": "Praktikumswochen nach Abbruch oder Nichtantritt mit Name der Einrichtung: wenn zutreffend, bis 6 Zeilen (eine je Vertrag), kaufmännische Rundung auf volle Wochen",
+   "grund": "Befund code_belege#5: load_data_fields.py schnitt das Format bei 80 Zeichen ab; der volle Text steht in quellen/dokumente/panel_2026-12-14/felder/602.json."
+  },
+  {
+   "id": 7661,
+   "form_id": 602,
+   "name": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "vorher": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Woche",
+   "nachher": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 6 Zeilen (eine je Einrichtung)",
+   "grund": "Befund code_belege#5: load_data_fields.py schnitt das Format bei 80 Zeichen ab; der volle Text steht in quellen/dokumente/panel_2026-12-14/felder/602.json."
+  },
+  {
+   "id": 7671,
+   "form_id": 602,
+   "name": "Personalbestand Sekundarstufe",
+   "vorher": "3 Zeilen (Assistent/in Gesundheit und Soziales EBA; Fachfrau/Fachmann Betreuung ",
+   "nachher": "3 Zeilen (Assistent/in Gesundheit und Soziales EBA; Fachfrau/Fachmann Betreuung EFZ; Fachfrau/Fachmann Gesundheit EFZ); kaufmännische Rundung auf eine Nachkommastelle",
+   "grund": "Befund code_belege#5: load_data_fields.py schnitt das Format bei 80 Zeichen ab; der volle Text steht in quellen/dokumente/panel_2026-12-14/felder/602.json."
+  },
+  {
+   "id": 7672,
+   "form_id": 602,
+   "name": "Ausbildungsleistung Sekundarstufe",
+   "vorher": "3 Zeilen (Assistent/in Gesundheit und Soziales EBA; Fachfrau/Fachmann Betreuung ",
+   "nachher": "3 Zeilen (Assistent/in Gesundheit und Soziales EBA; Fachfrau/Fachmann Betreuung EFZ; Fachfrau/Fachmann Gesundheit EFZ)",
+   "grund": "Befund code_belege#5: load_data_fields.py schnitt das Format bei 80 Zeichen ab; der volle Text steht in quellen/dokumente/panel_2026-12-14/felder/602.json."
+  }
+ ],
+ "format_codes": [
+  {
+   "id": 7671,
+   "form_id": 602,
+   "name": "Personalbestand Sekundarstufe",
+   "vorher": "money.chf",
+   "nachher": null,
+   "grund": "Befund daten602#1: VZÄ, Anzahlen und Freitext, nie Franken. init_register.py fand «chf» in «Fachfrau»; es vergleicht «chf» jetzt nur als eigenes Wort, setzt aber nicht zurück, was es früher gesetzt hat."
+  },
+  {
+   "id": 7672,
+   "form_id": 602,
+   "name": "Ausbildungsleistung Sekundarstufe",
+   "vorher": "money.chf",
+   "nachher": null,
+   "grund": "Befund daten602#1: VZÄ, Anzahlen und Freitext, nie Franken. init_register.py fand «chf» in «Fachfrau»; es vergleicht «chf» jetzt nur als eigenes Wort, setzt aber nicht zurück, was es früher gesetzt hat."
+  }
+ ],
+ "esh": [
+  {
+   "tabelle": "data_field",
+   "id": 7659,
+   "form_id": 602,
+   "name": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "vorher": {
+    "code": null,
+    "element": null
+   },
+   "nachher": {
+    "code": "eSH-0013",
+    "element": "nursingTrainingWeeksHf"
+   },
+   "grund": "Formular 74 vor der Neuerfassung: «Ausbildungsleistung Pflege HF (praktische Ausbildungswochen)» (feld 3858) trug eSH-0013 nursingTrainingWeeksHf; laut Port dieselbe Angabe (Befunde daten602#7, formular74#6, code_belege#3)"
+  },
+  {
+   "tabelle": "data_field",
+   "id": 7661,
+   "form_id": 602,
+   "name": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "vorher": {
+    "code": null,
+    "element": null
+   },
+   "nachher": {
+    "code": "eSH-0013",
+    "element": "nursingTrainingWeeksFh"
+   },
+   "grund": "Formular 74 vor der Neuerfassung: «Ausbildungsleistung Pflege FH (praktische Ausbildungswochen)» (feld 3860) trug eSH-0013 nursingTrainingWeeksFh; laut Port dieselbe Angabe (Befunde daten602#7, formular74#6, code_belege#3)"
+  },
+  {
+   "tabelle": "data_subfield",
+   "id": 9257,
+   "form_id": 602,
+   "name": "Anzahl geleistete KLV-Stunden",
+   "eltern": "Personalbestand und KLV-Stunden im Berichtsjahr",
+   "vorher": {
+    "code": null,
+    "element": null
+   },
+   "nachher": {
+    "code": "eSH-0013",
+    "element": "klvHoursProvided"
+   },
+   "grund": "Teil «Anzahl geleistete KLV-Stunden» ging am 13.12.2026 von Formular 74 (Teilfeld 5226, eSH-0013 klvHoursProvided) an Formular 602 (Entscheid D513) (Befunde daten602#7, formular74#6, code_belege#3)"
+  },
+  {
+   "tabelle": "data_subfield",
+   "id": 9263,
+   "form_id": 602,
+   "name": "Anzahl selbst erbrachte praktische Ausbildungswochen",
+   "eltern": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "vorher": {
+    "code": null,
+    "element": null
+   },
+   "nachher": {
+    "code": "eSH-0013",
+    "element": "trainingWeeksSelfProvided"
+   },
+   "grund": "Formular 74 vor der Neuerfassung: «Anzahl selbst erbrachte praktische Ausbildungswochen» (teilfeld 5232) trug eSH-0013 trainingWeeksSelfProvided; laut Port dieselbe Angabe (Befunde daten602#7, formular74#6, code_belege#3)"
+  },
+  {
+   "tabelle": "data_subfield",
+   "id": 9264,
+   "form_id": 602,
+   "name": "Anzahl für andere erbrachte praktische Ausbildungswochen",
+   "eltern": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "vorher": {
+    "code": null,
+    "element": null
+   },
+   "nachher": {
+    "code": "eSH-0013",
+    "element": "trainingWeeksProvidedForOthers"
+   },
+   "grund": "Formular 74 vor der Neuerfassung: «Anzahl für andere erbrachte praktische Ausbildungswochen» (teilfeld 5233) trug eSH-0013 trainingWeeksProvidedForOthers; laut Port dieselbe Angabe (Befunde daten602#7, formular74#6, code_belege#3)"
+  },
+  {
+   "tabelle": "data_subfield",
+   "id": 9266,
+   "form_id": 602,
+   "name": "Anzahl durch andere erbrachte praktische Ausbildungwochen",
+   "eltern": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "vorher": {
+    "code": null,
+    "element": null
+   },
+   "nachher": {
+    "code": "eSH-0013",
+    "element": "trainingWeeksProvidedByOthers"
+   },
+   "grund": "Formular 74 vor der Neuerfassung: «Anzahl durch andere erbrachte praktische Ausbildungswochen» (teilfeld 5234) trug eSH-0013 trainingWeeksProvidedByOthers; laut Port dieselbe Angabe (Befunde daten602#7, formular74#6, code_belege#3)"
+  },
+  {
+   "tabelle": "data_subfield",
+   "id": 9273,
+   "form_id": 602,
+   "name": "Anzahl selbst erbrachte praktische Ausbildungswochen",
+   "eltern": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "vorher": {
+    "code": null,
+    "element": null
+   },
+   "nachher": {
+    "code": "eSH-0013",
+    "element": "trainingWeeksSelfProvided"
+   },
+   "grund": "gleicher Teilname wie ein Teil mit eSH-0013 trainingWeeksSelfProvided (load_esh.py: ein Name, ein Element) (Befunde daten602#7, formular74#6, code_belege#3)"
+  },
+  {
+   "tabelle": "data_subfield",
+   "id": 9274,
+   "form_id": 602,
+   "name": "Anzahl für andere erbrachte praktische Ausbildungswochen",
+   "eltern": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "vorher": {
+    "code": null,
+    "element": null
+   },
+   "nachher": {
+    "code": "eSH-0013",
+    "element": "trainingWeeksProvidedForOthers"
+   },
+   "grund": "gleicher Teilname wie ein Teil mit eSH-0013 trainingWeeksProvidedForOthers (load_esh.py: ein Name, ein Element) (Befunde daten602#7, formular74#6, code_belege#3)"
+  },
+  {
+   "tabelle": "data_subfield",
+   "id": 9276,
+   "form_id": 602,
+   "name": "Anzahl durch andere erbrachte praktische Ausbildungwochen",
+   "eltern": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "vorher": {
+    "code": null,
+    "element": null
+   },
+   "nachher": {
+    "code": "eSH-0013",
+    "element": "trainingWeeksProvidedByOthers"
+   },
+   "grund": "gleicher Teilname wie ein Teil mit eSH-0013 trainingWeeksProvidedByOthers (load_esh.py: ein Name, ein Element) (Befunde daten602#7, formular74#6, code_belege#3)"
+  },
+  {
+   "tabelle": "data_subfield",
+   "id": 9279,
+   "form_id": 602,
+   "name": "Begründung der Ausnahme",
+   "eltern": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe",
+   "vorher": {
+    "code": null,
+    "element": null
+   },
+   "nachher": {
+    "code": "eSH-0001",
+    "element": "exceptionJustification"
+   },
+   "grund": "Formular 74 vor der Neuerfassung: «Begründung der Ausnahme / Erläuterung» (feld 3861) trug eSH-0001 exceptionJustification; laut Port dieselbe Angabe (Befunde daten602#7, formular74#6, code_belege#3)"
+  }
+ ],
+ "vorschlaege": [
+  {
+   "ech_element_id": 6244,
+   "vorher": {
+    "term": "Abbruch oder Nichtantritt im Berichtsjahr",
+    "begruendung": "Einzige Bezeichnung, die die Auflösung eines einzelnen Ausbildungsverhältnisses erfragt.",
+    "zweitgeprueft": 0,
+    "vorbehalt": 1,
+    "herkunft": "eigen",
+    "pruefung": "Alle Bezeichnungen nennen Abbruch/Nichtantritt mit Zeitbezug oder Anzahlen; sauber wäre «Auflösung des Ausbildungsverhältnisses»."
+   },
+   "nachher": {
+    "term": "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge",
+    "begruendung": "Bezeichnung von Formular 602 und der Neuerfassung von Formular 74 für die Spalten K und Y (Pflege HF und FH); der bisherige Vorschlag «Abbruch oder Nichtantritt im Berichtsjahr» war die Erläuterung K12 und ist keine Bezeichnung mehr (Port von Teil 5230).",
+    "zweitgeprueft": 0,
+    "vorbehalt": 1,
+    "herkunft": "eigen",
+    "pruefung": "Alle Bezeichnungen nennen eine Anzahl abgebrochener oder nicht angetretener Verhältnisse; eCH-0260 hat kein Element für eine Anzahl. Sauber wäre «Auflösung des Ausbildungsverhältnisses»."
+   },
+   "grund": "Die bisherige Bezeichnung trägt nach der Neuerfassung von Formular 74 kein Feld mehr (validate_db: ein Vorschlag ist eine Bezeichnung, die es gibt)."
+  }
+ ],
+ "begriffe": [
+  {
+   "ech_element_id": 6244,
+   "vorher": {
+    "label": "Abbruch oder Nichtantritt im Berichtsjahr",
+    "label_norm": "abbruch oder nichtantritt im berichtsjahr",
+    "klasse": "vorschlag",
+    "rolle": null,
+    "pruefart": null,
+    "pruefart_grund": null,
+    "grund": null,
+    "zweitgeprueft": 0
+   },
+   "nachher": {
+    "label": "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge",
+    "label_norm": "anzahl abgebrochene oder nicht angetretene ausbildungsverträge",
+    "klasse": "vorschlag",
+    "rolle": null,
+    "pruefart": null,
+    "pruefart_grund": null,
+    "grund": null,
+    "zweitgeprueft": 0
+   },
+   "grund": "Die Bezeichnung folgt ihrer Angabe: Teil 5230 heisst nach der Neuerfassung von Formular 74 wie auf Formular 602 (Port in quellen/dokumente/panel_2026-12-14/formular_74/felder_erst_und_zweit.json)."
+  },
+  {
+   "ech_element_id": 6244,
+   "vorher": {
+    "label": "Anzahl abgebrochene oder nicht angetretene Praktika FH",
+    "label_norm": "anzahl abgebrochene oder nicht angetretene praktika fh",
+    "klasse": "pruefen",
+    "rolle": null,
+    "pruefart": "zuordnung",
+    "pruefart_grund": "Erfragt eine Anzahl Praktika, nicht die Art der Vertragsauflösung.",
+    "grund": "Erfragt eine Anzahl, nicht die Art der Auflösung",
+    "zweitgeprueft": 0
+   },
+   "nachher": {
+    "label": "Anzahl abgebrochene oder nicht angetretene Praktika FH",
+    "label_norm": "anzahl abgebrochene oder nicht angetretene praktika fh",
+    "klasse": "rolle",
+    "rolle": "Praktika FH",
+    "pruefart": null,
+    "pruefart_grund": null,
+    "grund": "Die Bezeichnung nennt, was gezählt wird (Praktika FH, nicht Ausbildungsverträge); neben der Anzahl Ausbildungsverträge ist das eine eigene Zahl. eCH-0260 hat kein Element für eine Anzahl; das Element beschreibt das gezählte Verhältnis.",
+    "zweitgeprueft": 1
+   },
+   "grund": "Befund ausgabe#3: das alte Urteil «pruefen/zuordnung» widersprach der geprüften eCH-Angleichung. Nachprüfung 14.12.2026 (F1, ausgabe-2): «rolle» statt zuerst «variante» — «variante» hätte der Dienststelle geraten, zwei verschiedene Spalten gleich zu benennen."
+  },
+  {
+   "ech_element_id": 6244,
+   "vorher": {
+    "label": "Abgebrochene Ausbildungen",
+    "label_norm": "abgebrochene ausbildungen",
+    "klasse": "pruefen",
+    "rolle": null,
+    "pruefart": "zuordnung",
+    "pruefart_grund": "Erfragt abgebrochene Ausbildungen bzw. deren Anzahl, nicht die Art der Vertragsauflösung.",
+    "grund": "Plural: erfragt vermutlich eine Anzahl, nicht die Art der Auflösung",
+    "zweitgeprueft": 0
+   },
+   "nachher": {
+    "label": "Abgebrochende Ausbildungen 1. Lehrjahr",
+    "label_norm": "abgebrochende ausbildungen 1. lehrjahr",
+    "klasse": "rolle",
+    "rolle": "Sekundarstufe, 1. Lehrjahr",
+    "pruefart": null,
+    "pruefart_grund": null,
+    "grund": "Die Bezeichnung nennt, was gezählt wird (Ausbildungen auf der Sekundarstufe im 1. Lehrjahr); neben der Anzahl Ausbildungsverträge ist das eine eigene Zahl. eCH-0260 hat kein Element für eine Anzahl; das Element beschreibt das gezählte Verhältnis.",
+    "zweitgeprueft": 1
+   },
+   "grund": "Befund ausgabe#3; die Bezeichnung folgt ihrer Angabe: Teil 5253 «Abgebrochene Ausbildungen» heisst nach der Neuerfassung «Abgebrochende Ausbildungen 1. Lehrjahr» (Port, Spalte M). Nachprüfung 14.12.2026 (F1, ausgabe-2): «rolle» statt zuerst «variante» — «variante» hätte der Dienststelle geraten, zwei verschiedene Spalten gleich zu benennen."
+  }
+ ],
+ "abgleich": [
+  {
+   "art": "service",
+   "ref_id": 74,
+   "vorher": null,
+   "nachher": "2026-12-13: Name nach den gedruckten Blatttiteln berichtigt («Ausbildungsoffensive: Berichterstattung Ausbildungskapazitäten und -leistung (Spitäler, Pflegeheime)», der alte Name bleibt in name_alt; migrate_2026_12_13.py); Spitex-Ausgabe als eigenes Formular 602 unter Service 513 (DVSH 202), Entscheid D513; 2026-12-14: Formular 74 aus beiden Ausgaben neu erfasst",
+   "grund": "Befund ausgabe#2: der Befund vom 26.11. war umgesetzt, die Zeile sagte es nicht."
+  }
+ ],
+ "begriffe_entfernt": [
+  {
+   "ech_element_id": 6473,
+   "vorschlag": "Beschäftigungsgrad",
+   "labels": [
+    "Arbeitspensum in %",
+    "Stellenprozente in %"
+   ],
+   "grund": "Nachprüfung ausgabe-3: die Urteile galten dem Pensum einer Person («Arbeitspensum in %», «Stellenprozente in %» auf den Formularen 283 und 430), das jetzt anders zugeordnet ist. eCH-0260 workweekPercentage ist die Summe der Stellenprozente aller Fachleute im Betrieb; «Beschäftigungsgrad» als Vorschlag hätte für die Betriebssummen von 74 und 602 die nächste falsche Umbenennung ergeben. «Arbeitspensum in %» ist bei eCH-0278 employmentPercentage beurteilt."
+  }
+ ],
+ "nachpruefung": [
+  {
+   "id": "ausgabe-1",
+   "befund": "32 Formulare einer Kategorie ohne Service verloren mit der Neumessung den Absender-Befund («Die Databank kennt … keine Dienststelle»)",
+   "umgang": "scan_gestaltung.py nimmt die herausgebende Dienststelle, wo der Service keine hat (wie export_json); die 32 neu gemessen, Werte wie vorher; tests/test_gestaltung_absender.py"
+  },
+  {
+   "id": "F1, ausgabe-2",
+   "befund": "zwei Bezeichnungen von eCH 6244 als «gleiche Angabe, umbenennen» gemeldet",
+   "umgang": "klasse «rolle» (begriffe)"
+  },
+  {
+   "id": "ausgabe-3",
+   "befund": "Formulare 283 und 430 erhielten eine falsche Pflicht-Meldung: ihr Pensum einer Person lag auf eCH-0260 workweekPercentage (Betriebssumme)",
+   "umgang": "quellen/dokumente/panel_2026-12-14/ech/nachpruefung/: 283 auf eCH-0278 employmentPercentage, 430 kein Standard (wie das Gesamtstellenprozent-Feld desselben Formulars); begriffe_entfernt"
+  },
+  {
+   "id": "F2",
+   "befund": "Zweck von 602 nannte den Personalbestand als Grundlage des Ist-Werts",
+   "umgang": "zwecke"
+  },
+  {
+   "id": "F3",
+   "befund": "Definition der Ausbildungsleistung FH widersprach den Spalten (602 und 74)",
+   "umgang": "definitionen; 74 in d513_formular74_2026-12-14.json; beide Felddateien des Panels"
+  },
+  {
+   "id": "kennungen#1",
+   "befund": "gleiche Zahl von Teilen belegt nicht, dass keine Stelle verschoben ist",
+   "umgang": "kennungen.py verlangt dieselben Stellen, dasselbe Element je Stelle und keinen verschobenen namensgleichen Teil (tests/test_kennungen_teile.py)"
+  },
+  {
+   "id": "kennungen#4, F5, ausgabe-6, code#3",
+   "befund": "zwei Kennungen einer Gruppenüberschrift von 74 nannten nur noch das 1. Lehrjahr",
+   "umgang": "feld:10:teil:2 in kennung_trennungen.json, teil:6 ohne Nachfolger; die Numerierung von Formular 74 vor dem Commit mit der berichtigten Regel neu gerechnet"
+  },
+  {
+   "id": "kennungen#4, F5, ausgabe-6",
+   "befund": "vier Gründe «abgelöst durch» brachen mitten im Satz ab",
+   "umgang": "ganze Sätze aus den Ports (dazu ein älterer bei der Identitätskarte); kennungen.py lehnt abgebrochene Gründe ab und übernimmt berichtigte"
+  },
+  {
+   "id": "F4, ausgabe-4",
+   "befund": "fünf Dossiers nannten einen bereits umgesetzten Befund als aktuell",
+   "umgang": "export_dossiers.py nennt, was umgesetzt ist; allgemeiner Hinweistext auf der Abgleich-Seite"
+  },
+  {
+   "id": "ausgabe-5",
+   "befund": "Begriffe-Seite zeigte Bezeichnungen, die kein Feld mehr trägt, als Aufgabe",
+   "umgang": "export_json gibt nur Bezeichnungen mit Fundstelle aus; die Urteile bleiben in der Databank"
+  },
+  {
+   "id": "F6",
+   "befund": "zwei Prüfgründe von 602 beschrieben den alten Stand von 74",
+   "umgang": "review_gruende"
+  },
+  {
+   "id": "ausgabe-7, code#4, ausgabe-8",
+   "befund": "READMEs: eSH-Korrekturen, die es nicht gibt; überholte Zahlen",
+   "umgang": "berichtigt"
+  },
+  {
+   "id": "code#1",
+   "befund": "die dokumentierte Reihenfolge brach bei kennungen.py ab: vor dem Neuladen von 74 war ein Zwischenlauf nötig",
+   "umgang": "scripts/README.md nennt ihn und die Messschritte (scan_documents.py, scan_gestaltung.py)"
+  },
+  {
+   "id": "code#2",
+   "befund": "build_similarity.py war nach D513 nicht gelaufen, das Paar 74/602 fehlte im Duplikat-Radar",
+   "umgang": "gelaufen; Urteil zum Paar in d513_formular74_2026-12-14.json («aehnlichkeit»)"
+  },
+  {
+   "id": "code#5",
+   "befund": "migrate_2026_12_13c.py lässt sich seit der Neuerfassung von 74 nicht mehr wiederholen (sie ersetzte die Felder, die die Migration ändert)",
+   "umgang": "im Docstring und in beiden READMEs festgehalten"
+  },
+  {
+   "id": "kennungen#2",
+   "befund": "dieselbe Schwäche bei Datenfeldern (ein eingeschobenes Feld vor zwei Feldern mit gleichem Typ und Element)",
+   "umgang": "offen, eigene Aufgabe: kein falscher Eintrag in der Databank; eine strenge Regel würde richtige Umbenennungen von Formular 74 verlieren"
+  }
+ ]
+}

@@ -17,10 +17,10 @@ Gaps are shown as gaps. Where a legal basis or a standard is missing, the dashbo
 
 ## In numbers
 
-- **442 services**: 362 modelled in the canton's service modeller DVSH, and 80 real procedures DVSH does not model (mostly of the SVA Schaffhausen and the Schaffhauser Polizei).
+- **443 services**: 362 modelled in the canton's service modeller DVSH, and 81 real procedures DVSH does not model (mostly of the SVA Schaffhausen and the Schaffhauser Polizei).
 - **501 Formulare**: 469 belong to a service; 32 belong to no procedure of the canton and sit in three separate lists that do not count as services (documents of other bodies, internal sheets and order forms, templates).
-- **13,241 data points**, 66 % of them mapped to an eCH standard.
-- **7,881 legal citations** to 932 articles in 88 laws, each checked against the official law text.
+- **13,284 data points**, 66 % of them mapped to an eCH standard.
+- **10,036 legal citations** to 1,572 articles in 203 laws, each checked against the official law text.
 
 The dashboard's start page shows the date of each data source.
 

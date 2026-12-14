@@ -712,7 +712,9 @@ def dvsh_grund_text(s):
         return ""
     # the service wording (dossiers are per service; a Formular's own wording: DVSH_GRUND_FORMULAR)
     return (f"Warum nicht im DVSH: {render_label(LABELS.DVSH_GRUND, u['grund'])} "
-            f"({render_label(LABELS.DVSH_KORREKT, u['korrekt'])}) — {u['befund']}")
+            # an implemented finding describes a state that is gone: name what was done instead
+            + (f"— umgesetzt: {u['umgesetzt']}" if u.get("umgesetzt") else
+               f"({render_label(LABELS.DVSH_KORREKT, u['korrekt'])}) — {u['befund']}"))
 
 
 def formless_html(s, dv):
@@ -830,12 +832,19 @@ def dossier(s, forms, kontakt):
                 laws.append(f'<a class="b mk" href="{url}" target="_blank" rel="noreferrer">{chip}</a>')
             else:
                 laws.append(f'<span class="b mk">{chip}</span>')
-    # the Entscheid is modelled on ONE of a service's Formulare; picking the
-    # first blindly hid the proven Rechtsmittel of the others
-    out = next((f["outcome"] for f in forms
-                if f.get("outcome") and (f["outcome"].get("rechtsmittel") or f["outcome"].get("entscheid_art"))),
-               (forms[0].get("outcome") if forms else None)) or {}
-    rm_html = rechtsmittel_html(out)
+    # the Entscheid is modelled per Formular; a service with several Formulare can
+    # lead to several decisions (513: Spitex-Erhebung and Ausbildungsbericht), so
+    # each Formular with an outcome gets its own remedy line once they differ
+    mit = [f for f in forms if f.get("outcome") and (f["outcome"].get("rechtsmittel") or f["outcome"].get("entscheid_art"))]
+    out = (mit[0]["outcome"] if mit else (forms[0].get("outcome") if forms else None)) or {}   # the head line «Ergebnis»
+    zeilen = [(f, rechtsmittel_html(f["outcome"])) for f in mit]
+    zeilen = [(f, z) for f, z in zeilen if z]
+    if len({z for _, z in zeilen}) > 1:
+        rm_html = "".join(f'<div class="small"><b>Formular «{esc(f["title"])}»</b></div>{z}' for f, z in zeilen)
+    elif zeilen:
+        rm_html = zeilen[0][1]
+    else:
+        rm_html = rechtsmittel_html(out)
     if s.get("art") == "sammlung":
         # a category (service.art 'sammlung', owner decisions 2026-11-27 and 2026-11-30) is no service: no DVSH state
         dv_txt = "keiner — Kategorie «" + (s.get("name") or "") + "», kein Service: " + (s.get("description") or "")

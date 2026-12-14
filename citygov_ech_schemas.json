@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-14T17:38:29",
+  "generated_at": "2026-12-14T21:18:54",
   "datenstand": {
    "build": "2026-12-14",
    "xsd_sweep": {
@@ -96,7 +96,7 @@
   },
   "quelle": "citygov.db (generated_at = Stempel von data_export.json)",
   "vertrag": {
-   "version": "1.0.9",
+   "version": "1.0.10",
    "schema": "schema/citygov_ech_schemas.schema.json",
    "aenderungen": "exportvertrag.json"
   }
@@ -10780,7 +10780,7 @@
    "titel": "Ausbildungsoffensive: Berichtsformular Ausbildungskapazitäten und -leistung Spitäler",
    "dienststelle": "Gesundheitsamt",
    "exchange_ready": "teilweise",
-   "abdeckung_pct": 78,
+   "abdeckung_pct": 63,
    "ech": {
     "eCH-0098": {
      "organisationIdentificationType": [
@@ -10796,114 +10796,56 @@
     "eCH-0260": {
      "otherProfessionDetailsType": [
       {
-       "element": "numberQualifiedPersons",
+       "element": "workweekPercentage",
        "datatype": "int",
        "feld": "Anzahl VZÄ Pflege FH/HF insgesamt",
        "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:3:teil:1",
-       "angabe_kennung": "sh:angabe:eCH-0260:numberQualifiedPersons:otherProfessionDetailsType"
+       "angabe_kennung": "sh:angabe:eCH-0260:workweekPercentage:otherProfessionDetailsType"
       },
       {
-       "element": "numberQualifiedPersons",
-       "datatype": "int",
-       "feld": "Anzahl VZÄ Pflege FH/HF",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:3:teil:2",
-       "angabe_kennung": "sh:angabe:eCH-0260:numberQualifiedPersons:otherProfessionDetailsType"
-      },
-      {
-       "element": "numberQualifiedPersons",
-       "datatype": "int",
-       "feld": "VZÄ Pflege FH/HF ohne Pflegeaufgaben",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:3:teil:3",
-       "angabe_kennung": "sh:angabe:eCH-0260:numberQualifiedPersons:otherProfessionDetailsType"
-      },
-      {
-       "element": "numberQualifiedPersons",
-       "datatype": "int",
-       "feld": "VZÄ für sonstige Lernbegleitung (tertiär)",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:3:teil:4",
-       "angabe_kennung": "sh:angabe:eCH-0260:numberQualifiedPersons:otherProfessionDetailsType"
-      },
-      {
-       "element": "occupation",
-       "datatype": null,
-       "feld": "Funktion",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:3:teil:5",
-       "angabe_kennung": "sh:angabe:eCH-0260:occupation:otherProfessionDetailsType"
-      },
-      {
-       "element": "numberQualifiedPersons",
-       "datatype": "int",
-       "feld": "Ist-Wert VZÄ",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:4:teil:2",
-       "angabe_kennung": "sh:angabe:eCH-0260:numberQualifiedPersons:otherProfessionDetailsType"
-      },
-      {
-       "element": "occupation",
-       "datatype": null,
-       "feld": "Funktion",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:9:teil:1",
-       "angabe_kennung": "sh:angabe:eCH-0260:occupation:otherProfessionDetailsType"
-      },
-      {
-       "element": "numberQualifiedPersons",
+       "element": "workweekPercentage",
        "datatype": "int",
        "feld": "Beschäftigte VZÄ im Berichtsjahr",
        "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:9:teil:2",
-       "angabe_kennung": "sh:angabe:eCH-0260:numberQualifiedPersons:otherProfessionDetailsType"
-      },
-      {
-       "element": "numberQualifiedPersons",
-       "datatype": "int",
-       "feld": "Abzugsfähige VZÄ (sonstige Lernbegleitung)",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:9:teil:3",
-       "angabe_kennung": "sh:angabe:eCH-0260:numberQualifiedPersons:otherProfessionDetailsType"
+       "angabe_kennung": "sh:angabe:eCH-0260:workweekPercentage:otherProfessionDetailsType"
       }
      ],
-     "eduSpecificationsType": [
+     "contractPartType": [
       {
-       "element": "education",
-       "datatype": null,
-       "feld": "Bildungsgang der Lernbegleitung",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:4:teil:1",
-       "angabe_kennung": "sh:angabe:eCH-0260:education:eduSpecificationsType"
+       "element": "educationContract",
+       "datatype": "educationContractType",
+       "feld": "Anzahl beginnende Ausbildungsverträge Pflege HF regulär (3-jährig)",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:4:teil:5",
+       "angabe_kennung": "sh:angabe:eCH-0260:educationContract:contractPartType"
       },
       {
-       "element": "education",
-       "datatype": null,
-       "feld": "Bildungsgang der Lernbegleitung",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:9:teil:4",
-       "angabe_kennung": "sh:angabe:eCH-0260:education:eduSpecificationsType"
+       "element": "educationContract",
+       "datatype": "educationContractType",
+       "feld": "Anzahl beginnende Ausbildungsverträge Pflege HF verkürzt (2-jährig)",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:4:teil:6",
+       "angabe_kennung": "sh:angabe:eCH-0260:educationContract:contractPartType"
       },
       {
-       "element": "education",
-       "datatype": null,
-       "feld": "davon mit anschliessendem Studium Pflege FH/HF",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:5",
-       "angabe_kennung": "sh:angabe:eCH-0260:education:eduSpecificationsType"
-      }
-     ],
-     "educationDetailsType": [
-      {
-       "element": "beginDate",
-       "datatype": "date",
-       "feld": "Start im Berichtsjahr",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:4:teil:3",
-       "angabe_kennung": "sh:angabe:eCH-0260:beginDate:educationDetailsType"
-      },
-      {
-       "element": "beginDate",
-       "datatype": "date",
+       "element": "educationContract",
+       "datatype": "educationContractType",
        "feld": "Anzahl beginnende Praktikumsvereinbarungen Pflege FH",
        "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:6:teil:1",
-       "angabe_kennung": "sh:angabe:eCH-0260:beginDate:educationDetailsType"
+       "angabe_kennung": "sh:angabe:eCH-0260:educationContract:contractPartType"
+      },
+      {
+       "element": "educationContract",
+       "datatype": "educationContractType",
+       "feld": "Abgeschlossene Ausbildungsverträge",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:1",
+       "angabe_kennung": "sh:angabe:eCH-0260:educationContract:contractPartType"
       }
      ],
      "dbResponseCourseOrganisationType": [
       {
        "element": "terminationEducationRelation",
        "datatype": "terminationEducationRelationType",
-       "feld": "Abbruch oder Nichtantritt im Berichtsjahr",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:4:teil:4",
+       "feld": "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:4:teil:7",
        "angabe_kennung": "sh:angabe:eCH-0260:terminationEducationRelation:dbResponseCourseOrganisationType"
       },
       {
@@ -10916,8 +10858,29 @@
       {
        "element": "terminationEducationRelation",
        "datatype": "terminationEducationRelationType",
-       "feld": "Abgebrochene Ausbildungen",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:6",
+       "feld": "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:6:teil:3",
+       "angabe_kennung": "sh:angabe:eCH-0260:terminationEducationRelation:dbResponseCourseOrganisationType"
+      },
+      {
+       "element": "terminationEducationRelation",
+       "datatype": "terminationEducationRelationType",
+       "feld": "Abgebrochende Ausbildungen 1. Lehrjahr",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:16",
+       "angabe_kennung": "sh:angabe:eCH-0260:terminationEducationRelation:dbResponseCourseOrganisationType"
+      },
+      {
+       "element": "terminationEducationRelation",
+       "datatype": "terminationEducationRelationType",
+       "feld": "Abgebrochende Ausbildungen 2. Lehrjahr",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:17",
+       "angabe_kennung": "sh:angabe:eCH-0260:terminationEducationRelation:dbResponseCourseOrganisationType"
+      },
+      {
+       "element": "terminationEducationRelation",
+       "datatype": "terminationEducationRelationType",
+       "feld": "Abgebrochende Ausbildungen 3. Lehrjahr",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:18",
        "angabe_kennung": "sh:angabe:eCH-0260:terminationEducationRelation:dbResponseCourseOrganisationType"
       }
      ],
@@ -10926,7 +10889,14 @@
        "element": "organisationName",
        "datatype": "organisationNameType",
        "feld": "Name der Einrichtung",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:5:teil:1",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:4:teil:9",
+       "angabe_kennung": "sh:angabe:eCH-0260:organisationName:hostCompanyType"
+      },
+      {
+       "element": "organisationName",
+       "datatype": "organisationNameType",
+       "feld": "Name der Einrichtung, für die die Ausbildungsleistung erbracht wurde",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:5:teil:6",
        "angabe_kennung": "sh:angabe:eCH-0260:organisationName:hostCompanyType"
       },
       {
@@ -10939,156 +10909,122 @@
       {
        "element": "organisationName",
        "datatype": "organisationNameType",
-       "feld": "Abnehmende Einrichtung",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:7:teil:5",
+       "feld": "Name der Einrichtung",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:6:teil:5",
        "angabe_kennung": "sh:angabe:eCH-0260:organisationName:hostCompanyType"
       },
       {
        "element": "organisationName",
        "datatype": "organisationNameType",
-       "feld": "Erbringende Einrichtung",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:7:teil:6",
+       "feld": "Name der Einrichtung, für die die Ausbuiildungsleistung erbracht wurde",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:7:teil:9",
        "angabe_kennung": "sh:angabe:eCH-0260:organisationName:hostCompanyType"
-      }
-     ],
-     "contractPartType": [
+      },
       {
-       "element": "educationContract",
-       "datatype": "educationContractType",
-       "feld": "Abgeschlossene Ausbildungsverträge",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:1",
-       "angabe_kennung": "sh:angabe:eCH-0260:educationContract:contractPartType"
-      }
-     ],
-     "contractFormType": [
-      {
-       "element": "apprentice",
-       "datatype": "apprenticeContractFormType",
-       "feld": "Lernende im Betrieb",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:2",
-       "angabe_kennung": "sh:angabe:eCH-0260:apprentice:contractFormType"
+       "element": "organisationName",
+       "datatype": "organisationNameType",
+       "feld": "Name der erbringenden Einrichtung",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:7:teil:11",
+       "angabe_kennung": "sh:angabe:eCH-0260:organisationName:hostCompanyType"
       }
      ],
      "apprenticeshipType": [
       {
-       "element": "numberPlannedOpenings",
-       "datatype": null,
-       "feld": "Ausbildungskapazitäten",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:3",
-       "angabe_kennung": "sh:angabe:eCH-0260:numberPlannedOpenings:apprenticeshipType"
-      },
-      {
        "element": "comment",
        "datatype": "commentType",
        "feld": "Kommentar Personalbestand",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:12:teil:1",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:15",
        "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
       },
       {
        "element": "comment",
        "datatype": "commentType",
        "feld": "Kommentar Ausbildungsverträge HF",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:12:teil:2",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:16",
        "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
       },
       {
        "element": "comment",
        "datatype": "commentType",
        "feld": "Kommentar Ausbildungsleistung HF",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:12:teil:3",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:17",
        "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
       },
       {
        "element": "comment",
        "datatype": "commentType",
        "feld": "Kommentar Ausbildungsleistung FH",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:12:teil:4",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:18",
        "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
       },
       {
        "element": "comment",
        "datatype": "commentType",
        "feld": "Kommentar Ausbildungsleistung Pflege FH",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:12:teil:5",
-       "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
-      },
-      {
-       "element": "comment",
-       "datatype": "commentType",
-       "feld": "Kommentar Beschäftigte",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:12:teil:6",
-       "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
-      },
-      {
-       "element": "comment",
-       "datatype": "commentType",
-       "feld": "Kommentar Ausbildungsleistung",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:12:teil:7",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:19",
        "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
       },
       {
        "element": "comment",
        "datatype": "commentType",
        "feld": "Kommentar Allgemeine Bemerkungen",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:12:teil:8",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:20",
        "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
       },
       {
        "element": "comment",
        "datatype": "commentType",
        "feld": "Kommentar Gesuch",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:12:teil:9",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:21",
+       "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
+      },
+      {
+       "element": "comment",
+       "datatype": "commentType",
+       "feld": "Kommentar Beschäftigte",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:22",
+       "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
+      },
+      {
+       "element": "comment",
+       "datatype": "commentType",
+       "feld": "Kommentar Ausbildungsleistung",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:23",
        "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
       }
      ],
-     "QPgradesType": [
+     "contractFormType": [
       {
-       "element": "examElementFinal",
-       "datatype": "examElementFinalType",
-       "feld": "Anzahl Abschlüsse",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:4",
-       "angabe_kennung": "sh:angabe:eCH-0260:examElementFinal:QPgradesType"
-      }
-     ],
-     "mutationEducationRelationType": [
-      {
-       "element": "educationMutationReason",
-       "datatype": "educationMutationReasonType",
-       "feld": "Grund des Abbruchs",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:7",
-       "angabe_kennung": "sh:angabe:eCH-0260:educationMutationReason:mutationEducationRelationType"
-      }
-     ],
-     "schoolYearDetailsType": [
-      {
-       "element": "schoolYear",
-       "datatype": "token",
-       "feld": "1. Lehrjahr",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:8",
-       "angabe_kennung": "sh:angabe:eCH-0260:schoolYear:schoolYearDetailsType"
+       "element": "apprentice",
+       "datatype": "apprenticeContractFormType",
+       "feld": "Lernende im Betrieb 1. Lehrjahr",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:12",
+       "angabe_kennung": "sh:angabe:eCH-0260:apprentice:contractFormType"
       },
       {
-       "element": "schoolYear",
-       "datatype": "token",
-       "feld": "2. Lehrjahr",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:9",
-       "angabe_kennung": "sh:angabe:eCH-0260:schoolYear:schoolYearDetailsType"
+       "element": "apprentice",
+       "datatype": "apprenticeContractFormType",
+       "feld": "Lernende im Betrieb 2. Lehrjahr",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:13",
+       "angabe_kennung": "sh:angabe:eCH-0260:apprentice:contractFormType"
       },
       {
-       "element": "schoolYear",
-       "datatype": "token",
-       "feld": "3. Lehrjahr",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:10",
-       "angabe_kennung": "sh:angabe:eCH-0260:schoolYear:schoolYearDetailsType"
+       "element": "apprentice",
+       "datatype": "apprenticeContractFormType",
+       "feld": "Lernende im Betrieb 3. Lehrjahr",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:14",
+       "angabe_kennung": "sh:angabe:eCH-0260:apprentice:contractFormType"
       }
-     ],
-     "QPgradesResponsesType": [
+     ]
+    },
+    "eCH-0039": {
+     "contentType": [
       {
-       "element": "profession",
-       "datatype": "professionType",
-       "feld": "Bildungsgang (Sekundarstufe)",
-       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:11",
-       "angabe_kennung": "sh:angabe:eCH-0260:profession:QPgradesResponsesType"
+       "element": "document",
+       "datatype": "documentType",
+       "feld": "Nachweise",
+       "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:14",
+       "angabe_kennung": "sh:angabe:eCH-0039:document:contentType"
       }
      ]
     }
@@ -11097,57 +11033,97 @@
     {
      "feld": "Berichtszeitraum (Kalenderjahr)",
      "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:2",
-     "format": "JJJJ"
+     "format": ""
     },
     {
-     "feld": "Anzahl geleistete KLV-Stunden",
-     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:3:teil:6",
-     "format": "VZÄ"
+     "feld": "VZÄ Pflege FH/HF ohne Pflegeaufgaben",
+     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:3:teil:3",
+     "format": "VZÄ: kaufmännische Rundung auf eine Nachkommastelle; VZÄ ohne Pflegeaufgaben mit Funktion und VZÄ für sonstige Lernbegleitung mit Bildungsgang: bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Funktionsbereich bzw. Ausbildung)"
+    },
+    {
+     "feld": "Funktion",
+     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:3:teil:5",
+     "format": "VZÄ: kaufmännische Rundung auf eine Nachkommastelle; VZÄ ohne Pflegeaufgaben mit Funktion und VZÄ für sonstige Lernbegleitung mit Bildungsgang: bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Funktionsbereich bzw. Ausbildung)"
+    },
+    {
+     "feld": "VZÄ für sonstige Lernbegleitung (tertiär)",
+     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:3:teil:4",
+     "format": "VZÄ: kaufmännische Rundung auf eine Nachkommastelle; VZÄ ohne Pflegeaufgaben mit Funktion und VZÄ für sonstige Lernbegleitung mit Bildungsgang: bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Funktionsbereich bzw. Ausbildung)"
+    },
+    {
+     "feld": "Bildungsgang der Lernbegleitung",
+     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:3:teil:7",
+     "format": "VZÄ: kaufmännische Rundung auf eine Nachkommastelle; VZÄ ohne Pflegeaufgaben mit Funktion und VZÄ für sonstige Lernbegleitung mit Bildungsgang: bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Funktionsbereich bzw. Ausbildung)"
+    },
+    {
+     "feld": "Anzahl geplante Praktikumswochen nach Abbruch oder Nichtantritt",
+     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:4:teil:8",
+     "format": "Praktikumswochen nach Abbruch oder Nichtantritt mit Name der Einrichtung: wenn zutreffend, bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Vertrag), kaufmännische Rundung auf volle Wochen"
     },
     {
      "feld": "Anzahl selbst erbrachte praktische Ausbildungswochen",
      "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:5:teil:2",
-     "format": "Wochen"
+     "format": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Einrichtung)"
     },
     {
      "feld": "Anzahl für andere erbrachte praktische Ausbildungswochen",
      "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:5:teil:3",
-     "format": "Wochen"
+     "format": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Einrichtung)"
     },
     {
-     "feld": "Anzahl durch andere erbrachte praktische Ausbildungswochen",
+     "feld": "Anzahl durch andere erbrachte praktische Ausbildungwochen",
      "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:5:teil:4",
-     "format": "Wochen"
+     "format": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Einrichtung)"
     },
     {
-     "feld": "Ausbildungswochen in der Einrichtung gesamt",
-     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:7:teil:1",
-     "format": "Wochen"
+     "feld": "Anzahl geplante Praktikumswochen nach Abbruch oder Nichtantritt",
+     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:6:teil:4",
+     "format": "Praktikumswochen nach Abbruch oder Nichtantritt mit Name der Einrichtung: wenn zutreffend, bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Vertrag), kaufmännische Rundung auf volle Wochen"
     },
     {
-     "feld": "davon Ausbildungswochen für die eigene Einrichtung",
-     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:7:teil:2",
-     "format": "Wochen"
+     "feld": "Anzahl selbst erbrachte praktische Ausbildungswochen",
+     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:7:teil:7",
+     "format": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Einrichtung)"
     },
     {
-     "feld": "davon Ausbildungswochen für andere Einrichtungen",
-     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:7:teil:3",
-     "format": "Wochen"
+     "feld": "Anzahl für andere erbrachte praktische Ausbildungswochen",
+     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:7:teil:8",
+     "format": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Einrichtung)"
     },
     {
-     "feld": "Ausbildungswochen durch andere",
-     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:7:teil:4",
-     "format": "Wochen"
+     "feld": "Anzahl durch andere erbrachte praktische Ausbildungwochen",
+     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:7:teil:10",
+     "format": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Einrichtung)"
     },
     {
-     "feld": "Begründung der Ausnahme / Erläuterung",
-     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:8",
-     "format": ""
+     "feld": "Anzahl untererfüllter Wochen, für die keine Ersatzabgabe erhoben werden soll",
+     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:13:teil:1",
+     "format": "bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Ursache); kaufmännische Rundung auf volle Wochen"
     },
     {
-     "feld": "Gesamt",
-     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:11",
-     "format": ""
+     "feld": "Begründung der Ausnahme",
+     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:13:teil:2",
+     "format": "bis 14 Zeilen in der Ausgabe Spitäler bzw. 6 Zeilen in der Ausgabe KVG-Heime (eine je Ursache); kaufmännische Rundung auf volle Wochen"
+    },
+    {
+     "feld": "Anzahl Abschlüsse",
+     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:4",
+     "format": "3 Zeilen (Assistent/in Gesundheit und Soziales EBA; Fachfrau/Fachmann Betreuung EFZ; Fachfrau/Fachmann Gesundheit EFZ)"
+    },
+    {
+     "feld": "davon mit Anschlussbeschäftigung in der eigenen Einrichtung",
+     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:15",
+     "format": "3 Zeilen (Assistent/in Gesundheit und Soziales EBA; Fachfrau/Fachmann Betreuung EFZ; Fachfrau/Fachmann Gesundheit EFZ)"
+    },
+    {
+     "feld": "davon mit anschliessendem Studium Pflege FH/HF",
+     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:5",
+     "format": "3 Zeilen (Assistent/in Gesundheit und Soziales EBA; Fachfrau/Fachmann Betreuung EFZ; Fachfrau/Fachmann Gesundheit EFZ)"
+    },
+    {
+     "feld": "Grund des Abbruchs",
+     "kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form:feld:10:teil:7",
+     "format": "3 Zeilen (Assistent/in Gesundheit und Soziales EBA; Fachfrau/Fachmann Betreuung EFZ; Fachfrau/Fachmann Gesundheit EFZ)"
     }
    ]
   },
@@ -53825,27 +53801,16 @@
       }
      ]
     },
-    "eCH-0260": {
-     "otherProfessionDetailsType": [
+    "eCH-0278": {
+     "dependentEmploymentType": [
       {
-       "element": "workweekPercentage",
-       "datatype": "int",
+       "element": "employmentPercentage",
+       "datatype": "percentageType",
        "feld": "Arbeitspensum in %",
        "kennung": "sh:formular:amt-fuer-justiz-und-gemeinden-gesuch-strafverb-s-form:feld:14",
-       "angabe_kennung": "sh:angabe:eCH-0260:workweekPercentage:otherProfessionDetailsType"
+       "angabe_kennung": "sh:angabe:eCH-0278:employmentPercentage:dependentEmploymentType"
       }
      ],
-     "eduSpecificationsType": [
-      {
-       "element": "education",
-       "datatype": null,
-       "feld": "Art der laufenden Ausbildung",
-       "kennung": "sh:formular:amt-fuer-justiz-und-gemeinden-gesuch-strafverb-s-form:feld:17",
-       "angabe_kennung": "sh:angabe:eCH-0260:education:eduSpecificationsType"
-      }
-     ]
-    },
-    "eCH-0278": {
      "domesticAndForeignIncomeType": [
       {
        "element": "totalAmountRevenue",
@@ -53853,6 +53818,17 @@
        "feld": "Einkommen in CHF",
        "kennung": "sh:formular:amt-fuer-justiz-und-gemeinden-gesuch-strafverb-s-form:feld:22",
        "angabe_kennung": "sh:angabe:eCH-0278:totalAmountRevenue:domesticAndForeignIncomeType"
+      }
+     ]
+    },
+    "eCH-0260": {
+     "eduSpecificationsType": [
+      {
+       "element": "education",
+       "datatype": null,
+       "feld": "Art der laufenden Ausbildung",
+       "kennung": "sh:formular:amt-fuer-justiz-und-gemeinden-gesuch-strafverb-s-form:feld:17",
+       "angabe_kennung": "sh:angabe:eCH-0260:education:eduSpecificationsType"
       }
      ]
     },
@@ -71591,7 +71567,7 @@
    "titel": "Zusatzformular Personenblatt",
    "dienststelle": "Veterinäramt",
    "exchange_ready": "teilweise",
-   "abdeckung_pct": 63,
+   "abdeckung_pct": 58,
    "ech": {
     "eCH-0044": {
      "datePartiallyKnownType": [
@@ -71628,15 +71604,6 @@
        "feld": "Bezeichnung der Ausbildung",
        "kennung": "sh:formular:departementssekretariat-zusatzf-personenblatt-dt-form:feld:3:teil:1",
        "angabe_kennung": "sh:angabe:eCH-0260:education:eduSpecificationsType"
-      }
-     ],
-     "otherProfessionDetailsType": [
-      {
-       "element": "workweekPercentage",
-       "datatype": "int",
-       "feld": "Stellenprozente in %",
-       "kennung": "sh:formular:departementssekretariat-zusatzf-personenblatt-dt-form:feld:3:teil:2",
-       "angabe_kennung": "sh:angabe:eCH-0260:workweekPercentage:otherProfessionDetailsType"
       }
      ],
      "apprenticeshipType": [
@@ -71730,6 +71697,11 @@
      "feld": "Person(en) mit keiner Ausbildung (Hilfskraft) in %",
      "kennung": "sh:formular:departementssekretariat-zusatzf-personenblatt-dt-form:feld:2:teil:6",
      "format": "Prozentwerte (Stellenprozente)"
+    },
+    {
+     "feld": "Stellenprozente in %",
+     "kennung": "sh:formular:departementssekretariat-zusatzf-personenblatt-dt-form:feld:3:teil:2",
+     "format": "Wiederholbare Zeilen (max. 5), Prozentwert je Zeile"
     },
     {
      "feld": "Bemerkungen",
@@ -103046,6 +103018,349 @@
      "feld": "Ziel",
      "kennung": "sh:formular:antrag-an-die-kantonale-tpk-zur-festlegung-der-fokus-beobach:feld:6",
      "format": ""
+    }
+   ]
+  },
+  {
+   "form_id": 602,
+   "formular_kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten",
+   "titel": "Ausbildungsoffensive: Berichtsformular Ausbildungskapazitäten und -leistung Spitex",
+   "dienststelle": "Gesundheitsamt",
+   "exchange_ready": "teilweise",
+   "abdeckung_pct": 65,
+   "ech": {
+    "eCH-0098": {
+     "organisationIdentificationType": [
+      {
+       "element": "organisationName",
+       "datatype": "unitNameType",
+       "feld": "Einrichtung",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:1",
+       "angabe_kennung": "sh:angabe:eCH-0098:organisationName:organisationIdentificationType"
+      }
+     ]
+    },
+    "eCH-0260": {
+     "otherProfessionDetailsType": [
+      {
+       "element": "workweekPercentage",
+       "datatype": "int",
+       "feld": "Anzahl VZÄ Pflege FH/HF",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:3:teil:1",
+       "angabe_kennung": "sh:angabe:eCH-0260:workweekPercentage:otherProfessionDetailsType"
+      },
+      {
+       "element": "workweekPercentage",
+       "datatype": "int",
+       "feld": "Beschäftigte VZÄ im Berichtsjahr",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:17:teil:1",
+       "angabe_kennung": "sh:angabe:eCH-0260:workweekPercentage:otherProfessionDetailsType"
+      }
+     ],
+     "contractPartType": [
+      {
+       "element": "educationContract",
+       "datatype": "educationContractType",
+       "feld": "Anzahl beginnende Ausbildungsverträge Pflege HF regulär (3-jährig)",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:4:teil:1",
+       "angabe_kennung": "sh:angabe:eCH-0260:educationContract:contractPartType"
+      },
+      {
+       "element": "educationContract",
+       "datatype": "educationContractType",
+       "feld": "Anzahl beginnende Ausbildungsverträge Pflege HF verkürzt (2-jährig)",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:4:teil:2",
+       "angabe_kennung": "sh:angabe:eCH-0260:educationContract:contractPartType"
+      },
+      {
+       "element": "educationContract",
+       "datatype": "educationContractType",
+       "feld": "Anzahl beginnende Praktikumsvereinbarungen Pflege FH",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:6:teil:1",
+       "angabe_kennung": "sh:angabe:eCH-0260:educationContract:contractPartType"
+      },
+      {
+       "element": "educationContract",
+       "datatype": "educationContractType",
+       "feld": "Abgeschlossene Ausbildungsverträge",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:18:teil:1",
+       "angabe_kennung": "sh:angabe:eCH-0260:educationContract:contractPartType"
+      }
+     ],
+     "dbResponseCourseOrganisationType": [
+      {
+       "element": "terminationEducationRelation",
+       "datatype": "terminationEducationRelationType",
+       "feld": "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:4:teil:3",
+       "angabe_kennung": "sh:angabe:eCH-0260:terminationEducationRelation:dbResponseCourseOrganisationType"
+      },
+      {
+       "element": "terminationEducationRelation",
+       "datatype": "terminationEducationRelationType",
+       "feld": "Anzahl abgebrochene oder nicht angetretene Praktika FH",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:6:teil:2",
+       "angabe_kennung": "sh:angabe:eCH-0260:terminationEducationRelation:dbResponseCourseOrganisationType"
+      },
+      {
+       "element": "terminationEducationRelation",
+       "datatype": "terminationEducationRelationType",
+       "feld": "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:6:teil:3",
+       "angabe_kennung": "sh:angabe:eCH-0260:terminationEducationRelation:dbResponseCourseOrganisationType"
+      },
+      {
+       "element": "terminationEducationRelation",
+       "datatype": "terminationEducationRelationType",
+       "feld": "Abgebrochende Ausbildungen 1. Lehrjahr",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:18:teil:8",
+       "angabe_kennung": "sh:angabe:eCH-0260:terminationEducationRelation:dbResponseCourseOrganisationType"
+      },
+      {
+       "element": "terminationEducationRelation",
+       "datatype": "terminationEducationRelationType",
+       "feld": "Abgebrochende Ausbildungen 2. Lehrjahr",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:18:teil:9",
+       "angabe_kennung": "sh:angabe:eCH-0260:terminationEducationRelation:dbResponseCourseOrganisationType"
+      },
+      {
+       "element": "terminationEducationRelation",
+       "datatype": "terminationEducationRelationType",
+       "feld": "Abgebrochende Ausbildungen 3. Lehrjahr",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:18:teil:10",
+       "angabe_kennung": "sh:angabe:eCH-0260:terminationEducationRelation:dbResponseCourseOrganisationType"
+      }
+     ],
+     "hostCompanyType": [
+      {
+       "element": "organisationName",
+       "datatype": "organisationNameType",
+       "feld": "Name der Einrichtung",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:4:teil:5",
+       "angabe_kennung": "sh:angabe:eCH-0260:organisationName:hostCompanyType"
+      },
+      {
+       "element": "organisationName",
+       "datatype": "organisationNameType",
+       "feld": "Name der Einrichtung, für die die Ausbildungsleistung erbracht wurde",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:5:teil:3",
+       "angabe_kennung": "sh:angabe:eCH-0260:organisationName:hostCompanyType"
+      },
+      {
+       "element": "organisationName",
+       "datatype": "organisationNameType",
+       "feld": "Name der erbringenden Einrichtung",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:5:teil:5",
+       "angabe_kennung": "sh:angabe:eCH-0260:organisationName:hostCompanyType"
+      },
+      {
+       "element": "organisationName",
+       "datatype": "organisationNameType",
+       "feld": "Name der Einrichtung",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:6:teil:5",
+       "angabe_kennung": "sh:angabe:eCH-0260:organisationName:hostCompanyType"
+      },
+      {
+       "element": "organisationName",
+       "datatype": "organisationNameType",
+       "feld": "Name der Einrichtung, für die die Ausbuiildungsleistung erbracht wurde",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:7:teil:3",
+       "angabe_kennung": "sh:angabe:eCH-0260:organisationName:hostCompanyType"
+      },
+      {
+       "element": "organisationName",
+       "datatype": "organisationNameType",
+       "feld": "Name der erbringenden Einrichtung",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:7:teil:5",
+       "angabe_kennung": "sh:angabe:eCH-0260:organisationName:hostCompanyType"
+      }
+     ],
+     "apprenticeshipType": [
+      {
+       "element": "comment",
+       "datatype": "commentType",
+       "feld": "Kommentar Personalbestand",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:10",
+       "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
+      },
+      {
+       "element": "comment",
+       "datatype": "commentType",
+       "feld": "Kommentar Ausbildungsverträge HF",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:11",
+       "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
+      },
+      {
+       "element": "comment",
+       "datatype": "commentType",
+       "feld": "Kommentar Ausbildungsleistung HF",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:12",
+       "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
+      },
+      {
+       "element": "comment",
+       "datatype": "commentType",
+       "feld": "Kommentar Ausbildungsleistung FH",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:13",
+       "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
+      },
+      {
+       "element": "comment",
+       "datatype": "commentType",
+       "feld": "Kommentar Ausbildungsleistung Pflege FH",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:14",
+       "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
+      },
+      {
+       "element": "comment",
+       "datatype": "commentType",
+       "feld": "Kommentar Allgemeine Bemerkungen",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:15",
+       "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
+      },
+      {
+       "element": "comment",
+       "datatype": "commentType",
+       "feld": "Kommentar Gesuch",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:16",
+       "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
+      },
+      {
+       "element": "comment",
+       "datatype": "commentType",
+       "feld": "Kommentar Beschäftigte",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:19",
+       "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
+      },
+      {
+       "element": "comment",
+       "datatype": "commentType",
+       "feld": "Kommentar Ausbildungsleistung",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:20",
+       "angabe_kennung": "sh:angabe:eCH-0260:comment:apprenticeshipType"
+      }
+     ],
+     "contractFormType": [
+      {
+       "element": "apprentice",
+       "datatype": "apprenticeContractFormType",
+       "feld": "Lernende im Betrieb 1. Lehrjahr",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:18:teil:2",
+       "angabe_kennung": "sh:angabe:eCH-0260:apprentice:contractFormType"
+      },
+      {
+       "element": "apprentice",
+       "datatype": "apprenticeContractFormType",
+       "feld": "Lernende im Betrieb 2. Lehrjahr",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:18:teil:3",
+       "angabe_kennung": "sh:angabe:eCH-0260:apprentice:contractFormType"
+      },
+      {
+       "element": "apprentice",
+       "datatype": "apprenticeContractFormType",
+       "feld": "Lernende im Betrieb 3. Lehrjahr",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:18:teil:4",
+       "angabe_kennung": "sh:angabe:eCH-0260:apprentice:contractFormType"
+      }
+     ]
+    },
+    "eCH-0039": {
+     "contentType": [
+      {
+       "element": "document",
+       "datatype": "documentType",
+       "feld": "Nachweise",
+       "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:9",
+       "angabe_kennung": "sh:angabe:eCH-0039:document:contentType"
+      }
+     ]
+    }
+   },
+   "ohne_standard": [
+    {
+     "feld": "Berichtszeitraum (Kalenderjahr)",
+     "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:2",
+     "format": ""
+    },
+    {
+     "feld": "VZÄ gesamt",
+     "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:3:teil:2",
+     "format": "VZÄ: kaufmännische Rundung auf eine Nachkommastelle; KLV-Stunden: kaufmännische Rundung auf volle Std."
+    },
+    {
+     "feld": "Anzahl geleistete KLV-Stunden",
+     "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:3:teil:3",
+     "format": "VZÄ: kaufmännische Rundung auf eine Nachkommastelle; KLV-Stunden: kaufmännische Rundung auf volle Std."
+    },
+    {
+     "feld": "Anzahl geplante Praktikumswochen nach Abbruch oder Nichtantritt",
+     "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:4:teil:4",
+     "format": "Praktikumswochen nach Abbruch oder Nichtantritt mit Name der Einrichtung: wenn zutreffend, bis 6 Zeilen (eine je Vertrag), kaufmännische Rundung auf volle Wochen"
+    },
+    {
+     "feld": "Anzahl selbst erbrachte praktische Ausbildungswochen",
+     "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:5:teil:1",
+     "format": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 6 Zeilen (eine je Einrichtung)"
+    },
+    {
+     "feld": "Anzahl für andere erbrachte praktische Ausbildungswochen",
+     "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:5:teil:2",
+     "format": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 6 Zeilen (eine je Einrichtung)"
+    },
+    {
+     "feld": "Anzahl durch andere erbrachte praktische Ausbildungwochen",
+     "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:5:teil:4",
+     "format": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 6 Zeilen (eine je Einrichtung)"
+    },
+    {
+     "feld": "Anzahl geplante Praktikumswochen nach Abbruch oder Nichtantritt",
+     "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:6:teil:4",
+     "format": "Praktikumswochen nach Abbruch oder Nichtantritt mit Name der Einrichtung: wenn zutreffend, bis 6 Zeilen (eine je Vertrag), kaufmännische Rundung auf volle Wochen"
+    },
+    {
+     "feld": "Anzahl selbst erbrachte praktische Ausbildungswochen",
+     "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:7:teil:1",
+     "format": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 6 Zeilen (eine je Einrichtung)"
+    },
+    {
+     "feld": "Anzahl für andere erbrachte praktische Ausbildungswochen",
+     "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:7:teil:2",
+     "format": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 6 Zeilen (eine je Einrichtung)"
+    },
+    {
+     "feld": "Anzahl durch andere erbrachte praktische Ausbildungwochen",
+     "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:7:teil:4",
+     "format": "Wochen, kaufmännische Rundung auf volle Wochen; für/durch andere erbrachte Wochen mit Name der Einrichtung: bis 6 Zeilen (eine je Einrichtung)"
+    },
+    {
+     "feld": "Anzahl untererfüllter Wochen, für die keine Ersatzabgabe erhoben werden soll",
+     "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:8:teil:1",
+     "format": "bis 6 Zeilen (eine je Ursache); kaufmännische Rundung auf volle Wochen"
+    },
+    {
+     "feld": "Begründung der Ausnahme",
+     "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:8:teil:2",
+     "format": "bis 6 Zeilen (eine je Ursache); kaufmännische Rundung auf volle Wochen"
+    },
+    {
+     "feld": "Anzahl Abschlüsse",
+     "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:18:teil:5",
+     "format": "3 Zeilen (Assistent/in Gesundheit und Soziales EBA; Fachfrau/Fachmann Betreuung EFZ; Fachfrau/Fachmann Gesundheit EFZ)"
+    },
+    {
+     "feld": "davon mit Anschlussbeschäftigung in der eigenen Einrichtung",
+     "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:18:teil:6",
+     "format": "3 Zeilen (Assistent/in Gesundheit und Soziales EBA; Fachfrau/Fachmann Betreuung EFZ; Fachfrau/Fachmann Gesundheit EFZ)"
+    },
+    {
+     "feld": "davon mit anschliessendem Studium Pflege FH/HF",
+     "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:18:teil:7",
+     "format": "3 Zeilen (Assistent/in Gesundheit und Soziales EBA; Fachfrau/Fachmann Betreuung EFZ; Fachfrau/Fachmann Gesundheit EFZ)"
+    },
+    {
+     "feld": "Grund des Abbruchs",
+     "kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten:feld:18:teil:11",
+     "format": "3 Zeilen (Assistent/in Gesundheit und Soziales EBA; Fachfrau/Fachmann Betreuung EFZ; Fachfrau/Fachmann Gesundheit EFZ)"
     }
    ]
   }

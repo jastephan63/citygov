@@ -1785,10 +1785,14 @@ def build(conn):
             e = ech.get(eid) or {}
             labs = []
             for r in rows(conn, "SELECT * FROM begriff_label WHERE ech_element_id=? ORDER BY klasse, label", eid):
-                uu = use.get(eid, {}).get(r["label_norm"], {"n": 0, "forms": set()})
+                uu = use.get(eid, {}).get(r["label_norm"])
+                if not uu:             # no field bears this label any more: the verdict stays in the
+                    continue           # databank (it counts again when the label returns), no page lists it
                 labs.append({"label": r["label"], "klasse": r["klasse"], "rolle": r["rolle"],
                              "pruefart": r.get("pruefart"), "grund": _klartext(r.get("pruefart_grund") or r["grund"]),
                              "n": uu["n"], "formulare": sorted(uu["forms"])[:40], "n_formulare": len(uu["forms"])})
+            if not labs:
+                continue
             begriffe.append({"element_id": eid, "standard": e.get("standard"), "element": e.get("element"),
                              "datentyp": e.get("datatype"), "standard_titel": e.get("standard_titel"),
                              "vorschlag": v["term"], "begruendung": _klartext(v.get("pruefung") or v["begruendung"]),

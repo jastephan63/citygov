@@ -19,7 +19,8 @@ copied from a same-named field are marked `ech_herkunft='propagiert'` by
 propagate_ech_names.py, and this loader upgrades them to 'zweitgeprüft' when a
 verdict actually covered them.
 
-  korrekt        -> leave as is
+  korrekt        -> leave the assignment as is; a row only copied by name
+                    ('propagiert …') is marked 'zweitgeprüft' (it was looked at)
   besser         -> re-point to (standard, element); gate: the pair must exist
                     in the catalogue, the standard must not be Aufgehoben
   kein_standard  -> drop the assignment, mark 'kein_standard'
@@ -75,6 +76,7 @@ def main():
         return ("standard", s)
 
     fld, sub = {}, {}
+    kfld, ksub = set(), set()          # confirmed «korrekt»: the assignment stays
     ok = rejected = 0
     for jf in sorted(glob.glob(os.path.join(src, "out_*.json"))):
         d = json.load(open(jf, encoding="utf-8"))
@@ -83,7 +85,12 @@ def main():
                 continue
             v = (u.get("urteil") or "").strip()
             if v == "korrekt":
-                ok += 1; continue
+                ok += 1
+                if u.get("art") == "teilfeld":
+                    ksub.add((norm(u.get("elternfeld")), norm(u.get("teilfeld"))))
+                else:
+                    kfld.add(norm(u.get("feld")))
+                continue
             if v == "kein_standard":
                 val = ("none", None)
             elif v == "besser":
@@ -127,16 +134,24 @@ def main():
         f_args = s_args = []
     else:
         f_where, s_where, f_args, s_args = "form_id>=?", "d.form_id>=?", [from_form], [from_form]
+    def bestaetigt(table, rid):
+        # a confirmed row copied by name was looked at: no longer only 'propagiert'
+        c.execute(f"UPDATE {table} SET ech_herkunft='zweitgeprüft' WHERE id=? AND ech_herkunft LIKE 'propagiert%'", [rid])
+
     nf = ns = 0
     for r in c.execute(f"SELECT id, name FROM data_field WHERE {f_where}", f_args).fetchall():
         v = fld.get(norm(r["name"]))
         if v:
             apply("data_field", r["id"], v); nf += 1
+        elif norm(r["name"]) in kfld:
+            bestaetigt("data_field", r["id"])
     for r in c.execute("SELECT s.id, d.name p, s.name n FROM data_subfield s JOIN data_field d ON d.id=s.data_field_id "
                        f"WHERE {s_where}", s_args).fetchall():
         v = sub.get((norm(r["p"]), norm(r["n"])))
         if v:
             apply("data_subfield", r["id"], v); ns += 1
+        elif (norm(r["p"]), norm(r["n"])) in ksub:
+            bestaetigt("data_subfield", r["id"])
     c.commit()
     errs = validate(c)
     c.close()

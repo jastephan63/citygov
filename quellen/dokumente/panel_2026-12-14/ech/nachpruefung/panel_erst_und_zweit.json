@@ -1,0 +1,40 @@
+[
+ {
+  "form_id": 283,
+  "erst": "Nachprüfung D513, Befund ausgabe-3: die Zuordnung auf eCH-0260 workweekPercentage ist falsch; ein persönlicher Beschäftigungsgrad statt der Betriebssumme, mit einem geprüften Element oder ohne Standard.",
+  "zweit": {
+   "urteil": "bestaetigt",
+   "urteile": [
+    {
+     "art": "feld",
+     "feld": "Arbeitspensum in %",
+     "elternfeld": null,
+     "teilfeld": null,
+     "urteil": "besser",
+     "standard": "eCH-0278",
+     "element": "employmentPercentage",
+     "grund": "Arbeitspensum der gesuchstellenden Person in Prozent. eCH-0260 workweekPercentage ist laut XSD die Summe der Stellenprozente aller Fachleute im Betrieb, also eine Betriebssumme. Das persönliche Pensum liegt in der Databank sonst auf eCH-0278 employmentPercentage, auch mit derselben Bezeichnung."
+    }
+   ]
+  }
+ },
+ {
+  "form_id": 430,
+  "erst": "Nachprüfung D513, Befund ausgabe-3: die Zuordnung auf eCH-0260 workweekPercentage ist falsch; ein persönlicher Beschäftigungsgrad statt der Betriebssumme, mit einem geprüften Element oder ohne Standard.",
+  "zweit": {
+   "urteil": "bestaetigt",
+   "urteile": [
+    {
+     "art": "teilfeld",
+     "feld": null,
+     "elternfeld": "Personen mit anderen Ausbildungen",
+     "teilfeld": "Stellenprozente in %",
+     "urteil": "kein_standard",
+     "standard": null,
+     "element": null,
+     "grund": "Stellenprozente des Tierbetreuungspersonals mit anderen Ausbildungen. eCH-0260 workweekPercentage zählt nur Fachleute, die für die Höchstzahl der Lernenden massgeblich sind. Das Gesamtstellenprozent-Feld desselben Formulars und seine sechs Teile haben ebenfalls keinen Standard."
+    }
+   ]
+  }
+ }
+]

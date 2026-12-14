@@ -1,0 +1,783 @@
+{
+ "form_id": 602,
+ "titel": "Ausbildungsoffensive: Berichtsformular Ausbildungskapazitäten und -leistung Spitex",
+ "datei": "formulare/Ausbildungsoffensive Berichtsformular Spitex.xlsx",
+ "dateityp": "excel",
+ "file_hash": "5bdb9af5c60b072108541b7a8cb349ed1b6f63226d6b49d8b93fda18881a451b",
+ "textquelle": "Office-XML",
+ "anleitung": "Lies das Formular (Datei bzw. DVSH-Definition) und die Liste der Datenpunkte. Lege die Parteien fest, nach denen das Formular fragt — jede mit einer Rolle aus «rollen» (code), der Entität (natuerliche_person, organisation, sache, behoerde, gemischt = Person oder Organisation, offen) und einem Beleg: einem wörtlichen Zitat aus dem Formulartext, das die Partei nennt. Ordne dann JEDEN Datenpunkt genau einer Partei zu (partei = nr) oder setze «unklar» mit einem Grund. Nie raten: wenn das Formular nicht zeigt, wessen Angabe es ist, bleibt der Punkt unklar. Der Vorschlag der Stufe B1 ist eine Hilfe, kein Urteil; B1 trennt im Zweifel, fasse darum zu einer Partei zusammen, was im Formular dieselbe Person oder Organisation ist. Ist das Subjekt eines Felds gesetzt, muss die Entität der Partei dazu passen (gemischt deckt natuerliche_person und organisation).",
+ "rollen": [
+  {
+   "code": "gesuchsteller",
+   "label": "Gesuchsteller/in",
+   "entitaet": "offen",
+   "erklaerung": "Die Person oder Organisation, die das Formular in eigenem Namen einreicht oder in deren Namen es eingereicht wird (gesuchstellende, antragstellende, meldende, bestellende Person, Absender/in, klagende Partei, Vollmachtgeber/in einer Vollmacht)."
+  },
+  {
+   "code": "ehepartner",
+   "label": "Ehepartner/in bzw. eingetragene/r Partner/in",
+   "entitaet": "natuerliche_person",
+   "erklaerung": "Die Ehegattin, der Ehegatte, die eingetragene Partnerin oder der eingetragene Partner einer Partei (auch Lebenspartner/in, wo das Formular sie gleich behandelt)."
+  },
+  {
+   "code": "kind",
+   "label": "Kind",
+   "entitaet": "natuerliche_person",
+   "erklaerung": "Ein Kind, nach dem das Formular fragt, auch ein Pflege-, Stief- oder minderjähriges Kind. Nummeriert das Formular die Kinder, ist jedes Kind eine eigene Partei; eine Liste von Kindern ist eine Partei «mehrere»."
+  },
+  {
+   "code": "elternteil",
+   "label": "Elternteil",
+   "entitaet": "natuerliche_person",
+   "erklaerung": "Vater, Mutter, anderer Elternteil, Eltern oder Pflegeeltern."
+  },
+  {
+   "code": "angehoerige",
+   "label": "weitere Angehörige",
+   "entitaet": "natuerliche_person",
+   "erklaerung": "Weitere Familienangehörige: Geschwister, Enkel, Grosseltern, Familienmitglieder."
+  },
+  {
+   "code": "haushalt",
+   "label": "weitere Person im Haushalt",
+   "entitaet": "natuerliche_person",
+   "erklaerung": "Eine Person, die im selben Haushalt lebt, ohne als Ehepartner/in oder Kind genannt zu sein (Mitbewohner/in)."
+  },
+  {
+   "code": "vertretung",
+   "label": "Vertreter/in (bevollmächtigt)",
+   "entitaet": "offen",
+   "erklaerung": "Wer aufgrund einer Vollmacht für eine andere Partei handelt: bevollmächtigte Person, Vertreter/in, Prozessvertretung, Zustellungsbevollmächtigte."
+  },
+  {
+   "code": "gesetzliche_vertretung",
+   "label": "gesetzliche Vertretung",
+   "entitaet": "natuerliche_person",
+   "erklaerung": "Wer von Gesetzes wegen für eine Person handelt: Beistand, Vormund, erziehungs- oder sorgeberechtigte Person."
+  },
+  {
+   "code": "arbeitgeber",
+   "label": "Arbeitgeber/in",
+   "entitaet": "offen",
+   "erklaerung": "Die Arbeitgeberin oder der Arbeitgeber einer Partei, eine Person oder eine Firma."
+  },
+  {
+   "code": "arbeitnehmer",
+   "label": "Arbeitnehmer/in",
+   "entitaet": "natuerliche_person",
+   "erklaerung": "Eine angestellte Person: Arbeitnehmer/in, Mitarbeitende, Beschäftigte, Angestellte."
+  },
+  {
+   "code": "betrieb",
+   "label": "Betrieb/Unternehmen",
+   "entitaet": "organisation",
+   "erklaerung": "Ein Betrieb, ein Unternehmen oder eine Organisation, nach dem bzw. der das Formular als solchem fragt: Firma, Praxis, Institution, Verein, Hauptsitz, Zweigniederlassung — auch wenn er bzw. sie selbst einreicht."
+  },
+  {
+   "code": "organ",
+   "label": "Organ oder verantwortliche Person",
+   "entitaet": "natuerliche_person",
+   "erklaerung": "Eine Person, die für einen Betrieb handelt oder verantwortlich ist: Geschäftsführung, Verwaltungsrat, Gesellschafter/in, Zeichnungsberechtigte, fachliche Leitung, Stellvertretung, Liquidator/in, Inhaber/in."
+  },
+  {
+   "code": "kontaktperson",
+   "label": "Kontaktperson",
+   "entitaet": "natuerliche_person",
+   "erklaerung": "Eine Person, die für Rückfragen genannt wird: Kontakt- oder Ansprechperson, zuständige Person, Sachbearbeiter/in."
+  },
+  {
+   "code": "fachperson",
+   "label": "beigezogene Fachperson",
+   "entitaet": "offen",
+   "erklaerung": "Eine Fachperson oder Fachfirma, die am Verfahren mitwirkt oder etwas bestätigt: Ärztin/Arzt, Projektverfasser/in, Planer/in, Bauleitung, Revisionsstelle, Gutachter/in, ausführende Firma."
+  },
+  {
+   "code": "bauherrschaft",
+   "label": "Bauherrschaft",
+   "entitaet": "offen",
+   "erklaerung": "Die Bauherrin oder der Bauherr eines Bauvorhabens, eine Person oder eine Organisation."
+  },
+  {
+   "code": "grundeigentuemer",
+   "label": "Grundeigentümer/in",
+   "entitaet": "offen",
+   "erklaerung": "Eigentümer/in eines Grundstücks, einer Liegenschaft oder eines Gebäudes."
+  },
+  {
+   "code": "vertragspartei",
+   "label": "Vertragspartei",
+   "entitaet": "offen",
+   "erklaerung": "Eine Partei eines Vertrags, um den es im Formular geht: Käufer/in, Verkäufer/in, Veräusserer/in, Pächter/in, Verpächter/in, Mieter/in, Vermieter/in, Urkundspartei."
+  },
+  {
+   "code": "gegenpartei",
+   "label": "Gegenpartei",
+   "entitaet": "offen",
+   "erklaerung": "Die Partei, gegen die sich eine Klage, ein Gesuch oder eine Beschwerde richtet: beklagte Partei, Beschwerdegegner/in."
+  },
+  {
+   "code": "halter",
+   "label": "Halter/in (Fahrzeug)",
+   "entitaet": "offen",
+   "erklaerung": "Halter/in eines Fahrzeugs, Anhängers oder Schiffs."
+  },
+  {
+   "code": "tierhalter",
+   "label": "Tierhalter/in",
+   "entitaet": "offen",
+   "erklaerung": "Halter/in, Eigentümer/in oder Besitzer/in eines Tiers."
+  },
+  {
+   "code": "betroffene_person",
+   "label": "betroffene Person",
+   "entitaet": "natuerliche_person",
+   "erklaerung": "Die Person, um die es im Formular geht, wenn das Formular sie nicht als einreichende Person bezeichnet: versicherte Person, Patient/in, Schüler/in, untersuchte Person, Opfer. Sie kann zugleich die einreichende Person sein; ob sie es ist, steht je Formular."
+  },
+  {
+   "code": "verstorbene",
+   "label": "verstorbene Person",
+   "entitaet": "natuerliche_person",
+   "erklaerung": "Eine verstorbene Person (Erblasser/in)."
+  },
+  {
+   "code": "dritte",
+   "label": "weitere beteiligte Person",
+   "entitaet": "offen",
+   "erklaerung": "Eine weitere Person, die das Formular nennt, ohne dass eine andere Rolle passt: Zeugin/Zeuge, Begleitperson, Drittperson, Erbin/Erbe, Täter/in, Finder/in."
+  },
+  {
+   "code": "versicherung",
+   "label": "Versicherung oder Kasse",
+   "entitaet": "offen",
+   "erklaerung": "Eine Versicherung oder Kasse: Ausgleichskasse, IV-Stelle, Krankenversicherer, Unfallversicherer, Vorsorgeeinrichtung, Arbeitslosenkasse. Ihre Art (Organisation oder Behörde) folgt dem Subjekt des Felds (eine Ausgleichskasse ist eine öffentliche Stelle)."
+  },
+  {
+   "code": "behoerde",
+   "label": "Behörde/Amt",
+   "entitaet": "behoerde",
+   "erklaerung": "Eine Behörde, ein Amt, eine Gemeinde oder eine andere öffentliche Stelle, nach der das Formular fragt."
+  },
+  {
+   "code": "gegenstand",
+   "label": "Gegenstand",
+   "entitaet": "sache",
+   "erklaerung": "Eine Sache, nach der das Formular fragt: Grundstück, Gebäude oder Anlage, Fahrzeug, Tier, Waffe, Dokument. Die Art steht in der Bezeichnung der Partei."
+  }
+ ],
+ "vorschlag_parteien": [],
+ "punkte": [
+  {
+   "key": "7655",
+   "feld": "Einrichtung",
+   "teilfeld": null,
+   "definition": "Name der meldenden Einrichtung, die den jährlichen Bericht einreicht.",
+   "element": "eCH-0098 organisationName",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7656",
+   "feld": "Berichtszeitraum (Kalenderjahr)",
+   "teilfeld": null,
+   "definition": "Kalenderjahr, auf das sich die Meldung bezieht.",
+   "element": null,
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7657|anzahl vza pflege fh hf",
+   "feld": "Personalbestand und KLV-Stunden im Berichtsjahr",
+   "teilfeld": "Anzahl VZÄ Pflege FH/HF",
+   "definition": "Angaben zum beschäftigten Pflegefachpersonal FH/HF und zu allen Mitarbeitenden in Pflege und Betreuung in Vollzeitäquivalenten sowie zu den nach KLV zulasten der obligatorischen Krankenpflegeversicherung abgerechneten Stunden im Berichtsjahr.",
+   "element": "eCH-0260 workweekPercentage",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7657|vza gesamt",
+   "feld": "Personalbestand und KLV-Stunden im Berichtsjahr",
+   "teilfeld": "VZÄ gesamt",
+   "definition": "Angaben zum beschäftigten Pflegefachpersonal FH/HF und zu allen Mitarbeitenden in Pflege und Betreuung in Vollzeitäquivalenten sowie zu den nach KLV zulasten der obligatorischen Krankenpflegeversicherung abgerechneten Stunden im Berichtsjahr.",
+   "element": null,
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7657|anzahl geleistete klv stunden",
+   "feld": "Personalbestand und KLV-Stunden im Berichtsjahr",
+   "teilfeld": "Anzahl geleistete KLV-Stunden",
+   "definition": "Angaben zum beschäftigten Pflegefachpersonal FH/HF und zu allen Mitarbeitenden in Pflege und Betreuung in Vollzeitäquivalenten sowie zu den nach KLV zulasten der obligatorischen Krankenpflegeversicherung abgerechneten Stunden im Berichtsjahr.",
+   "element": null,
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7658|anzahl beginnende ausbildungsvertrage pflege hf regular 3 jahrig",
+   "feld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl beginnende Ausbildungsverträge Pflege HF regulär (3-jährig)",
+   "definition": "Angaben zu den im Berichtsjahr beginnenden sowie abgebrochenen oder nicht angetretenen Ausbildungsverträgen für Pflegefachpersonen HF und zu den deswegen nicht erbrachten Praktikumswochen je Einrichtung.",
+   "element": "eCH-0260 educationContract",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7658|anzahl beginnende ausbildungsvertrage pflege hf verkurzt 2 jahrig",
+   "feld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl beginnende Ausbildungsverträge Pflege HF verkürzt (2-jährig)",
+   "definition": "Angaben zu den im Berichtsjahr beginnenden sowie abgebrochenen oder nicht angetretenen Ausbildungsverträgen für Pflegefachpersonen HF und zu den deswegen nicht erbrachten Praktikumswochen je Einrichtung.",
+   "element": "eCH-0260 educationContract",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7658|anzahl abgebrochene oder nicht angetretene ausbildungsvertrage",
+   "feld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge",
+   "definition": "Angaben zu den im Berichtsjahr beginnenden sowie abgebrochenen oder nicht angetretenen Ausbildungsverträgen für Pflegefachpersonen HF und zu den deswegen nicht erbrachten Praktikumswochen je Einrichtung.",
+   "element": "eCH-0260 terminationEducationRelation",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7658|anzahl geplante praktikumswochen nach abbruch oder nichtantritt",
+   "feld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl geplante Praktikumswochen nach Abbruch oder Nichtantritt",
+   "definition": "Angaben zu den im Berichtsjahr beginnenden sowie abgebrochenen oder nicht angetretenen Ausbildungsverträgen für Pflegefachpersonen HF und zu den deswegen nicht erbrachten Praktikumswochen je Einrichtung.",
+   "element": null,
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7658|name der einrichtung",
+   "feld": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Name der Einrichtung",
+   "definition": "Angaben zu den im Berichtsjahr beginnenden sowie abgebrochenen oder nicht angetretenen Ausbildungsverträgen für Pflegefachpersonen HF und zu den deswegen nicht erbrachten Praktikumswochen je Einrichtung.",
+   "element": "eCH-0260 organisationName",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7659|anzahl selbst erbrachte praktische ausbildungswochen",
+   "feld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl selbst erbrachte praktische Ausbildungswochen",
+   "definition": "Angaben zu selbst und für/durch andere erbrachten praktischen Ausbildungswochen für Pflege HF.",
+   "element": null,
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7659|anzahl fur andere erbrachte praktische ausbildungswochen",
+   "feld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl für andere erbrachte praktische Ausbildungswochen",
+   "definition": "Angaben zu selbst und für/durch andere erbrachten praktischen Ausbildungswochen für Pflege HF.",
+   "element": null,
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7659|name der einrichtung fur die die ausbildungsleistung erbracht wurde",
+   "feld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Name der Einrichtung, für die die Ausbildungsleistung erbracht wurde",
+   "definition": "Angaben zu selbst und für/durch andere erbrachten praktischen Ausbildungswochen für Pflege HF.",
+   "element": "eCH-0260 organisationName",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7659|anzahl durch andere erbrachte praktische ausbildungwochen",
+   "feld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Anzahl durch andere erbrachte praktische Ausbildungwochen",
+   "definition": "Angaben zu selbst und für/durch andere erbrachten praktischen Ausbildungswochen für Pflege HF.",
+   "element": null,
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7659|name der erbringenden einrichtung",
+   "feld": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "teilfeld": "Name der erbringenden Einrichtung",
+   "definition": "Angaben zu selbst und für/durch andere erbrachten praktischen Ausbildungswochen für Pflege HF.",
+   "element": "eCH-0260 organisationName",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7660|anzahl beginnende praktikumsvereinbarungen pflege fh",
+   "feld": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl beginnende Praktikumsvereinbarungen Pflege FH",
+   "definition": "Angaben zu den beginnenden sowie abgebrochenen oder nicht angetretenen Praktikumsvereinbarungen Pflege FH, zu den abgebrochenen oder nicht angetretenen Ausbildungsverträgen und zu den deswegen nicht erbrachten Praktikumswochen je Einrichtung.",
+   "element": "eCH-0260 educationContract",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7660|anzahl abgebrochene oder nicht angetretene praktika fh",
+   "feld": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl abgebrochene oder nicht angetretene Praktika FH",
+   "definition": "Angaben zu den beginnenden sowie abgebrochenen oder nicht angetretenen Praktikumsvereinbarungen Pflege FH, zu den abgebrochenen oder nicht angetretenen Ausbildungsverträgen und zu den deswegen nicht erbrachten Praktikumswochen je Einrichtung.",
+   "element": "eCH-0260 terminationEducationRelation",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7660|anzahl abgebrochene oder nicht angetretene ausbildungsvertrage",
+   "feld": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl abgebrochene oder nicht angetretene Ausbildungsverträge",
+   "definition": "Angaben zu den beginnenden sowie abgebrochenen oder nicht angetretenen Praktikumsvereinbarungen Pflege FH, zu den abgebrochenen oder nicht angetretenen Ausbildungsverträgen und zu den deswegen nicht erbrachten Praktikumswochen je Einrichtung.",
+   "element": "eCH-0260 terminationEducationRelation",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7660|anzahl geplante praktikumswochen nach abbruch oder nichtantritt",
+   "feld": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl geplante Praktikumswochen nach Abbruch oder Nichtantritt",
+   "definition": "Angaben zu den beginnenden sowie abgebrochenen oder nicht angetretenen Praktikumsvereinbarungen Pflege FH, zu den abgebrochenen oder nicht angetretenen Ausbildungsverträgen und zu den deswegen nicht erbrachten Praktikumswochen je Einrichtung.",
+   "element": null,
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7660|name der einrichtung",
+   "feld": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Name der Einrichtung",
+   "definition": "Angaben zu den beginnenden sowie abgebrochenen oder nicht angetretenen Praktikumsvereinbarungen Pflege FH, zu den abgebrochenen oder nicht angetretenen Ausbildungsverträgen und zu den deswegen nicht erbrachten Praktikumswochen je Einrichtung.",
+   "element": "eCH-0260 organisationName",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7661|anzahl selbst erbrachte praktische ausbildungswochen",
+   "feld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl selbst erbrachte praktische Ausbildungswochen",
+   "definition": "Angaben zu den in der Einrichtung erbrachten praktischen Ausbildungswochen für Pflege FH inklusive Eigen- und Fremderbringung.",
+   "element": null,
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7661|anzahl fur andere erbrachte praktische ausbildungswochen",
+   "feld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl für andere erbrachte praktische Ausbildungswochen",
+   "definition": "Angaben zu den in der Einrichtung erbrachten praktischen Ausbildungswochen für Pflege FH inklusive Eigen- und Fremderbringung.",
+   "element": null,
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7661|name der einrichtung fur die die ausbuiildungsleistung erbracht wurde",
+   "feld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Name der Einrichtung, für die die Ausbuiildungsleistung erbracht wurde",
+   "definition": "Angaben zu den in der Einrichtung erbrachten praktischen Ausbildungswochen für Pflege FH inklusive Eigen- und Fremderbringung.",
+   "element": "eCH-0260 organisationName",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7661|anzahl durch andere erbrachte praktische ausbildungwochen",
+   "feld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Anzahl durch andere erbrachte praktische Ausbildungwochen",
+   "definition": "Angaben zu den in der Einrichtung erbrachten praktischen Ausbildungswochen für Pflege FH inklusive Eigen- und Fremderbringung.",
+   "element": null,
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7661|name der erbringenden einrichtung",
+   "feld": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "teilfeld": "Name der erbringenden Einrichtung",
+   "definition": "Angaben zu den in der Einrichtung erbrachten praktischen Ausbildungswochen für Pflege FH inklusive Eigen- und Fremderbringung.",
+   "element": "eCH-0260 organisationName",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7662|anzahl untererfullter wochen fur die keine ersatzabgabe erhoben werden soll",
+   "feld": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe",
+   "teilfeld": "Anzahl untererfüllter Wochen, für die keine Ersatzabgabe erhoben werden soll",
+   "definition": "Gesuch nach §13 VEG FAP, für eine Anzahl untererfüllter Ausbildungswochen keine Ersatzabgabe zu erheben, mit der Begründung der Ausnahme je Ursache.",
+   "element": null,
+   "subjekt": null,
+   "pflicht": false,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7662|begrundung der ausnahme",
+   "feld": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe",
+   "teilfeld": "Begründung der Ausnahme",
+   "definition": "Gesuch nach §13 VEG FAP, für eine Anzahl untererfüllter Ausbildungswochen keine Ersatzabgabe zu erheben, mit der Begründung der Ausnahme je Ursache.",
+   "element": null,
+   "subjekt": null,
+   "pflicht": false,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7663",
+   "feld": "Nachweise",
+   "teilfeld": null,
+   "definition": "Separat mitzuliefernde Nachweise des besonderen Umstands, der zur Untererfüllung der Ausbildungsvorgabe führt und mit dem das Gesuch um Verzicht auf die Ersatzabgabe begründet wird.",
+   "element": "eCH-0039 document",
+   "subjekt": null,
+   "pflicht": false,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7664",
+   "feld": "Kommentar Personalbestand",
+   "teilfeld": null,
+   "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Personalbestand und KLV-Stunden im Berichtsjahr».",
+   "element": "eCH-0260 comment",
+   "subjekt": null,
+   "pflicht": false,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7665",
+   "feld": "Kommentar Ausbildungsverträge HF",
+   "teilfeld": null,
+   "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Ausbildungsverträge Pflegefachpersonen Höhere Fachschule».",
+   "element": "eCH-0260 comment",
+   "subjekt": null,
+   "pflicht": false,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7666",
+   "feld": "Kommentar Ausbildungsleistung HF",
+   "teilfeld": null,
+   "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Ausbildungsleistung Pflegefachpersonen Höhere Fachschule».",
+   "element": "eCH-0260 comment",
+   "subjekt": null,
+   "pflicht": false,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7667",
+   "feld": "Kommentar Ausbildungsleistung FH",
+   "teilfeld": null,
+   "definition": "Freitext-Kommentar nach Bedarf, der im Formular unter dem Abschnitt «Praktikumsverträge Pflegefachpersonen Fachhochschule» steht.",
+   "element": "eCH-0260 comment",
+   "subjekt": null,
+   "pflicht": false,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7668",
+   "feld": "Kommentar Ausbildungsleistung Pflege FH",
+   "teilfeld": null,
+   "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Ausbildungsleistung Pflegefachpersonen Fachhochschule».",
+   "element": "eCH-0260 comment",
+   "subjekt": null,
+   "pflicht": false,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7669",
+   "feld": "Kommentar Allgemeine Bemerkungen",
+   "teilfeld": null,
+   "definition": "Freitext für allgemeine Bemerkungen nach Bedarf unter dem Abschnitt «Ausbildungsleistung Pflegefachpersonen FH/HF gesamt».",
+   "element": "eCH-0260 comment",
+   "subjekt": null,
+   "pflicht": false,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7670",
+   "feld": "Kommentar Gesuch",
+   "teilfeld": null,
+   "definition": "Freitext-Kommentar nach Bedarf zum Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe.",
+   "element": "eCH-0260 comment",
+   "subjekt": null,
+   "pflicht": false,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7671|beschaftigte vza im berichtsjahr",
+   "feld": "Personalbestand Sekundarstufe",
+   "teilfeld": "Beschäftigte VZÄ im Berichtsjahr",
+   "definition": "Beschäftigte Vollzeitäquivalente auf Sekundarstufe im Berichtsjahr je Berufsabschluss.",
+   "element": "eCH-0260 workweekPercentage",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7672|abgeschlossene ausbildungsvertrage",
+   "feld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Abgeschlossene Ausbildungsverträge",
+   "definition": "Angaben zu Ausbildungsverträgen, Lernenden, Abschlüssen mit Anschlussbeschäftigung oder Studium und Abbrüchen auf Sekundarstufe je Bildungsgang und Lehrjahr.",
+   "element": "eCH-0260 educationContract",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7672|lernende im betrieb 1 lehrjahr",
+   "feld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Lernende im Betrieb 1. Lehrjahr",
+   "definition": "Angaben zu Ausbildungsverträgen, Lernenden, Abschlüssen mit Anschlussbeschäftigung oder Studium und Abbrüchen auf Sekundarstufe je Bildungsgang und Lehrjahr.",
+   "element": "eCH-0260 apprentice",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Angabe zu einer Sache oder Organisation, die das Formular nicht als Partei führt: «Lernende im Betrieb 1. Lehrjahr»"
+   }
+  },
+  {
+   "key": "7672|lernende im betrieb 2 lehrjahr",
+   "feld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Lernende im Betrieb 2. Lehrjahr",
+   "definition": "Angaben zu Ausbildungsverträgen, Lernenden, Abschlüssen mit Anschlussbeschäftigung oder Studium und Abbrüchen auf Sekundarstufe je Bildungsgang und Lehrjahr.",
+   "element": "eCH-0260 apprentice",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Angabe zu einer Sache oder Organisation, die das Formular nicht als Partei führt: «Lernende im Betrieb 2. Lehrjahr»"
+   }
+  },
+  {
+   "key": "7672|lernende im betrieb 3 lehrjahr",
+   "feld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Lernende im Betrieb 3. Lehrjahr",
+   "definition": "Angaben zu Ausbildungsverträgen, Lernenden, Abschlüssen mit Anschlussbeschäftigung oder Studium und Abbrüchen auf Sekundarstufe je Bildungsgang und Lehrjahr.",
+   "element": "eCH-0260 apprentice",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Angabe zu einer Sache oder Organisation, die das Formular nicht als Partei führt: «Lernende im Betrieb 3. Lehrjahr»"
+   }
+  },
+  {
+   "key": "7672|anzahl abschlusse",
+   "feld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Anzahl Abschlüsse",
+   "definition": "Angaben zu Ausbildungsverträgen, Lernenden, Abschlüssen mit Anschlussbeschäftigung oder Studium und Abbrüchen auf Sekundarstufe je Bildungsgang und Lehrjahr.",
+   "element": null,
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7672|davon mit anschlussbeschaftigung in der eigenen einrichtung",
+   "feld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "davon mit Anschlussbeschäftigung in der eigenen Einrichtung",
+   "definition": "Angaben zu Ausbildungsverträgen, Lernenden, Abschlüssen mit Anschlussbeschäftigung oder Studium und Abbrüchen auf Sekundarstufe je Bildungsgang und Lehrjahr.",
+   "element": null,
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7672|davon mit anschliessendem studium pflege fh hf",
+   "feld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "davon mit anschliessendem Studium Pflege FH/HF",
+   "definition": "Angaben zu Ausbildungsverträgen, Lernenden, Abschlüssen mit Anschlussbeschäftigung oder Studium und Abbrüchen auf Sekundarstufe je Bildungsgang und Lehrjahr.",
+   "element": null,
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7672|abgebrochende ausbildungen 1 lehrjahr",
+   "feld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Abgebrochende Ausbildungen 1. Lehrjahr",
+   "definition": "Angaben zu Ausbildungsverträgen, Lernenden, Abschlüssen mit Anschlussbeschäftigung oder Studium und Abbrüchen auf Sekundarstufe je Bildungsgang und Lehrjahr.",
+   "element": "eCH-0260 terminationEducationRelation",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7672|abgebrochende ausbildungen 2 lehrjahr",
+   "feld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Abgebrochende Ausbildungen 2. Lehrjahr",
+   "definition": "Angaben zu Ausbildungsverträgen, Lernenden, Abschlüssen mit Anschlussbeschäftigung oder Studium und Abbrüchen auf Sekundarstufe je Bildungsgang und Lehrjahr.",
+   "element": "eCH-0260 terminationEducationRelation",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7672|abgebrochende ausbildungen 3 lehrjahr",
+   "feld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Abgebrochende Ausbildungen 3. Lehrjahr",
+   "definition": "Angaben zu Ausbildungsverträgen, Lernenden, Abschlüssen mit Anschlussbeschäftigung oder Studium und Abbrüchen auf Sekundarstufe je Bildungsgang und Lehrjahr.",
+   "element": "eCH-0260 terminationEducationRelation",
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7672|grund des abbruchs",
+   "feld": "Ausbildungsleistung Sekundarstufe",
+   "teilfeld": "Grund des Abbruchs",
+   "definition": "Angaben zu Ausbildungsverträgen, Lernenden, Abschlüssen mit Anschlussbeschäftigung oder Studium und Abbrüchen auf Sekundarstufe je Bildungsgang und Lehrjahr.",
+   "element": null,
+   "subjekt": null,
+   "pflicht": true,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  },
+  {
+   "key": "7673",
+   "feld": "Kommentar Beschäftigte",
+   "teilfeld": null,
+   "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Personalbestand Sekundarstufe».",
+   "element": "eCH-0260 comment",
+   "subjekt": null,
+   "pflicht": false,
+   "vorschlag": {
+    "unklar": "Die Angabe steht im Abschnitt einer Partei, ist aber keine Personen-, Adress- oder Kontaktangabe dieser Partei: «Kommentar Beschäftigte»"
+   }
+  },
+  {
+   "key": "7674",
+   "feld": "Kommentar Ausbildungsleistung",
+   "teilfeld": null,
+   "definition": "Freitext-Kommentar nach Bedarf zum Abschnitt «Ausbildungsleistung Sekundarstufe».",
+   "element": "eCH-0260 comment",
+   "subjekt": null,
+   "pflicht": false,
+   "vorschlag": {
+    "unklar": "Weder Bezeichnung noch Abschnitt noch Rolle nennen eine Partei"
+   }
+  }
+ ],
+ "antwortformat": {
+  "form_id": 602,
+  "file_hash": "5bdb9af5c60b072108541b7a8cb349ed1b6f63226d6b49d8b93fda18881a451b",
+  "parteien": [
+   {
+    "nr": 1,
+    "rolle": "<code>",
+    "entitaet": "<entität>",
+    "bezeichnung": "<wie das Formular sie nennt>",
+    "mehrere": false,
+    "beleg": "<wörtliches Zitat aus dem Formular>"
+   }
+  ],
+  "punkte": [
+   {
+    "key": "<key>",
+    "partei": 1,
+    "beleg": "<optional: Zitat>"
+   },
+   {
+    "key": "<key>",
+    "unklar": "<Grund>"
+   }
+  ]
+ }
+}

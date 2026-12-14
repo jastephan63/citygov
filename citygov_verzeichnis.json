@@ -1,7 +1,7 @@
 {
  "meta": {
-  "generated_at": "2026-12-14T17:38:29",
-  "hinweis": "Verzeichnis der Bearbeitungstätigkeiten je Formular, Struktur nach KDSG Art. 17b Abs. 2 (die Führungspflicht nach Art. 17b trifft nur Polizei, Staatsanwaltschaft und Justizvollzug; für alle anderen Stellen ist dies ein Steuerungsinstrument); «FEHLT» markiert offene Inhalte ehrlich. Erfasst sind die 500 von 500 Formularen mit modellierter Datenfeld-Schicht.",
+  "generated_at": "2026-12-14T21:18:54",
+  "hinweis": "Verzeichnis der Bearbeitungstätigkeiten je Formular, Struktur nach KDSG Art. 17b Abs. 2 (die Führungspflicht nach Art. 17b trifft nur Polizei, Staatsanwaltschaft und Justizvollzug; für alle anderen Stellen ist dies ein Steuerungsinstrument); «FEHLT» markiert offene Inhalte ehrlich. Erfasst sind die 501 von 501 Formularen mit modellierter Datenfeld-Schicht.",
   "felder": {
    "verantwortliche_stelle": "Dienststelle des Services; sonst die publizierende Dienststelle des Formulars; sonst FEHLT.",
    "datenkategorien.besonders_schuetzenswert": "Kategorien besonders schützenswerter Personendaten nach KDSG Art. 2 Abs. 1 lit. d, die das Formular erhebt (Codes: gesundheit = Gesundheit, religion_weltanschauung = Religion/Weltanschauung, politik = Politische oder gewerkschaftliche Ansichten, ethnie_herkunft = Ethnische Herkunft, genetik_biometrie = Genetik/Biometrie, strafen_verfahren = Verfolgungen und Sanktionen, sozialhilfe = Massnahmen der sozialen Hilfe).",
@@ -10,7 +10,7 @@
    "dsfa_status": "Entscheid des Kantons zur Datenschutz-Folgenabschätzung (KDSG Art. 14b); FEHLT = noch nicht entschieden, die Databank setzt keinen."
   },
   "vertrag": {
-   "version": "1.0.9",
+   "version": "1.0.10",
    "schema": "schema/citygov_verzeichnis.schema.json",
    "aenderungen": "exportvertrag.json"
   }
@@ -3047,20 +3047,20 @@
    "formular_kennung": "sh:formular:gesundheitsamt-ausbildungsoffensive-berichtsform-form",
    "formular": "Ausbildungsoffensive: Berichtsformular Ausbildungskapazitäten und -leistung Spitäler",
    "verantwortliche_stelle": "Gesundheitsamt",
-   "zweck": "Prüfung der erbrachten Ausbildungsleistungen in den Pflegeberufen zur Beurteilung des Verzichts auf die Erhebung der Ersatzabgabe.",
+   "zweck": "Ermittlung des Ist-Werts in VZÄ für die Ausbildungsverpflichtung (Pflege HF/FH), Prüfung ihrer Erfüllung anhand der Ausbildungswochen als Grundlage für Ersatzabgabe und Beiträge, Beurteilung von Verzichtsgesuchen und Erhebung zur Sekundarstufe.",
    "datenkategorien": {
-    "felder": 12,
+    "felder": 20,
     "besonders_schuetzenswert": [],
     "n_besonders_schuetzenswert": 0
    },
    "rechtsgrundlagen": {
-    "artikel": 0,
-    "aufgabe": 12,
+    "artikel": 10,
+    "aufgabe": 10,
     "art5_offen": 0,
     "ohne": 0,
     "offen": 0,
     "zu_ermitteln": 0,
-    "n_gedeckt": 12,
+    "n_gedeckt": 20,
     "n_offen": 0
    },
    "empfaenger": "FEHLT",
@@ -26583,6 +26583,58 @@
     "offen": 0,
     "zu_ermitteln": 0,
     "n_gedeckt": 6,
+    "n_offen": 0
+   },
+   "empfaenger": "FEHLT",
+   "aufbewahrung": {
+    "fristen": [],
+    "standardregime": {
+     "text": "Ohne eigene Frist im Fachgesetz gilt der Standard: Personendaten nicht länger aufbewahren, als es zur Erreichung des Zwecks erforderlich ist (KDSG Art. 4); Akten bleiben in der Registratur, solange die laufende Verwaltungstätigkeit sie braucht — Registraturperioden von in der Regel zehn bis zwanzig Jahren (ArchivV § 6, § 5); danach sind sie dem Staatsarchiv anzubieten, nicht Übernommenes wird vernichtet (ArchivV § 7).",
+     "refs": [
+      [
+       "174.100",
+       "Art. 4",
+       "aufbewahrung"
+      ],
+      [
+       "172.301",
+       "§ 6",
+       "aufbewahrung"
+      ],
+      [
+       "172.301",
+       "§ 5",
+       "aufbewahrung"
+      ],
+      [
+       "172.301",
+       "§ 7",
+       "archivierung"
+      ]
+     ]
+    }
+   },
+   "dsfa_status": "FEHLT"
+  },
+  {
+   "form_id": 602,
+   "formular_kennung": "sh:formular:ausbildungsoffensive-berichtsformular-ausbildungskapazitaten",
+   "formular": "Ausbildungsoffensive: Berichtsformular Ausbildungskapazitäten und -leistung Spitex",
+   "verantwortliche_stelle": "Gesundheitsamt",
+   "zweck": "Ermittlung des Ist-Werts für die Ausbildungsverpflichtung (Pflege HF/FH) aus den KLV-Stunden, Erhebung des Personalbestands in Pflege und Betreuung, Prüfung der Erfüllung anhand der gemeldeten praktischen Ausbildungswochen als Grundlage für Ersatzabgabe und Beiträge an die praktische Ausbildung, Beurteilung von Gesuchen um Verzicht auf eine Ersatzabgabe sowie Erhebung der Ausbildungsleistung auf Sekundarstufe.",
+   "datenkategorien": {
+    "felder": 20,
+    "besonders_schuetzenswert": [],
+    "n_besonders_schuetzenswert": 0
+   },
+   "rechtsgrundlagen": {
+    "artikel": 10,
+    "aufgabe": 10,
+    "art5_offen": 0,
+    "ohne": 0,
+    "offen": 0,
+    "zu_ermitteln": 0,
+    "n_gedeckt": 20,
     "n_offen": 0
    },
    "empfaenger": "FEHLT",

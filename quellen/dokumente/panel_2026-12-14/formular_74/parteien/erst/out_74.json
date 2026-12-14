@@ -1,0 +1,346 @@
+{
+ "form_id": 74,
+ "file_hash": "73584a166cbfadc4967a3d630e0449f1071dd1c35193a1718ec0877257b2d734",
+ "parteien": [
+  {
+   "nr": 1,
+   "rolle": "betrieb",
+   "entitaet": "organisation",
+   "bezeichnung": "Einrichtung (meldende Einrichtung, stellt das Gesuch um Verzicht auf die Ersatzabgabe)",
+   "mehrere": false,
+   "beleg": "Bitte Name der Einrichtung und Berichtszeitraum im Dropdown-Menü oben ausfüllen"
+  },
+  {
+   "nr": 2,
+   "rolle": "betrieb",
+   "entitaet": "organisation",
+   "bezeichnung": "abnehmende Einrichtungen (für welche die Ausbildungsleistung erbracht wurde)",
+   "mehrere": true,
+   "beleg": "Name der Einrichtung, für die die Ausbildungsleistung erbracht wurde"
+  },
+  {
+   "nr": 3,
+   "rolle": "betrieb",
+   "entitaet": "organisation",
+   "bezeichnung": "erbringende Einrichtungen (Ausbildungswochen durch andere)",
+   "mehrere": true,
+   "beleg": "Name der erbringenden Einrichtung"
+  },
+  {
+   "nr": 4,
+   "rolle": "betrieb",
+   "entitaet": "organisation",
+   "bezeichnung": "Einrichtung, bei der der abgebrochene oder nicht angetretene Ausbildungs- bzw. Praktikumsvertrag bestanden hat (je Zeile die eigene oder eine Verbund-Einrichtung)",
+   "mehrere": true,
+   "beleg": "Name der Einrichtung, bei der der Vertrag aus Spalte L bestanden hat"
+  }
+ ],
+ "punkte": [
+  {
+   "key": "7675",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Bitte Name der Einrichtung und Berichtszeitraum im Dropdown-Menü oben ausfüllen"
+  },
+  {
+   "key": "7676",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Berichtszeitraum (Kalenderjahr)"
+  },
+  {
+   "key": "7677|anzahl vza pflege fh hf insgesamt",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Summe aller VZÄ von allen Mitarbeitenden (Gesamtpensum laut Arbeitsvertrag)"
+  },
+  {
+   "key": "7677|vza pflege fh hf ohne pflegeaufgaben",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Anzahl aller VZÄ derjenigen Mitarbeitenden aus Feld B14, die nicht in der Pflege und Betreuung tätig sind"
+  },
+  {
+   "key": "7677|funktion",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Angabe der jeweiligen Funktionsbereiche aus Spalte C"
+  },
+  {
+   "key": "7677|vza fur sonstige lernbegleitung tertiar",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Summe der VZÄ von Mitarbeitenden aus Feld B14, die für die praktische Lernbegleitung in anderen Bildungsgängen auf der Tertiärstufe eingesetzt werden"
+  },
+  {
+   "key": "7677|bildungsgang der lernbegleitung",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Bezeichung der Bildungsgänge aus Spalte E"
+  },
+  {
+   "key": "7678|anzahl beginnende ausbildungsvertrage pflege hf regular 3 jahrig",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Bei Ausbildungsleistung im Verbund trägt nur die Einrichtung ein, mit der der Ausbildungsvertrag der/des Studierenden besteht"
+  },
+  {
+   "key": "7678|anzahl beginnende ausbildungsvertrage pflege hf verkurzt 2 jahrig",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Bei Ausbildungsleistung im Verbund trägt nur die Einrichtung ein, mit der der Ausbildungsvertrag der/des Studierenden besteht"
+  },
+  {
+   "key": "7678|anzahl abgebrochene oder nicht angetretene ausbildungsvertrage",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Bei Ausbildungsleistung im Verbund trägt nur die Einrichtung ein, mit der der Ausbildungsvertrag der/des Studierenden besteht"
+  },
+  {
+   "key": "7678|anzahl geplante praktikumswochen nach abbruch oder nichtantritt",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Anzahl der aufgrund eines Studienabbruchs oder Nichtantritts von der Einrichtung nicht erbrachten Ausbildungswochen"
+  },
+  {
+   "key": "7678|name der einrichtung",
+   "partei": 4,
+   "unklar": null,
+   "beleg": "Name der Einrichtung, bei der der Vertrag aus Spalte L bestanden hat"
+  },
+  {
+   "key": "7679|anzahl selbst erbrachte praktische ausbildungswochen",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Anzahl selbst erbrachte Ausbildungswochen im Berichtsjahr, die zwecks Erfüllung der Ausbildungsvorgaben der eigenen Einrichtung zugeordnet werden sollen"
+  },
+  {
+   "key": "7679|anzahl fur andere erbrachte praktische ausbildungswochen",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Anzahl der Ausbildungswochen im Berichtsjahr, die für eine andere Einrichtung erbracht wurden"
+  },
+  {
+   "key": "7679|name der einrichtung fur die die ausbildungsleistung erbracht wurde",
+   "partei": 2,
+   "unklar": null,
+   "beleg": "Abnehmende Einrichtung aus Spalte P"
+  },
+  {
+   "key": "7679|anzahl durch andere erbrachte praktische ausbildungwochen",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Anzahl der Ausbildungswochen in anderen Einrichtungen, die zwecks Erfüllung der Ausbildungsvorgaben im Berichtsjahr der eigenen Einrichtung zugeordnet werden sollen"
+  },
+  {
+   "key": "7679|name der erbringenden einrichtung",
+   "partei": 3,
+   "unklar": null,
+   "beleg": "Erbringende Einrichtung aus Spalte S"
+  },
+  {
+   "key": "7680|anzahl beginnende praktikumsvereinbarungen pflege fh",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Bei Ausbildungsleistung im Verbund trägt nur die Einrichtung ein, mit der der Ausbildungsvertrag der/des Studierenden besteht"
+  },
+  {
+   "key": "7680|anzahl abgebrochene oder nicht angetretene praktika fh",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Bei Ausbildungsleistung im Verbund trägt nur die Einrichtung ein, mit der der Ausbildungsvertrag der/des Studierenden besteht"
+  },
+  {
+   "key": "7680|anzahl abgebrochene oder nicht angetretene ausbildungsvertrage",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Bei Ausbildungsleistung im Verbund trägt nur die Einrichtung ein, mit der der Ausbildungsvertrag der/des Studierenden besteht"
+  },
+  {
+   "key": "7680|anzahl geplante praktikumswochen nach abbruch oder nichtantritt",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Anzahl der aufgrund eines Studienabbruchs oder Nichtantritts von der Einrichtung nicht erbrachten Ausbildungswochen"
+  },
+  {
+   "key": "7680|name der einrichtung",
+   "partei": 4,
+   "unklar": null,
+   "beleg": "Name der Einrichtung, bei der der Vertrag aus Spalte Z bestanden hat"
+  },
+  {
+   "key": "7681|anzahl selbst erbrachte praktische ausbildungswochen",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Anzahl selbst erbrachte Ausbildungswochen im Berichtsjahr, die zwecks Erfüllung der Ausbildungsvorgaben der eigenen Einrichtung zugeordnet werden sollen"
+  },
+  {
+   "key": "7681|anzahl fur andere erbrachte praktische ausbildungswochen",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Anzahl der Ausbildungswochen im Berichtsjahr, die für eine andere Einrichtung erbracht wurden"
+  },
+  {
+   "key": "7681|name der einrichtung fur die die ausbuiildungsleistung erbracht wurde",
+   "partei": 2,
+   "unklar": null,
+   "beleg": "Name der Einrichtung, für die die Ausbuiildungsleistung erbracht wurde"
+  },
+  {
+   "key": "7681|anzahl durch andere erbrachte praktische ausbildungwochen",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Anzahl der Ausbildungswochen in anderen Einrichtungen, die zwecks Erfüllung der Ausbildungsvorgaben im Berichtsjahr der eigenen Einrichtung zugeordnet werden sollen"
+  },
+  {
+   "key": "7681|name der erbringenden einrichtung",
+   "partei": 3,
+   "unklar": null,
+   "beleg": "Erbringende Einrichtung aus Spalte AG"
+  },
+  {
+   "key": "7682|anzahl untererfullter wochen fur die keine ersatzabgabe erhoben werden soll",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Eintragung gilt als Gesuch um Verzicht auf die Erhebung einer allfälligen Ersatzabgabe gemäss §13 Abs. 3 VEG FAP"
+  },
+  {
+   "key": "7682|begrundung der ausnahme",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Angabe des besonderen Umstands, der zur Untererfüllung führt"
+  },
+  {
+   "key": "7683",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Nachweise sind separat mitzuliefern"
+  },
+  {
+   "key": "7684",
+   "partei": null,
+   "unklar": "Freitext-Kommentar zu einem Meldeabschnitt: er kann die Einrichtung, andere Einrichtungen, Lernende oder Studierende betreffen; wessen Angabe er ist, zeigt das Formular nicht",
+   "beleg": null
+  },
+  {
+   "key": "7685",
+   "partei": null,
+   "unklar": "Freitext-Kommentar zu einem Meldeabschnitt: er kann die Einrichtung, andere Einrichtungen, Lernende oder Studierende betreffen; wessen Angabe er ist, zeigt das Formular nicht",
+   "beleg": null
+  },
+  {
+   "key": "7686",
+   "partei": null,
+   "unklar": "Freitext-Kommentar zu einem Meldeabschnitt: er kann die Einrichtung, andere Einrichtungen, Lernende oder Studierende betreffen; wessen Angabe er ist, zeigt das Formular nicht",
+   "beleg": null
+  },
+  {
+   "key": "7687",
+   "partei": null,
+   "unklar": "Freitext-Kommentar zu einem Meldeabschnitt: er kann die Einrichtung, andere Einrichtungen, Lernende oder Studierende betreffen; wessen Angabe er ist, zeigt das Formular nicht",
+   "beleg": null
+  },
+  {
+   "key": "7688",
+   "partei": null,
+   "unklar": "Freitext-Kommentar zu einem Meldeabschnitt: er kann die Einrichtung, andere Einrichtungen, Lernende oder Studierende betreffen; wessen Angabe er ist, zeigt das Formular nicht",
+   "beleg": null
+  },
+  {
+   "key": "7689",
+   "partei": null,
+   "unklar": "Freitext-Kommentar zu einem Meldeabschnitt: er kann die Einrichtung, andere Einrichtungen, Lernende oder Studierende betreffen; wessen Angabe er ist, zeigt das Formular nicht",
+   "beleg": null
+  },
+  {
+   "key": "7690",
+   "partei": null,
+   "unklar": "Freitext-Kommentar zu einem Meldeabschnitt: er kann die Einrichtung, andere Einrichtungen, Lernende oder Studierende betreffen; wessen Angabe er ist, zeigt das Formular nicht",
+   "beleg": null
+  },
+  {
+   "key": "7693",
+   "partei": null,
+   "unklar": "Freitext-Kommentar zu einem Meldeabschnitt: er kann die Einrichtung, andere Einrichtungen, Lernende oder Studierende betreffen; wessen Angabe er ist, zeigt das Formular nicht",
+   "beleg": null
+  },
+  {
+   "key": "7694",
+   "partei": null,
+   "unklar": "Freitext-Kommentar zu einem Meldeabschnitt: er kann die Einrichtung, andere Einrichtungen, Lernende oder Studierende betreffen; wessen Angabe er ist, zeigt das Formular nicht",
+   "beleg": null
+  },
+  {
+   "key": "7691|beschaftigte vza im berichtsjahr",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Summe der VZÄ aller Mitarbeitenden mit den jeweiligen Berufsabschlüssen"
+  },
+  {
+   "key": "7692|abgeschlossene ausbildungsvertrage",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Anzahl im Berichtsjahr neu abgeschlossenen Ausbildungsverträge mit Start im Folgejahr"
+  },
+  {
+   "key": "7692|lernende im betrieb 1 lehrjahr",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Anzahl der im Berichtsjahr begonnenen bzw. laufenden Ausbildungen nach Lehrjahr"
+  },
+  {
+   "key": "7692|lernende im betrieb 2 lehrjahr",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Anzahl der im Berichtsjahr begonnenen bzw. laufenden Ausbildungen nach Lehrjahr"
+  },
+  {
+   "key": "7692|lernende im betrieb 3 lehrjahr",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Anzahl der im Berichtsjahr begonnenen bzw. laufenden Ausbildungen nach Lehrjahr"
+  },
+  {
+   "key": "7692|anzahl abschlusse",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Anzahl der mit Berufsabschluss im Berichtsjahr beendeten Ausbildungen"
+  },
+  {
+   "key": "7692|davon mit anschlussbeschaftigung in der eigenen einrichtung",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "davon mit Anschlussbeschäftigung in der eigenen Einrichtung"
+  },
+  {
+   "key": "7692|davon mit anschliessendem studium pflege fh hf",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Ausbildungsleistung Sekundarstufe"
+  },
+  {
+   "key": "7692|abgebrochende ausbildungen 1 lehrjahr",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Anzahl der im Berichtsjahr abgebrochenen Ausbildungen nach Lehrjahr"
+  },
+  {
+   "key": "7692|abgebrochende ausbildungen 2 lehrjahr",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Anzahl der im Berichtsjahr abgebrochenen Ausbildungen nach Lehrjahr"
+  },
+  {
+   "key": "7692|abgebrochende ausbildungen 3 lehrjahr",
+   "partei": 1,
+   "unklar": null,
+   "beleg": "Anzahl der im Berichtsjahr abgebrochenen Ausbildungen nach Lehrjahr"
+  },
+  {
+   "key": "7692|grund des abbruchs",
+   "partei": null,
+   "unklar": "Gründe, aus denen die Zusammenarbeit mit Lernenden beendet wurde («Bitte angeben, aus welchen Gründen die Zusammenarbeit beendet wurde»): sie betreffen die Einrichtung und die Lernenden zugleich; das Formular ordnet sie keiner Partei zu",
+   "beleg": null
+  }
+ ]
+}

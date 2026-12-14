@@ -1,0 +1,267 @@
+{
+ "hinweis": "Entscheid D513 (13.12.2026), Angleichung vom 14.12.2026: Die Felder der beiden Ausgaben des «Berichtsformulars Ausbildungsoffensive», die nach dem Panel (quellen/dokumente/panel_2026-12-14/recht/: Erst- und Zweitprüfung je Formular, angleichung_602_74.json) einen Artikel tragen, erhalten basis_typ «artikel» wie in scripts/migrate_2026_12_13b.py; scripts/load_field_legal.py setzt die Zitate, aber nicht den basis_typ, sodass die Felder noch kein «artikel» trugen. Die Zweitmeinung (panel_review, Art 'basis') beurteilt neu die Zitate: «geaendert» bei Formular 74 (vorher «aufgabe»), bei Formular 602 «bestaetigt», wo Erstprüfung und Ergebnis dieselben Artikel nennen, sonst «geaendert»; der Grund ist die Begründung der Angleichungsgruppe. Nachtrag 14.12.2026: Die elf Einträge zu den damaligen Feldern 3854–3864 von Formular 74 wurden angewendet und sind hier entfernt, weil die Endprüfung (quellen/korrekturen/d513_endpruefung_2026-12-14.json, Befunde formular74#3 und formular74#7) Formular 74 neu erfassen liess und diese Felder ersetzt sind. Ihre Zitate stehen weiter in recht/angleichung_602_74.json; die Grundlage der neuen Felder setzt scripts/migrate_2026_12_14d.py. Fünf Gründe der Einträge zu Formular 602 waren an einer Abkürzung abgeschnitten; scripts/migrate_2026_12_14c.py ersetzt sie.",
+ "anwenden": "python3 scripts/migrate_2026_12_14b.py [--trocken]",
+ "felder": [
+  {
+   "id": 7655,
+   "form_id": 602,
+   "name": "Einrichtung",
+   "zitate": [
+    "SHR 811.100 Art. 3",
+    "SHR 811.100 Art. 9",
+    "SHR 811.111 § 11"
+   ],
+   "vorher": {
+    "basis_typ": null,
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": null
+   },
+   "nachher": {
+    "basis_typ": "artikel",
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": {
+     "urteil": "bestaetigt",
+     "grund": "Eine Angabe: Beide Ausgaben fragen auf dem Blatt «Allgemeine Angaben» (C3) die meldende Einrichtung per Auswahlliste ab. Gleiches Urteil auf beiden Formularen: § 11 Abs. 1 VEG FAP verpflichtet die Einrichtungen nach Art. 3 Abs. 1 EG FAP zum jährlichen Bericht. Art."
+    }
+   }
+  },
+  {
+   "id": 7656,
+   "form_id": 602,
+   "name": "Berichtszeitraum (Kalenderjahr)",
+   "zitate": [
+    "SHR 811.100 Art. 3",
+    "SHR 811.100 Art. 9",
+    "SHR 811.111 § 11"
+   ],
+   "vorher": {
+    "basis_typ": null,
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": null
+   },
+   "nachher": {
+    "basis_typ": "artikel",
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": {
+     "urteil": "bestaetigt",
+     "grund": "Eine Angabe: Beide Ausgaben fragen in C4 das Kalenderjahr per Auswahlliste ab. Gleiches Urteil: § 11 Abs. 5 VEG FAP knüpft die Frist an den Berichtszeitraum, Art. 3 Abs. 2 EG FAP legt die Verpflichtung pro Kalenderjahr fest, und Art. 9 EG FAP verlangt die Daten jährlich. Art. 9 wird beim Formular 74 ergänzt."
+    }
+   }
+  },
+  {
+   "id": 7657,
+   "form_id": 602,
+   "name": "Personalbestand und KLV-Stunden im Berichtsjahr",
+   "zitate": [
+    "SHR 811.100 Art. 4",
+    "SHR 811.100 Art. 9",
+    "SHR 811.111 § 10",
+    "SHR 811.111 § 11",
+    "SHR 811.111 § 5",
+    "SHR 813.500 Art. 8",
+    "SHR 813.501 § 27"
+   ],
+   "vorher": {
+    "basis_typ": null,
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": null
+   },
+   "nachher": {
+    "basis_typ": "artikel",
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": {
+     "urteil": "bestaetigt",
+     "grund": "Derselbe Block mit formularspezifischem Inhalt, daher nicht dieselbe Angabe. Gemeinsam ist die Zahl der VZÄ Pflege FH/HF. Spitäler melden zusätzlich die nicht einzurechnenden VZÄ (ohne Pflegeaufgaben, sonstige Lernbegleitung, Funktion) für den Ist-Wert nach § 5 Abs. 1 Ziff. 1 lit. c VEG FAP."
+    }
+   }
+  },
+  {
+   "id": 7658,
+   "form_id": 602,
+   "name": "Ausbildungsverträge Pflegefachpersonen Höhere Fachschule",
+   "zitate": [
+    "SHR 811.100 Art. 3",
+    "SHR 811.100 Art. 8",
+    "SHR 811.100 Art. 9",
+    "SHR 811.111 § 11",
+    "SHR 811.111 § 13"
+   ],
+   "vorher": {
+    "basis_typ": null,
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": null
+   },
+   "nachher": {
+    "basis_typ": "artikel",
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": {
+     "urteil": "bestaetigt",
+     "grund": "Eine Angabe: Beide Ausgaben drucken dieselben Spalten. Das sind beginnende Verträge regulär und verkürzt, abgebrochene oder nicht angetretene Verträge, die geplanten Praktikumswochen nach Abbruch (laut Formular ein Gesuch nach § 13 Abs. 3 VEG FAP) und der Name der Einrichtung im Verbund. Gleiches Urteil: Art. 9 EG FAP und § 11 Abs."
+    }
+   }
+  },
+  {
+   "id": 7659,
+   "form_id": 602,
+   "name": "Ausbildungsleistung Pflegefachpersonen Höhere Fachschule",
+   "zitate": [
+    "SHR 811.100 Art. 3",
+    "SHR 811.100 Art. 9",
+    "SHR 811.111 § 11",
+    "SHR 811.111 § 12",
+    "SHR 811.111 § 14",
+    "SHR 811.111 § 17",
+    "SR 832.10 Art. 36a"
+   ],
+   "vorher": {
+    "basis_typ": null,
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": null
+   },
+   "nachher": {
+    "basis_typ": "artikel",
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": {
+     "urteil": "geaendert",
+     "grund": "Eine Angabe: Beide Ausgaben drucken dieselben Spalten, nämlich die selbst, für andere und durch andere erbrachten praktischen Ausbildungswochen HF mit den Namen der beteiligten Einrichtungen. Gleiches kantonales Urteil: § 11 Abs. 2 lit. a–c VEG FAP nennt genau diese drei Grössen. § 12 (Untererfüllung) und § 14 (Übererfüllung) knüpfen an die gemeldete Ausbildungsleistung an."
+    }
+   }
+  },
+  {
+   "id": 7660,
+   "form_id": 602,
+   "name": "Praktikumsverträge Pflegefachpersonen Fachhochschule",
+   "zitate": [
+    "SHR 811.100 Art. 3",
+    "SHR 811.100 Art. 8",
+    "SHR 811.100 Art. 9",
+    "SHR 811.111 § 11",
+    "SHR 811.111 § 13"
+   ],
+   "vorher": {
+    "basis_typ": null,
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": null
+   },
+   "nachher": {
+    "basis_typ": "artikel",
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": {
+     "urteil": "bestaetigt",
+     "grund": "Eine Angabe: Beide Ausgaben drucken dieselben Spalten. Das sind beginnende Praktikumsvereinbarungen FH, abgebrochene oder nicht angetretene Praktika und Verträge, die geplanten Praktikumswochen nach Abbruch (als Gesuch nach § 13 Abs. 3 VEG FAP) und der Name der Einrichtung. In der Datenbank hat 3859 weniger Teilfelder, doch Formular 74 druckt dieselben Spalten W–AA."
+    }
+   }
+  },
+  {
+   "id": 7661,
+   "form_id": 602,
+   "name": "Ausbildungsleistung Pflegefachpersonen Fachhochschule",
+   "zitate": [
+    "SHR 811.100 Art. 3",
+    "SHR 811.100 Art. 9",
+    "SHR 811.111 § 11",
+    "SHR 811.111 § 12",
+    "SHR 811.111 § 14",
+    "SHR 811.111 § 17",
+    "SR 832.10 Art. 36a"
+   ],
+   "vorher": {
+    "basis_typ": null,
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": null
+   },
+   "nachher": {
+    "basis_typ": "artikel",
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": {
+     "urteil": "geaendert",
+     "grund": "Eine Angabe: Beide Ausgaben drucken dieselben Spalten, nämlich die selbst, für andere und durch andere erbrachten praktischen Ausbildungswochen FH mit den Namen der beteiligten Einrichtungen. Gleiches kantonales Urteil wie bei HF: § 11 Abs. 2 lit. a–c, § 12, § 14 und § 17 VEG FAP sowie Art. 3 Abs. 3 und 4 und Art. 9 EG FAP."
+    }
+   }
+  },
+  {
+   "id": 7662,
+   "form_id": 602,
+   "name": "Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe",
+   "zitate": [
+    "SHR 811.100 Art. 8",
+    "SHR 811.111 § 13"
+   ],
+   "vorher": {
+    "basis_typ": null,
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": null
+   },
+   "nachher": {
+    "basis_typ": "artikel",
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": {
+     "urteil": "bestaetigt",
+     "grund": "Eine Angabe: Beide Ausgaben haben den Block «Gesuch um Verzicht auf die Erhebung einer Ersatzabgabe» mit der Anzahl untererfüllter Wochen und der «Begründung der Ausnahme» (Spitex AN/AO, Spitäler AQ/AR). 7662 bildet beides ab, 3861 den Begründungsteil. Die beiden Felder hatten schon dasselbe Urteil, und es wird bestätigt: Art. 8 Abs."
+    }
+   }
+  },
+  {
+   "id": 7671,
+   "form_id": 602,
+   "name": "Personalbestand Sekundarstufe",
+   "zitate": [
+    "SHR 811.111 § 11"
+   ],
+   "vorher": {
+    "basis_typ": null,
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": null
+   },
+   "nachher": {
+    "basis_typ": "artikel",
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": {
+     "urteil": "bestaetigt",
+     "grund": "Eine Angabe: Auf dem Blatt «Sekundarstufe» fragen beide Ausgaben nur die «Beschäftigte VZÄ im Berichtsjahr» je Berufsabschluss ab (AGS EBA, FaBe EFZ, FaGe EFZ). Das bisherige Urteil war schon gleich und wird bestätigt: § 11 Abs. 2 lit. d VEG FAP (VZÄ pro Bildungsabschluss) und § 11 Abs. 4 (Berufsgruppen ohne Ausbildungsverpflichtung). Art."
+    }
+   }
+  },
+  {
+   "id": 7672,
+   "form_id": 602,
+   "name": "Ausbildungsleistung Sekundarstufe",
+   "zitate": [
+    "SHR 811.111 § 11"
+   ],
+   "vorher": {
+    "basis_typ": null,
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": null
+   },
+   "nachher": {
+    "basis_typ": "artikel",
+    "basis_begruendung": null,
+    "no_basis": 0,
+    "review": {
+     "urteil": "bestaetigt",
+     "grund": "Eine Angabe: Beide Ausgaben haben dieselben Spalten E–Q. Das sind abgeschlossene Verträge, Lernende nach Lehrjahr, Abschlüsse mit Anschlussbeschäftigung oder Studium, Abbrüche und der Grund des Abbruchs. Das bisherige Urteil war schon gleich und wird bestätigt: § 11 Abs."
+    }
+   }
+  }
+ ]
+}
