@@ -23,18 +23,17 @@ def script(*args):
 class Build(TestCase):
     def test_every_step_is_a_command(self):
         commands = cli.commands()
-        for name, args, only_with, passes in cli.BUILD:
+        for name, args, passes in cli.BUILD:
             with self.subTest(step=name):
                 self.assertIn(name, commands)
                 self.assertTrue(os.path.isfile(os.path.join(ROOT, "scripts", name + ".py")))
-                self.assertIn(only_with, (None,) + cli.WORDS)
                 self.assertIn(passes, (None,) + cli.WORDS)
         self.assertTrue(os.path.isfile(os.path.join(ROOT, *cli.PAGE_CHECK)))
 
     def test_steps_in_order_and_the_words_of_build_sh(self):
         """What the build starts, step by step (nothing is run here), for the words ./build.sh
-        passes after «--»: only --tresor and --pdf count, wherever they stand; every other word,
-        --help included, is ignored, as build.sh always did."""
+        passes after «--»: only --pdf counts, wherever it stands; every other word, --help
+        included, is ignored, as build.sh always did."""
         def started(words):
             seen = []
             with mock.patch.object(cli, "_run", lambda argv: seen.append(argv) or 0), \
@@ -45,21 +44,20 @@ class Build(TestCase):
 
         py = cli._python()
         steps = [[py, "scripts/init_register.py"], [py, "scripts/kennungen.py"], [py, "scripts/rollen.py", "ableiten"],
-                 [py, "scripts/export_json.py"], [py, "scripts/theme.py", "--check"], [py, "scripts/build_flows.py"],
+                 [py, "scripts/export_json.py"], [py, "scripts/theme.py", "--check"],
                  [py, "scripts/export_llm.py"], [py, "scripts/export_ech_schema.py"],
                  [py, "scripts/build_dashboard.py"], [py, "scripts/export_vertrag.py"],
                  [py, "scripts/kennungen.py", "--pruefen"], [py, "scripts/export_dossiers.py"],
                  [py, "scripts/build_index.py"], [py, "scripts/validate_db.py"]]
-        tail = [["bash", "-o", "pipefail", "-c", "ls -lh dashboard.html flows.html data_export.json citygov_llm.json"
+        tail = [["bash", "-o", "pipefail", "-c", "ls -lh dashboard.html data_export.json citygov_llm.json"
                  " | awk '{print \"  \" $5 \"\\t\" $9}'"], [py, "-m", "unittest"], ["node", "scripts/check_pages.mjs"]]
         self.assertEqual(started(["--"]), (0, steps + tail))
         self.assertEqual(started(["--", "--help", "egal"]), (0, steps + tail))
-        mit = steps[:3] + [[py, "scripts/build_datentresor.py"]] + steps[3:11] + \
-            [[py, "scripts/export_dossiers.py", "--pdf"]] + steps[12:]
-        self.assertEqual(started(["--", "x --pdf", "--tresor"]), (0, mit + tail))
+        mit = steps[:10] + [[py, "scripts/export_dossiers.py", "--pdf"]] + steps[11:]
+        self.assertEqual(started(["--", "x --pdf"]), (0, mit + tail))
         self.assertEqual(started(["--help"]), (0, []))
-        self.assertEqual(started(["--tresr"]), (2, []))
-        self.assertEqual(started(["--pdf", "--tresor"]), (0, mit + tail))
+        self.assertEqual(started(["--pfd"]), (2, []))
+        self.assertEqual(started(["--pdf"]), (0, mit + tail))
 
     def test_build_sh_runs_the_entry_point(self):
         with open(os.path.join(ROOT, "build.sh"), encoding="utf-8") as fh:
@@ -67,12 +65,12 @@ class Build(TestCase):
         self.assertEqual(lines[-1], 'exec "$PY" -m citygov build -- "$@"')
 
     def test_a_wrong_call_runs_nothing(self):
-        r = citygov("build", "--tresr")
+        r = citygov("build", "--pfd")
         self.assertEqual(r.returncode, 2)
-        self.assertIn(b"unknown argument --tresr", r.stderr)
+        self.assertIn(b"unknown argument --pfd", r.stderr)
         r = citygov("build", "--help")
         self.assertEqual((r.returncode, r.stderr), (0, b""))
-        self.assertIn(b"--tresor", r.stdout)
+        self.assertIn(b"--pdf", r.stdout)
 
 
 class Commands(TestCase):

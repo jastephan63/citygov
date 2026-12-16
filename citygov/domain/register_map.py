@@ -41,7 +41,7 @@ The prefill rule (quick win 1, corrected 2026-10-05 by the party layer):
 prefill_korrigieren(forms, ang, std) sets the Einwohnerregister mark u.register on a
 unit when a quoted Einwohnerregister rule names its element for a natural person
 (level bestaetigt), and counts as «vorbefüllbar» (burden.prefillable, citygov_prefill.json
-vorbefuellbar, the flows) only the required points that carry the mark AND belong to
+vorbefuellbar) only the required points that carry the mark AND belong to
 the applicant (party role Gesuchsteller/in, entity natural person — the spouse's or a
 child's Angaben only once the canton confirms that relations can be delivered: not by
 default) AND are not «mehrdeutig» within that party AND ask for the register's
@@ -121,7 +121,7 @@ from citygov.domain import register_katalog as K
 # per Beilage. export_json must use these two constants so both say the same.
 MIN_ANGABE = 0.4
 MIN_BEILAGE = 5.0
-# the Einwohnerregister mark of export_json / export_llm / build_flows
+# the Einwohnerregister mark of export_json / export_llm
 REGISTER_STDS = ("eCH-0044", "eCH-0010", "eCH-0011", "eCH-0007", "eCH-0008")
 CONTAINER = {"document", "attachment", "comment"}
 TABELLEN = ("register_angabe", "register_dokument", "register_zugriff")
@@ -1139,9 +1139,8 @@ def ewr_marke(fm, d, u, ang, std):
 
 def prefill_punkte(fm, zeitregel=True):
     """The points of one exported Formular as citygov_prefill.json lists them — the
-    ONE rule: export_llm.py writes the file with it, prefill_korrigieren() counts
-    burden.prefillable with it and build_flows.py fills the guided Formulare by it
-    (flow_schluessel): every atomic point with an eCH element; einwohnerregister = the
+    ONE rule: export_llm.py writes the file with it and prefill_korrigieren() counts
+    burden.prefillable with it: every atomic point with an eCH element; einwohnerregister = the
     mark prefill_korrigieren put on the unit (a quoted Einwohnerregister rule names the
     element, subjekt natürliche Person); partei / partei_status = whose Angabe it is
     (party layer); zeitbezug = the label asks for a value of another time than the
@@ -1193,13 +1192,6 @@ def prefill_punkte(fm, zeitregel=True):
         p["vorbefuellbar"] = (p["einwohnerregister"] and p["partei_status"] == "gesuchsteller" and not p["mehrdeutig"]
                               and not p["zeitbezug"])
     return pts
-
-
-def flow_schluessel(fm):
-    """The keys the guided flow fills from (and saves to) the citizen's profile — the
-    vorbefuellbar points of prefill_punkte(), as «Feld» or «Feld›Teilfeld» -> element
-    («eCH-XXXX·element»). Only meaningful for a Formular with a flow."""
-    return {p["feld"]: f"{p['standard']}·{p['element']}" for p in prefill_punkte(fm) if p["vorbefuellbar"]}
 
 
 AUSGESCHLOSSEN = ("ohne_registerquelle", "andere_partei", "partei_offen", "mehrdeutig", "zeitbezug")
@@ -1583,11 +1575,11 @@ def export_register(conn, forms, themenkatalog=None, party=None):
                             "Dienststelle sie beziehen darf, ist offen — rechtlich zu klären.",
                 "themengruppe": "Summe über das Angebot der Themengruppe, keine Last einer einzelnen Person; "
                                 "Modellschätzung ohne Fallzahlen.",
-                "vorbefuellbar": "burden.prefillable zählt die Pflichtangaben, die citygov_prefill.json und die "
-                                 "geführten Formulare mit der Einwohnerregister-Marke vorbefüllen würden: Angaben der "
+                "vorbefuellbar": "burden.prefillable zählt die Pflichtangaben mit der Einwohnerregister-Marke, die "
+                                 "sich nach citygov_prefill.json vorbefüllen liessen: Angaben der "
                                  "einreichenden Person (Partei Gesuchsteller/in, natürliche Person), nicht mehrdeutig, "
-                                 "und nach dem heutigen Wert gefragt (Zeitregel; vorbefuellbar = true). Befüllt wird aus dem Profil der Person; der Bezug aus dem "
-                                 "Register selbst ist rechtlich offen. prefillable_bisher ist die frühere Zählung, "
+                                 "und nach dem heutigen Wert gefragt (Zeitregel; vorbefuellbar = true). Ob die Angabe aus dem "
+                                 "Register bezogen werden darf, ist rechtlich offen. prefillable_bisher ist die frühere Zählung, "
                                  "prefillable_ausgeschlossen nennt je Grund, was sie mehr zählte, prefillable_hinzu "
                                  "die Angaben, die erst eine zitierte Regel des Einwohnerregisters belegt.",
                 "beilagen": "Eine Beilage gilt als vom Register gehalten, wenn ihre Bezeichnung ein Dokument nennt, das "

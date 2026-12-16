@@ -1,0 +1,90 @@
+  /* the area «Angaben»: Alle Angaben, Bezeichnungen, Ohne eCH-Standard, Was Register schon wissen */
+  /* the text filter and the filter chips above a list */
+  .anbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 8px}
+  .anbar .todocats,#katw .todocats{margin:0}
+  .anq{flex:0 1 340px;min-width:220px;border:1px solid var(--line-strong);border-radius:8px;padding:8px 12px;font:inherit;
+    font-size:var(--fs-s);background:var(--card);color:var(--ink)}
+  .anhin{margin:6px 0;max-width:880px;font-size:var(--fs-s);line-height:1.5;color:var(--ink-soft)}
+  .anhin b{color:var(--ink)}
+  .ancount{margin:12px 0 8px;font-size:var(--fs-s);color:var(--ink-soft)}
+  .ancount b{color:var(--ink)}
+  .srcbtn.anmehr{font-family:inherit;cursor:pointer;margin:0 0 16px}
+  .anfold{margin:16px 0}
+  /* a table in a folded part keeps the padding of its card */
+  .anfold>.card.tscroll{padding:6px 10px}
+  /* a row of «Alle Angaben»: the name opens it; code and the usual name stand below in small print */
+  table.antab th:nth-child(1){width:34%}
+  table.antab th:nth-child(4){width:25%}
+  table.antab th:nth-child(5){width:17%}
+  table.antab tr[hidden]{display:none}
+  tr.katrow{cursor:pointer}
+  .anbtn{display:block;padding:0;border:0;background:none;font:inherit;font-size:var(--fs-m);font-weight:600;color:var(--ink);
+    text-align:left;cursor:pointer}
+  .anbtn,details.anz>summary{position:relative}
+  .anbtn::before,details.anz>summary::before{content:"›";position:absolute;left:-14px;color:var(--link);font-weight:700}
+  details.anz>summary::before{left:0}
+  table.antab td:first-child{padding-left:22px}
+  .anbtn[aria-expanded="true"]::before,details.anz[open]>summary::before{content:"⌄"}
+  tr.katrow:hover .anbtn{text-decoration:underline}
+  tr.katrow.offen td{border-bottom-color:transparent;background:var(--hover)}
+  .anmeist{display:block;font-size:var(--fs-s);color:var(--ink-soft)}
+  .ancode{display:block;font-family:var(--mono);font-size:var(--fs-xs);color:var(--ink-faint);overflow-wrap:anywhere}
+  .ansprung{margin:0;font-size:var(--fs-s);color:var(--ink-soft)}
+  table.antab .eshb{margin-left:0}
+  table.antab td>div+div{margin-top:4px}
+  table.antab tr.katforms td{padding:4px 22px 16px;background:var(--hover);font-size:var(--fs-s);line-height:1.5}
+  .anab{margin:12px 0 2px;font-size:var(--fs-s);line-height:1.5}
+  /* a list whose rows open: what it is on the left, its numbers in columns on the right */
+  .card.anlist{padding:6px 20px}
+  .anlist>*{border-top:1px solid var(--line-soft)}
+  .anlist>*:first-child{border-top:0}
+  details.anz>summary{display:flex;gap:4px 20px;align-items:baseline;padding:9px 0 9px 14px;cursor:pointer;list-style:none;
+    font-size:var(--fs-s);line-height:1.5}
+  details.anz>summary::-webkit-details-marker{display:none}
+  details.anz>summary:hover{background:var(--hover)}
+  .anl{flex:1;min-width:0;overflow-wrap:anywhere}
+  .anl>b{font-size:var(--fs-m);font-weight:600}
+  .ann{flex:none;width:140px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+  .ann b{color:var(--ink);font-weight:600}
+  .anwer,.anwo{display:block;font-size:var(--fs-xs);color:var(--ink-faint)}
+  .anb{padding:0 0 14px 14px}
+  .anlist .eshb{margin:0 6px 0 0}
+  h3.angrp{margin:0;padding:16px 0 4px;font-size:var(--fs-xs);font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-soft)}
+  h3.angrp>span{font-weight:400;letter-spacing:0;text-transform:none}
+  h3.angrp+details.anz{border-top:0}
+  .an1{padding:7px 0 7px 14px;font-size:var(--fs-s);line-height:1.5;overflow-wrap:anywhere}
+  .anunter>*{border-top:1px solid var(--line-soft)}
+  .anunter>*:first-child{border-top:0}
+  .anunter .an1,.anunter details.anz>summary{padding-top:5px;padding-bottom:5px}
+  /* Bezeichnungen: a card per Angabe, the proposed name as its heading */
+  .bghead h2.bgvor{margin:0}
+  .bghead .ancode{display:inline}
+  .bgwo{margin-left:auto;font-size:var(--fs-s)}
+  .bgart{flex:none;width:190px;font-size:var(--fs-s);color:var(--ink-soft)}
+  .bgls{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:5px;align-items:baseline}
+  .bgcard .bgl{font-size:var(--fs-s);overflow-wrap:anywhere}
+  .bgcard>details.anz{margin-top:8px;border-top:1px solid var(--line-soft)}
+  .bgcard>details.anz>summary{padding-bottom:0;color:var(--link);font-weight:600}
+  .bgcard>details.anz[open]>summary{padding-bottom:4px}
+  /* Ohne eCH-Standard: the three parts as cards that jump to their list */
+  .andrei .door .dz b{font-size:var(--fs-xxl);line-height:1.15;letter-spacing:-.5px}
+  .andrei .door .dt{font-size:var(--fs-m);font-weight:600}
+  .andrei .door .dn{font-size:var(--fs-s)}
+  @media (max-width:700px){
+    .anq{flex:1 1 100%}
+    table.antab tr.katrow{grid-template-columns:1fr 1fr}
+    table.antab td:nth-child(n+4){grid-column:1/-1}
+    tr.katrow.offen{border-bottom-color:transparent}
+    tr.katrow.offen td{background:none}
+    table.antab tr.katforms:not([hidden]){display:block;padding:0 0 12px}
+    table.antab tr.katforms td{padding:0;background:none}
+    details.anz>summary{flex-wrap:wrap}
+    .anl{flex:1 1 100%}
+    .ann{width:auto;text-align:left}
+    .ann:empty{display:none}
+    .anwo{display:inline;margin-left:4px;font-size:inherit}
+    .bgart{width:100%}
+    .bgls{flex:1 1 100%}
+    .bgwo{margin-left:0}
+    .card.anlist{padding:6px 14px}
+  }

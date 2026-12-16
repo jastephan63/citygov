@@ -2,8 +2,7 @@
 # Regenerate EVERY derived artefact from the source of truth (citygov.db).
 # GitHub Pages publishes the pushed result at https://jastephan63.github.io/citygov/
 #
-#   ./build.sh             everything except datentresor.db and the PDFs
-#   ./build.sh --tresor    additionally rebuild datentresor.db
+#   ./build.sh             everything except the PDFs
 #   ./build.sh --pdf       additionally write dossiers/*.pdf; a plain build before
 #                          committing drops the PDF column from dossiers/index.html
 #
@@ -28,6 +27,6 @@ set -euo pipefail
 cd "$(dirname "$0")"
 PY=python3
 if [[ -x .venv/bin/python3 ]]; then PY=.venv/bin/python3; fi
-# the words after «--» are read as this file always read them: only --tresor and
-# --pdf count, wherever they stand, and any other word is ignored
+# the words after «--» are read as this file always read them: only --pdf counts,
+# wherever it stands, and any other word is ignored
 exec "$PY" -m citygov build -- "$@"

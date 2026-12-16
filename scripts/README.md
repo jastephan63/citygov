@@ -32,24 +32,18 @@ in the official PDF.
 
 ```bash
 ./build.sh            # init_register → kennungen → rollen ableiten → export_json → theme --check
-                      # → build_flows → export_llm → export_ech_schema → build_dashboard (after the
+                      # → export_llm → export_ech_schema → build_dashboard (after the
                       # exports: the page «Datenmodell» shows the version every export was stamped with)
                       # → export_vertrag (contract check) → kennungen --pruefen → export_dossiers
                       # → build_index → validate_db → the tests (python3 -m unittest; a failing test fails the
                       # build) → check_pages (page check; skipped without Node or Chrome)
-./build.sh --tresor   # + build_datentresor right after rollen ableiten, before export_json reads the
-                      #   vault for the Bürgersicht (AES-256-GCM with the cryptography package, e.g. from
-                      #   .venv; without it a labelled demo cipher, recorded in the vault's meta table;
-                      #   the vault names every Angabe by its permanent identifier, so it needs
-                      #   kennungen.py first)
 ./build.sh --pdf      # + dossiers/*.pdf (needs Google Chrome in /Applications; local only, ignored by Git)
-python3 -m citygov build [--tresor] [--pdf]   # the same build: ./build.sh runs it; the steps and what each
+python3 -m citygov build [--pdf]   # the same build: ./build.sh runs it; the steps and what each
                       # one does are listed in citygov/cli.py (BUILD), python3 -m citygov list prints them
 ```
 
-The build reads nothing outside the repository: `build_flows.py` inlines
-`quellen/ch-geo.js` and stops when it is missing, and `export_json.py`,
-`export_llm.py`, `export_ech_schema.py` and `build_flows.py` refuse to write
+The build reads nothing outside the repository: `export_json.py`,
+`export_llm.py` and `export_ech_schema.py` refuse to write
 a text that names a local path (`common.assert_no_local_paths`).
 
 `export_json.py` also computes the data-model layers once, each from a module
@@ -77,7 +71,7 @@ trend history `verlauf`, which grows by one entry per build day) or a changed
 schema wording the patch; objects keyed by states or codes are maps (a state
 reaching zero is a moved count), every identifier key carries the pattern of
 its scheme, and a reviewed note in
-`quellen/exportvertrag_hinweise.json` (absent today) can raise it where a key
+`quellen/exportvertrag_hinweise.json` can raise it where a key
 kept its name but changed its meaning. `export_vertrag.py` checks all seven
 exports read-only at the end of the build.
 
@@ -98,7 +92,7 @@ of the Gestaltung's own invariants fails (`gestaltung_export.pruefen()`) or
 `verlauf.json` is unreadable — only a table that `schema.sql` declares and
 that is genuinely missing is skipped, loudly, and listed in
 `datenstand.uebersprungen`; `theme.py --check` stops on a colour pair below
-4.5:1 or a colour, size or font literal in one of the four page generators or
+4.5:1 or a colour, size or font literal in one of the three page generators or
 in their files under `citygov/present/assets/`;
 `export_json.py` also stops when a figure of the data-model layers does not
 add up (the corrected «vorbefüllbar» against its parts, the parties counted
@@ -127,8 +121,7 @@ stops with «ABBRUCH build_dashboard.py: exportvertrag.json fehlt oder ist nicht
 lesbar» (or «… nennt keinen Export») when the contract file is missing,
 unreadable or names no export. `export_dossiers.py` stops, writing nothing,
 when a Datenfeld of the export lacks `ech_state` / `basis_state`, and
-`export_llm.py` when no Datenfeld carries a `basis_state`; `build_flows.py` stops when `quellen/ch-geo.js` is missing or
-holds a «<» (it is inlined as script text and cannot be escaped). The page
+`export_llm.py` when no Datenfeld carries a `basis_state`. The page
 check at the end fails the build after every file has been written.
 
 ## The automatic page check
@@ -142,8 +135,8 @@ goes on; a Chrome that is found but does not start (a crash, a sandbox refusal
 in a container) is a finding — «Seitenprüfung fehlgeschlagen: …» names the
 cause and the build stops, because no page was checked. `CHROME_FLAGS=--no-sandbox`
 is the usual cure in a container; `CHECK_PAGES=skip` builds without the check
-on purpose and says so. A full run takes about 20 seconds (30 dashboard routes
-and 6 documents); `--only` one check is faster.
+on purpose and says so. A full run takes about 10 seconds (more than 30 dashboard
+routes, the old addresses and 6 documents); `--only` one check is faster.
 
 ```bash
 node scripts/check_pages.mjs                   # every check
@@ -156,10 +149,10 @@ node scripts/check_pages.mjs --breite 1024     # a window of 1024 px instead of 
 
 | Check | Fails when |
 |---|---|
-| `syntax` | an inline script of `dashboard.html` or `flows.html` does not parse, the inlined data is not valid JSON, or a `</script>` is missing (file cut off) |
-| `seiten` | a page of the dashboard or another document (`index.html`, `flows.html`, `404.html`, `dossiers/index.html`, the largest and the smallest dossier) does not start, shows too little text, «Unbekannte Seite» or an error message, writes an error to the console, asks another host for anything, shows a program word («undefined», «NaN», «[object Object]») in its text — not counted inside a verbatim quote marked `data-wortlaut` (the remarks of the measurement of a Formular, which may quote a placeholder found in the file) —, holds a data table (two rows or more) without any header cell `th`, folded or not, or the navigation offers a page that is not in the list |
+| `syntax` | an inline script of `dashboard.html` or `404.html` does not parse, the inlined data is not valid JSON, or a `</script>` is missing (file cut off) |
+| `seiten` | a page of the dashboard or another document (`index.html`,  `404.html`, `dossiers/index.html`, the largest and the smallest dossier) does not start, shows too little text, «Unbekannte Seite» or an error message, writes an error to the console, asks another host for anything, shows a program word («undefined», «NaN», «[object Object]») in its text — not counted inside a verbatim quote marked `data-wortlaut` (the remarks of the measurement of a Formular, which may quote a placeholder found in the file) —, holds a data table (two rows or more) without any header cell `th`, folded or not, the navigation offers a page that is not in the list, or an address of an earlier version (`ALTE_ADRESSEN`) does not lead to the page named there |
 | `summen` | the segments of a bar, the numbers of its legend and the total its card states do not agree; or the numbers (`.sumn`) of a list that states its total (`.sumbox`) do not add up to its one total (`.sumtot`), column by column where a table pairs them by `data-s` — the value lists, finding counts and the Dienststellen table of the Gestaltung (Abweichungen and Lücken apart) |
-| `kontrast` | a text colour has less than 4.5:1 against its background (3:1 for large text, WCAG 2.1 AA); measured on the pages marked `contrast: true`, in `flows.html` and in the largest dossier |
+| `kontrast` | a text colour has less than 4.5:1 against its background (3:1 for large text, WCAG 2.1 AA); measured on the pages marked `contrast: true` and in the largest dossier |
 | `links` | a link has no colour rule and is drawn in the browser's default blue |
 | `schrift` | visible text is smaller than 12 px (`sup`/`sub` excepted; text in an SVG counts at its drawn size) |
 | `groesse` | `dashboard.html` reaches 95 MiB — GitHub refuses files over 100 MB, so the push would fail; from 50 MiB GitHub only warns, which the check reports as information |
@@ -175,11 +168,11 @@ list that states its total belongs in a `.sumbox` so that the check adds it
 up (several columns of one table: each `.sumn` and its `.sumtot` carry the
 same `data-s`). For the Gestaltung the list holds `gestaltung` (colours
 measured, everything unfolded), the section address `gestaltung/all/grenzen`
-(the limits of the measurement, unfolded; colours measured) and the Formular
-view `fields/116/form-116~gest` with its panel «Gestaltung» open (colours
-measured, everything unfolded). For the data model it holds `datenmodell`
-and `onceonly` (both unfolded), the explorer at a law and at an article
-(`datenmodell/all/g-270`, `datenmodell/all/a-447`), one concept
+(how it was measured and the limits, unfolded; colours measured) and the Formular
+view `fields/115/form-116~gest` with its panel «Gestaltung» open (colours
+measured, everything unfolded). For the laws it holds one law and one article at their
+address (`recht/all/g-270`, `recht/all/a-447`). For the data model it holds `datenmodell`
+and `onceonly` (both unfolded), one concept
 (`datenmodell/all/k-vorname`), one register (`onceonly/all/r-einwohnerregister`
 — it draws the whole page, so it must not follow `onceonly` directly: the
 check compares each page with the one before), the Formular view
@@ -191,7 +184,7 @@ constants beside it. Chrome is looked up in the usual places;
 `CHROME=/path/to/chrome` overrides. Not seen by the check: text drawn by CSS
 (`::before`), text on a picture or gradient and the colours of text inside an
 SVG (both counted, see `--verbose`), and whatever appears only after a click
-(an opened explanation, the steps of a guided form).
+(an opened explanation).
 
 ## Load or refresh data (in this order)
 
@@ -392,12 +385,11 @@ python3 scripts/run_begriffe.py <review-dir>      # begriffe -> pruefart -> vors
                                                   # (<review-dir> holds begriffe/ pruefart/ vorschlag/
                                                   # konsistenz/ rolle2/ themen/)
 
-# 6. currency and flows
+# 6. currency
 python3 scripts/check_online.py <out> [--limit N] # is our copy still the current edition? (sh.ch)
 python3 scripts/load_currency.py <out> <dvsh-out> [--only-found]   # --only-found: CMS-only re-check, writes only
                                                   # «aktuell»/«aktualisiert», never downgrades a row
-python3 scripts/load_flows.py <flow-dir> ...      # guided flows, coverage-gated
-python3 scripts/fill_pdf.py <form_id> <answers.json>   # write flow answers into the official PDF
+python3 scripts/fill_pdf.py <form_id> <answers.json>   # no loader: writes given answers into a copy of the PDF
 
 # 7. law editions (Gesetzesstand) — loaders, not build steps; after the law chain of step 1 and
 # after load_field_legal.py / extract_quotes.py, whose article.last_checked and text_excerpt they read
@@ -453,7 +445,6 @@ python3 scripts/migrate_2026_11_27.py             # owner decision 2026-11-27: r
 python3 scripts/migrate_2026_11_27b.py            # owner decision 2026-11-27: only current Formulare and services stay
                                                   # (quellen/korrekturen/entfernt_2026-11-27.json); then
 python3 scripts/load_dokument_urteile.py          #   the older editions DVSH still offers (urteile_2026-11-27_vorgaenger.json)
-python3 scripts/load_flows.py quellen/korrekturen/ablauf_2026-11-27   # the flow of 363 rebuilt for 361
 python3 scripts/gesetz_stand.py                   #   the cited articles changed: refresh the law editions
 python3 scripts/migrate_2026_11_27c.py            # owner decision 2026-11-27: the six security-service Formulare re-judged
                                                   # (Polizeigesetz Art. 26 -> Art. 27/27a, PolV §§ 31a-32a; zitate_polg26_2026-11-27.json); then
@@ -528,6 +519,8 @@ python3 scripts/migrate_2026_12_14d.py [--trocken]   # basis_typ «artikel» for
                                                   # the pair 74/602; then extract_quotes.py, gesetz_stand.py,
                                                   # load_rechtsmittel.py as above, kennungen.py (once, with the committed
                                                   # list) and scan_gestaltung.py --only 74 602
+python3 scripts/migrate_2026_12_14e.py [--trocken]   # owner decision 2026-12-14: the guided forms go — the table formflow
+                                                  # is dropped, every other table stays as it is
 python3 scripts/migrate_2026_11_26.py             # form.dvsh_match: 19 texts named our service id after «DVSH» instead of
                                                   # the DVSH id (quellen/korrekturen/dvsh_match_ids_2026-11-26.json);
                                                   # dvsh_service.match_kind: 44 kinds a rerun had overwritten with «kept»
@@ -628,27 +621,41 @@ requirements.txt` ran there): `python3 -m citygov load` runs with the Python tha
 
 ## Adding a dashboard page
 
-The checklist above `drawView()` in `citygov/present/assets/dashboard/dashboard.js` names the
-places a new page is registered. That comment is inlined into `dashboard.html`, so its pointers
-that went out of date when the code moved into the package (the `<aside>` «HTML above», «the
-docstring of scripts/build_dashboard.py», `scripts/export_json.py`, `scripts/theme.py`) are
-corrected here until a step that may change the pages corrects them there. The places, with
-today's paths:
+The dashboard has four areas — Start, Formulare, Angaben, Recht — and «Über die Databank» in the
+footer. **One table names every page:** `BEREICHE` in `citygov/present/assets/dashboard/rahmen.js`.
+The bar at the top, the row of pages below it, the Start page and the footer are drawn from it. The
+checklist at the top of `router.js` is inlined into `dashboard.html`; it names the same places.
 
-1. **sidebar** — a `<button class="tab" data-tab="<name>">` in the `<aside>` of
-   `citygov/present/assets/dashboard/page.html`, with the question it answers as
-   `<span class="tabsub">`.
-2. **view function** — `function view<Name>()` in `dashboard.js`, starting with
+| File in `citygov/present/assets/dashboard/` | What it holds |
+|---|---|
+| `page.html`, `boot.js` | the template with the markers, and the guard that says in words why a page did not start |
+| `kern.js` | state, address, where a page opens (`placeAfterRender`), badges, number format |
+| `rahmen.js` | `BEREICHE`, the addresses of removed pages (`UMLEITUNG`), the filters of the Formulare list in the address (`listLink`, `fehltLink`, `themaLink`), the legend (`TONEX`) |
+| `bausteine.js` | what several pages use: `pageHead`, `goLink`, `formLink`, `kontaktHtml`, the glossary (`GLOSSAR`, `term`), shared parts of the data model |
+| `erklaerungen.js`, `suche.js`, `router.js` | explanations by click and keyboard · the search · `VIEWS`, `render()`, the checklist |
+| `start.js` | Start |
+| `formulare.js`, `service.js`, `gestaltung.js`, `quellen.js` | Formulare: the list, one service with its Formulare, the Gestaltung, the states of DVSH, SHEP and the live portal |
+| `angaben.js`, `register.js` | Angaben: Alle Angaben, Bezeichnungen, Ohne eCH-Standard · Was Register schon wissen |
+| `recht.js` | Recht: Gesetze und Artikel, Umgang mit Daten, Zweck, Empfänger, Fristen (`#register`), Datenfluss |
+| `ueber.js`, `abgleich.js`, `datenmodell.js` | Über die Databank: Methode und Quellen, Abgleich, Datenmodell |
+| `dashboard.css` + `rahmen.css`, `formulare.css`, `service.css`, `angaben.css`, `recht.css`, `ueber.css` | the shared styles, then one file per area — a style only one area uses goes into that file |
+
+The places a new page is registered:
+
+1. **navigation** — one line in `BEREICHE`: `[tab, name, what a reader finds there]`.
+2. **view function** — `function view<Name>()` in the file of its area, starting with
    `pageHead(title, one sentence, was, quelle, lesen)` (one visible sentence, the rest folded); a
    wide table inside `<div class="tscroll">`; handlers set through `.onclick`; a contact through
    `kontaktHtml()`; a new term through `GLOSSAR` + `term()`; no scroll call
    (`placeAfterRender`).
-3. **render dispatch** — one line in `drawView()`; the name in `NO_SUB` when the page reads no
-   sub-segment, in `DEFAULT_SUB` when its default filter has a name, in `pageKey()` when a
-   sub-segment opens a page of its own.
-4. **search index** — its entries in `searchIndex()` (type, label, key, go) and the type in
-   the `order` list of `viewSearch()`.
-5. **legend** — what the four tones mark on the page: `TONEX` in `renderLegend()`.
+3. **dispatch** — one line in `VIEWS` (`router.js`); the name in `NO_SUB` when the page reads no
+   sub-segment, in `DEFAULT_SUB` (`kern.js`) when its default has a name, in `pageKey()` when a
+   sub-segment opens a page of its own. A filter or an opened part puts itself into the address
+   with `setSub()`.
+4. **search index** — the page itself is found by its name and description in `BEREICHE`, and by
+   further words (a former name) in `SEITE_WORT`; what it lists goes into `searchIndex()` (type,
+   label, key, go), the type into `SUCH_GRUPPEN` (`suche.js`).
+5. **legend** — what the four tones mark on the page: `TONEX` in `renderLegend()` (`rahmen.js`).
 6. **page check** — its route in `PAGES` of `scripts/check_pages.mjs` (`contrast: true`,
    `open: true`; a list that states its total in a `.sumbox`, see «The automatic page check»).
 7. **documents** — the list of views in the docstring of `citygov/present/build_dashboard.py`.
@@ -660,11 +667,19 @@ today's paths:
    `exportvertrag.json` — commit both with the page. Colours and text sizes come from
    `citygov/core/theme.py` only.
 
-What catches a missing step: the page check fails when the sidebar offers a page that `PAGES`
-lacks (steps 1 and 6), and on a listed page that does not draw — «Unbekannte Seite», or less
-than `MIN_TEXT` (400) characters of text — (step 3); `build_dashboard.py` stops on a key of
-`REQUIRED` the export lacks, and `export_json.py` on a sum that does not add up (step 8). Nothing
-catches a missing step 4, 5 or 7.
+**A page that goes** keeps its address: one line in `UMLEITUNG` (`rahmen.js`) leads it to the page
+that now answers the question, and one line in `ALTE_ADRESSEN` of `scripts/check_pages.mjs` proves
+it. Printed briefings, dossiers and e-mails carry these addresses.
+
+A new file of the page is inlined by a `%%FILE:<name>%%` marker in `page.html`: scripts in the order
+they need each other (`kern.js` first, `router.js` last, because it starts the page), styles after
+`dashboard.css`.
+
+What catches a missing step: the page check fails when the navigation offers a page that `PAGES`
+lacks (steps 1 and 6), on an old address that does not lead where `ALTE_ADRESSEN` says, and on a
+listed page that does not draw — «Unbekannte Seite», or less than `MIN_TEXT` (400) characters of
+text — (step 3); `build_dashboard.py` stops on a key of `REQUIRED` the export lacks, and
+`export_json.py` on a sum that does not add up (step 8). Nothing catches a missing step 4, 5 or 7.
 
 The quick loop while editing the page code, from the repository root (it rewrites
 `dashboard.html` from the current `data_export.json`; run `./build.sh` before committing):
@@ -672,7 +687,7 @@ The quick loop while editing the page code, from the repository root (it rewrite
 ```bash
 python3 -m citygov load build_dashboard   # dashboard.html, a few seconds
 python3 -m citygov load theme --check     # no colour, size or font literal left
-python3 -m citygov check-pages            # the page check, about 20 seconds (--only <check>)
+python3 -m citygov check-pages            # the page check, about 10 seconds (--only <check>)
 ```
 
 ## Conventions
@@ -689,7 +704,7 @@ be broken, so the gate `validate_db.py` checks what it can):
 7. **eSH never shadows eCH**: a draft code sits only on a unit eCH does not cover.
 8. **Gaps are gaps**: «not researched» never reads as «proven»; «assessed and open» is a different state from «never assessed» (basis_typ, rechtsmittel_status).
 9. **Generated files are never edited**; `citygov.db` changes only through loaders (staging → validate → swap) and `./build.sh` rebuilds everything from it.
-10. **One computation per figure**: labels, Handlungsbedarf, the «same datum» key, the eCH and legal-basis state of every data point, texts, the Datenstand, the verdicts of the Gestaltung, the party of every data point, the change-impact index, the register map, the «vorbefüllbar» rule with its time rule and the concepts are computed once (`labels.py`, `export_json.py`, `gestaltung_export.py`, `rollen.py`, `wirkung.py`, `register_map.py`, `konzepte.py` — `citygov_prefill.json` and burden.prefillable share `register_map.prefill_punkte`) and read by every surface; the look of every page (fonts, colours, tones, symbols, text sizes) is defined once in `theme.py`.
+10. **One computation per figure**: labels, the open points, the «same datum» key, the eCH and legal-basis state of every data point, texts, the Datenstand, the verdicts of the Gestaltung, the party of every data point, the change-impact index, the register map, the «vorbefüllbar» rule with its time rule and the concepts are computed once (`labels.py`, `export_json.py`, `gestaltung_export.py`, `rollen.py`, `wirkung.py`, `register_map.py`, `konzepte.py` — `citygov_prefill.json` and burden.prefillable share `register_map.prefill_punkte`) and read by every surface; the look of every page (fonts, colours, tones, symbols, text sizes) is defined once in `theme.py`.
 
 **Kinds of gate.** The word names four contracts:
 - *Integrity gates* — `validate_db.py` and the data-model gates it runs: `gate(conn)` returns a
@@ -721,29 +736,27 @@ The code lives in the package `citygov/` at the repository root, in six layers
 | `citygov/checks/` | `validate_db`, `registry` (the gates the higher layers add) |
 | `citygov/domain/` | `rollen`, `parteiwoerter`, `register_katalog`, `register_map`, `wirkung`, `konzepte`, `gesetz_stand`, `gesetz_titel`, `rechtsmittel`, `wortwahl`, `gestaltung_export`, `gestaltung_text`, `gestaltung_pdf`, `gestaltung_office`, `gates` (the data-model gates `validate_db` runs) |
 | `citygov/load/` | every `load_*`, `ingest_*`, `init_*`, `migrate_*` and `apply_*`, `run_begriffe`, `scan_documents`, `scan_gestaltung`, `sweep_ech_xsd`, `build_similarity`, `consolidate_services`, `link_dvsh_eforms`, `propagate_ech_names`, `check_gesetz_stand`, `check_online`, `fetch_rechtsbuch`, `build_gesetze_index`, `extract_law`, `extract_quotes`, `classify`, `commit_proposal`, `auto_draft`, and the command lines `kennungen_cli`, `gesetz_stand_cli` — every loader except three whose write side still shares its module with its gate and its export logic and so lives in domain: `rollen` (`ableiten`, `laden`), `register_katalog` (writes the register tables; `--abrufen` fetches) and the writing run of `register_map` (`main_laden`) |
-| `citygov/export/` | `export_json`, `export_llm`, `export_ech_schema`, `export_vertrag`, `build_datentresor`, `backfill_verlauf`, and the command lines `konzepte_cli`, `gestaltung_export_cli`, `register_map_cli` |
-| `citygov/present/` | `build_dashboard`, `leitfaden`, `build_flows`, `export_dossiers`, `build_index`, `fill_pdf`, and `assets/` (below) |
+| `citygov/export/` | `export_json`, `export_llm`, `export_ech_schema`, `export_vertrag`, `backfill_verlauf`, and the command lines `konzepte_cli`, `gestaltung_export_cli`, `register_map_cli` |
+| `citygov/present/` | `build_dashboard`, `leitfaden`, `export_dossiers`, `build_index`, `fill_pdf`, and `assets/` (below) |
 
 What a page is made of besides its data is a set of real files under `citygov/present/assets/<page>/`,
 read at build time and inlined, so every page stays one file: `dashboard/` (`page.html`, the
-template with the page's markers; `dashboard.css`; `dashboard.js`, the app; `boot.js`, the start-up
-guard), `flows/` (`page.html`, `flows.css`, `flows.js`), `dossiers/` (`dossiers.css`) and `index/`
+template with the page's markers, the scripts and the styles of its areas — the table in «Adding a
+dashboard page»), `dossiers/` (`dossiers.css`) and `index/`
 (`start.html` for `index.html` and `notfound.html` for `404.html`, filled at their `%%NAME%%`
 markers). A template is never named like the page it becomes: `.gitattributes` marks `dashboard.html`,
-`flows.html`, `index.html` and `404.html` as generated at any depth, and these files are written by
+`index.html` and `404.html` as generated at any depth, and these files are written by
 hand. In a template, `%%FILE:<name>%%` stands for the file of that name next to it
 (`citygov.present.template()`); a page receives the text of these files unchanged (every line end
 read as LF, also from a CRLF checkout), so editing the CSS or the JavaScript means editing these
-files. Each is a plain text file that ends with one line end; the two page edges that differ are set
-by their generator (`build_flows.py` drops the final line end, `flows.html` ends at `</html>`;
-`export_dossiers.py` puts an empty line before `dossiers.css`). `theme.py --check` reads them along
+files. Each is a plain text file that ends with one line end; the one page edge that differs is set
+by its generator (`export_dossiers.py` puts an empty line before `dossiers.css`). `theme.py --check` reads them along
 with the generators. These files are edited by hand: the banner a built page opens with
 («<!-- GENERATED by scripts/<generator>.py … — do not edit …») is about the page and is written by
 its generator, never by a template. Their text, comments included, reaches the built page
-unchanged, so correcting a comment changes the page: the out-of-date pointers in the checklist of
-`dashboard.js` are corrected in «Adding a dashboard page» until a step that may change the pages
-corrects them there. `tests/test_assets.py` holds the byte rules (UTF-8 without a byte order mark,
-no CR, one final line end, no blank first line), `template()` and `fill()`.
+unchanged, so correcting a comment changes the page. `tests/test_assets.py` holds the byte rules
+(UTF-8 without a byte order mark, no CR, one final line end, no blank first line), `template()` and
+`fill()`.
 
 A code comment or a docstring that names `scripts/<name>.py` as the place of some code means the
 module `citygov/<layer>/<name>.py` (`python3 -m citygov list` shows the layer); as a command,
@@ -792,7 +805,7 @@ export that stops on a failed layer (`export_json.py`, `export_llm.py`) now ends
 `citygov.core.common.LayerError: …` instead of `common.LayerError: …`.
 
 One entry point starts every command (`citygov/__main__.py`, `citygov/cli.py`; from the
-repository root, no install): `python3 -m citygov build [--tresor] [--pdf]` (the build,
+repository root, no install): `python3 -m citygov build [--pdf]` (the build,
 which `./build.sh` runs), `validate [db]`, `load <name> [args …]` (exactly
 `python3 scripts/<name>.py [args …]`, for every name of the table below), `list` (every
 command with the first sentence of its docstring, by layer, and the build steps),
@@ -820,7 +833,7 @@ data and on a tampered copy (`validate_db` family by family, `export_json._summe
 `konzepte`, `wirkung`, `gestaltung_export`, `gestaltung_text`, `gestaltung_office`,
 `gestaltung_pdf`), the registry of the data-model gates (every `registry.add()` in
 `citygov/domain/gates.py`, and a fresh interpreter finds exactly the gates of `REGISTERED`),
-that the export reads the vault and the trend notes from the repository root, the wrappers
+that the export reads the trend notes from the repository root, the wrappers
 (one template; each resolves to its module, runs it as `__main__` with the arguments untouched,
 and an import gets the module; every wrapper a loader starts as a subprocess exists),
 the two law readers on the line sequences of their known traps (`ingest_laws.articles_text`,
@@ -835,30 +848,28 @@ copy, so no test writes the shared database.
 
 | Script | Purpose |
 |---|---|
-| `common.py` | Paths (the environment variables `CITYGOV_DB` and `CITYGOV_SCHEMA` move only the database and its schema, `DB_PATH` and `SCHEMA_PATH`, to a private copy — enough to develop or test a loader without touching the shared database. Every other path stays at the repository root: `data_export.json`, `dashboard.html` and `logs/` here, `verlauf.json` (`kennzahlen.py`), `schema/` and `exportvertrag.json` (`export_vertrag.py`), the `citygov_*` exports, `flows.html` and `dossiers/`, so an exporter run against a private database still overwrites the shared generated files. The inputs stay there too: `export_json.py` reads `quellen/verlauf_bemerkungen.json` and `datentresor.db` (the vault `build_datentresor.py` writes) from the repository root, never from the folder of `CITYGOV_DB` (until 2026-10-07 it looked for them next to the database file, so a private copy elsewhere lost the trend notes and the Bürgersicht without a warning). A private database without the identifier table, or with an older one, fails the identifier gate against the published `data_export.json` unless `CITYGOV_EXPORTE`, read by `kennungen.py`, names a folder of other published files, e.g. an empty one), `connect()`, the shared normalisations (`norm_ascii`, `norm_label`, and `klartext()`, the display form `apply_wortwahl.py` compares against), `pl()`, the local-path guard `assert_no_local_paths()` the exporters run on their output, and `size_txt()` / `net_size_txt()` (the page sizes the dashboard and the start page state) |
-| `labels.py` | German labels for every enumerated value, the four status tones (who acts next), the priority tiers and the words of the contact line (`KONTAKT`: «Kontakt (laut DVSH)», «Tel.», «E-Mail», «nicht hinterlegt») — the single source for dashboard, guided forms, dossiers and exports |
-| `theme.py` | The shared look: fonts (system fonts only), colours, the four tones with their tints and symbols, the eSH violet, the six text sizes (12–28 px on screen, 9–20 pt on paper). The four page generators write their `:root` block from it (`css_root()`) and use only `var(--…)`; `python3 scripts/theme.py` prints tokens, contrast table and findings, `--check` (a step of `./build.sh`) exits 1 on a text colour below 4.5:1 on one of its backgrounds, on a colour, size or font literal left in a generator or in its files under `citygov/present/assets/` — a hex, `rgb()`/`hsl()` or named colour (also `%23…` in a data URI and `el.style.color=`), a font size in px/pt/em/rem/% (also `el.style.fontSize=`), a font family — (a literal kept on purpose carries `theme:keep` and its reason in the same line) or on tone names that differ from `labels.TON` |
+| `common.py` | Paths (the environment variables `CITYGOV_DB` and `CITYGOV_SCHEMA` move only the database and its schema, `DB_PATH` and `SCHEMA_PATH`, to a private copy — enough to develop or test a loader without touching the shared database. Every other path stays at the repository root: `data_export.json`, `dashboard.html` and `logs/` here, `verlauf.json` (`kennzahlen.py`), `schema/` and `exportvertrag.json` (`export_vertrag.py`), the `citygov_*` exports and `dossiers/`, so an exporter run against a private database still overwrites the shared generated files. The inputs stay there too: `export_json.py` reads `quellen/verlauf_bemerkungen.json`  from the repository root, never from the folder of `CITYGOV_DB` (until 2026-10-07 it looked for it next to the database file, so a private copy elsewhere lost the trend notes without a warning). A private database without the identifier table, or with an older one, fails the identifier gate against the published `data_export.json` unless `CITYGOV_EXPORTE`, read by `kennungen.py`, names a folder of other published files, e.g. an empty one), `connect()`, the shared normalisations (`norm_ascii`, `norm_label`, and `klartext()`, the display form `apply_wortwahl.py` compares against), `pl()`, the local-path guard `assert_no_local_paths()` the exporters run on their output, and `size_txt()` / `net_size_txt()` (the page sizes the dashboard and the start page state) |
+| `labels.py` | German labels for every enumerated value, the four status tones (who acts next), the priority tiers and the words of the contact line (`KONTAKT`: «Kontakt (laut DVSH)», «Tel.», «E-Mail», «nicht hinterlegt») — the single source for dashboard, dossiers and exports |
+| `theme.py` | The shared look: fonts (system fonts only), colours, the four tones with their tints and symbols, the eSH violet, the six text sizes (12–28 px on screen, 9–20 pt on paper). The three page generators write their `:root` block from it (`css_root()`) and use only `var(--…)`; `python3 scripts/theme.py` prints tokens, contrast table and findings, `--check` (a step of `./build.sh`) exits 1 on a text colour below 4.5:1 on one of its backgrounds, on a colour, size or font literal left in a generator or in its files under `citygov/present/assets/` — a hex, `rgb()`/`hsl()` or named colour (also `%23…` in a data URI and `el.style.color=`), a font size in px/pt/em/rem/% (also `el.style.fontSize=`), a font family — (a literal kept on purpose carries `theme:keep` and its reason in the same line) or on tone names that differ from `labels.TON` |
 | `validate_db.py` | Integrity gate every loader runs on its staging copy (FKs, vocabularies, cross-layer invariants, schema.sql coverage of tables, columns and indices, every `form.source_file` an existing file under `formulare/` with a matching `file_type`, every `form_gestaltung` row measured on the current file and equal to its own profile) and the gates of the data-model layers — each `pruefen()` lives in the module of its layer (core for the identifiers, domain for the others), never in `load/`, and the loader imports it from there (as `load/load_gesetz_titel.py` imports `domain/gesetz_titel.py`): `kennungen.pruefen`, `rollen.pruefen`, `gesetz_stand.pruefen`, `register_map.pruefen` (each skipped while its tables are absent; importing them loads no network code and no pypdf), `konzepte.datei_pruefen` (the curated concept file) and `gesetz_titel.pruefen` (the title corrections of `load_gesetz_titel.py` pending or applied, and no law title with the edition line or the footnote marker «*»); since the layer split they run from `citygov/domain/gates.py` (`datenmodell_gates`) through `citygov.checks.registry`, and a new gate is registered there and nowhere else (see «Adding a loader, a gate or a command») |
 | `kennungen.py` | Permanent identifiers («Kennungen») for every service, Formular, Datenfeld, Teilfeld, canonical Angabe, law, article and handling rule, in a neutral scheme (`sh:formular:<slug>:feld:<n>:teil:<m>`, `sh:angabe:<eCH-code>:<element>[:<context>]`, `sh:gesetz:sr-<SR>:art-<no>` …; the base address for resolvable URIs is the one constant `BASIS_URI` in `citygov/core/kennungen.py`, an owner decision). Minted once from the natural key, never changed, reused or re-pointed; a renamed field or part keeps its identifier only on evidence a deleted and re-inserted row cannot fake (the same eCH element or eSH key at the same place, or for a field without one the same definition; never the row id), a gone object becomes «entfallen», «abgelöst durch» only from the reviewed `quellen/kennung_abloesungen.json`. The table `kennung` guards itself with triggers, and the registry itself is guarded: no minting into a missing or empty table without `--erstausgabe`, and `pruefen()` reports every identifier the published `data_export.json` carries that the table lacks. Every identifier that is no longer active is published with status, date, reason and successor (`kennungen` in `data_export.json`, `meta.kennungen` in `citygov_llm.json`). A step of `./build.sh` right after `init_register.py` (which renumbers `canonical_attribute`), `--pruefen` again at its end; `pruefen()` for `validate_db.py`, `anreichern()` for the exporters, `aufloesen()` the resolver |
 | `export_vertrag.py` | The contract of the seven published exports: the hook `fertigstellen()` (identifiers via `kennungen.anreichern`, then the version stamp) that `export_json.py`, `export_llm.py` and `export_ech_schema.py` call per file, `Vertrag.festschreiben()` (writes `schema/<export>.schema.json` and `exportvertrag.json` only when the structure or a count changed; deterministic), and the read-only check `python3 scripts/export_vertrag.py` at the end of `./build.sh` (version, schema checksum, the file against its schema, the recorded counts) |
 | `check_pages.mjs` | The automatic page check at the end of `./build.sh`: opens the built pages in a headless Chrome and fails with one message per finding (see «The automatic page check») |
 | `init_db.py` | Create an empty database from `schema.sql` |
-| `export_json.py` | `data_export.json` — one computation of every derived figure (divergences, Handlungsbedarf with tier and tone, the `ech_state` and `basis_state` of every data point, Dienststellen summaries, headline figures, Lebenslagen, labels, Datenstand); also writes today's snapshot to `verlauf.json`. Both files are written only after every gate passed: it stops with «ABBRUCH … nichts geschrieben» when a layer fails, a sum does not add up (`_summen_pruefen`: every figure with parts sums to its total, each Dienststelle adds up and all together equal the canton), `verlauf.json` is unreadable or a naming or basis text says «Datum» without a verdict (see `apply_wortwahl.py`). It also runs the comparison of the Gestaltung (`gestaltung_export.py`: `forms[].gestaltung` and the overview `gestaltung`), whose figures stay out of the headline figures, the open points and the Handlungsbedarf; `_summen_pruefen` checks that its Formulare per Dienststelle and its number of Formulare are those of `dienststellen_uebersicht` and `forms`. The data-model layers (parties, change impact, register map and «vorbefüllbar», concepts, identifiers) and the figures of the two pages (`_datenmodell`, with the audit sample counted by `_stichprobe`) are computed here as well, see above; none of them enters the headline figures, the Handlungsbedarf or the data-standard figures of a Dienststelle — the corrected «vorbefüllbar» count (`burden.prefillable`) only replaces the former count wherever that was shown |
+| `export_json.py` | `data_export.json` — one computation of every derived figure (divergences, the open points with tier and tone, the `ech_state` and `basis_state` of every data point, Dienststellen summaries, headline figures, the Themen of eCH-0049, labels, Datenstand); also writes today's snapshot to `verlauf.json`. Both files are written only after every gate passed: it stops with «ABBRUCH … nichts geschrieben» when a layer fails, a sum does not add up (`_summen_pruefen`: every figure with parts sums to its total, each Dienststelle adds up and all together equal the canton), `verlauf.json` is unreadable or a naming or basis text says «Datum» without a verdict (see `apply_wortwahl.py`). It also runs the comparison of the Gestaltung (`gestaltung_export.py`: `forms[].gestaltung` and the overview `gestaltung`), whose figures stay out of the headline figures and the open points; `_summen_pruefen` checks that its Formulare per Dienststelle and its number of Formulare are those of `dienststellen_uebersicht` and `forms`. The data-model layers (parties, change impact, register map and «vorbefüllbar», concepts, identifiers) and the figures of the two pages (`_datenmodell`, with the audit sample counted by `_stichprobe`) are computed here as well, see above; none of them enters the headline figures, the open points or the data-standard figures of a Dienststelle — the corrected «vorbefüllbar» count (`burden.prefillable`) only replaces the former count wherever that was shown |
 | `kennzahlen.py` | The one definition of the key figures over time (works on a `citygov.db` of any vintage) and the `verlauf.json` reader/writer |
 | `backfill_verlauf.py` | One-off: reconstructs past snapshots from the Git history of `citygov.db` (idempotent; a live build's entry of the same day wins) |
-| `build_dashboard.py` | `dashboard.html` from `data_export.json` (+ `leitfaden.py`): the page reads every figure and state from the export and computes none itself; it stops on an older export (see «Rebuild every generated surface»). One contact form on every page (`kontaktHtml`), a glossary on «Methode & Quellen» whose terms are explained on the headline cards, shares with one decimal everywhere, Back/Forward return to the remembered place; the checklist above `drawView()` names the seven places a new page must be registered (the page code is in `citygov/present/assets/dashboard/`; «Adding a dashboard page» repeats them with today's file paths and adds the data). The page «Gestaltung der Formulare» (`#gestaltung`, with shareable section addresses `#gestaltung/all/<gruppe>`, `m-<merkmal>`, `e-<merkmal>`, `kanton`, `dienststellen`, `grenzen`), the panel «Gestaltung» of each Formular and the section in the Dienststelle brief draw only what `gestaltung_export.py` computed, with the layer's own tone texts. The sidebar group «Datenmodell & Once-Only» holds the pages «Datenmodell» (`#datenmodell`, sections `parteien`, `konzepte`, `kennungen`, `gesetzesstand`, `wirkung`, a concept `k-<code>`, the change-impact explorer at a law `g-<law id>` or an article `a-<article id>`) and «Was Register schon wissen» (`#onceonly`, sections `register`, `g-<group>`, `r-<register>`, `beilagen`, `zeit`, `offen`); each Formular has the panels «Parteien» and «Was Register schon wissen» (and «Eine Angabe — ein Element» where it deviates), each Dienststelle brief a section «Datenmodell und Register», every law and article its edition chip and a link to the explorer — all drawn from `datenmodell`, `parteien`, `konzepte`, `kennungen`, `wirkung`, `register` and `vorbefuellung` of the export. It runs after the exports, because the page shows the version `exportvertrag.json` records for each |
-| `leitfaden.py` | The plain-German guide; the build refuses if a bullet cites a rule not in the databank |
-| `build_flows.py` | `flows.html`, the guided questionnaires; inlines `quellen/ch-geo.js` for the place, postcode and country autocomplete and stops when it is missing or holds a «<». Keyboard-operable throughout (form picker, answer cards, suggestion lists, help drawer); answers stay in the reader's browser (localStorage keys `ff_profil` and `ff_draft_<form id>`), the page says so and offers «Profil und Entwürfe löschen» — a new storage key must be added to `storeKeys()` in `citygov/present/assets/flows/flows.js`; a step that throws shows a message instead of a blank screen |
+| `build_dashboard.py` | `dashboard.html` from `data_export.json` (+ `leitfaden.py`): the page reads every figure and state from the export and computes none itself; it stops on an older export (see «Rebuild every generated surface»). One contact form on every page (`kontaktHtml`), a glossary on «Methode und Quellen» whose terms are explained where they are used, shares with one decimal everywhere, Back/Forward return to the remembered place; the pages, their files and the places a new page is registered: «Adding a dashboard page». The page «Gestaltung im Vergleich» (`#gestaltung`, with shareable section addresses `#gestaltung/all/<gruppe>`, `m-<merkmal>`, `e-<merkmal>`, `kanton`, `dienststellen`, `grenzen`), and the panel «Gestaltung» of each Formular draw only what `gestaltung_export.py` computed, with the layer's own tone texts. The layers of the data model are drawn on «Datenmodell» (`#datenmodell`, sections `parteien`, `konzepte`, `kennungen`, `exporte`, a role `r-<code>`, a concept `k-<code>`), on «Gesetze und Artikel» (`#recht`: the edition of a law and what a change of it concerns, at a law `g-<law id>` or an article `a-<article id>`) and on «Was Register schon wissen» (`#onceonly`, sections `register`, `g-<group>`, `r-<register>`, `beilagen`, `zeit`, `offen`); each Formular has the panels «Parteien» and «Was Register schon wissen» (and «Eine Angabe — ein Element» where it deviates), every law and article its edition chip and a link to `#recht` — all drawn from `datenmodell`, `parteien`, `konzepte`, `kennungen`, `wirkung`, `register` and `vorbefuellung` of the export. It runs after the exports, because the page shows the version `exportvertrag.json` records for each |
+| `leitfaden.py` | The rules in plain German (`#rules`, «Umgang mit Daten»); the build refuses if a bullet cites a rule not in the databank |
 | `export_llm.py` | `citygov_llm.json` and the `citygov_*.jsonl/json` exports |
 | `export_ech_schema.py` | `citygov_ech_schemas.json` — one eCH-shaped exchange schema per Formular |
 | `rollen.py` | Parteien und Rollen — whose Angabe each data point is. The controlled role list (26 roles, «Vorschlag», each grounded in the free-text role strings of the naming layer, the Lebenslagen party words and the labels), the parties of every Formular and the assignment of every data point (Teilfeld, or Datenfeld without parts) to exactly one party or to «unklar» with a reason. Stage B1 (`ableiten`, standard library, a step of `./build.sh` after `kennungen.py`) settles what the begriff role, party words in labels and sections and the subjekt settle; stage B2 (`vorbereiten`, `laden`) loads judged verdicts per Formular through proof gates (role from the list, every point exactly once, every quote found in the Formular text, entity type equal to the field's subjekt) and second reviews (`panel_review` kind `partei`). `pruefen()` is the gate validate_db calls; `parteien_anhaengen()` the hook export_json calls |
 | `konzepte.py` | The concept layer («Eine Angabe — ein Element»), computed once inside `export_json.py` (standard library only): reads the reviewed `quellen/konzepte.json` (which eCH elements name the same real-world Angabe — Vorname, Strasse, AHV-Nummer …), admits a member only when its data type and its term from the naming layer fit, and per concept × party role (with the kind of the party) names the element at least two thirds of at least 10 data points use as «Vorschlag», otherwise «der Kanton legt fest»; lists the Formulare that use another element and stamps `forms[].konzepte` (the panel «Eine Angabe — ein Element» of the Formular-Ansicht). `pruefen()` checks every count and every deviation against the cells and stops the export when one fails; `datei_pruefen()` is the structural check `validate_db.py` runs; `python3 scripts/konzepte.py` prints the table, `--selbsttest` makes every invariant fire on tampered copies. Not in the headline figures or the Handlungsbedarf (owner decision later) |
 | `load_gesetz_titel.py` | Loader for the law titles of 2026-10-05: `--lesen` (pypdf) reads the title block of the PDF each cantonal law's articles were read from (`gesetz_stand.datei`, same SHA-256) and writes `quellen/korrekturen/gesetz_titel_2026-10-05.json` for every title that broke off mid-title, carried the footnote marker «*» or the line «Vom … (Stand …)», and every short title that was the first 40 characters of the title or only «Gesetz»; without `--lesen` it applies that file (standard library, staging → validate → swap, «unverändert» once applied). Its `pruefen()` is part of `validate_db.py`. Not a build step |
 | `wirkung.py` | The change-impact index, computed once inside `export_json.py` (standard library only): per law and per article the citations, Datenfelder, data points (atomic units), Formulare, services and Dienststellen that cite it, other places that rest on the article (data rules, remedies, disclosures, outcomes), the edition read (`gesetz_stand`) and the latest currency check (`gesetz_stand_pruefung`), and the union of everything that cites a law with a newer edition. `pruefen()` checks every count against the databank and the export's Dienststellen and units and stops the export when one fails; `python3 scripts/wirkung.py` prints the overview, `--gesetz`, `--artikel`, `--json`, `--selbsttest` makes every invariant fire on tampered copies |
-| `register_katalog.py` / `register_map.py` | Once-only through registers («Was der Kanton schon weiss»). `register_katalog.py` holds the catalogue of 18 Swiss registers and official information systems; every holder, content, key and eCH link is a verbatim quote from a source it fetched read-only (Fedlex filestore, the Rechtsbuch interface, agency pages, ech.ch) and stored as a text snapshot under `quellen/register/`; the gate refuses a claim whose quote is not in its snapshot. `register_map.py` maps canonical Angaben (eCH element by id, or eSH key) × entity type to registers, quoted from the register's content source (an element that identifies its party — UID, EGID, E-GRID, Stammnummer, chip number — confirms by itself; a name, an address or a legal form only with a judged subjekt; a rule may demand or exclude a context: the dog database only for a dog, the GWR not for the heating or the areas a permit applies for, the IVZ no ships), names the documents a register issues (term in the quote), records ingested access articles as «kandidat» or «schranke» (never «erlaubt»; an article not yet ingested waits and is reported), and holds `pruefen()` (called by `validate_db.py`; it ends with `zeit_pruefen()`: every pattern of the time rule compiles, every exception element is named by a quoted Einwohnerregister rule, the 37 labelled examples `ZEIT_BEISPIELE` classify as recorded, and the eCH corrections under `quellen/korrekturen/prefill_inhalt_2026-10-05/` are each pending or applied as a whole), `prefill_punkte()` (the one «vorbefüllbar» rule `export_llm.py` writes `citygov_prefill.json` with and `build_flows.py` fills the guided Formulare by: the Einwohnerregister mark — a quoted rule names the element of a natural person's field — AND the applicant's own Angabe by the party layer AND not mehrdeutig within that party AND the label asks for today's value — the time rule `zeitbezug()`: a label with an earlier, later or changed value («Frühere Wohnorte», «Zivilstand neu», «Änderung …», «seit», «Zuzug») is never filled from the register's current entry, unless the element itself names that value (the 14 elements of `ZEIT_EREIGNIS`, such as the Zuzug date or the date of the civil status); the death date never (`ZEIT_NIE`)), `prefill_korrigieren()` (sets the mark and burden.prefillable, and lists per reason what the former count took in: no quoted register rule, another party, a party not settled, mehrdeutig, another time) and `export_register()` (levels standard / element / bestaetigt per data point and, for the registers of persons and organisations, whose Angaben the confirmed ones are; Beilagen by halter or document term — never a Formular, a number, a figure about the Gemeinde or a creditor's own claim; model estimate per Formular and Themengruppe; run inside `export_json.py`; the register figures count the element, so the time rule governs the prefill only). `--bericht` prints the figures from an export built in memory, `--korrekturen` (pypdf) finds every quote of the correction files again in its Formular text; both write nothing. Standard library only (the fetch imports urllib only when it runs; `--korrekturen` imports pypdf through `rollen.formular_text`); the snapshots are the evidence and belong in the repository |
+| `register_katalog.py` / `register_map.py` | Once-only through registers («Was der Kanton schon weiss»). `register_katalog.py` holds the catalogue of 18 Swiss registers and official information systems; every holder, content, key and eCH link is a verbatim quote from a source it fetched read-only (Fedlex filestore, the Rechtsbuch interface, agency pages, ech.ch) and stored as a text snapshot under `quellen/register/`; the gate refuses a claim whose quote is not in its snapshot. `register_map.py` maps canonical Angaben (eCH element by id, or eSH key) × entity type to registers, quoted from the register's content source (an element that identifies its party — UID, EGID, E-GRID, Stammnummer, chip number — confirms by itself; a name, an address or a legal form only with a judged subjekt; a rule may demand or exclude a context: the dog database only for a dog, the GWR not for the heating or the areas a permit applies for, the IVZ no ships), names the documents a register issues (term in the quote), records ingested access articles as «kandidat» or «schranke» (never «erlaubt»; an article not yet ingested waits and is reported), and holds `pruefen()` (called by `validate_db.py`; it ends with `zeit_pruefen()`: every pattern of the time rule compiles, every exception element is named by a quoted Einwohnerregister rule, the 37 labelled examples `ZEIT_BEISPIELE` classify as recorded, and the eCH corrections under `quellen/korrekturen/prefill_inhalt_2026-10-05/` are each pending or applied as a whole), `prefill_punkte()` (the one «vorbefüllbar» rule, with which `export_llm.py` writes `citygov_prefill.json`: the Einwohnerregister mark — a quoted rule names the element of a natural person's field — AND the applicant's own Angabe by the party layer AND not mehrdeutig within that party AND the label asks for today's value — the time rule `zeitbezug()`: a label with an earlier, later or changed value («Frühere Wohnorte», «Zivilstand neu», «Änderung …», «seit», «Zuzug») is never filled from the register's current entry, unless the element itself names that value (the 14 elements of `ZEIT_EREIGNIS`, such as the Zuzug date or the date of the civil status); the death date never (`ZEIT_NIE`)), `prefill_korrigieren()` (sets the mark and burden.prefillable, and lists per reason what the former count took in: no quoted register rule, another party, a party not settled, mehrdeutig, another time) and `export_register()` (levels standard / element / bestaetigt per data point and, for the registers of persons and organisations, whose Angaben the confirmed ones are; Beilagen by halter or document term — never a Formular, a number, a figure about the Gemeinde or a creditor's own claim; model estimate per Formular and Themengruppe; run inside `export_json.py`; the register figures count the element, so the time rule governs the prefill only). `--bericht` prints the figures from an export built in memory, `--korrekturen` (pypdf) finds every quote of the correction files again in its Formular text; both write nothing. Standard library only (the fetch imports urllib only when it runs; `--korrekturen` imports pypdf through `rollen.formular_text`); the snapshots are the evidence and belong in the repository |
 | `export_dossiers.py` | `dossiers/<slug>.html` per service + `dossiers/index.html` + `dossiers/_repo.js` (the marker a local dashboard probes); `--pdf` for local PDFs. Reads `ech_state` / `basis_state` from the export and stops, writing nothing, when a Datenfeld lacks them (an older export); takes each file name from `services[].dossier_slug` and computes it again with `common.dossier_slug()` when it is missing or not a plain `[a-z0-9-]` name; the contact line reads as in the dashboard; the look comes from `theme.py`; every value written into a page passes `esc()` A full run removes the dossier pages it no longer writes (a service dissolved or renamed) — only pages that carry its own GENERATED marker; the collection «Formulare ohne Service» gets a dossier too, worded as no service, and the index counts services without it. |
-| `build_index.py` | `index.html` — the start page of the website served by GitHub Pages (<https://jastephan63.github.io/citygov/>) — and `404.html` |
-| `build_datentresor.py` | `datentresor.db` — the synthetic storage example (`./build.sh --tresor`, before `export_json.py`); every stored Angabe is named by its permanent identifier (vault table `angabe`), never by `canonical_attribute.id`, and the build stops, writing nothing, when an Angabe has no identifier |
+| `build_index.py` | `index.html` — the start page of the website served by GitHub Pages (<https://jastephan63.github.io/citygov/>): the dashboard, its three areas, the dossiers — and `404.html` |
 | `extract_law.py` | Text of a law PDF (offline; macOS PDFKit via osascript), the ground truth every citation gate maps against |
 | `ingest_laws.py` / `ingest_fed.py` / `ingest_eu.py` / `ingest_bigcode.py` / `fetch_rechtsbuch.py` / `build_gesetze_index.py` / `extract_quotes.py` | The law chain (step 1 above); `ingest_eu.py` reads EU acts (level 'eu', CELEX and edition in source_note) from the Publications Office's German XHTML, checked against the download's sha256 |
 | `load_dvsh_harvest.py` / `load_shep.py` / `consolidate_services.py` / `apply_consolidation.py` / `link_dvsh_eforms.py` | Service universe from DVSH and SHEP (read-only harvests). Both harvest loaders call `citygov/load/quellen_log.py` (a helper, no command) before they replace their mirror table: it compares the rows the databank held with the rows just loaded and writes what is new, removed or changed (`quellen_aenderung`, one row per DVSH id / SHEP slug, with the changed columns) and one row per harvest (`quellen_abzug`); a harvest already logged is not compared again. `--vorher <date>` names the earlier harvest when the log has none yet. `load_shep.parse()` also reads the action buttons verbatim («Formular», «Online erledigen», «Per E-Mail erledigen», «Zum Angebot» …; the Formular link is the «Formular» button) and the sh.ch files a page links |
@@ -885,7 +896,7 @@ copy, so no test writes the shared database.
 | `check_online.py` / `load_currency.py` | Is our copy still the current edition? |
 | `gesetz_stand.py` | Loader: per law the edition («Stand») the databank read its articles from, from evidence only — the Stand recorded when the articles were read (`article.last_checked`, `law.last_checked`, `law.source_note`), the Stand printed in the head of the PDF the loaders read (cantonal: the file of `inventory/gesetze_index.json`, as `ingest_laws.py` and `extract_quotes.py` pick it; federal: `../Gesetze/Bund/<SR>.pdf`), and how many cited article texts occur in that file. All sources agree → `belegt`; they disagree → `widerspruch`, none → `unbekannt` (Stand NULL, reason in `grund`). Writes `gesetz_stand` (idempotent; «nichts zu tun» leaves `citygov.db` untouched). Its `pruefen(conn)` is the gate `validate_db.py` runs on `gesetz_stand` and `gesetz_stand_pruefung`; a row whose `basis` no longer matches the databank is stale (shown «veraltet», renewed by the next run), never an error. Needs macOS PDFKit; `--trocken`, `--zeigen <law>`, `--pruefen` |
 | `check_gesetz_stand.py` | Loader (network, read-only GETs): asks the Schaffhauser Rechtsbuch (`rechtsbuch.sh.ch/api/de/texts_of_law/<SHR>`, the interface of `fetch_rechtsbuch.py`) and the Fedlex SPARQL endpoint (consolidations of the act under the SR number) for the edition in force, one request per law, 1.5 s apart, and writes one dated row per law into `gesetz_stand_pruefung`: aktuell, neuer_stand (with the number of newer editions), aufgehoben, stand_unbekannt, nicht_gefunden, nicht_pruefbar, fehler or unklar, plus editions already published for later. Lists the laws with a newer edition by number of citations; re-reads no article and changes no citation. `--roh <dir>` keeps every answer, `--aus <dir>` re-runs from kept answers, `--nur`, `--trocken`, `--liste` |
-| `load_flows.py` / `fill_pdf.py` | Guided flows and writing answers back into the official PDF |
+| `fill_pdf.py` | Writes given answers (a JSON file: Datenfeld or field label -> value) into a copy of an official PDF with form fields (needs pypdf); lists what it could not place, never changes the original |
 | `commit_proposal.py` / `auto_draft.py` | The retired 2026-06 auto-draft layer, kept because `ingest_new.py` imports it (it drafts the rows of a new file and copies the file into `formulare/`); `auto_draft.py` itself no longer runs as a command (a re-run would overwrite curated rows). Its field drafts are not exported, and its per-service notes reach `citygov_llm.json` only as legacy `findings` |
 | `migrate_2026_09_26.py` | One-off, idempotent corrections from the 2026-09-26 quality check |
 | `migrate_2026_09_27.py` | One-off, idempotent: one service row per DVSH service with its own file; same-file bundles named from DVSH wording; duplicate form 475 removed |
@@ -903,6 +914,7 @@ copy, so no test writes the shared database.
 | `migrate_2026_12_14b.py` | One-off, idempotent: decision D513, Angleichung of 2026-12-14 — the cited fields of the Spitex edition 602 of the «Berichtsformular Ausbildungsoffensive» get basis_typ «artikel» (reason cleared, no_basis 0, as in `migrate_2026_12_13b.py`) and the second opinion on the new basis in panel_review; `load_field_legal.py` writes citations only (`quellen/korrekturen/d513_basis_2026-12-14.json`, ten fields; the eleven entries for the then fields of Formular 74 were applied and removed when the final review had 74 read afresh). Gates: field, Formular and name as recorded; its citations exactly the panel's; state «vorher» or already «nachher» (a reason that `migrate_2026_12_14c.py` records as corrected counts as done); review reason ≤ 380 characters without «Datum»; the DVSH tables hash the same before and after |
 | `migrate_2026_12_14c.py` | One-off, idempotent: the final review of decision D513 (`quellen/korrekturen/d513_endpruefung_2026-12-14.json`: every confirmed finding and what became of it, then the corrections, each with its value before and after) — on Formular 602 the review reasons cut at an abbreviation, the definition of «Einrichtung», the purpose, the formats the field loader had cut at 80 characters, two format codes «money.chf», the eSH elements the same Angabe carries on 74; the proposed term and three label rows of eCH element 6244 (the old term was a label only the old 74 bore); the naming verdicts of element 6473 removed (they judged a person's workload, since mapped elsewhere); service 74 «umgesetzt». Runs BEFORE Formular 74 is read afresh (validate_db refuses a proposed term no field bears). Gates: state «vorher» or already «nachher»; reasons ≤ 380 characters, without «Datum», not ending in an abbreviation (`tests/test_grund_gate.py`); an eSH code from the draft catalogue on a unit without an eCH standard; a term or label that a unit with that element bears; the DVSH tables hash the same before and after |
 | `migrate_2026_12_14d.py` | One-off, idempotent: Formular 74 after its re-read of 2026-12-14 (`quellen/dokumente/panel_2026-12-14/formular_74/`) — the kinds and gates of `migrate_2026_12_14c.py` from `quellen/korrekturen/d513_formular74_2026-12-14.json`: basis_typ «artikel» with its second opinion for the cited fields, one definition reworded as on 602, the verdict on the pair 74/602 of the Duplikat-Radar (needs `build_similarity.py` first); its list esh is empty — `propagate_ech_names.py` took over 602's eSH elements by name when 74 was reloaded |
+| `migrate_2026_12_14e.py` | One-off, idempotent: owner decision of 2026-12-14 — the guided forms (a prototype page with questionnaires for 55 Formulare) and the synthetic example vault leave the project; drops the table `formflow`, the only trace of them in `citygov.db`. Gates: no foreign key points at it; every row of every other table and the definition of every other table, index and trigger hash the same before and after, the DVSH tables also on their own |
 | `migrate_2026_11_26.py` | One-off, idempotent correction of 2026-11-26: the 19 `form.dvsh_match` texts that named the databank's service id after «DVSH» instead of the DVSH id (found by the quality check of 2026-11-26, second-reviewed), gated on the form's service, the old number being that service id and not one of its DVSH models, the new number being a DVSH model of it; evidence in `quellen/korrekturen/dvsh_match_ids_2026-11-26.json`. Also restores 44 values of `dvsh_service.match_kind` that reruns of `load_dvsh_harvest.py` had overwritten with «kept» (gated on the model still linked to the recorded service); evidence in `quellen/korrekturen/dvsh_match_kind_2026-11-26.json` |
 | `migrate_2026_11_05c.py` | One-off, idempotent correction of 2026-11-05: the fields of Formulare 275 (Vollständigkeitserklärung zur Jahresrechnung) and 280 (Formularsatz Jahresrechnung Zweckverband/Gemeinden) whose citations rested on GG Art. 73 (Abs. 1–2 repealed since 2018), re-judged by a panel with a second review: GG Art. 73 out everywhere; FHG Art. 10/40, GG Art. 53/67/68/107 where they govern the field; the cover-sheet contact persons «aufgabe» (no_basis=1, second review in panel_review 'basis'). Gates: field as recorded, targets ingested and holding the recorded quote in their PDF text, a field without a citation has basis_typ aufgabe/ohne and a reason without «Datum»; evidence in `quellen/korrekturen/zitate_gg73_2026-11-05.json` |
 | `migrate_2026_10_01.py` | One-off, idempotent corrections from the clean-up of 2026-10-01: `file_type` of the Word Formulare, the `ech_herkunft` column, the eCH-0147 XSD pin, the auto-draft placeholder descriptions cleared, names stored in composed Unicode (NFC), the file compacted so the cleared texts are gone from it; checks that no exported column holds a local path |

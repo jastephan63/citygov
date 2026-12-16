@@ -1,0 +1,138 @@
+  /* Alle Formulare: the list, its filters, its print view */
+  .fhin{margin:0 0 14px;padding:8px 12px;border-left:3px solid var(--gold);background:var(--card);font-size:var(--fs-m)}
+  .ffilter{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:10px 12px;margin:0 0 10px}
+  .ff{display:block;min-width:0}
+  .ff>span{display:block;margin:0 0 4px;font-size:var(--fs-xs);font-weight:600;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ff input,.ff select{width:100%;height:38px;padding:0 10px;font:inherit;font-size:var(--fs-s);color:var(--ink);background:var(--card);
+    border:1px solid var(--line-strong);border-radius:8px;text-overflow:ellipsis}
+  .ff select.on{border-color:var(--gold-deep);font-weight:600}
+  .fchips{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 12px}
+  .fchips:empty{display:none}
+  .fchips .tcat{padding:4px 12px;text-align:left}
+  .fweg{padding:4px 6px;border:0;background:none;font:inherit;font-size:var(--fs-s);font-weight:600;color:var(--link);cursor:pointer}
+  .fweg:hover{text-decoration:underline}
+  /* the blocks above the list: Dienststelle, Thema, what is missing */
+  .fkopf{padding:14px 18px;margin-bottom:12px;font-size:var(--fs-m);line-height:1.5}
+  .fkopf h2{margin:0 0 4px;font-size:var(--fs-l)}
+  .fkopf h2 .badge{margin-left:6px}
+  .fkopf p{margin:4px 0;max-width:920px}
+  .fkopf details{margin-top:8px}
+  .fkopf summary,.fliste summary{cursor:pointer;color:var(--link);font-weight:600;width:max-content;max-width:100%}
+  .fkopf td details{margin:0}
+  .fkopf ol.massn{margin-top:8px;font-size:var(--fs-m)}
+  .fs{font-size:var(--fs-s);font-weight:400;color:var(--ink-soft)}
+  ul.fwer,ul.fkat{display:flex;flex-wrap:wrap;gap:4px 22px;margin:6px 0 0;padding:0;list-style:none}
+  /* how many are shown, and what can be done with them */
+  .fzeile{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin:16px 0 6px}
+  .fzahl{margin:0;font-size:var(--fs-m);color:var(--ink-soft)}
+  .fzahl b{color:var(--ink);font-size:var(--fs-l)}
+  .fakt{display:flex;gap:8px;margin-left:auto}
+  button.srcbtn{font-family:inherit;cursor:pointer}
+  button.srcbtn:disabled{color:var(--ink-faint);cursor:default}
+  /* the list: one table, its head stays in view below the bar */
+  table.fliste{table-layout:fixed;font-size:var(--fs-s)}
+  .fliste thead{position:sticky;top:44px;z-index:5;background:var(--paper)}
+  .fliste thead th{padding:4px 8px;border:0;vertical-align:bottom;text-transform:none;letter-spacing:0;color:var(--ink-soft)}
+  /* a collapsed border does not travel with a sticky head: the line is drawn inside the cells */
+  .fliste thead tr:last-child th,.fliste thead th[rowspan]{box-shadow:inset 0 -1px var(--line-strong)}
+  .fliste a{scroll-margin-top:110px}
+  .fliste thead th.num{width:92px}
+  .fliste thead th.foff{width:300px;text-align:right}
+  .fliste thead tr:last-child th{white-space:nowrap}
+  .fliste thead .sw{width:8px;height:8px;vertical-align:0}
+  .fliste tr.fdep th{padding:30px 8px 6px;border-bottom:2px solid var(--gold);font-size:var(--fs-l);color:var(--ink);text-transform:none;letter-spacing:-.1px;font-weight:700}
+  .fliste tbody:nth-of-type(1) tr.fdep th{padding-top:14px}
+  .fliste tr.fdst th{padding:18px 8px 5px;font-size:var(--fs-m);color:var(--ink);text-transform:none;letter-spacing:0;font-weight:700;border-bottom:1px solid var(--line-strong)}
+  .fliste tr.fdep th>span,.fliste tr.fdst th>span:not(.sammel){margin-left:6px;font-size:var(--fs-s);font-weight:400;color:var(--ink-soft)}
+  /* the figures of a Dienststelle or a Departement stand in its group row, on the line of its name;
+     what they count goes on a line of its own below the name */
+  .fliste tr.fmitz th,.fliste tr.fmitz td{vertical-align:baseline}
+  .fliste tr.fmitz td{font-weight:700;color:var(--ink)}
+  .fliste tr.fmitz th>span:not(.sammel){display:block;margin:2px 0 0}
+  .fliste tr.fdep.fmitz td{padding:30px 8px 6px;border-bottom:2px solid var(--gold)}
+  .fliste tbody:nth-of-type(1) tr.fdep.fmitz td{padding-top:14px}
+  .fliste tr.fdst.fmitz td{padding:18px 8px 5px;border-bottom:1px solid var(--line-strong)}
+  .fliste tr.fmitz td.z{color:var(--ink-faint)}
+  .fliste tr.fmitz:hover td{background:none}
+  .fliste td{padding:6px 8px;line-height:1.45}
+  .fliste td.num{color:var(--ink);white-space:nowrap}
+  .fliste td.num.z{color:var(--ink-faint)}
+  .fliste td.fn{overflow-wrap:anywhere}
+  .fliste td.fk{color:var(--ink-faint);text-align:right}
+  .fliste a.fl{color:var(--link);font-weight:600;text-decoration:none}
+  .fliste a.fl:hover{text-decoration:underline}
+  .fliste .fs,.fkopf h2 .fs{margin-left:6px}
+  .fneben{margin-top:1px;font-size:var(--fs-s);color:var(--ink-faint)}
+  .fliste .fneben a{margin:0;color:var(--ink-soft);font-weight:400;text-decoration:none}
+  .fliste .fneben a:hover{text-decoration:underline}
+  .fliste tr.fgrp td{padding-top:9px;border-bottom:0}
+  .fliste tr.fkind td.fn{padding-left:26px}
+  /* what is missing, under its Formular */
+  .fwas{margin-top:3px;color:var(--ink-soft);font-size:var(--fs-s)}
+  .fwas b{color:var(--ink);font-weight:600}
+  .fwas ul{margin:2px 0 0;padding-left:18px}
+  .fwas details{display:inline}
+  .fwas details[open]{display:block}
+  .fwas summary{display:inline-block}
+  .fwas summary::before{content:"▸ "}
+  .fwas details[open]>summary::before{content:"▾ "}
+  ul.fpkte{margin:4px 0 0;padding:0;list-style:none}
+  ul.fpkte>li{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;padding:1px 0}
+  ul.fpkte>li>details[open]{flex-basis:100%;margin:0 0 4px}
+  ul.fpkte .sw{width:8px;height:8px;margin-right:-4px}
+  ul.fpkte .fwas{margin-top:0}
+  @media (max-width:1060px){
+    .ffilter{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ffq{grid-column:1/-1}
+    .fliste thead th.num{width:76px}
+    .fliste thead th.foff{width:300px}
+  }
+  /* a phone: no column heads in view (a screen reader still has them); the figures stand under the title */
+  @media screen and (max-width:700px){
+    .ff input,.ff select{height:42px}
+    table.fliste,.fliste tbody{display:block}
+    .fliste thead{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .fliste tr{display:flex;flex-wrap:wrap;gap:0 12px;padding:8px 0;border-bottom:1px solid var(--line-soft)}
+    .fliste tr.fdep,.fliste tr.fdst,.fliste tr.fgrp{display:block;padding:0;border:0}
+    /* the figures stand under the name; the line closes the row below them */
+    .fliste tr.fdep.fmitz,.fliste tr.fdst.fmitz{display:flex;flex-wrap:wrap;gap:0 12px;padding:0 0 5px}
+    .fliste tr.fdep.fmitz{border-bottom:2px solid var(--gold)}
+    .fliste tr.fdst.fmitz{border-bottom:1px solid var(--line-strong)}
+    .fliste tr.fmitz th{flex:1 1 100%;border-bottom:0}
+    .fliste tr.fdep.fmitz td,.fliste tr.fdst.fmitz td,.fliste tbody:nth-of-type(1) tr.fdep.fmitz td{padding:0;border:0;font-weight:600}
+    .fliste td,.fliste tr.fdep th,.fliste tr.fdst th{display:block;padding-left:0;padding-right:0}
+    .fliste tr.fkind{padding-left:16px}
+    .fliste td{border:0;padding:0}
+    .fliste tr.fgrp td{padding:9px 0 0}
+    .fliste tr.fkind td.fn{padding-left:0}
+    .fliste td.fn{flex:1 1 100%;font-size:var(--fs-m)}
+    .fliste td.num,.fliste td.fk{text-align:left;font-size:var(--fs-xs);color:var(--ink-soft)}
+    .fliste td[data-l]::before{content:attr(data-l) " "}
+    .fliste td:nth-child(3){flex:1 0 50%}
+    .fliste td:nth-child(4)::before{content:"Offen: " attr(data-l) " "}
+    .fliste .fgrp .fs{display:block;margin-left:0}
+    .fliste tr.fdst th>span:not(.sammel),.fliste tr.fdep th>span{display:block;margin-left:0}
+    .fakt{margin-left:0}
+  }
+  @media print{
+    .fliste thead{position:static;display:table-header-group;background:none}
+    .fliste thead tr th{border:0;background:none;white-space:nowrap;font-size:var(--fs-xs);padding:4px 3px}
+    .fliste thead tr:last-child th,.fliste thead tr th[rowspan]{border-bottom:1px solid var(--line-strong);box-shadow:none}
+    .fliste thead th.num{width:58px}
+    .fliste thead th.foff{width:270px}
+    .fliste tr:has(.fwas ul,.fwas details,.fpkte details){break-inside:auto;page-break-inside:auto}
+    /* a long row may run on to the next page: kept whole, it would leave the rest of a page empty */
+    .fliste li,.fliste .fwas{break-inside:auto;page-break-inside:auto}
+    .fliste a.fl{color:var(--ink)}
+    .fliste tr.fdep th,.fliste tr.fdep.fmitz td{padding-top:12px}
+    .fliste tr.fdst th,.fliste tr.fdst.fmitz td{padding-top:9px}
+    .fliste tr.fdep,.fliste tr.fdst,.fliste tr.fgrp{break-after:avoid;page-break-after:avoid}
+    .fliste td{padding:3px 6px}
+    /* group rows keep the side padding of the rows below: names and figures line up */
+    .fliste tr.fdep th,.fliste tr.fdst th,.fliste tr.fmitz td{padding-left:6px;padding-right:6px}
+    /* on paper the folded lists are open (formulare.js): their captions are no longer needed */
+    .fwas summary{display:none}
+    .fwas details[open]{display:inline}
+    .fzeile{margin:8px 0 2px}
+    .fkopf{break-inside:auto}
+  }

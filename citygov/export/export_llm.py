@@ -171,9 +171,15 @@ META = {
                      "('unbekannt' and null are not «none»). exchange_pct = share of the Formular's "
                      "atomic data points that carry a citable eCH ELEMENT (the one predicate every "
                      "surface uses for «eCH-standardisiert»). blockers = named digitalisation "
-                     "blockers (handwritten signature, no online channel, non-fetchable source, eCH "
-                     "coverage < 50 %). dsfa_status = the canton's DSFA decision (KDSG Art. 14b); "
-                     "null = not decided — the databank never fills it.",
+                     "blockers: «Unterschrift» (handwritten signature); «Quelle nicht befüllbar» (a "
+                     "PDF without form fields — never a Word or Excel file); «kein Online-Kanal» "
+                     "(the DVSH names a way other than an online form — its channel, or its endpoint "
+                     "where the channel says nothing — and the Formular is no online form on "
+                     "services.sh.ch); «Einreichungsweg nicht erfasst» (the DVSH names no way — "
+                     "neither a channel nor an endpoint; a link to another website is a way and "
+                     "gets no blocker: unknown, not «none»); «eCH-Abdeckung < 50%». dsfa_status = "
+                     "the canton's DSFA decision (KDSG Art. 14b); null = not decided — the databank "
+                     "never fills it.",
         "dvsh_verfahren": "the service as modelled in DVSH (the modeller is read-only and "
                           "authoritative for legal bases; status -> meta.labels.dvsh_status). "
                           "voraussetzungen / unterlagen / ablauf / recht_kantonal / recht_bund are "
@@ -561,8 +567,8 @@ def main():
 
     # prefill map: every eCH-keyed ATOMIC point of every form, for once-only
     # autofill. ONE rule, register_map.prefill_punkte(), which also counts the
-    # dashboard's «aus dem Einwohnerregister vorbefüllbar» (burden.prefillable) and
-    # fills the flows: 'einwohnerregister' is the mark export_json put on the unit (a
+    # dashboard's «aus dem Einwohnerregister vorbefüllbar» (burden.prefillable):
+    # 'einwohnerregister' is the mark export_json put on the unit (a
     # quoted Einwohnerregister rule names the element AND subjekt natuerliche_person; a
     # Betrieb's street is eCH-0010 too, but not in the residents register); 'partei' is
     # whose Angabe it is; within ONE party an element that identifies MORE than one
@@ -858,7 +864,7 @@ def main():
                                          "Wert, nicht diesen. Das Todesdatum gilt immer als zeitbezogen.",
                             "vorbefuellbar": "true = einwohnerregister UND partei_status gesuchsteller UND nicht "
                                              "mehrdeutig UND nicht zeitbezug: nur diese Punkte füllt ein Profil der "
-                                             "einreichenden Person vor (dieselbe Regel in flows.html; Zählung des "
+                                             "einreichenden Person vor (Zählung des "
                                              "Dashboards = Pflichtpunkte davon). Angaben anderer Personen erst, wenn "
                                              "der Kanton bestätigt, dass Beziehungen geliefert werden dürfen.",
                         },
@@ -870,8 +876,7 @@ def main():
                             "partei": dict(sorted(n_partei.items())),
                             "hinweis": "n_punkte zählt alle eCH-Punkte (Pflicht und optional, alle Subjekte und Parteien); "
                                        "die Kennzahl «vorbefüllbar» des Dashboards (burden.prefillable) zählt nur "
-                                       "PFLICHT-Punkte mit vorbefuellbar = true — genau die Punkte, die diese Datei und "
-                                       "die geführten Formulare füllen würden; partei zählt die Punkte mit "
+                                       "PFLICHT-Punkte mit vorbefuellbar = true; partei zählt die Punkte mit "
                                        "Einwohnerregister-Marke je partei_status.",
                         }},
                "formulare": prefill}, ck, generated_at), ensure_ascii=False, indent=1)

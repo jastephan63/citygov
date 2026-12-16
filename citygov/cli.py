@@ -1,7 +1,7 @@
 """One entry point for the databank: python3 -m citygov <command>, from the repository root
 (no install needed; standard library only).
 
-    python3 -m citygov build [--tresor] [--pdf]   every generated file from citygov.db, step by
+    python3 -m citygov build [--pdf]              every generated file from citygov.db, step by
                                                    step (./build.sh runs exactly this)
     python3 -m citygov validate [db]              the integrity gate: scripts/validate_db.py
     python3 -m citygov load <name> [args ...]     one command by its old script name:
@@ -37,30 +37,24 @@ LAYERS = ("core", "checks", "domain", "load", "export", "present")
 # Every step is `<python> scripts/<name>.py <arguments>` in the repository root, in this order;
 # <python> is .venv/bin/python3 when it exists, else the Python that runs this module. The first
 # step that fails stops the build with its exit code. A step is (name, arguments, the word of
-# the build without which it is skipped, the word of the build it is given when that is set).
+# the build it is given when that is set).
 BUILD = (
     # init_register.py: rewrites the DERIVED data inside citygov.db: the table canonical_attribute
     # and data_field.format_code; it also refreshes format_pattern and adds any new Dienststelle
     # name to dienststelle (tables it needs are created if missing). It and the next two steps
     # are the only ones that write to the DB, and only derived data
-    ("init_register", (), None, None),
+    ("init_register", (), None),
     # kennungen.py: permanent identifiers (table kennung): new objects get one, gone ones are
     # marked «entfallen», none is ever reused or re-pointed (a rename only on evidence a
     # re-inserted row cannot fake); refuses to mint into a missing or empty table; right after
     # init_register.py, which renumbers canonical_attribute; staging -> validate -> swap, writes
-    # nothing when nothing changed. The vault and every export carry the identifiers
-    ("kennungen", (), None, None),
+    # nothing when nothing changed. Every export carries the identifiers
+    ("kennungen", (), None),
     # rollen.py ableiten: Parteien und Rollen (stage B1, deterministic): rewrites partei_rolle,
     # formular_partei and datenpunkt_partei from the field layer and applies the loaded stage-B2
     # verdicts (partei_urteil) that still fit; staging -> validate -> swap, says «unverändert»
     # when nothing changed
-    ("rollen", ("ableiten",), None, None),
-    # build_datentresor.py: datentresor.db — only with --tresor (synthetic vault; needs the venv
-    # with `cryptography`, and is not byte-reproducible because of random AES-GCM nonces). It
-    # needs canonical_attribute/format_code (init_register) and the identifiers of the Angaben
-    # (kennungen.py), and runs before export_json.py, which reads it for the Bürgersicht; it
-    # reads citygov.db only
-    ("build_datentresor", (), "--tresor", None),
+    ("rollen", ("ableiten",), None),
     # export_json.py: data_export.json (base data every surface reads, one generated_at stamp for
     # the whole build) + today's entry in verlauf.json; stops with «ABBRUCH …» and writes nothing
     # when a layer fails, a sum does not add up or verlauf.json is unreadable. It computes the
@@ -70,42 +64,39 @@ BUILD = (
     # identifiers on every object and stamps the export contract (export_vertrag.py: version,
     # schema/*.schema.json, exportvertrag.json — rewritten only when the structure or a count
     # changed)
-    ("export_json", (), None, None),
+    ("export_json", (), None),
     # theme.py --check: the shared look (fonts, colours, tones, symbols, text sizes): every text
     # colour reaches 4.5:1 on its backgrounds and no colour, size or font literal is left in the
-    # four page generators or their files under citygov/present/assets/; reads only
-    ("theme", ("--check",), None, None),
-    # build_flows.py: flows.html (inlines quellen/ch-geo.js; the profile prefill map is the
-    # vorbefuellbar rule of data_export.json)
-    ("build_flows", (), None, None),
+    # three page generators or their files under citygov/present/assets/; reads only
+    ("theme", ("--check",), None),
     # export_llm.py: citygov_llm.json, citygov_datafields.jsonl, citygov_datarules.jsonl,
     # citygov_verzeichnis.json, citygov_prefill.json (identifiers and contract stamp as
     # export_json.py)
-    ("export_llm", (), None, None),
+    ("export_llm", (), None),
     # export_ech_schema.py: citygov_ech_schemas.json (identifiers, contract stamp)
-    ("export_ech_schema", (), None, None),
+    ("export_ech_schema", (), None),
     # build_dashboard.py: dashboard.html — after the exports above, because its page «Datenmodell»
     # shows the version of every export as exportvertrag.json holds it once all of them are stamped
-    ("build_dashboard", (), None, None),
+    ("build_dashboard", (), None),
     # export_vertrag.py: checks the export contract (read-only): every published export carries
     # the version exportvertrag.json records, matches its JSON Schema under schema/ and its counts
-    ("export_vertrag", (), None, None),
+    ("export_vertrag", (), None),
     # kennungen.py --pruefen: every object has exactly one active identifier and every active
     # identifier names its object (read-only)
-    ("kennungen", ("--pruefen",), None, None),
+    ("kennungen", ("--pruefen",), None),
     # export_dossiers.py: dossiers/*.html + dossiers/index.html + dossiers/_repo.js (marker: the
     # repository is present); with --pdf also dossiers/*.pdf (local only, needs a local Chrome)
-    ("export_dossiers", (), None, "--pdf"),
+    ("export_dossiers", (), "--pdf"),
     # build_index.py: index.html — the landing page (GitHub Pages serves it at
     # https://jastephan63.github.io/citygov/) + 404.html
-    ("build_index", (), None, None),
+    ("build_index", (), None),
     # validate_db.py: final integrity check of the database (with the gates of the identifiers,
     # parties, law editions and registers; the register gate reads quellen/register/)
-    ("validate_db", (), None, None),
+    ("validate_db", (), None),
 )
-WORDS = ("--tresor", "--pdf")
+WORDS = ("--pdf",)
 # then the sizes of the largest files, as `ls -lh` prints them
-SIZES = ("dashboard.html", "flows.html", "data_export.json", "citygov_llm.json")
+SIZES = ("dashboard.html", "data_export.json", "citygov_llm.json")
 # then the tests (tests/; a failing test fails the build), and last the page check: it opens the
 # built pages in a headless Chrome (scripts parse, every page starts without an error, bars add
 # up, contrast, link colour, text size, file size, keyboard); needs Node and a local Chrome and
@@ -116,11 +107,10 @@ PAGE_CHECK = ("scripts", "check_pages.mjs")
 SKIPPED = "Seitenprüfung übersprungen: Node oder Chrome nicht gefunden"
 DONE = "done — open dashboard.html in a browser (or: python3 -m http.server 8917)"
 
-BUILD_HELP = """usage: python3 -m citygov build [--tresor] [--pdf]
-       ./build.sh [--tresor] [--pdf]
+BUILD_HELP = """usage: python3 -m citygov build [--pdf]
+       ./build.sh [--pdf]
 
 Every generated file from citygov.db, step by step (python3 -m citygov list shows the steps):
-  --tresor   also rebuild datentresor.db (before export_json.py reads it)
   --pdf      also write dossiers/*.pdf (local only; a plain build before committing drops
              the PDF column from dossiers/index.html again)
 The first step that fails stops the build with its exit code."""
@@ -157,8 +147,8 @@ def _become(argv, cwd=None):
 
 def build(words):
     """The build. ./build.sh passes its own words after «--»: those are read as build.sh always
-    read them (only --tresor and --pdf count, anywhere, any other word is ignored). Without
-    «--» a word other than --tresor and --pdf is an error, and -h / --help shows the usage."""
+    read them (only --pdf counts, anywhere, any other word is ignored). Without «--» a word
+    other than --pdf is an error, and -h / --help shows the usage."""
     if words[:1] == ["--"]:
         words = words[1:]
     else:
@@ -174,9 +164,7 @@ def build(words):
     given = {w for w in WORDS if f" {w} " in line}
     os.chdir(ROOT)
     py = _python()
-    for name, args, only_with, passes in BUILD:
-        if only_with and only_with not in given:
-            continue
+    for name, args, passes in BUILD:
         code = _run([py, f"scripts/{name}.py", *args, *([passes] if passes in given else [])])
         if code:
             return code
@@ -247,10 +235,9 @@ def list_commands():
             mod = cmds[n][1]
             print(f"  {n:<{width}}{_purpose(os.path.join(ROOT, *mod.split('.')) + '.py')}")
     print("\npython3 -m citygov build (./build.sh), in this order:")
-    for i, (name, args, only_with, passes) in enumerate(BUILD, 1):
+    for i, (name, args, passes) in enumerate(BUILD, 1):
         cmd = " ".join([f"scripts/{name}.py", *args] + ([f"[{passes}]"] if passes else []))
-        note = (f"only with {only_with}" if only_with else
-                f"given {passes} when the build has it" if passes else "")
+        note = f"given {passes} when the build has it" if passes else ""
         print(f"  {i:>2}  {cmd:<44}{note}".rstrip())
     print(f"      {'ls -lh ' + ' '.join(SIZES)}")
     print(f"      {'python3 -m unittest':<44}the tests (tests/)")

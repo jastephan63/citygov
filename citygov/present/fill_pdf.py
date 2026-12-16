@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Close the loop: write flow answers into the official Formular (AcroForm PDF).
+"""Write given answers into a copy of an official Formular (AcroForm PDF).
 
-Input = the form_id and an answers JSON of {"<question/field label>": "<value>", ...}
-(e.g. hand-written, or adapted from the player's eCH export). Answers are mapped
-to the PDF's AcroForm widgets, in order of trust:
+Input = the form_id and an answers JSON of {"<Datenfeld or field label>": "<value>", ...},
+written by hand or by another program. Answers are mapped to the PDF's AcroForm
+widgets, in order of trust:
   1. data_field.source_widgets — the widget names recorded at extraction time
   2. normalised name match: answer label vs widget name (exact first, then a
      containment match if it is unambiguous)

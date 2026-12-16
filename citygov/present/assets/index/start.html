@@ -4,33 +4,36 @@
 <meta charset="utf-8">%%FAVICON%%
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compliance-Databank Kanton Schaffhausen</title>
-<meta name="description" content="Maschinenlesbare Compliance-Databank der Verwaltung des Kantons Schaffhausen: Formulare, Datenfelder, Rechtsgrundlagen, Standards, Datenhandhabung.">
+<meta name="description" content="Welche Angaben der Kanton Schaffhausen auf seinen Formularen verlangt, nach welchem Standard und auf welcher Rechtsgrundlage.">
 <style>
 %%THEME%%
   /* landing page: the look of the dashboard (citygov/core/theme.py), larger running text */
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);font:var(--fs-l)/1.55 var(--font)}
   main{max-width:880px;margin:0 auto;padding:40px 20px 64px}
-  .kicker{font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:10px}
+  .kicker{font-size:var(--fs-s);font-weight:600;color:var(--ink-soft);display:flex;align-items:center;gap:10px}
   .kicker i{display:inline-block;width:22px;height:22px;border-radius:5px;background:var(--gold)}
-  h1{font-size:var(--fs-xxl);line-height:1.2;margin:10px 0 12px}
-  .lead{color:var(--ink-soft);margin:0 0 28px;max-width:720px}
-  .open{display:block;background:var(--ink);color:var(--card);text-decoration:none;border-radius:12px;padding:22px 24px;margin:0 0 14px}
+  h1{font-size:var(--fs-xxl);line-height:1.2;margin:10px 0 8px}
+  .lead{color:var(--ink-soft);margin:0 0 24px;max-width:640px}
+  .open{display:block;background:var(--ink);color:var(--card);text-decoration:none;border-radius:12px;padding:20px 24px;margin:0 0 28px}
   .open b{font-size:var(--fs-xl);display:block}
-  .open span{color:var(--line);font-size:var(--fs-m)}
+  .open span{display:block;color:var(--line);font-size:var(--fs-m);line-height:1.45}
   .open:hover{background:var(--ink-soft)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0 0 30px}
-  .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;text-decoration:none;color:inherit}
+  h2{font-size:var(--fs-l);margin:0 0 10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:0 0 18px}
+  .card{display:block;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:16px 20px 18px;text-decoration:none;color:inherit}
   .card:hover{border-color:var(--gold-deep);background:var(--hover)}
-  .card b{display:block;font-size:var(--fs-l);margin-bottom:4px}
-  .card span{font-size:var(--fs-m);color:var(--ink-soft)}
-  .facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:var(--fs-m);color:var(--ink-soft);margin:0 0 30px}
-  .facts b{color:var(--ink);font-size:var(--fs-l);margin-right:4px}
-  .facts.stand{margin-top:-18px}
-  h2{font-size:var(--fs-xl);margin:34px 0 8px}
-  p,li{font-size:var(--fs-l)}
+  .card b{display:block;font-size:var(--fs-xl);margin-bottom:4px}
+  .card span{display:block;font-size:var(--fs-m);line-height:1.45;color:var(--ink-soft)}
+  .also{font-size:var(--fs-m);margin:0 0 8px}
+  .also a{margin-right:20px;white-space:nowrap}
+  .also a.dos{white-space:normal}   /* the dossier link names its parts and may wrap on a phone */
+  .stand{font-size:var(--fs-s);color:var(--ink-soft);margin:0}
+  details{margin:26px 0 0;border-top:1px solid var(--line);padding-top:16px}
+  summary{cursor:pointer;font-weight:600}
+  p,li{font-size:var(--fs-m)}
   ol{padding-left:22px}
-  .note{font-size:var(--fs-s);color:var(--ink-soft);border-top:1px solid var(--line);margin-top:36px;padding-top:14px}
+  .note{font-size:var(--fs-s);color:var(--ink-soft);border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
   code{font-family:var(--mono);font-size:var(--fs-s);background:var(--field);padding:1px 5px;border-radius:4px}
   a{color:var(--link);text-underline-offset:2px}
 </style>
@@ -38,51 +41,40 @@
 <body>
 <main>
   <div class="kicker"><i></i>Kanton Schaffhausen</div>
-  <h1>Compliance-Databank · Datenstandards, Formulare &amp; Recht</h1>
-  <p class="lead">Für jeden Service der kantonalen Verwaltung: welche Daten seine Formulare erheben (bis zum
-  einzelnen Teilfeld) und nach welchem Standard (eCH bzw. der kantonale Entwurf eSH), ob dieselbe Angabe überall
-  gleich verlangt und gleich benannt wird, die Gesetze dahinter (artikelgenau) und die Regeln für Speichern,
-  Weitergeben und Löschen — und was noch fehlt. Lücken stehen als Lücken da.</p>
+  <h1>Compliance-Databank</h1>
+  <p class="lead">Welche Angaben verlangt der Kanton auf seinen Formularen, nach welchem Standard — und auf
+  welcher Rechtsgrundlage? Was fehlt, steht als Lücke da.</p>
 
-  <a class="open" href="dashboard.html"><b>▶ Dashboard öffnen</b>
-    <span>Eine Seite mit allen Daten (%%DASH%%) — beim ersten Öffnen dauert das Laden je nach Verbindung und Gerät einige Sekunden.</span></a>
+  <a class="open" href="dashboard.html"><b>Dashboard öffnen</b>
+    <span>%%N_FORMS%% Formulare und %%N_SERVICES%% Services auf einer Seite (%%DASH%%); das erste Laden dauert einige Sekunden.</span></a>
 
+  <h2>Wo anfangen?</h2>
   <div class="grid">
-    <a class="card" href="dashboard.html#dienststellen"><b>Für Dienststellen</b>
-      <span>Was muss ich an meinen Formularen ändern? Eine Seite je Dienststelle mit den wichtigsten Massnahmen, druckbar.</span></a>
-    <a class="card" href="dashboard.html#kanton"><b>Für den Kanton</b>
-      <span>Was muss entschieden werden — zuerst beim Datenstandard?</span></a>
-    <a class="card" href="dashboard.html#methode"><b>Für Fachleute</b>
-      <span>Wie ist die Databank gebaut: Methode, Quellen, Prüfungen, Verlauf.</span></a>
+    <a class="card" href="dashboard.html#formulare"><b>Formulare</b>
+      <span>Was verlangt ein Formular — und was fehlt ihm?</span></a>
+    <a class="card" href="dashboard.html#katalog"><b>Angaben</b>
+      <span>Welche Daten verlangt der Kanton — und heissen sie überall gleich?</span></a>
+    <a class="card" href="dashboard.html#recht"><b>Recht</b>
+      <span>Auf welchem Gesetz beruht eine Angabe — und wie ist mit ihr umzugehen?</span></a>
   </div>
-  <div class="grid">
-    <a class="card" href="dossiers/index.html"><b>Datenschutz-Dossiers</b>
-      <span>%%N_DOSSIERS%% druckbare Seiten, eine je Service — Rechtsgrundlagen, Daten, Handhabung, offene Punkte.</span></a>
-    <a class="card" href="flows.html"><b>Geführte Formulare (Prototyp)</b>
-      <span>Schritt-für-Schritt-Abläufe für %%N_FLOWS%% von %%N_FORMS%% Formularen. Antworten bleiben nur in diesem
-      Browser gespeichert.</span></a>
-    <a class="card" href="%%REPO%%"><b>Quellcode &amp; Dokumentation</b>
-      <span>Das Repository auf GitHub: Datenbank, Skripte, maschinenlesbare Exporte, README (englisch).</span></a>
-  </div>
+  <p class="also"><a href="dashboard.html#methode">Methode und Quellen</a>
+    <a class="dos" href="dossiers/index.html">%%DOSSIERS%%</a>
+    <a href="%%REPO%%">Quellcode und Daten auf GitHub</a></p>
+  <p class="stand">%%STAND%%</p>
 
-  <div class="facts"><span><b>%%N_SERVICES%%</b>Services</span><span><b>%%N_FORMS%%</b>Formulare</span>
-    <span><b>%%FIELDS%%</b>Datenfelder</span></div>
-  <p class="facts stand">%%STAND%%</p>
-
-  <h2>Offline verwenden</h2>
+  <details><summary>Offline verwenden</summary>
   <ol>
     <li>Mit der rechten Maustaste (Mac: Ctrl-Klick) auf <b>«Dashboard öffnen»</b> klicken und
       <b>«Link speichern unter …»</b> wählen (Firefox: «Ziel speichern unter …», Safari: «Verknüpfte Datei laden»).</li>
     <li>Die gespeicherte Datei <code>dashboard.html</code> per Doppelklick öffnen — sie läuft ohne Internet in
       jedem aktuellen Browser (Chrome, Edge, Firefox, Safari).</li>
   </ol>
-  <p>In einer solchen Einzelkopie öffnen sich Dossiers, Quelldateien und geführte Formulare auf dieser Website.
-  Ganz ohne Internet gehen sie nur mit dem ganzen Repository (auf GitHub «Code» → «Download ZIP», rund 170 MB;
-  danach <code>index.html</code> öffnen).</p>
+  <p>In einer solchen Einzelkopie öffnen sich Dossiers und Quelldateien auf dieser Website. Ganz ohne Internet
+  gehen sie nur mit dem ganzen Repository (auf GitHub «Code» → «Download ZIP», rund 180 MB; danach
+  <code>index.html</code> öffnen).</p></details>
 
-  <p class="note">German-language compliance databank of the Canton of Schaffhausen, built for peers working on
-  similar databanks. Documentation in English: <a href="%%REPO%%#readme">README on GitHub</a>.
-  Alle Personendaten in den Beispielen sind frei erfunden (synthetisch).</p>
+  <p class="note" lang="en">German-language compliance databank of the Canton of Schaffhausen, built for peers working on
+  similar databanks. Documentation in English: <a href="%%REPO%%#readme">README on GitHub</a>.</p>
 </main>
 </body>
 </html>

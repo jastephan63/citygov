@@ -20,11 +20,8 @@ Checks, in order:
                                        quote it hangs on, eCH status <-> element,
                                        begriff terms that exist as labels, reviewed
                                        items that exist, schema.sql listing every
-                                       table, column and index, formflow node ids
-                                       and keys within [A-Za-z0-9_.:-] because
-                                       flows.html writes them raw into element ids
-                                       and inline handlers). Each is named in the
-                                       error text.
+                                       table, column and index). Each is named in
+                                       the error text.
   7. source files                  -> every form.source_file is NFC, names a
                                        file directly in formulare/ exactly as
                                        listed there (case, no '..');
@@ -249,26 +246,6 @@ def judgment_layer_checks(conn):
 
     def count(sql, *args):
         return conn.execute(sql, args).fetchone()[0]
-
-    # formflow: a node id, a node key and a form field's key stand raw in id="ac_<key>" and
-    # onclick="__ff.select('<id>')" of flows.html — load_flows.py rejects anything outside
-    # the character set; this keeps the invariant on the stored flows
-    if _has(conn, "formflow"):
-        import re
-        ident = re.compile(r"^[A-Za-z0-9_.:-]+$")
-        bad = []
-        for fid, fl in conn.execute("SELECT form_id, flow FROM formflow"):
-            try:
-                nodes = (json.loads(fl) or {}).get("nodes") or []
-            except ValueError:
-                bad.append(f"form {fid}: flow is not JSON"); continue
-            for n in nodes:
-                vals = [("id", n.get("id")), ("key", n.get("key"))]
-                vals += [("fields[].key", f.get("key")) for f in (n.get("fields") or []) if isinstance(f, dict)]
-                bad += [f"form {fid}: node {what} {v!r}" for what, v in vals if v is not None and not ident.match(str(v))]
-        if bad:
-            errors.append(f"{len(bad)} formflow node ids/keys outside [A-Za-z0-9_.:-] (flows.html writes them raw into "
-                          f"id= and onclick=): " + "; ".join(bad[:3]))
 
     # vocabularies
     if "basis_typ" in _cols(conn, "data_field"):

@@ -36,8 +36,9 @@ The hook in export_json.build() (three lines after uebersichten(); the page
     data["gestaltung"] = gestaltung
 The vocabulary below (URTEIL, TON, ART, GRUPPEN, MERKMALE, MESSART, ENTSCHEID,
 KENNZAHL) is written as plain constants so that it can move into labels.py
-unchanged. labels.TON["act"] says «Die Dienststelle muss ihr Formular ändern»:
-that sentence is NOT this layer's — its page shows gestaltung.labels.ton.
+unchanged. labels.TON["act"] says «Der Punkt liegt bei der Dienststelle: angleichen,
+bereinigen oder begründen.»: that sentence is NOT this layer's — its page shows
+gestaltung.labels.ton.
 
 Input
   conn           read for table form_gestaltung (form_id, messart, methode,

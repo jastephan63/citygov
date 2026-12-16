@@ -2,10 +2,10 @@
 """Export citygov.db -> data_export.json: the base data plus ONE computation of
 every derived figure (Handlungsbedarf with tier and tone, Standard-Divergenzen,
 Dienststellen summaries, kopfzahlen, Lebenslagen, Begriffe, labels, Datenstand)
-that the dashboard, the guided flows, the dossiers, the landing page and the
-machine-readable exports read. Heavy free-text columns (source_note, mapping
-notes) stay in the DB for review; the one exception is the capped article
-excerpt on data-field legal bases. The retired 2026-06 auto-draft layer
+that the dashboard, the dossiers, the landing page and the machine-readable
+exports read. Heavy free-text columns (source_note, mapping notes) stay in the
+DB for review; the one exception is the capped article excerpt on data-field
+legal bases. The retired 2026-06 auto-draft layer
 (form_field, field_mapping, requirement*, service_requirement) is not exported.
 
 Also writes today's snapshot to verlauf.json (scripts/kennzahlen.py) and
@@ -115,7 +115,7 @@ def handlungsbedarf(fm, today):
     if a5:
         it.append({"cat": "sensibel_art5", "n": len(a5), "detail": " · ".join(a5)})
     if not fm.get("purpose"):
-        it.append({"cat": "zweck", "n": 1, "detail": "Zweck fehlt im Verzeichnis"})
+        it.append({"cat": "zweck", "n": 1, "detail": "Zweck nicht erfasst"})
     if not fm.get("disclosures"):
         it.append({"cat": "empf", "n": 1, "detail": "keine belegte Bekanntgabe erfasst"})
     sens = sum(1 for d in dfs if d.get("sensitive"))
@@ -164,7 +164,7 @@ def handlungsbedarf(fm, today):
                 ke += bool(u.get("esh"))
     if ks:
         it.append({"cat": "kein_standard", "n": ks,
-                   "detail": LABELS.pl(ks, "Datenpunkt", "Datenpunkte") + " ohne geltenden eCH-Standard"
+                   "detail": LABELS.pl(ks, "Angabe", "Angaben") + " ohne geltenden eCH-Standard"
                              + (f", davon {ke} mit eSH-Entwurf" if ke else "")})
     if sd:
         ang = [i for i in sd.get("angleichen") or [] if i["art"] != "pflicht_uneinheitlich"]
@@ -1225,7 +1225,7 @@ def _datenmodell(conn, data):
         "herkunft": {"regel": "aus Hinweisen abgeleitet", "urteil": "aus dem Formulartext beurteilt"},
         "kennung_art": {"service": "Service", "formular": "Formular", "feld": "Datenfeld", "teilfeld": "Teilfeld",
                         "angabe": "Angabe (eCH-Element oder eSH-Schlüssel)", "gesetz": "Gesetz", "artikel": "Artikel",
-                        "regel": "Regel der Datenhandhabung"},
+                        "regel": "Regel zum Umgang mit Daten"},
         "kennung_status": {"entfallen": "entfallen — das Objekt gibt es nicht mehr",
                            "abgeloest": "abgelöst — ein anderes Objekt tritt an seine Stelle"},
         "register_ebene": {"bund": "Bund", "kanton": "Kanton", "gemeinde": "Gemeinde"},
@@ -1246,8 +1246,39 @@ def _datenmodell(conn, data):
     return out
 
 
-# the tables of datentresor.db the Bürgersicht reads (scripts/build_datentresor.py)
-DT_TABLES = {"meta", "subjekt", "fall", "datenpunkt", "datenpunkt_verwendung", "beleg", "zugriff_log", "einwilligung"}
+# the DVSH endpoint types that name a way other than an online form
+_ENDPOINT_NICHT_ONLINE = {"formular_pdf", "email", "telefon", "vor_ort"}
+
+
+def _kanal_blocker(forms, svc_by_id):
+    """Adds the channel blocker to forms[].blockers, once fm['live'] is known. No blocker
+    where the Formular is an online form (DVSH channel, eFormular, or an online form on
+    services.sh.ch). «kein Online-Kanal» only where the DVSH names another way: its
+    channel, or, where the channel says nothing, its endpoint (the same two fields the
+    dashboard shows as «Einreichung»). An endpoint that links to another website names a
+    way, but not whether it is online: no blocker. Where the DVSH names no way,
+    «Einreichungsweg nicht erfasst» — never «kein Online-Kanal»."""
+    for fm in forms:
+        B = fm.get("blockers")
+        if B is None:
+            continue
+        ch = fm.get("submission_channel")
+        angebot = (fm.get("live") or {}).get("angebot") or []
+        if ch == "online_formular" or fm.get("file_type") == "eformular" \
+                or any(a.get("wie") == "Online-Formular" for a in angebot):
+            continue
+        ep = ((svc_by_id.get(fm.get("service_id")) or {}).get("dvsh") or {}).get("endpoint_typ")
+        if ch and ch != "unbekannt":
+            b = "kein Online-Kanal"
+        elif ep in ("eformular", "externer_link"):
+            continue
+        elif ep in _ENDPOINT_NICHT_ONLINE:
+            b = "kein Online-Kanal"
+        else:
+            b = "Einreichungsweg nicht erfasst"
+        # the place it always had: before the eCH coverage
+        i = B.index("eCH-Abdeckung < 50%") if "eCH-Abdeckung < 50%" in B else len(B)
+        B.insert(i, b)
 
 
 def build(conn):
@@ -1414,9 +1445,8 @@ def build(conn):
     except Exception as _ex:
         _layer_skipped('Bekanntgabe/Aufbewahrung (form_disclosure, retention_term, retention_decision)', _ex)
 
-    # Verfahren layer: enclosures, outcomes, near-duplicates, guided-flow anchor
+    # Verfahren layer: enclosures, outcomes, near-duplicates
     beil_by_form, out_by_form, sim_by_form = {}, {}, {}
-    flow_forms = set()
     try:
         for r in rows(conn, "SELECT form_id, bezeichnung, obligatorium, bedingung, halter, "
                             "fetchable, source FROM beilage ORDER BY obligatorium, bezeichnung"):
@@ -1499,9 +1529,8 @@ def build(conn):
                 sim_by_form.setdefault(me, []).append(
                     {"form_id": other, "titel": tit.get(other, "?"),
                      "jaccard": r["jaccard_names"], "verdict": r["verdict"]})
-        flow_forms = {r["form_id"] for r in rows(conn, "SELECT DISTINCT form_id FROM formflow")}
     except Exception as _ex:
-        _layer_skipped('Verfahren (beilage, form_outcome, form_similarity, formflow)', _ex)
+        _layer_skipped('Verfahren (beilage, form_outcome, form_similarity)', _ex)
     # which eCH elements the Einwohnerregister already holds (for the burden metric)
     reg_elems = set()
     try:
@@ -1557,19 +1586,18 @@ def build(conn):
         fm["burden"] = ({"inputs": req, "attachments": att, "prefillable": 0, "prefillable_bisher": pref,
                          "minutes": round(req * register_map.MIN_ANGABE + att * register_map.MIN_BEILAGE, 1),
                          "minutes_saved": 0.0} if pts else None)
+        # the channel blocker needs the live portal (fm['live']) and is added below, after
+        # quelldokumente.live()
         blockers = []
         if fm.get("signature_requirement") == "handschriftlich":
             blockers.append("Unterschrift")
-        if fm.get("parse_error") or fm.get("acroform") == 0:
+        # only a PDF without form fields; Word and Excel files can be filled in on screen
+        # (their parse_error is always 'kein_pdf')
+        if fm.get("file_type") == "pdf" and (fm.get("acroform") == 0 or fm.get("parse_error")):
             blockers.append("Quelle nicht befüllbar")
-        if fm.get("submission_channel") != "online_formular":
-            blockers.append("kein Online-Kanal")
         if fm["exchange_pct"] is not None and fm["exchange_pct"] < 50:
             blockers.append("eCH-Abdeckung < 50%")
-        # a missing guided flow is our own backlog, not a property of the form —
-        # it stays visible as has_flow but no longer counts as a blocker
         fm["blockers"] = blockers if pts else None
-        fm["has_flow"] = fm["id"] in flow_forms
         fm["next_check_due"] = checks_due.get(fm["id"])
         fm["data_fields"] = dfs_by_form.get(fm["id"], [])
         fm["check"] = checks.get(fm["id"])
@@ -1659,6 +1687,7 @@ def build(conn):
     quellenabgleich = quelldokumente.berechne(conn, services, dvsh_by_service, shep_by_service)
     # whether each Formular is live on services.sh.ch (forms[].live, services[].portal)
     quellenabgleich["portal"] = quelldokumente.live(conn, services, forms)
+    _kanal_blocker(forms, {s["id"]: s for s in services})
     quellenabgleich["marken"] = quelldokumente.marken(conn, services, forms)
     # what reviewed migrations removed, with reason and successor (never silent)
     quellenabgleich["entfernt"] = quelldokumente.entfernt(conn)
@@ -1827,7 +1856,7 @@ def build(conn):
     # the Einwohnerregister mark u.register = a quoted Einwohnerregister rule names the
     # element of a natural person's field; vorbefüllbar = the mark AND the applicant's
     # own Angabe (party layer, read just above) AND not mehrdeutig within that party —
-    # what citygov_prefill.json and the flows fill; the former figure stays as
+    # what citygov_prefill.json marks; the former figure stays as
     # burden.prefillable_bisher, the excluded points by reason beside it
     reg_ang, reg_std = {}, {}
     try:
@@ -1888,7 +1917,7 @@ def build(conn):
         if d.get("art5_offen"):
             return "aufgabennotwendig — Grundlage nach KDSG Art. 5 Abs. 1 noch nicht benannt"
         return {"aufgabe": "aufgabennotwendig (KDSG Art. 4 Abs. 1 lit. b)",
-                "ohne": "ohne Grundlage", "offen": "Aufgabenbedarf offen"}.get(
+                "ohne": LABELS.BASIS_TYP["ohne"], "offen": LABELS.BASIS_TYP["offen"]}.get(
                     d.get("basis_typ"), "Rechtsgrundlage zu ermitteln")
 
     for fm in forms:
@@ -1914,7 +1943,7 @@ def build(conn):
                         # one Formulare — said so, or «17 Pflicht / 27 optional auf 27
                         # Formularen» reads as a contradiction (44 > 27)
                         andere = (f"{_tsd(others_req)}× Pflicht, {_tsd(others_opt)}× optional "
-                                  f"({_tsd(n_oth)} Datenpunkte) auf {_tsd(n_other_forms)} anderen Formularen")
+                                  f"({_tsd(n_oth)} Angaben) auf {_tsd(n_other_forms)} anderen Formularen")
                         maj_req = others_req > others_opt
                         share = max(others_req, others_opt) / n_oth if n_oth else 0
                         if n_oth >= 2 and share >= 2 / 3 and here != maj_req:
@@ -2177,85 +2206,6 @@ def build(conn):
     except Exception as _ex:
         _layer_skipped("Register (register, register_angabe, register_dokument, register_zugriff)", _ex)
 
-    # Bürgersicht: what the Datentresor holds about three synthetic people, seen
-    # from THEIR side (Auskunft, Bekanntgaben, Einwilligungen, Löschdaten). Only
-    # the persons with the most offices involved are exported, so the dashboard
-    # stays small; every value is synthetic by construction of datentresor.db
-    buergersicht = {"personen": [], "hinweis": None}
-    form_svc = {f["id"]: f["service_id"] for f in forms}
-    # the vault build_datentresor.py writes: ROOT/datentresor.db, also when CITYGOV_DB names a
-    # private copy elsewhere (where nothing writes a vault)
-    dt_path = os.path.join(ROOT, "datentresor.db")
-    if os.path.exists(dt_path):
-        try:
-            dt = sqlite3.connect(dt_path)
-            dt.row_factory = sqlite3.Row
-            meta = {r["k"]: r["v"] for r in dt.execute("SELECT k, v FROM meta")}
-            buergersicht["hinweis"] = meta.get("hinweis")
-            buergersicht["verschluesselung"] = meta.get("verschluesselung")
-            for p in dt.execute(
-                    "SELECT s.id, s.ahvn13, s.name, s.vorname, s.geburtsdatum, s.plz, s.ort, "
-                    "COUNT(DISTINCT f.id) faelle, COUNT(DISTINCT f.dienststelle) dst "
-                    "FROM subjekt s JOIN fall f ON f.subjekt_id=s.id "
-                    "GROUP BY s.id ORDER BY dst DESC, faelle DESC LIMIT 3"):
-                person = {k: p[k] for k in ("ahvn13", "name", "vorname", "geburtsdatum", "plz", "ort")}
-                person["faelle"] = []
-                # the vault names the Formular by its permanent identifier too (a vault built
-                # before 2026-10-05 lacks the column: rebuild with ./build.sh --tresor)
-                kcol = ", formular_kennung" if "formular_kennung" in {
-                    r[1] for r in dt.execute("PRAGMA table_info(fall)")} else ""
-                for f in dt.execute("SELECT id, service_id, form_id" + kcol + ", formular, dienststelle, "
-                                    "eingereicht, abgeschlossen, entscheid FROM fall "
-                                    "WHERE subjekt_id=? ORDER BY eingereicht", [p["id"]]):
-                    fall = dict(f)
-                    # the service the Formular sits under now (the vault keeps the service of its build;
-                    # a later migration can move a Formular — 2026-11-27)
-                    fall["service_id"] = form_svc.get(f["form_id"], f["service_id"])
-                    # newly collected in this Fall (encrypted values never leave the vault)
-                    fall["neu"] = [dict(r) for r in dt.execute(
-                        "SELECT attribut, ech_standard, ech_element, ech_datatype, "
-                        "CASE WHEN verschluesselt THEN NULL ELSE wert END wert, verschluesselt, "
-                        "sensitive, grundlage, einwilligung_id IS NOT NULL einwilligung, "
-                        "loeschdatum, status FROM datenpunkt WHERE erhebungs_fall=? ORDER BY id", [f["id"]])]
-                    # referenced from an earlier Fall instead of asked again (once-only)
-                    fall["wiederverwendet"] = [dict(r) for r in dt.execute(
-                        "SELECT d.attribut, d.erhoben_am, f2.formular herkunft, f2.dienststelle herkunft_dst "
-                        "FROM datenpunkt_verwendung v JOIN datenpunkt d ON d.id=v.datenpunkt_id "
-                        "JOIN fall f2 ON f2.id=d.erhebungs_fall "
-                        "WHERE v.fall_id=? AND v.wiederverwendet=1 ORDER BY d.attribut", [f["id"]])]
-                    fall["belege"] = [dict(r) for r in dt.execute(
-                        "SELECT bezeichnung, art, halter, geprueft_am, geprueft_von, loeschdatum "
-                        "FROM beleg WHERE fall_id=? ORDER BY id", [f["id"]])]
-                    fall["bekanntgaben"] = [dict(r) for r in dt.execute(
-                        "SELECT zeitpunkt, wer, zweck, grundlage FROM zugriff_log "
-                        "WHERE fall_id=? AND art='bekanntgabe' ORDER BY zeitpunkt", [f["id"]])]
-                    fall["lesezugriffe"] = dt.execute(
-                        "SELECT COUNT(*) FROM zugriff_log WHERE fall_id=? AND art='lesen'", [f["id"]]).fetchone()[0]
-                    person["faelle"].append(fall)
-                person["einwilligungen"] = [dict(r) for r in dt.execute(
-                    "SELECT e.gegenstand, e.erteilt_am, e.widerrufen_am, f.formular "
-                    "FROM einwilligung e LEFT JOIN fall f ON f.id=e.fall_id "
-                    "WHERE e.subjekt_id=? ORDER BY e.erteilt_am", [p["id"]])]
-                # deletion calendar: how many datapoints fall due per year
-                person["loeschkalender"] = [dict(r) for r in dt.execute(
-                    "SELECT substr(loeschdatum,1,4) jahr, COUNT(*) n FROM datenpunkt "
-                    "WHERE subjekt_id=? AND status='aktiv' GROUP BY 1 ORDER BY 1", [p["id"]])]
-                person["statistik"] = dict(dt.execute(
-                    "SELECT COUNT(*) datenpunkte, SUM(verschluesselt) verschluesselt, "
-                    "SUM(einwilligung_id IS NOT NULL) mit_einwilligung, "
-                    "SUM(grundlage_artikel IS NOT NULL) mit_artikel FROM datenpunkt WHERE subjekt_id=?",
-                    [p["id"]]).fetchone())
-                person["statistik"]["wiederverwendet"] = dt.execute(
-                    "SELECT COUNT(*) FROM datenpunkt_verwendung v JOIN fall f ON f.id=v.fall_id "
-                    "WHERE f.subjekt_id=? AND v.wiederverwendet=1", [p["id"]]).fetchone()[0]
-                buergersicht["personen"].append(person)
-            dt.close()
-        except Exception as _ex:
-            # the vault is optional (no file: no Bürgersicht); one that is there but
-            # of an older shape is skipped loudly, anything else stops the export
-            _layer_skipped('Bürgersicht (datentresor.db)', _ex, tables=DT_TABLES)
-            buergersicht = {"personen": [], "hinweis": None}
-
     # ---- Handlungsbedarf per form: ONE computation for the board, the service
     # page, the dossiers and the CSV. Wording lives in scripts/labels.py.
     today = date.today().isoformat()
@@ -2369,7 +2319,7 @@ def build(conn):
         "esh_katalog": esh_katalog, "datenhandhabung": handhabung,
         "attribut_katalog": katalog,
         "dienststellen_uebersicht": dienststellen_uebersicht, "kopfzahlen": kopfzahlen, "verlauf": verlauf,
-        "buergersicht": buergersicht, "ech_codelists": codelists,
+        "ech_codelists": codelists,
         "begriffe": begriffe, "begriffe_stats": begriffe_stats, "themenkatalog": themenkatalog,
         "quellenabgleich": quellenabgleich,
     }

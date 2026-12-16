@@ -3,11 +3,11 @@
 
 labels.py says what a code is called; this module says what a page looks like:
 fonts, colours, the four tones, the status symbols, the eSH violet and the text
-sizes. The four generators (build_dashboard.py, build_flows.py,
-export_dossiers.py, build_index.py) write their colour and type block from
-here — css_root() — and use var(--…) in their own rules (in the generator or in
-the page's files under citygov/present/assets/), so a colour or a size is
-changed in this file and nowhere else.
+sizes. The three generators (build_dashboard.py, export_dossiers.py,
+build_index.py) write their colour and type block from here — css_root() — and
+use var(--…) in their own rules (in the generator or in the page's files under
+citygov/present/assets/), so a colour or a size is changed in this file and
+nowhere else.
 
 Rules the values follow (owner's decisions, do not change them here in passing):
   * colour = who acts next: green geklärt · red Dienststelle · amber Kanton ·
@@ -48,7 +48,7 @@ MONO = 'ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace'
 # ---- colours (CSS custom property name without the leading --) -----------------
 COLOR = {
     # surfaces
-    "paper": "#FAFAF6",        # page background (dashboard, guided forms, landing page)
+    "paper": "#FAFAF6",        # page background (dashboard, landing page)
     "card": "#FFFFFF",         # cards, tables, the dossier page
     "field": "#F4F1E7",        # inset surface: inputs, group rows, quotes
     "hover": "#FCFAF2",        # hovered or selected row / navigation entry
@@ -74,7 +74,7 @@ COLOR = {
 
 # ---- the four tones (names = labels.TON) ----------------------------------------
 # fill: bar segment, swatch, symbol · bg: tint of a status chip · line: its border ·
-# ink: the tone as TEXT (dossier badges, validation messages of the guided forms) ·
+# ink: the tone as TEXT (dossier badges) ·
 # sym: the symbol that keeps the tones apart without colour (print, colour blindness)
 TON = {
     "ok":   {"fill": "#1E8657", "bg": "#E5F2EA", "line": "#8CC7A4", "ink": "#1D5B3A", "sym": "✓"},
@@ -87,7 +87,6 @@ TON_SYM = {t: v["sym"] for t, v in TON.items()}
 
 # ---- effects (the only colours with transparency) -------------------------------
 SHADOW = "rgba(22,21,15,.18)"  # drop shadow of a floating box
-RING = "rgba(242,183,5,.28)"   # soft glow around a focused input (the border carries --link)
 
 # ---- text sizes: six names, px on screen, pt on paper ---------------------------
 SIZE = {"xs": 12, "s": 13, "m": 14, "l": 16, "xl": 22, "xxl": 28}
@@ -96,9 +95,9 @@ SIZE_USE = {
     "xs": "the floor: labels, chips, badges, table headers, notes",
     "s": "tables and secondary text",
     "m": "running text of the dashboard and the dossier",
-    "l": "section headings; running text of the landing page and the guided forms; inputs",
+    "l": "section headings; running text of the landing page; inputs",
     "xl": "page title",
-    "xxl": "headline figure, title of the landing page, question of a guided form",
+    "xxl": "headline figure, title of the landing page",
 }
 
 
@@ -112,7 +111,6 @@ def tokens():
         for k, v in TON.items():
             t[f"ton-{k}-{part}"] = v[part]
     t["shadow"] = SHADOW
-    t["ring"] = RING
     t["font"] = FONT
     t["mono"] = MONO
     for k, v in SIZE.items():
@@ -136,7 +134,7 @@ def css_root(compact=False):
         ("tone tints, their borders, and the tone as text",
          [f"ton-{k}-{p}" for p in ("bg", "line", "ink") for k in TON]),
         ("eSH draft: violet, dashed — never a status", ["esh", "esh-bg", "esh-line"]),
-        ("effects", ["shadow", "ring"]),
+        ("effects", ["shadow"]),
         ("fonts: system fonts only", ["font", "mono"]),
         ("text sizes (12 px is the floor)", [f"fs-{k}" for k in SIZE]),
     ]
@@ -225,7 +223,7 @@ def check(minimum=4.5):
 
 
 # ---- what a generator may still write by hand ------------------------------------
-GENERATORS = ("build_dashboard.py", "build_flows.py", "export_dossiers.py", "build_index.py")
+GENERATORS = ("build_dashboard.py", "export_dossiers.py", "build_index.py")
 # the forms a colour, a size or a font can take in CSS, in an attribute, in a data URI and
 # in a JavaScript style assignment — each one a var(--…) from this module instead
 _HEX = re.compile(r"(?<![&\w])#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\b(?![\w-])|%23(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\b(?![\w-])")
@@ -265,7 +263,7 @@ def problems():
     t = tokens()
     out = [f"contrast {r:.2f}:1 below 4.5:1 — --{fg} {t[fg]} on --{bg} {t[bg]}"
            for fg, bg, r, ok in check() if not ok]
-    here = os.path.join(ROOT, "citygov", "present")      # the four generators
+    here = os.path.join(ROOT, "citygov", "present")      # the three generators
     for g in GENERATORS:
         p = os.path.join(here, g)
         if os.path.exists(p):

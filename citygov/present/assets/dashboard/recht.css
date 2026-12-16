@@ -1,0 +1,107 @@
+  /* Gesetze und Artikel, Umgang mit Daten, Verzeichnis, Datenfluss */
+  /* the filters of the law list: the search field, then one line of chips per kind */
+  .rfilter{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:0 0 10px}
+  .rfilter input{flex:1 1 240px;max-width:340px;min-width:0;padding:8px 12px;border:1px solid var(--line-strong);border-radius:8px;
+    background:var(--card);color:var(--ink);font:inherit;font-size:var(--fs-s)}
+  .rfz{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .rfl{font-size:var(--fs-xs);color:var(--ink-soft);font-weight:600}
+  .rzahl{margin:0 0 8px;font-size:var(--fs-s);color:var(--ink-soft)}
+  .rzahl:empty{display:none}
+  .rgt td:nth-child(n+2){white-space:nowrap}
+  /* a folded list after a table: the laws or articles no Formular rests on */
+  .rohne{padding:12px 18px}
+  .rohne>summary,.rmehr>summary{cursor:pointer;font-size:var(--fs-s);color:var(--link);font-weight:600}
+  ul.rspalten{margin:10px 0 2px;padding-left:18px;columns:2 24em;column-gap:32px;font-size:var(--fs-s);line-height:1.5}
+  ul.rspalten>li{break-inside:avoid;padding:2px 0;overflow-wrap:anywhere}
+  /* a link inside a sentence: no padding, the punctuation stays with it */
+  a.rin{color:var(--link);font-weight:600;text-decoration:none}
+  a.rin:hover{text-decoration:underline}
+  /* a law, an article: facts, sentence, the strip that jumps to the parts of the page */
+  .rfakt{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 10px;font-size:var(--fs-s);color:var(--ink-soft)}
+  .rsatz{margin:0 0 12px;max-width:880px;font-size:var(--fs-s);line-height:1.5;color:var(--ink-soft)}
+  .rsatz b{color:var(--ink)}
+  .rsprung{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+  .rmittel:first-child{border-top:0;padding-top:0}
+  .rdsth{margin:14px 0 2px;font-size:var(--fs-m);font-weight:600}
+  .rdsth:first-child{margin-top:0}
+  .rmittel{padding:10px 0;border-top:1px solid var(--line-soft);font-size:var(--fs-s)}
+  .rmittel p{margin:0}
+  /* the wording of an article, set out in its Absätze, Buchstaben and Ziffern */
+  .rwort{max-width:880px;margin:0 0 10px;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+    border-radius:0 10px 10px 0;line-height:1.55}
+  .rwort>span{display:block;overflow-wrap:anywhere}
+  .rwort>.rw0{font-weight:600}
+  .rwort>.rw0:only-child{font-weight:400}
+  .rwort>.rw1{margin-top:7px}
+  .rwort>.rw2{margin:2px 0 0 22px}
+  .rwort>.rw3{margin:2px 0 0 44px}
+  table.rang td:first-child{width:34%}
+  ul.rang{margin:0;padding-left:16px;line-height:1.45}
+  /* Umgang mit Daten: the nine questions at the left, the answers at the right */
+  .rspalt{display:grid;grid-template-columns:264px minmax(0,1fr);gap:28px;align-items:start}
+  .rspalt>div{max-width:900px}
+  .rinhalt{position:sticky;top:64px;font-size:var(--fs-s);line-height:1.35}
+  .rinhalt ul{list-style:none;margin:0;padding:0}
+  .rinhalt li{display:flex;gap:10px;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line)}
+  .rinhalt li:first-child{border-top:0}
+  .rinhalt a{flex:1;padding:8px 0;color:var(--ink);text-decoration:none}
+  .rinhalt a:hover{color:var(--link);text-decoration:underline}
+  .rinhalt b{font-variant-numeric:tabular-nums;font-weight:600}
+  .rinhalt .rsum{padding:8px 0;font-weight:600}
+  .gsec .gmlink{margin:6px 0 0}
+  .gsec .gmlink a{margin-left:0;padding-left:0}
+  .rkurz{margin:0 0 8px;line-height:1.55}
+  .rhin{margin:12px 0;font-size:var(--fs-s);line-height:1.5}
+  .rhin p{margin:5px 0 0}
+  .rbindet{margin:14px 0 0;font-size:var(--fs-m);font-weight:700}
+  .rgesetz{margin:12px 0 0;font-size:var(--fs-s);font-weight:600}
+  .rmehr{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+  .rregel{display:grid;grid-template-columns:84px minmax(0,1fr);gap:2px 14px;padding:9px 0;border-top:1px dashed var(--line);font-size:var(--fs-s);line-height:1.5}
+  .rgesetz+.rregel,.rgesetz+span+.rregel,.rregel:first-child{border-top:0}
+  .rregel.mt{grid-template-columns:124px minmax(0,1fr)}
+  .rregel p{margin:0}
+  .rra .small{display:block}
+  /* Verzeichnis and Datenfluss */
+  .rnotiz{margin:0 0 16px;padding-left:18px;max-width:980px;font-size:var(--fs-s);line-height:1.55;color:var(--ink-soft)}
+  .rnotiz li{padding:3px 0}
+  .rnotiz b{color:var(--ink)}
+  .rmark{margin-top:5px}
+  .rworte{margin:0 0 14px}
+  .rworte .rnotiz{margin:6px 0 0}
+  table.rregd td:first-child{width:25%}
+  table.rregd td:nth-child(2){width:31%}
+  table.rregd td:nth-child(4){width:18%}
+  ul.rliste{margin:0;padding:0;list-style:none;line-height:1.45}
+  ul.rliste li{padding:1px 0}
+  a.lart{color:inherit;text-decoration-color:var(--line-strong)}
+  a.lart:hover{color:var(--link)}
+  /* drawn 1180 units wide: never narrower than its text stays readable (12 px) */
+  .rfluss .flowsvg{min-width:1100px}
+  /* on paper the whole diagram fits the page; the list below it says the same at full size */
+  /* and a legend item that does not fit the line moves to the next one whole */
+  @media print{.rfluss .flowsvg{min-width:0;width:100%}
+    .rfluss .flowleg{flex-wrap:wrap;gap:4px 18px}
+    .rfluss .flowleg>span{white-space:nowrap}}
+  .flowsvg a{text-decoration:none}
+  .rwahl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 12px}
+  table.rflt details.gfl{margin:0}
+  table.rflt details.gfl>summary{font-size:var(--fs-s)}
+  table.rflt td:first-child{width:36%}
+  table.rflt td:nth-child(4){width:30%}
+  @media (max-width:900px){
+    .rspalt{grid-template-columns:minmax(0,1fr);gap:16px}
+    .rinhalt{position:static;padding:4px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  }
+  @media (max-width:700px){
+    .rfilter input{max-width:none;flex-basis:100%}
+    .rgt td:first-child{white-space:normal}
+    .rregel,.rregel.mt{grid-template-columns:minmax(0,1fr)}
+    .rwort{padding:12px 14px}
+    /* the diagram needs the width of a screen: the list below it says the same */
+    .rfluss{display:none}
+    /* a group row keeps ONE surface when the table stacks */
+    table.rreg tr.dgrp,table.rang tr.dgrp,table.rflt tr.dgrp{background:var(--field);padding:8px 6px}
+    table.rreg tr.dgrp td,table.rang tr.dgrp td,table.rflt tr.dgrp td{background:none}
+    table.rregd td:first-child,table.rregd td:nth-child(2),table.rregd td:nth-child(4),table.rang td:first-child,
+    table.rflt td:first-child,table.rflt td:nth-child(4){width:auto}
+  }

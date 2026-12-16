@@ -12,7 +12,7 @@ core ← checks ← domain ← load / export ← present):
              integrity gate runs through citygov.checks.registry)
     load     loaders, harvesters, scans, sweeps, migrations
     export   the machine-readable exports
-    present  the pages (dashboard, flows, dossiers, start page); their HTML
+    present  the pages (dashboard, dossiers, start page); their HTML
              templates, stylesheets and scripts are files under present/assets/
 
 The order holds for every import, at module level and inside functions, with
@@ -41,7 +41,7 @@ imported. So no __init__ here, and nothing one of them imports at module level
 citygov.core.common; tests/test_layers.py holds it.
 
 Not every dependency is an import, so the layer test cannot see these:
-  - core/theme.py reads the files of present by path (the four page generators
+  - core/theme.py reads the files of present by path (the three page generators
     and assets/) for `theme.py --check`;
   - some loaders start other commands through their wrappers under scripts/, as
     before the move: run_begriffe (its chain of load_* steps and

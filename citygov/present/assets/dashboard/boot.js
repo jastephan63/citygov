@@ -16,7 +16,7 @@ function __cgFail(why){
 }
 window.addEventListener('error',function(e){__cgFail(e&&e.message);});
 // A single saved copy of this file (e-mail, share drive, «Link speichern unter»)
-// has no dossiers/, formulare/ or flows.html next to it. Opened from a local
+// has no dossiers/ or formulare/ next to it. Opened from a local
 // file, the page probes for a marker the dossier export writes; if it is
 // missing, repository links open on the website instead of a browser error page.
 window.__cgRepo=null;
@@ -27,7 +27,7 @@ if(location.protocol==='file:'){
   __p.onerror=function(){window.__cgRepo=false;
     var show=function(){ if(document.getElementById('offnote')) return;
       var b=document.createElement('div'); b.id='offnote'; b.className='offnote';
-      b.innerHTML='Einzelne Offline-Kopie: Dossiers, Quelldateien und geführte Formulare öffnen sich auf der Website '
+      b.innerHTML='Einzelne Offline-Kopie: Dossiers und Quelldateien öffnen sich auf der Website '
         +'(<a href="'+__cgSite+'" target="_blank" rel="noopener">jastephan63.github.io/citygov</a>). '
         +'Ganz ohne Internet gehen sie nur mit dem ganzen Repository («Download ZIP» auf GitHub).';
       document.body.insertBefore(b, document.body.firstChild); };

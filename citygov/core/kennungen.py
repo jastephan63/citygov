@@ -3,7 +3,7 @@
 
 Every service, Formular, Datenfeld, Teilfeld, canonical Angabe, law, article and
 data-handling rule gets an identifier that never changes meaning, so that other
-systems (the Datentresor, the LLM agent, a peer canton) can store it and still
+systems (an LLM agent, a peer canton) can store it and still
 find the same object after the next data change. The scheme is neutral (no web
 address in it); the base address for resolvable URIs is an owner decision and
 lives in the single constant BASIS_URI below.
@@ -910,8 +910,8 @@ def kennungen_aktiv(conn, art):
 
 
 def angabe_karte(conn):
-    """{natural key: kennung} of the active Angabe identifiers — what the Datentresor
-    and the exports use instead of canonical_attribute.id."""
+    """{natural key: kennung} of the active Angabe identifiers — what the exports use
+    instead of canonical_attribute.id."""
     return {s: k for s, k in conn.execute("SELECT schluessel, kennung FROM kennung WHERE art='angabe' AND status='aktiv'")}
 
 

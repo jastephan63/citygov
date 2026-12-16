@@ -1,7 +1,7 @@
 # citygov — Compliance-Databank Kanton Schaffhausen
 
 **▶ Open the dashboard: <https://jastephan63.github.io/citygov/dashboard.html>**
-(runs in any current browser, nothing to install). Start page with the dossiers and guided forms: <https://jastephan63.github.io/citygov/>
+(runs in any current browser, nothing to install). Start page with the dossiers: <https://jastephan63.github.io/citygov/>
 
 ## What it is
 
@@ -22,7 +22,7 @@ Gaps are shown as gaps. Where a legal basis or a standard is missing, the dashbo
 - **13,284 data points**, 66 % of them mapped to an eCH standard.
 - **10,036 legal citations** to 1,572 articles in 203 laws, each checked against the official law text.
 
-The dashboard's start page shows the date of each data source.
+The dashboard's page «Methode und Quellen» shows the date of each data source.
 
 ## Where the data comes from
 
@@ -43,17 +43,15 @@ The dashboard's start page shows the date of each data source.
 | | |
 |---|---|
 | `dashboard.html` | The dashboard (one large file; best opened from the link above). |
-| `flows.html` | Guided, step-by-step questionnaires for 55 of the Formulare (a prototype). |
 | `dossiers/` | One printable data-protection dossier per service. |
 | `citygov.db` | The database (SQLite). The dashboard, dossiers and exports are generated from it. |
 | `citygov_*`, `data_export.json` | Machine-readable exports of the whole databank. |
-| `datentresor.db` | An example of how the canton could store the collected data, with synthetic data only. |
 | `formulare/` | The original Formular files, exactly as published. |
 | `quellen/`, `docs/` | The sources, reviews and documented corrections behind the data. |
 
 ## Opening it offline
 
 - **One file:** on the start page, right-click «Dashboard öffnen», save it, and double-click the saved file.
-- **Everything:** on GitHub, click **Code → Download ZIP** (about 200 MB), unzip it and open `index.html`.
+- **Everything:** on GitHub, click **Code → Download ZIP** (about 180 MB), unzip it and open `index.html`.
 
 Do not use GitHub's «Raw» button: it shows the dashboard as source code.

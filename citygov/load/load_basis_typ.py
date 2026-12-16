@@ -5,8 +5,7 @@ very different cases.
 no_basis=1 used to mean one thing on every surface: over-collection. But a
 field with no article naming it is often still NECESSARY to perform the
 task (KDSG Art. 4 Abs. 1 lit. b) — the amount on a payout request, the
-applicant's e-mail. Treating that as surplus, or rendering it as a
-voluntary question in the flows, would be wrong. So data_field.basis_typ is:
+applicant's e-mail. Treating that as surplus would be wrong. So data_field.basis_typ is:
 
   artikel  — an explicit article names the datum (set mechanically)
   aufgabe  — no explicit norm, but needed to fulfil the task (panel verdict)

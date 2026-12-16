@@ -4,11 +4,10 @@ This folder holds the evidence the databank rests on and the few files the
 build reads besides `citygov.db`. Nothing here is written by `./build.sh`:
 two loaders write evidence here — `scripts/register_katalog.py --abrufen`
 the snapshots under `register/`, `scripts/load_gesetz_titel.py --lesen`
-the law-title file —, `ch-geo.js` was compiled once from third-party data
-(see below), and everything else is a reviewed file kept as it is; every
-file is read by the script named beside it. Six files are inputs of
+the law-title file —, and everything else is a reviewed file kept as it is; every
+file is read by the script named beside it. Five files are inputs of
 every `./build.sh` and must not move or be renamed: `verlauf_bemerkungen.json`,
-`wortwahl_datum.json`, `ch-geo.js`, `konzepte.json`,
+`wortwahl_datum.json`, `konzepte.json`,
 `parteien_stichprobe_2026-10-05.json` and `korrekturen/entfernt_2026-11-27.json`
 (with any later `korrekturen/entfernt_*.json`); so is the folder `register/`, whose
 snapshots the gate of `scripts/validate_db.py` reads on every run. The correction files are named in the
@@ -67,7 +66,6 @@ command.
 | `korrekturen/d513_formular74_2026-12-14.json` | Formular 74 after its re-read of 2026-12-14: basis_typ «artikel» with the second opinion for its cited fields, one definition, the verdict on the pair 74/602 of the Duplikat-Radar; its list esh is empty — `propagate_ech_names.py` took over 602's eSH elements by name when 74 was reloaded | `scripts/migrate_2026_12_14d.py` | Once; idempotent | no |
 | `korrekturen/zitate_polg26_2026-11-27.json` | Owner decision of 2026-11-27: the legal bases of the six security-service Formulare (210, 211, 217, 224, 225, 227), which cited Polizeigesetz Art. 26 (private Grossveranstaltungen), re-judged — per field the citations removed, the citations added with a verbatim quote from Polizeigesetz Art. 27/27a or Polizeiverordnung §§ 31a–32a, or basis_typ with its reason, and the second review's verdict | `scripts/migrate_2026_11_27c.py` | Once; idempotent | no |
 | `dokumente/panel_2026-11-27/recht/polg26/` | The panel behind it: first verdicts per family of sibling Formulare (`erst.json`), the sceptical second review (`review.json`) and the harmonisation across the six (`harmonisierung.json`), with the panel's notes on where the Formulare and the Polizeiverordnung differ | — (evidence) | — | no |
-| `korrekturen/ablauf_2026-11-27/361.flow.json` | The guided flow of Formular 363 (older edition, removed 2026-11-27) rebuilt for the fields of Formular 361; legal references only to articles 361's fields cite | `scripts/load_flows.py quellen/korrekturen/ablauf_2026-11-27` | Once; idempotent | no |
 | `dokumente/urteile_2026-11-27_vorgaenger.json` | The files of the two removed older editions that DVSH still offers (385 -> 53, 363 -> 361): «ältere Ausgabe» of the Formular that holds the newer one | `load_dokument_urteile.py` | With every run | no |
 | `dokumente/urteile_2026-11-30_duplikate.json` | The file of the removed duplicate 306 that DVSH still offers (DVSH 381 «Amtliche Beglaubigungen»): «ältere Ausgabe» of Formular 371 | `load_dokument_urteile.py` | With every run | no |
 | `dokumente/panel_2026-11-30/strenge_pruefung/` | The panel behind the strict review: per group of services and Formulare the first verdict and the sceptical second review (`gruppen.json`), the harmonisation across the 22 groups (`harmonisierung.json`), and the DVSH matching of the rows and Formulare without a DVSH model against all 369 models, with its review (`dvsh_abgleich.json`) | — (evidence) | — | no |
@@ -91,20 +89,20 @@ command.
 | `konzepte.json` | The reviewed concept list (27 concepts such as Vorname, Strasse, AHV-Nummer): per concept the eCH elements that name the same Angabe, the data types and terms they must carry, the elements that look alike but are another Angabe (`ausserhalb`, each with its reason), the party kinds whose own Angabe it is, and the rule of the Vorschlag (two thirds of at least 10 data points); with the record of its second review | `scripts/konzepte.py` (called by `scripts/export_json.py`: the concept layer of the page «Datenmodell» and of each Formular); `konzepte.datei_pruefen()` via `scripts/validate_db.py` | Every build | yes — the export stops without it |
 | `parteien_stichprobe_2026-10-05.json` | The audit sample of the party layer: 100 data points drawn at random (seed 20261005) in three strata (40 of the applicant, 30 of other parties, 30 «unklar»), each checked against its Formular text, with the verdict of the check — and the evidence for the 13 points the audit did not hold right | `scripts/export_json.py` (`_stichprobe`: the sample against today's assignment, shown on the page «Datenmodell») | Every build | yes — the export stops without it |
 | `verlauf_bemerkungen.json` | Notes that explain a jump in the trend of the key figures, per date, so a correction is not read as a setback | `scripts/export_json.py` (shown next to the trend in the dashboard) | Every build | read every build; if it is missing, the trend notes vanish without a warning |
-| `wortwahl_datum.json` | The reviewed reader wording: per text of the databank, the rewrite that says «Angabe» or «Daten» instead of «Datum» (`ersetzen`), the texts where «Datum» really is a calendar date (`behalten`) and the parts of flow texts (`flow_teiltexte`) | `scripts/apply_wortwahl.py` (last step of `run_begriffe.py`) applies it; `scripts/export_json.py` stops on a naming or basis text that says «Datum» without a verdict here | Every build (the check) | yes |
+| `wortwahl_datum.json` | The reviewed reader wording: per text of the databank, the rewrite that says «Angabe» or «Daten» instead of «Datum» (`ersetzen`) and the texts where «Datum» really is a calendar date (`behalten`) | `scripts/apply_wortwahl.py` (last step of `run_begriffe.py`) applies it; `scripts/export_json.py` stops on a naming or basis text that says «Datum» without a verdict here | Every build (the check) | yes |
 | `kennung_trennungen.json` | Reviewed «does not continue» decisions: an identifier that must not follow a rename although place and element agree — two parts of the old Formular 74: «Ausbildungswochen durch andere», a calculated column whose place an entry column took in the re-read of 2026-12-14, and the group heading «Lernende im Betrieb», whose place the part for its first year took | `scripts/kennungen.py` (every build, when the file is present) | Every build | no — read when present |
 | `register/<id>.txt` (50 files) | Official evidence of the register layer: the text of every source the register tables quote — 49 that `scripts/register_katalog.py --abrufen` fetched read-only on 2026-10-04 (15 federal law texts from the Fedlex filestore, 6 texts of the Schaffhauser Rechtsbuch, 9 pages of federal offices, 19 pages of ech.ch) and 1 XSD copied from `ech_xsd/` —, each with a header naming its address (a URL, or the path of the XSD), the time it was taken and the sha256 of the text; every quote of the tables `register*` must occur in its snapshot | `scripts/register_katalog.py` and `scripts/register_map.py` (load the catalogue and the mapping); `register_map.pruefen()`, called by `scripts/validate_db.py`, compares the sha256 and finds every quote | When the registers are (re)loaded; the check on every build | yes — a missing or edited snapshot fails `validate_db.py` |
-| `ch-geo.js` | Swiss municipalities (2,115), postcodes (3,447) and countries (250) for the autocomplete of the guided forms, generated on 2026-07-02 from the OpenPLZ API, williambelle/switzerland-postal-codes and umpirsky/country-list (named in its header); third-party data under its sources' terms | `scripts/build_flows.py` inlines it into `flows.html` and stops when it is missing | Every build | yes |
 
 Optional reviewed decision files, read when they exist:
 `kennung_abloesungen.json` (`[{"alt", "neu", "grund"}]`, read by
 `scripts/kennungen.py`: the only way a permanent identifier is ever marked
 «abgelöst durch» another — never guessed), `kennung_trennungen.json`
 (`[{"kennung", "grund"}]`, its counterpart: an identifier that must not follow a
-rename) and `exportvertrag_hinweise.json`, absent today
+rename) and `exportvertrag_hinweise.json`
 (`[{"id", "export", "stufe", "text"}]`, read by `scripts/export_vertrag.py`
 during the export: a key that kept its name but changed its meaning, which the
-structure cannot show; applied once per id).
+structure cannot show, or the reason of a change, as for the keys that left
+two exports on 2026-12-14; applied once per id).
 
 A new correction belongs here only with its reason inside the file (a
 `hinweis` and, per entry, the evidence) and with the script that applies it

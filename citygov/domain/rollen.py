@@ -2123,7 +2123,7 @@ def bericht(conn, als_json=None):
 
 
 def register_mehrdeutig(conn, abl):
-    """Today's prefill rule (export_llm.py, the same in flows.html): among a natural
+    """Today's prefill rule (export_llm.py): among a natural
     person's points of one Formular, an Einwohnerregister element that names more
     than one point — counting the composite's own element when its parts are
     points — fills none of them. How many of those points does B1 give a party,

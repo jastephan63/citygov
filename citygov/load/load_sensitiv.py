@@ -3,10 +3,10 @@
 Abs. 1 lit. d) — data_field.sensitive, one category key of labels.SENS.
 
 The mark drives the ⛨ badge, the DSFA indication, the «Art. 5 offen» rule for
-fields whose basis is only «aufgabennotwendig», the stricter rules in the
-Datenhandhabung profile and encryption in the Datentresor. It was set once for
-the Formulare before 2026-09 and had no loader since; this one adds it for the
-fields a panel judged (with a sceptical second review), from <dir>/out_*.json:
+fields whose basis is only «aufgabennotwendig» and the stricter rules in the
+Datenhandhabung profile. It was set once for the Formulare before 2026-09 and
+had no loader since; this one adds it for the fields a panel judged (with a
+sceptical second review), from <dir>/out_*.json:
 
     {"felder": [{"id": <data_field id>, "kategorie": "<SENS key>" | null, "beleg": "…"}]}
 

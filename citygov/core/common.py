@@ -90,19 +90,18 @@ def schema_tables():
     return _SCHEMA_TABLES
 
 
-def _layer_skipped(name, ex, tables=None):
+def _layer_skipped(name, ex):
     """Exporters call this in the except branch of a layer. A layer is skipped — LOUDLY
     (stderr, and listed in SKIPPED_LAYERS) — only when its table is genuinely missing:
-    SQLite says «no such table: T» and T is a table of schema.sql (or of `tables`, for a
-    second database such as datentresor.db) that this database does not have. Everything
-    else stops the export with a LayerError that names the layer: a missing column, a
-    table name schema.sql does not know (a typo), a failing helper, a wording gate. A
-    half-empty export with a green build was the worst failure mode."""
+    SQLite says «no such table: T» and T is a table of schema.sql that this database does
+    not have. Everything else stops the export with a LayerError that names the layer: a
+    missing column, a table name schema.sql does not know (a typo), a failing helper, a
+    wording gate. A half-empty export with a green build was the worst failure mode."""
     import sys
     if isinstance(ex, LayerError):
         raise ex                            # an inner layer already said what failed
     m = _re.match(r"no such table: (?:main\.)?(\w+)", str(ex)) if isinstance(ex, sqlite3.OperationalError) else None
-    if m and m.group(1) in (schema_tables() if tables is None else tables):
+    if m and m.group(1) in schema_tables():
         if (name, m.group(1)) not in SKIPPED_LAYERS:
             SKIPPED_LAYERS.append((name, m.group(1)))
             print(f"  LAYER SKIPPED {name}: Tabelle {m.group(1)} fehlt in dieser Databank", file=sys.stderr)

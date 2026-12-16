@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "data_export.json",
- "description": "Struktur von data_export.json, Version 4.5.0. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
+ "description": "Struktur von data_export.json, Version 5.0.0. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
  "$ref": "#/$defs/datei",
  "$defs": {
   "datei": {
@@ -213,363 +213,6 @@
       "n_elemente_eine_bezeichnung",
       "n_felder_angleichen",
       "n_formulare_angleichen"
-     ],
-     "additionalProperties": false
-    },
-    "buergersicht": {
-     "type": "object",
-     "properties": {
-      "hinweis": {
-       "type": "string"
-      },
-      "personen": {
-       "type": "array",
-       "items": {
-        "type": "object",
-        "properties": {
-         "ahvn13": {
-          "type": "string"
-         },
-         "einwilligungen": {
-          "type": "array",
-          "items": {
-           "type": "object",
-           "properties": {
-            "erteilt_am": {
-             "type": "string"
-            },
-            "formular": {
-             "type": "string"
-            },
-            "gegenstand": {
-             "type": "string"
-            },
-            "widerrufen_am": {
-             "type": "null"
-            }
-           },
-           "required": [
-            "erteilt_am",
-            "formular",
-            "gegenstand",
-            "widerrufen_am"
-           ],
-           "additionalProperties": false
-          }
-         },
-         "faelle": {
-          "type": "array",
-          "items": {
-           "type": "object",
-           "properties": {
-            "abgeschlossen": {
-             "type": "string"
-            },
-            "bekanntgaben": {
-             "type": "array",
-             "items": {
-              "type": "object",
-              "properties": {
-               "grundlage": {
-                "type": "string"
-               },
-               "wer": {
-                "type": "string"
-               },
-               "zeitpunkt": {
-                "type": "string"
-               },
-               "zweck": {
-                "type": "string"
-               }
-              },
-              "required": [
-               "grundlage",
-               "wer",
-               "zeitpunkt",
-               "zweck"
-              ],
-              "additionalProperties": false
-             }
-            },
-            "belege": {
-             "type": "array",
-             "items": {
-              "type": "object",
-              "properties": {
-               "art": {
-                "type": "string"
-               },
-               "bezeichnung": {
-                "type": "string"
-               },
-               "geprueft_am": {
-                "type": [
-                 "string",
-                 "null"
-                ]
-               },
-               "geprueft_von": {
-                "type": [
-                 "string",
-                 "null"
-                ]
-               },
-               "halter": {
-                "type": "string"
-               },
-               "loeschdatum": {
-                "type": [
-                 "string",
-                 "null"
-                ]
-               }
-              },
-              "required": [
-               "art",
-               "bezeichnung",
-               "geprueft_am",
-               "geprueft_von",
-               "halter",
-               "loeschdatum"
-              ],
-              "additionalProperties": false
-             }
-            },
-            "dienststelle": {
-             "type": "string"
-            },
-            "eingereicht": {
-             "type": "string"
-            },
-            "entscheid": {
-             "type": "string"
-            },
-            "form_id": {
-             "type": "integer"
-            },
-            "formular": {
-             "type": "string"
-            },
-            "formular_kennung": {
-             "type": "string",
-             "pattern": "^sh:formular:[a-z0-9][a-z0-9.-]*(?:~[0-9]+)?$"
-            },
-            "id": {
-             "type": "integer"
-            },
-            "lesezugriffe": {
-             "type": "integer"
-            },
-            "neu": {
-             "type": "array",
-             "items": {
-              "type": "object",
-              "properties": {
-               "attribut": {
-                "type": "string"
-               },
-               "ech_datatype": {
-                "type": [
-                 "string",
-                 "null"
-                ]
-               },
-               "ech_element": {
-                "type": [
-                 "string",
-                 "null"
-                ]
-               },
-               "ech_standard": {
-                "type": [
-                 "string",
-                 "null"
-                ]
-               },
-               "einwilligung": {
-                "type": "integer"
-               },
-               "grundlage": {
-                "type": [
-                 "string",
-                 "null"
-                ]
-               },
-               "loeschdatum": {
-                "type": "string"
-               },
-               "sensitive": {
-                "type": [
-                 "string",
-                 "null"
-                ]
-               },
-               "status": {
-                "type": "string"
-               },
-               "verschluesselt": {
-                "type": "integer"
-               },
-               "wert": {
-                "type": [
-                 "string",
-                 "null"
-                ]
-               }
-              },
-              "required": [
-               "attribut",
-               "ech_datatype",
-               "ech_element",
-               "ech_standard",
-               "einwilligung",
-               "grundlage",
-               "loeschdatum",
-               "sensitive",
-               "status",
-               "verschluesselt",
-               "wert"
-              ],
-              "additionalProperties": false
-             }
-            },
-            "service_id": {
-             "type": "integer"
-            },
-            "wiederverwendet": {
-             "type": "array",
-             "items": {
-              "type": "object",
-              "properties": {
-               "attribut": {
-                "type": "string"
-               },
-               "erhoben_am": {
-                "type": "string"
-               },
-               "herkunft": {
-                "type": "string"
-               },
-               "herkunft_dst": {
-                "type": "string"
-               }
-              },
-              "required": [
-               "attribut",
-               "erhoben_am",
-               "herkunft",
-               "herkunft_dst"
-              ],
-              "additionalProperties": false
-             }
-            }
-           },
-           "required": [
-            "abgeschlossen",
-            "bekanntgaben",
-            "belege",
-            "dienststelle",
-            "eingereicht",
-            "entscheid",
-            "form_id",
-            "formular",
-            "formular_kennung",
-            "id",
-            "lesezugriffe",
-            "neu",
-            "service_id",
-            "wiederverwendet"
-           ],
-           "additionalProperties": false
-          }
-         },
-         "geburtsdatum": {
-          "type": "string"
-         },
-         "loeschkalender": {
-          "type": "array",
-          "items": {
-           "type": "object",
-           "properties": {
-            "jahr": {
-             "type": "string"
-            },
-            "n": {
-             "type": "integer"
-            }
-           },
-           "required": [
-            "jahr",
-            "n"
-           ],
-           "additionalProperties": false
-          }
-         },
-         "name": {
-          "type": "string"
-         },
-         "ort": {
-          "type": "string"
-         },
-         "plz": {
-          "type": "string"
-         },
-         "statistik": {
-          "type": "object",
-          "properties": {
-           "datenpunkte": {
-            "type": "integer"
-           },
-           "mit_artikel": {
-            "type": "integer"
-           },
-           "mit_einwilligung": {
-            "type": "integer"
-           },
-           "verschluesselt": {
-            "type": "integer"
-           },
-           "wiederverwendet": {
-            "type": "integer"
-           }
-          },
-          "required": [
-           "datenpunkte",
-           "mit_artikel",
-           "mit_einwilligung",
-           "verschluesselt",
-           "wiederverwendet"
-          ],
-          "additionalProperties": false
-         },
-         "vorname": {
-          "type": "string"
-         }
-        },
-        "required": [
-         "ahvn13",
-         "einwilligungen",
-         "faelle",
-         "geburtsdatum",
-         "loeschkalender",
-         "name",
-         "ort",
-         "plz",
-         "statistik",
-         "vorname"
-        ],
-        "additionalProperties": false
-       }
-      },
-      "verschluesselung": {
-       "type": "string"
-      }
-     },
-     "required": [
-      "hinweis",
-      "personen",
-      "verschluesselung"
      ],
      "additionalProperties": false
     },
@@ -2884,9 +2527,6 @@
          "additionalProperties": false
         }
        },
-       "has_flow": {
-        "type": "boolean"
-       },
        "id": {
         "type": "integer"
        },
@@ -3801,7 +3441,6 @@
        "file_type",
        "gestaltung",
        "handlungsbedarf",
-       "has_flow",
        "id",
        "kennung",
        "konzepte",
@@ -8308,58 +7947,6 @@
        ],
        "additionalProperties": false
       },
-      "node_typ": {
-       "type": "object",
-       "properties": {
-        "choice": {
-         "type": "string"
-        },
-        "confirm": {
-         "type": "string"
-        },
-        "date": {
-         "type": "string"
-        },
-        "doc_scan": {
-         "type": "string"
-        },
-        "form": {
-         "type": "string"
-        },
-        "multiselect": {
-         "type": "string"
-        },
-        "note": {
-         "type": "string"
-        },
-        "number": {
-         "type": "string"
-        },
-        "roster": {
-         "type": "string"
-        },
-        "scan": {
-         "type": "string"
-        },
-        "text": {
-         "type": "string"
-        }
-       },
-       "required": [
-        "choice",
-        "confirm",
-        "date",
-        "doc_scan",
-        "form",
-        "multiselect",
-        "note",
-        "number",
-        "roster",
-        "scan",
-        "text"
-       ],
-       "additionalProperties": false
-      },
       "oblig": {
        "type": "object",
        "properties": {
@@ -9582,7 +9169,6 @@
       "marke_nein",
       "minmax",
       "mode",
-      "node_typ",
       "oblig",
       "online_gegen",
       "online_gegen_erkl",
@@ -14014,7 +13600,6 @@
     "attribut_katalog",
     "begriffe",
     "begriffe_stats",
-    "buergersicht",
     "datenhandhabung",
     "datenmodell",
     "datenstand",

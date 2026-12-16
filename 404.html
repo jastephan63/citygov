@@ -5,7 +5,7 @@
 <title>Seite nicht gefunden · Compliance-Databank Kanton Schaffhausen</title>
 <style>
 /* the shared look — written from scripts/theme.py */
-:root{--paper:#FAFAF6;--card:#FFFFFF;--field:#F4F1E7;--hover:#FCFAF2;--ink:#16150F;--ink-soft:#5C594D;--ink-faint:#6B6455;--line:#E4E1D6;--line-soft:#EEEBE1;--line-strong:#C9C5B8;--line-dark:#A9A597;--gold:#F2B705;--gold-deep:#C98E00;--link:#8F6400;--gold-tint:#FFF1B8;--ton-ok:#1E8657;--ton-ok2:#8CC7A4;--ton-act:#C8372D;--ton-dec:#DB8B00;--ton-open:#8A877D;--ton-ok-bg:#E5F2EA;--ton-act-bg:#FBEAE8;--ton-dec-bg:#FCF1DC;--ton-open-bg:#EFEDE7;--ton-ok-line:#8CC7A4;--ton-act-line:#DE9A9A;--ton-dec-line:#D9AE4A;--ton-open-line:#A9A597;--ton-ok-ink:#1D5B3A;--ton-act-ink:#8E1B1B;--ton-dec-ink:#6E4A00;--ton-open-ink:#55524A;--esh:#4A3570;--esh-bg:#F3EFFA;--esh-line:#9B84C9;--shadow:rgba(22,21,15,.18);--ring:rgba(242,183,5,.28);--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--fs-xs:12px;--fs-s:13px;--fs-m:14px;--fs-l:16px;--fs-xl:22px;--fs-xxl:28px;}
+:root{--paper:#FAFAF6;--card:#FFFFFF;--field:#F4F1E7;--hover:#FCFAF2;--ink:#16150F;--ink-soft:#5C594D;--ink-faint:#6B6455;--line:#E4E1D6;--line-soft:#EEEBE1;--line-strong:#C9C5B8;--line-dark:#A9A597;--gold:#F2B705;--gold-deep:#C98E00;--link:#8F6400;--gold-tint:#FFF1B8;--ton-ok:#1E8657;--ton-ok2:#8CC7A4;--ton-act:#C8372D;--ton-dec:#DB8B00;--ton-open:#8A877D;--ton-ok-bg:#E5F2EA;--ton-act-bg:#FBEAE8;--ton-dec-bg:#FCF1DC;--ton-open-bg:#EFEDE7;--ton-ok-line:#8CC7A4;--ton-act-line:#DE9A9A;--ton-dec-line:#D9AE4A;--ton-open-line:#A9A597;--ton-ok-ink:#1D5B3A;--ton-act-ink:#8E1B1B;--ton-dec-ink:#6E4A00;--ton-open-ink:#55524A;--esh:#4A3570;--esh-bg:#F3EFFA;--esh-line:#9B84C9;--shadow:rgba(22,21,15,.18);--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--fs-xs:12px;--fs-s:13px;--fs-m:14px;--fs-l:16px;--fs-xl:22px;--fs-xxl:28px;}
 @media print{:root{--fs-xs:9pt;--fs-s:9pt;--fs-m:9.5pt;--fs-l:11.5pt;--fs-xl:16pt;--fs-xxl:20pt;}}
 body{margin:0;background:var(--paper);color:var(--ink);font:var(--fs-l)/1.55 var(--font)}
 main{max-width:680px;margin:0 auto;padding:56px 20px} h1{font-size:var(--fs-xxl);margin:0 0 10px} p{color:var(--ink-soft)}
@@ -16,5 +16,12 @@ a.s{display:inline-block;margin:10px 10px 0 0;color:var(--link)}</style></head>
 <p>Diese Adresse gibt es auf der Website der Compliance-Databank nicht (mehr) — vielleicht ein veralteter oder
 vertippter Link. Gross- und Kleinschreibung zählen.</p>
 <a class="b" href="https://jastephan63.github.io/citygov/">Zur Startseite</a><a class="b" href="https://jastephan63.github.io/citygov/dashboard.html">Dashboard öffnen</a><br>
-<a class="s" href="https://jastephan63.github.io/citygov/dossiers/index.html">Datenschutz-Dossiers</a> · <a class="s" href="https://github.com/jastephan63/citygov">Repository auf GitHub</a>
-</main></body></html>
+<a class="s" href="https://jastephan63.github.io/citygov/dossiers/index.html">Dossiers zum Drucken</a> · <a class="s" href="https://github.com/jastephan63/citygov">Quellcode auf GitHub</a>
+</main>
+<script>
+// GitHub Pages shows this page for the old address flows.html. The guided forms that stood there
+// (a prototype, removed in December 2026) kept a visitor's answers in this browser, and the button that
+// deleted them went with the page: so the two kinds of entries they wrote are removed here.
+try{Object.keys(localStorage).forEach(function(k){if(k==='ff_profil'||k.indexOf('ff_draft_')===0)localStorage.removeItem(k);});}catch(e){}
+</script>
+</body></html>

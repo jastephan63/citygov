@@ -14,7 +14,7 @@
 //                                                   (the dashboard changes its table layout at 1340 and 700 px)
 //
 // The checks (the name is what --only takes):
-//   syntax    every inline script of dashboard.html and flows.html parses; inlined JSON is valid
+//   syntax    every inline script of dashboard.html and 404.html parses; inlined JSON is valid
 //   seiten    every page in PAGES and every document in DOCUMENTS opens: enough text, no start-up
 //             error, no «Unbekannte Seite», no error in the console, no request to another host,
 //             no data table without a column head (th), also where it is folded;
@@ -31,7 +31,7 @@
 //
 // Not seen by the check: text that CSS draws (::before), text on a picture or gradient
 // and the colours of text inside an SVG (both are counted, see --verbose), and whatever
-// appears only after a click (an opened explanation, the steps of a guided form).
+// appears only after a click (an opened explanation).
 //
 // Exit code: 0 = every check passed, or the check was skipped because no Chrome
 // was found (or CHECK_PAGES=skip was set); 1 = at least one finding, or a Chrome
@@ -61,45 +61,98 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 // =====================================================================================
 const PAGES = [
   { route: 'home', contrast: true },
-  { route: 'methode' },
-  { route: 'abgleich', contrast: true, open: true },                     // Abgleich DVSH, SHEP & Live, every list unfolded
-  { route: 'dienststellen', contrast: true },
-  { route: 'dienststellen/all/abteilung-gewasser-und-materialabbau' },   // one Dienststelle briefing
-  { route: 'kanton' },
-  { route: 'recherche' },
-  { route: 'todo', contrast: true },
-  { route: 'katalog' },
-  { route: 'begriffe' },
-  { route: 'esh' },
-  { route: 'datenmodell', contrast: true, open: true },                  // Datenmodell, all of it unfolded (roles, concepts, identifiers, editions)
-  { route: 'datenmodell/all/g-270', contrast: true },                    // the change-impact explorer at one law (FamZG, a newer edition in force)
-  { route: 'datenmodell/all/a-447', contrast: true },                    // the explorer at one article (its row selected, its Formulare open)
-  { route: 'datenmodell/all/k-vorname', contrast: true },                // one concept, opened at its address
+  // Formulare
+  { route: 'formulare', contrast: true },                                // the list of all Services and Formulare
+  { route: 'formulare/all/d-abteilung-gewasser-und-materialabbau', contrast: true },   // filtered: one Dienststelle
+  { route: 'formulare/all/f-wer-dec' },                                  // filtered: what the canton decides
+  { route: 'formulare/all/t-30' },                                       // filtered: one Thema
+  { route: 'formulare/all/f-begriff', contrast: true },                  // filtered: one category, its findings under each Formular
+  { route: 'formulare/all/f-stufe-2' },                                  // filtered: a group of categories, several tones
+  { route: 'formulare/all/d-arbeitsamt~f-divergenz~q-gesuch' },          // three filters at once
+  { route: 'formulare/all/w-ohne-formular', contrast: true },            // only Services without a Formular
+  { route: 'gestaltung', contrast: true, open: true },                   // Gestaltung im Vergleich, all of it unfolded
+  { route: 'gestaltung/all/grenzen', contrast: true },                   // a section address (how it was measured, its limits unfolded)
+  { route: 'fields/296', contrast: true, open: true },                   // a Service with one Formular: one page for both, all of it unfolded
+  { route: 'fields/439', contrast: true },                               // a Service with several Formulare: facts and a list
+  { route: 'fields/679' },                                               // a Service without Formular
+  { route: 'fields/687', contrast: true },                               // a category, no Service
+  { route: 'fields/131/form-131~nur-kein_standard', contrast: true },    // the Angaben filtered to one open point
+  { route: 'fields/115/form-116~gest', contrast: true, open: true },     // one Formular, its part «Gestaltung» open (116 under 115 since 2026-11-30)
+  { route: 'fields/115/form-115~part', contrast: true, open: true },     // a Formular with many parties: «Parteien» and «Was Register schon wissen»
+  { route: 'fields/238/form-238~reg', contrast: true },                  // a Formular opened at «Was Register schon wissen»
+  { route: 'fields/117/form-117~feld-1' },                               // one field opened, as a hit of the search leads there
+  // Angaben
+  { route: 'katalog', contrast: true },                                  // Alle Angaben, the first hundred rows
+  { route: 'katalog/all/f-uneinheitlich~w-pflicht_uneinheitlich' },      // filtered: Pflicht the canton has to settle
+  { route: 'katalog/all/f-register~w-handelsregister' },                 // filtered: what one register holds
+  { route: 'katalog/all/q-grundbuchnr', contrast: true, open: true },    // a single hit: its row is open, the value lists unfolded
+  { route: 'begriffe', contrast: true },                                 // Bezeichnungen to align
+  { route: 'begriffe/all/pruefen' },                                     // … to split or to check
+  { route: 'begriffe/all/alle~q-officialName', contrast: true, open: true },   // one Angabe, every name with its Formulare
+  { route: 'esh', contrast: true, open: true },                          // Ohne eCH-Standard, all of it unfolded
+  { route: 'esh/all/eSH-0005' },                                         // one draft at its address
   { route: 'onceonly', contrast: true, open: true },                     // Was Register schon wissen, all of it unfolded
-  { route: 'gestaltung', contrast: true, open: true },                   // Gestaltung der Formulare, all of it unfolded
-  { route: 'gestaltung/all/grenzen', contrast: true },                   // a section address (opens the folded limits)
+  // Recht
+  { route: 'recht', contrast: true },                                    // every cited law
+  { route: 'recht/all/g-270', contrast: true },                          // one law (FamZG, a newer edition in force)
+  { route: 'recht/all/e-cantonal~s-neuer' },                             // filtered: cantonal, a newer edition in force
+  { route: 'recht/all/g-257', contrast: true, open: true },              // a law with all its parts: articles, Formulare, rules, recipients, remedies
+  { route: 'recht/all/a-447', contrast: true },                          // one article with its Formulare
+  { route: 'recht/all/a-1728' },                                         // the longest wording of an article
   // one register at its address: it draws the whole page «Was Register schon wissen» and brings the
   // register into view, so it stands apart from that page (the check compares a page with the one before)
   { route: 'onceonly/all/r-einwohnerregister', contrast: true },
-  { route: 'lebenslagen' },
-  { route: 'register' },
-  { route: 'rules' },
-  { route: 'guide' },
-  { route: 'datenfluss' },
-  { route: 'buerger' },
-  { route: 'fields' },
-  { route: 'fields/296', contrast: true },                               // one service page
-  { route: 'fields/115/form-116~gest', contrast: true, open: true },     // one Formular-Ansicht, its panel «Gestaltung» open (116 under 115 since 2026-11-30)
-  { route: 'fields/115/form-115~part', contrast: true, open: true },     // a Formular with many parties: its panels «Parteien» and «Was Register schon wissen»
-  { route: 'fields/238/form-238~reg', contrast: true },                  // a Formular opened at its panel «Was Register schon wissen»
+  { route: 'rules', contrast: true },                                    // Umgang mit Daten in einfacher Sprache
+  { route: 'rules/all/wortlaut', contrast: true, open: true },           // … im Wortlaut, the Fachgesetze and the Bund unfolded
+  { route: 'register', contrast: true },
+  { route: 'register/all/d-steuerverwaltung', contrast: true },          // the register of one Dienststelle
+  { route: 'datenfluss', contrast: true },
+  { route: 'datenfluss/all/d-polizei' },                                 // filtered: one Dienststelle
+  // Über die Databank
+  { route: 'methode', contrast: true, open: true },                      // Methode und Quellen, every rule and table unfolded
+  { route: 'abgleich', contrast: true, open: true },                     // Abgleich mit DVSH, SHEP und Live-Portal, every list unfolded
+  { route: 'datenmodell', contrast: true, open: true },                  // Datenmodell, all of it unfolded (roles, concepts, identifiers, exports)
+  { route: 'abgleich/all/dok-aeltere_ausgabe' },                         // one list behind a number, opened at its address
+  { route: 'datenmodell/all/k-vorname', contrast: true },                // one concept, opened at its address
+  { route: 'methode/all/gl-dsfa' },                                      // one term of the Glossar
   { route: 'search/all/zivilstand' },                                    // one search
+];
+
+// Addresses of earlier versions of the dashboard: each must lead to the place named here (UMLEITUNG
+// in citygov/present/assets/dashboard/rahmen.js). A published address never dies — printed
+// briefings, dossiers and e-mails carry them. New ones are added here, none is taken away.
+const ALTE_ADRESSEN = [
+  ['fields', 'formulare'],
+  ['tree/296', 'fields/296/gesetze'],
+  ['info/296', 'fields/296/gesetze'],
+  ['dienststellen', 'formulare'],
+  ['dienststellen/all/abteilung-gewasser-und-materialabbau', 'formulare/all/d-abteilung-gewasser-und-materialabbau'],
+  ['dienststellen/abteilung-gewasser-und-materialabbau', 'formulare/all/d-abteilung-gewasser-und-materialabbau'],
+  ['todo', 'formulare'],
+  ['todo/all/divergenz', 'formulare/all/f-divergenz'],
+  ['todo/all/wer-act', 'formulare/all/f-wer-act'],
+  ['todo/all/stufe-2', 'formulare/all/f-stufe-2'],
+  ['todo/all/wer-act~stufe-1', 'formulare/all/f-wer-act'],       // two filters: the first is kept, the page says so
+  ['kanton', 'formulare/all/f-wer-dec'],
+  ['kanton/all/kein_standard', 'formulare/all/f-kein_standard'],
+  ['kanton/all/schutzstufe', 'rules/all/speichern'],
+  ['recherche', 'formulare/all/f-wer-open'],
+  ['recherche/all/ech', 'formulare/all/f-ech'],
+  ['lebenslagen', 'formulare'],
+  ['lebenslagen/all/unternehmen', 'formulare'],
+  ['lebenslagen/all/g-30', 'formulare/all/t-30'],
+  ['guide', 'rules'],
+  ['buerger', 'home'],
+  ['datenmodell/all/g-270', 'recht/all/g-270'],
+  ['datenmodell/all/a-447', 'recht/all/a-447'],
+  ['datenmodell/all/gesetzesstand', 'recht'],
+  ['datenmodell/all/wirkung', 'recht'],
 ];
 
 // The other generated documents. «dossier» picks a file from dossiers/ by size: the
 // largest shows every block a dossier can have, the smallest is the bare case.
 const DOCUMENTS = [
   { file: 'index.html' },
-  { file: 'flows.html', contrast: true },
   { file: '404.html', minText: 100 },
   { file: 'dossiers/index.html' },
   { dossier: 'largest', contrast: true },
@@ -475,7 +528,7 @@ function pageLib() {
   const sums = () => [...mainEl().querySelectorAll('.sumbox')].flatMap(box => {
     const own = e => e.closest('.sumbox') === box, col = e => e.dataset.s || '';
     const tot = [...box.querySelectorAll('.sumtot')].filter(own), parts = [...box.querySelectorAll('.sumn')].filter(own);
-    const sec = box.closest('section'), cap = box.querySelector('.gcap, caption, .kzl') || (sec && sec.querySelector('h4')) || box;
+    const sec = box.closest('section'), cap = box.querySelector('.gcap, caption, .kzl') || (sec && sec.querySelector('h2')) || box;
     const cols = [...new Set([...tot, ...parts].map(col))];
     return (cols.length ? cols : ['']).map(s => {
       const t = tot.filter(e => col(e) === s);
@@ -545,7 +598,7 @@ function pageLib() {
     let tw = t; for (const e of m.querySelectorAll('[data-wortlaut]')) { const x = e.innerText; if (x) tw = tw.split(x).join(' '); }
     const word = /(^|[^A-Za-zÀ-ÿ])(undefined|NaN|\[object Object\])($|[^A-Za-zÀ-ÿ])/.exec(tw);
     return { hash: location.hash, title: document.title, chars: clean(t).length, sig: h,
-      head: clean((m.querySelector('h3.view, h1, h2') || {}).textContent).slice(0, 80),
+      head: clean((m.querySelector('.view, h1, h2') || {}).textContent).slice(0, 80),
       boot: clean(boot ? boot.innerText : failed ? failed[0] : '').slice(0, 300), loading: !!document.getElementById('bootmsg'),
       unknown: /Unbekannte Seite/.test(t), nores: [...m.querySelectorAll('.nores')].map(e => clean(e.innerText).slice(0, 140)),
       word: word ? clean(tw.slice(Math.max(0, word.index - 30), word.index + 40)) : '',
@@ -553,7 +606,7 @@ function pageLib() {
       // reader — folded tables count too (a closed <details> keeps its table in the page)
       nohead: [...m.querySelectorAll('table')].filter(x => x.rows.length >= 2 && !x.querySelector('th') && x.getAttribute('role') !== 'presentation')
         .map(x => clean(((x.className || '') + ' · ' + (x.rows[0] ? x.rows[0].textContent : ''))).slice(0, 90)),
-      tabs: [...document.querySelectorAll('aside [data-tab]')].map(b => b.getAttribute('data-tab')) };
+      tabs: [...document.querySelectorAll('#topnav [data-go], #subnav [data-go], #fuss [data-go]')].map(b => b.getAttribute('data-go')) };
   };
 
   // ---- painted once, and every fade-in or transition at its end state (a text measured
@@ -592,7 +645,7 @@ function lineAt(text, index) {            // the line of the file a position is 
 }
 function checkSyntax() {
   let nJs = 0, nJson = 0;
-  for (const rel of ['dashboard.html', 'flows.html']) {
+  for (const rel of ['dashboard.html', '404.html']) {
     const file = path.join(ROOT, rel);
     if (!fs.existsSync(file)) { fail('syntax', `${rel} fehlt`); continue; }
     const html = fs.readFileSync(file, 'utf8');
@@ -622,7 +675,7 @@ function checkSyntax() {
       }
     });
   }
-  measured.set('syntax', `${pl(nJs, 'Skript', 'Skripte')} und ${pl(nJson, 'Datenblock', 'Datenblöcke')} in dashboard.html und flows.html`);
+  measured.set('syntax', `${pl(nJs, 'Skript', 'Skripte')} und ${pl(nJson, 'Datenblock', 'Datenblöcke')} in dashboard.html und 404.html`);
 }
 
 // ---------------------------------------------------------------- g. size
@@ -767,7 +820,7 @@ async function walkDashboard(b) {
     // wrote counts for the first page, and a late message is never lost
     const drawn = await b.ev(`__cp.go(${JSON.stringify('#' + p.route)})`);
     const info = await b.ev('__cp.info()');
-    tabs = info.tabs;
+    tabs = tabs.concat(info.tabs);     // the row of pages differs from area to area
     if (p.open) { const n = await b.ev('__cp.unfold()'); await sleep(150); note('seiten', `${doc} · ${p.route}: ${nf(n)} gefaltete Teile geöffnet`); }
     if (wanted('summen')) { checkBars(doc, p.route, await b.ev('__cp.bars()')); checkSums(doc, p.route, await b.ev('__cp.sums()')); }
     await probe(b, doc, p.route, !!p.contrast);
@@ -779,6 +832,14 @@ async function walkDashboard(b) {
       if (before !== null && info.sig === before) fail('seiten', `${doc} · ${p.route}: zeigt denselben Inhalt wie die Seite davor — die Ansicht wurde nicht gezeichnet`);
     }
     before = info.hash === '#' + p.route ? info.sig : null;      // a rewritten address is reported once, not twice
+    b.errors.length = 0; b.requests.length = 0;
+  }
+  // the addresses of earlier versions: each leads to the place the list names, which shows a page
+  if (wanted('seiten')) for (const [alt, neu] of ALTE_ADRESSEN) {
+    await b.ev(`__cp.go(${JSON.stringify('#' + alt)})`);
+    const info = await b.ev('__cp.info()');
+    if (info.hash !== '#' + neu) fail('seiten', `${doc} · #${alt}: die frühere Adresse führt zu «${info.hash}» statt zu «#${neu}»`);
+    else if (info.unknown || info.boot) fail('seiten', `${doc} · #${alt}: die frühere Adresse zeigt keine Seite`);
     b.errors.length = 0; b.requests.length = 0;
   }
   if (wanted('seiten')) for (const t of [...new Set(tabs)]) if (!listed.has(t))

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-14T21:26:32",
+  "generated_at": "2026-12-16T02:13:59",
   "hinweis": "Datenpunkt→eCH-Element-Map je Formular (Schlüssel = Formular-id) für Once-Only-Prefill: ein nach eCH-Element gekeytes Profil der einreichenden Person füllt damit die Punkte vor, die vorbefuellbar = true tragen — nur diese, nie alle Punkte, nie die Angaben einer anderen Person (Ehepartner/in, Kind, Arbeitnehmer/in …).",
   "felder": {
    "kennung": "dauerhafte Kennung des Punkts (Datenfeld oder Teilfeld, scripts/kennungen.py): ändert nie ihre Bedeutung und wird nie neu vergeben — ein Profil oder ein Abgleich speichert sie, nie die laufende Formular-id oder den Pfad «feld». meta.formular_kennung nennt die Kennung jedes Formulars (Schlüssel = Formular-id).",
@@ -13,7 +13,7 @@
    "partei_status": "gesuchsteller = Angabe der einreichenden Person (Rolle Gesuchsteller/in, natürliche Person); andere_partei = Angabe einer Partei mit einer anderen Rolle als Gesuchsteller/in (Ehepartner/in, Kind, Arbeitnehmer/in, Organ …; auch Bauherrschaft oder Halter/in, solange die Beurteilung aus dem Formulartext sie nicht als einreichende Person bestätigt) — nicht vorbefüllbar; Angaben zu Beziehungen erst nach dem Entscheid des Kantons, ob das Register sie liefern darf; partei_offen = wessen Angabe es ist, ist nicht geklärt (Partei unklar, noch nicht abgeleitet, oder die Gesuchsteller/in ist nicht als natürliche Person geklärt); nicht vorbefüllbar",
    "mehrdeutig": "true, wenn dasselbe eCH-Element mehr als einen Punkt DERSELBEN Partei (natürliche Person) auf diesem Formular bezeichnet: das Profil hält einen Wert, keiner dieser Punkte darf damit befüllt werden. Zählt mit: das eigene Element eines zusammengesetzten Felds, dessen Teilfelder dieser Partei hier als Punkte erscheinen (das Feld selbst ist kein Punkt) — ein so markierter Punkt kann darum ohne sichtbaren Zwilling stehen. Punkte ohne geklärte Partei werden untereinander verglichen; Punkte mit zeitbezug zählen nicht mit (sie fragen nach einem anderen Wert).",
    "zeitbezug": "true, wenn die Bezeichnung nach einem Wert einer anderen Zeit fragt (früher, bisherig, letzte zwei Jahre, während, neu, geplant, Änderung, Zuzug, Wegzug, seit, bis, Dauer …) und das Element diesen Wert nicht selbst nennt (Zeitregel, scripts/register_map.py zeitbezug): der Registereintrag hält den heutigen Wert, nicht diesen. Das Todesdatum gilt immer als zeitbezogen.",
-   "vorbefuellbar": "true = einwohnerregister UND partei_status gesuchsteller UND nicht mehrdeutig UND nicht zeitbezug: nur diese Punkte füllt ein Profil der einreichenden Person vor (dieselbe Regel in flows.html; Zählung des Dashboards = Pflichtpunkte davon). Angaben anderer Personen erst, wenn der Kanton bestätigt, dass Beziehungen geliefert werden dürfen."
+   "vorbefuellbar": "true = einwohnerregister UND partei_status gesuchsteller UND nicht mehrdeutig UND nicht zeitbezug: nur diese Punkte füllt ein Profil der einreichenden Person vor (Zählung des Dashboards = Pflichtpunkte davon). Angaben anderer Personen erst, wenn der Kanton bestätigt, dass Beziehungen geliefert werden dürfen."
   },
   "zaehlung": {
    "n_formulare": 496,
@@ -35,7 +35,7 @@
     "gesuchsteller": 880,
     "partei_offen": 249
    },
-   "hinweis": "n_punkte zählt alle eCH-Punkte (Pflicht und optional, alle Subjekte und Parteien); die Kennzahl «vorbefüllbar» des Dashboards (burden.prefillable) zählt nur PFLICHT-Punkte mit vorbefuellbar = true — genau die Punkte, die diese Datei und die geführten Formulare füllen würden; partei zählt die Punkte mit Einwohnerregister-Marke je partei_status."
+   "hinweis": "n_punkte zählt alle eCH-Punkte (Pflicht und optional, alle Subjekte und Parteien); die Kennzahl «vorbefüllbar» des Dashboards (burden.prefillable) zählt nur PFLICHT-Punkte mit vorbefuellbar = true; partei zählt die Punkte mit Einwohnerregister-Marke je partei_status."
   },
   "formular_kennung": {
    "7": "sh:formular:amt-fuer-denkmalpflege-und-archaeologie-formular-form",

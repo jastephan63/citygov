@@ -43,11 +43,11 @@
    }
   },
   "citygov_llm.json": {
-   "version": "1.11.0",
+   "version": "2.0.0",
    "schema": "schema/citygov_llm.schema.json",
-   "schema_sha256": "bc9a850464a823de79f7f340f346a338eab8d1c9ad96c5d1baf5e6835d2f2d85",
+   "schema_sha256": "e8bdee82e295d2549040e9d8c05be03a4ae1aba74f983291db7079e3b636c35e",
    "version_steht": "meta.vertrag.version",
-   "seit": "2026-12-14T21:18:54",
+   "seit": "2026-12-16T02:13:59",
    "zaehlungen": {
     "$.begriffe[]": 449,
     "$.begriffe[].labels[]": 2747,
@@ -118,19 +118,15 @@
    }
   },
   "data_export.json": {
-   "version": "4.5.0",
+   "version": "5.0.0",
    "schema": "schema/data_export.schema.json",
-   "schema_sha256": "852cb13e23ba93cf99b6f7e850696d46ffeadb290b0bb18c9d32f63dbf15b7ae",
+   "schema_sha256": "57c93d02156e2dc4e7f568af3d0428a0e259e9155a5c4debccae293b22569ea2",
    "version_steht": "vertrag.version",
-   "seit": "2026-12-14T21:18:54",
+   "seit": "2026-12-16T02:13:59",
    "zaehlungen": {
     "$.attribut_katalog[]": 2765,
     "$.begriffe[]": 449,
     "$.begriffe[].labels[]": 2747,
-    "$.buergersicht.personen[]": 3,
-    "$.buergersicht.personen[].einwilligungen[]": 7,
-    "$.buergersicht.personen[].faelle[]": 50,
-    "$.buergersicht.personen[].loeschkalender[]": 11,
     "$.datenhandhabung[]": 248,
     "$.datenmodell.beilagen.je_register.*": 9,
     "$.datenmodell.beilagen.je_register.*[]": 83,
@@ -170,7 +166,7 @@
     "$.esh_katalog[]": 25,
     "$.forms[]": 501,
     "$.forms[].beilagen[]": 1467,
-    "$.forms[].blockers[]": 1023,
+    "$.forms[].blockers[]": 883,
     "$.forms[].data_fields[]": 6737,
     "$.forms[].disclosures[]": 378,
     "$.forms[].gestaltung.merkmale[]": 6054,
@@ -7953,6 +7949,162 @@
      "vorher": 4508,
      "nachher": 4534
     }
+   ]
+  },
+  {
+   "export": "data_export.json",
+   "version": "5.0.0",
+   "vorher": "4.5.0",
+   "stufe": "major",
+   "stand": "2026-12-16T02:13:59",
+   "schluessel_entfernt": [
+    "$.buergersicht",
+    "$.buergersicht.hinweis",
+    "$.buergersicht.personen",
+    "$.buergersicht.personen[].ahvn13",
+    "$.buergersicht.personen[].einwilligungen",
+    "$.buergersicht.personen[].einwilligungen[].erteilt_am",
+    "$.buergersicht.personen[].einwilligungen[].formular",
+    "$.buergersicht.personen[].einwilligungen[].gegenstand",
+    "$.buergersicht.personen[].einwilligungen[].widerrufen_am",
+    "$.buergersicht.personen[].faelle",
+    "$.buergersicht.personen[].faelle[].abgeschlossen",
+    "$.buergersicht.personen[].faelle[].bekanntgaben",
+    "$.buergersicht.personen[].faelle[].bekanntgaben[].grundlage",
+    "$.buergersicht.personen[].faelle[].bekanntgaben[].wer",
+    "$.buergersicht.personen[].faelle[].bekanntgaben[].zeitpunkt",
+    "$.buergersicht.personen[].faelle[].bekanntgaben[].zweck",
+    "$.buergersicht.personen[].faelle[].belege",
+    "$.buergersicht.personen[].faelle[].belege[].art",
+    "$.buergersicht.personen[].faelle[].belege[].bezeichnung",
+    "$.buergersicht.personen[].faelle[].belege[].geprueft_am",
+    "$.buergersicht.personen[].faelle[].belege[].geprueft_von",
+    "$.buergersicht.personen[].faelle[].belege[].halter",
+    "$.buergersicht.personen[].faelle[].belege[].loeschdatum",
+    "$.buergersicht.personen[].faelle[].dienststelle",
+    "$.buergersicht.personen[].faelle[].eingereicht",
+    "$.buergersicht.personen[].faelle[].entscheid",
+    "$.buergersicht.personen[].faelle[].form_id",
+    "$.buergersicht.personen[].faelle[].formular",
+    "$.buergersicht.personen[].faelle[].formular_kennung",
+    "$.buergersicht.personen[].faelle[].id",
+    "$.buergersicht.personen[].faelle[].lesezugriffe",
+    "$.buergersicht.personen[].faelle[].neu",
+    "$.buergersicht.personen[].faelle[].neu[].attribut",
+    "$.buergersicht.personen[].faelle[].neu[].ech_datatype",
+    "$.buergersicht.personen[].faelle[].neu[].ech_element",
+    "$.buergersicht.personen[].faelle[].neu[].ech_standard",
+    "$.buergersicht.personen[].faelle[].neu[].einwilligung",
+    "$.buergersicht.personen[].faelle[].neu[].grundlage",
+    "$.buergersicht.personen[].faelle[].neu[].loeschdatum",
+    "$.buergersicht.personen[].faelle[].neu[].sensitive",
+    "$.buergersicht.personen[].faelle[].neu[].status",
+    "$.buergersicht.personen[].faelle[].neu[].verschluesselt",
+    "$.buergersicht.personen[].faelle[].neu[].wert",
+    "$.buergersicht.personen[].faelle[].service_id",
+    "$.buergersicht.personen[].faelle[].wiederverwendet",
+    "$.buergersicht.personen[].faelle[].wiederverwendet[].attribut",
+    "$.buergersicht.personen[].faelle[].wiederverwendet[].erhoben_am",
+    "$.buergersicht.personen[].faelle[].wiederverwendet[].herkunft",
+    "$.buergersicht.personen[].faelle[].wiederverwendet[].herkunft_dst",
+    "$.buergersicht.personen[].geburtsdatum",
+    "$.buergersicht.personen[].loeschkalender",
+    "$.buergersicht.personen[].loeschkalender[].jahr",
+    "$.buergersicht.personen[].loeschkalender[].n",
+    "$.buergersicht.personen[].name",
+    "$.buergersicht.personen[].ort",
+    "$.buergersicht.personen[].plz",
+    "$.buergersicht.personen[].statistik",
+    "$.buergersicht.personen[].statistik.datenpunkte",
+    "$.buergersicht.personen[].statistik.mit_artikel",
+    "$.buergersicht.personen[].statistik.mit_einwilligung",
+    "$.buergersicht.personen[].statistik.verschluesselt",
+    "$.buergersicht.personen[].statistik.wiederverwendet",
+    "$.buergersicht.personen[].vorname",
+    "$.buergersicht.verschluesselung",
+    "$.forms[].has_flow",
+    "$.labels.node_typ",
+    "$.labels.node_typ.choice",
+    "$.labels.node_typ.confirm",
+    "$.labels.node_typ.date",
+    "$.labels.node_typ.doc_scan",
+    "$.labels.node_typ.form",
+    "$.labels.node_typ.multiselect",
+    "$.labels.node_typ.note",
+    "$.labels.node_typ.number",
+    "$.labels.node_typ.roster",
+    "$.labels.node_typ.scan",
+    "$.labels.node_typ.text"
+   ],
+   "optional_entfernt": [
+    "$.buergersicht.personen[]",
+    "$.buergersicht.personen[].einwilligungen[]",
+    "$.buergersicht.personen[].faelle[]",
+    "$.buergersicht.personen[].faelle[].bekanntgaben[]",
+    "$.buergersicht.personen[].faelle[].belege[]",
+    "$.buergersicht.personen[].faelle[].neu[]",
+    "$.buergersicht.personen[].faelle[].wiederverwendet[]",
+    "$.buergersicht.personen[].loeschkalender[]"
+   ],
+   "zaehlungen": [
+    {
+     "pfad": "$.buergersicht.personen[]",
+     "vorher": 3,
+     "nachher": null
+    },
+    {
+     "pfad": "$.buergersicht.personen[].einwilligungen[]",
+     "vorher": 7,
+     "nachher": null
+    },
+    {
+     "pfad": "$.buergersicht.personen[].faelle[]",
+     "vorher": 50,
+     "nachher": null
+    },
+    {
+     "pfad": "$.buergersicht.personen[].loeschkalender[]",
+     "vorher": 11,
+     "nachher": null
+    },
+    {
+     "pfad": "$.forms[].blockers[]",
+     "vorher": 1023,
+     "nachher": 883
+    }
+   ],
+   "hinweise": [
+    "Entscheid vom 14.12.2026: Das Beispiel eines Datenspeichers mit erfundenen Personen und die geführten Formulare gehören nicht mehr zur Databank; darum gibt es «buergersicht», «forms[].has_flow» und «labels.node_typ» in dieser Datei nicht mehr."
+   ],
+   "hinweise_ids": [
+    "2026-12-14-ohne-buergersicht-und-gefuehrte-formulare"
+   ]
+  },
+  {
+   "export": "citygov_llm.json",
+   "version": "2.0.0",
+   "vorher": "1.11.0",
+   "stufe": "major",
+   "stand": "2026-12-16T02:13:59",
+   "schluessel_entfernt": [
+    "$.meta.labels.node_typ",
+    "$.meta.labels.node_typ.choice",
+    "$.meta.labels.node_typ.confirm",
+    "$.meta.labels.node_typ.date",
+    "$.meta.labels.node_typ.doc_scan",
+    "$.meta.labels.node_typ.form",
+    "$.meta.labels.node_typ.multiselect",
+    "$.meta.labels.node_typ.note",
+    "$.meta.labels.node_typ.number",
+    "$.meta.labels.node_typ.roster",
+    "$.meta.labels.node_typ.scan",
+    "$.meta.labels.node_typ.text"
+   ],
+   "hinweise": [
+    "Entscheid vom 14.12.2026: Die geführten Formulare gehören nicht mehr zur Databank; darum gibt es ihre Bezeichnungen «meta.labels.node_typ» in dieser Datei nicht mehr."
+   ],
+   "hinweise_ids": [
+    "2026-12-14-ohne-gefuehrte-formulare"
    ]
   }
  ]

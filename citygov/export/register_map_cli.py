@@ -12,7 +12,7 @@ import os
 import sys
 
 from citygov.core.common import DB_PATH, ROOT, connect
-from citygov.domain.register_map import flow_schluessel, korrekturen_bericht, main_laden, prefill_punkte
+from citygov.domain.register_map import korrekturen_bericht, main_laden, prefill_punkte
 
 
 # ---------------------------------------------------------------------------
@@ -28,16 +28,13 @@ def bericht():
     titel = {fm["id"]: fm["title"] for fm in forms}
     diff = sorted(((fm["id"], fm["burden"]["prefillable_bisher"], fm["burden"]["prefillable"])
                    for fm in forms if fm.get("burden")), key=lambda x: -(x[1] - x[2]))
-    # the flows fill exactly the vorbefuellbar points (flow_schluessel)
-    flow_diff = [(fm["id"], p["feld"]) for fm in forms if fm.get("has_flow") for p in prefill_punkte(fm)
-                 if p["vorbefuellbar"] != (p["feld"] in flow_schluessel(fm))]
     partei = {}
     for fm in forms:
         for p in prefill_punkte(fm):
             if p["pflicht"] and p["einwohnerregister"]:
                 k = p["partei"]["rolle"] if p["partei"] else "offen"
                 partei[k] = partei.get(k, 0) + 1
-    out = {"prefill": tot, "prefill_flow_abweichung": flow_diff,
+    out = {"prefill": tot,
            "pflicht_mit_marke_je_rolle": dict(sorted(partei.items(), key=lambda kv: -kv[1])),
            "formulare_mit_vorbefuellbar": sum(1 for fm in forms if (fm.get("burden") or {}).get("prefillable")),
            "zu_hoch": [{"form": f, "titel": titel[f], "bisher": a, "korrigiert": k} for f, a, k in diff if a > k],

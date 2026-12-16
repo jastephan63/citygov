@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "citygov_llm.json",
- "description": "Struktur von citygov_llm.json, Version 1.11.0. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
+ "description": "Struktur von citygov_llm.json, Version 2.0.0. Erzeugt aus der Datei, wie der Build sie schreibt (scripts/export_vertrag.py); Änderungen und Regeln in exportvertrag.json. Nie von Hand ändern.",
  "$ref": "#/$defs/datei",
  "$defs": {
   "datei": {
@@ -2022,58 +2022,6 @@
          ],
          "additionalProperties": false
         },
-        "node_typ": {
-         "type": "object",
-         "properties": {
-          "choice": {
-           "type": "string"
-          },
-          "confirm": {
-           "type": "string"
-          },
-          "date": {
-           "type": "string"
-          },
-          "doc_scan": {
-           "type": "string"
-          },
-          "form": {
-           "type": "string"
-          },
-          "multiselect": {
-           "type": "string"
-          },
-          "note": {
-           "type": "string"
-          },
-          "number": {
-           "type": "string"
-          },
-          "roster": {
-           "type": "string"
-          },
-          "scan": {
-           "type": "string"
-          },
-          "text": {
-           "type": "string"
-          }
-         },
-         "required": [
-          "choice",
-          "confirm",
-          "date",
-          "doc_scan",
-          "form",
-          "multiselect",
-          "note",
-          "number",
-          "roster",
-          "scan",
-          "text"
-         ],
-         "additionalProperties": false
-        },
         "oblig": {
          "type": "object",
          "properties": {
@@ -3296,7 +3244,6 @@
         "marke_nein",
         "minmax",
         "mode",
-        "node_typ",
         "oblig",
         "online_gegen",
         "online_gegen_erkl",

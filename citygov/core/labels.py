@@ -54,10 +54,11 @@ DVSH_STATUS = {"uebergeben": "übergeben", "draft": "Entwurf"}
 
 MODE = {"systematisch": "systematisch", "auf_anfrage": "auf Anfrage"}
 
-DIV = {"pflicht": "Pflicht ↔ optional", "pflicht_uneinheitlich": "Pflicht uneinheitlich",
+# pflicht_uneinheitlich and standard_alt are named below, after TODO_CATS
+DIV = {"pflicht": "Pflicht ↔ optional", "pflicht_uneinheitlich": "",
        "format": "Andere Form derselben Angabe", "codeliste": "Eigene Werte statt der offiziellen Codes",
        "element_offen": "Element im Standard offen", "standard_ohne_elemente": "Standard ohne Elementkatalog",
-       "standard_entwurf": "Standard bei eCH in Arbeit", "standard_alt": "Standard nicht mehr in Kraft",
+       "standard_entwurf": "Standard bei eCH in Arbeit", "standard_alt": "",
        "kein_standard": "Kein eCH-Standard",
        "ungeprueft": "Noch nicht geprüft"}
 DIV_CLS = {k: "st-" + v for k, v in {"pflicht": "act", "pflicht_uneinheitlich": "dec", "format": "act", "codeliste": "act", "element_offen": "open", "standard_ohne_elemente": "ok", "standard_entwurf": "dec", "standard_alt": "open", "kein_standard": "dec", "ungeprueft": "open"}.items()}
@@ -104,7 +105,7 @@ DISPOSITION = {"vernichten": "vernichten", "anonymisieren": "anonymisieren",
 MINMAX = {"min": "mindestens", "max": "höchstens", "exakt": "genau"}
 
 BASIS_TYP = {"artikel": "Artikel belegt", "aufgabe": "aufgabennotwendig", "ohne": "ohne Grundlage",
-             "offen": "Aufgabenbedarf offen"}
+             "offen": "Bedarf unklar"}
 
 SUBJEKT = {"natuerliche_person": "natürliche Person", "organisation": "Organisation", "sache": "Sache",
            "behoerde": "Behörde", "gemischt": "gemischt"}
@@ -115,34 +116,30 @@ BEGRIFF_KLASSE = {"vorschlag": "Vorschlag", "variante": "angleichen", "rolle": "
 
 ESH_STATUS = {"entwurf": "Entwurf"}
 
-# formflow node types (flows.html)
-NODE_TYP = {"choice": "Auswahl", "multiselect": "Mehrfachauswahl", "text": "Text", "number": "Zahl",
-            "date": "Datum", "form": "Formularblock", "confirm": "Bestätigung", "roster": "Liste",
-            "doc_scan": "Dokument", "scan": "Dokument", "note": "Hinweis"}
-
 # law.jurisdiction_level as the LEVEL OF LAW a decision rests on (sentence form),
 # next to JUR (the short «Bund/Kanton/Gemeinde» chip)
 EBENE = {"federal": "Bundesrecht", "cantonal": "kantonales Recht", "communal": "kommunales Recht",
          "interkantonal": "interkantonales Recht", "eu": "EU-Recht"}
 
-# Handlungsbedarf: category -> (label, badge class, kind, meaning). The RULES that
-# emit an item live in export_json.py (fm['handlungsbedarf']); this is only the wording.
+# the open points of a Formular: category -> (label, badge class, kind, meaning). The RULES that
+# emit an item live in export_json.py (fm['handlungsbedarf']); this is only the wording. The label
+# is the one name of a category on every surface: list, filter, Methode, CSV and dossiers.
 # the kind of a category says who acts next (the tone, see TON below) — ONE dict
 TON_OF_ART = {"bereinigung": "act", "entscheid": "dec", "recherche": "open"}
 TODO_ART = {"recherche": "Recherche (Databank)", "entscheid": "Entscheid (Kanton)",
             "bereinigung": "Bereinigung (Dienststelle)"}
 TODO_CATS = [
-    ("ermitteln", "Rechtsgrundlage zu ermitteln", "b-unver", "recherche",
+    ("ermitteln", "Rechtsgrundlage noch zu ermitteln", "b-unver", "recherche",
      "Für das Feld ist noch keine Rechtsgrundlage recherchiert — weder ein Artikel noch ein Befund "
      "«aufgabennotwendig». Eine Wissenslücke der Databank, keine Aussage über die Verwaltung."),
-    ("offen", "Aufgabenbedarf offen", "b-unver", "entscheid",
+    ("offen", "Unklar, ob die Aufgabe die Angabe braucht", "b-unver", "entscheid",
      "Keine Norm nennt das Feld; ob die gesetzliche Aufgabe es zwingend braucht (KDSG Art. 4 Abs. 1 lit. b), "
      "konnte aus dem Formular allein nicht entschieden werden."),
-    ("ohne", "Felder ohne Grundlage bereinigen", "b-over", "bereinigung",
+    ("ohne", "Angaben ohne Grundlage", "b-over", "bereinigung",
      "Weder eine Norm noch die Aufgabe verlangt das Feld. Optionen: Feld streichen, oder die Zustimmung der "
      "Person einholen (KDSG Art. 4 Abs. 1 lit. c; bei ⛨-Feldern KDSG Art. 5 Abs. 1 lit. b) — ausdrücklich "
      "oder nach den Umständen unzweifelhaft vorausgesetzt; in der Praxis ausdrücklich einholen."),
-    ("sensibel_art5", "Grundlage nach KDSG Art. 5 benennen", "b-sens", "recherche",
+    ("sensibel_art5", "Grundlage für besonders schützenswerte Angaben nicht benannt", "b-sens", "recherche",
      "Eine besonders schützenswerte Angabe ist als aufgabennotwendig beurteilt; für solche Daten reicht die "
      "Aufgabe allein nicht — es braucht ein formelles Gesetz, das die Aufgabe klar umschreibt (KDSG Art. 5 "
      "Abs. 1 lit. a), oder die Zustimmung der Person — ausdrücklich oder nach den Umständen unzweifelhaft "
@@ -153,7 +150,7 @@ TODO_CATS = [
     ("empf", "Empfänger nicht dokumentiert", "b-unver", "recherche",
      "Keine belegte Bekanntgabe erfasst. Entweder es gibt keine (dann ist genau das festzuhalten) oder sie ist "
      "noch nicht mit Artikel dokumentiert."),
-    ("dsfa", "DSFA-Entscheid offen", "b-sens", "entscheid",
+    ("dsfa", "Datenschutz-Folgenabschätzung: Entscheid offen", "b-sens", "entscheid",
      "Das Formular verlangt mindestens drei besonders schützenswerte Datenfelder, oder mindestens die Hälfte "
      "seiner Datenfelder ist besonders schützenswert. Das ist ein berechneter Anhaltspunkt (vgl. KDSV § 6: "
      "Sammlung vieler besonders schützenswerter Personendaten). Ob eine Datenschutz-Folgenabschätzung nötig "
@@ -162,56 +159,60 @@ TODO_CATS = [
     ("ech", "eCH-Zuordnung offen", "b-unver", "recherche",
      "Das Feld ist noch nicht gegen den eCH-Katalog geprüft, oder es ist nur der Standard, nicht das konkrete "
      "XML-Element bestimmt (nur bei Standards, die einen Elementkatalog haben)."),
-    ("echalt", "eCH-Standard nicht in Kraft", "b-over", "recherche",
+    ("echalt", "eCH-Standard nicht mehr in Kraft", "b-over", "recherche",
      "Der zugeordnete eCH-Standard ist aufgehoben, abgelöst oder sistiert — die Zuordnung ist durch den "
      "Nachfolger zu ersetzen."),
-    ("veraltet", "Formular-Fassung prüfen", "b-over", "bereinigung",
+    ("veraltet", "Fassung des Formulars prüfen", "b-over", "bereinigung",
      "Die Online-Prüfung meldet eine neuere Fassung, einen Verdacht darauf, oder das Formular wird online "
      "nicht mehr angeboten."),
-    ("pruefung_faellig", "Online-Prüfung fällig", "b-unver", "recherche",
+    ("pruefung_faellig", "Fassung wieder zu prüfen", "b-unver", "recherche",
      "Die letzte Prüfung der Online-Fassung liegt hinter der Wiedervorlage (oder hat nie stattgefunden); ob "
      "die Kopie in der Databank noch die aktuelle Fassung ist, ist unbekannt — kein Befund, eine Lücke."),
-    ("dup", "Duplikat-Verdacht unentschieden", "b-unver", "entscheid",
+    ("dup", "Sehr ähnliches Formular vorhanden", "b-unver", "entscheid",
      "Ein anderes Formular verlangt einen sehr ähnlichen Feldsatz. Ob die beiden zusammengelegt werden "
      "sollen, ist nicht beurteilt."),
-    ("keine-felder", "Datenfeld-Schicht fehlt", "b-unver", "recherche",
+    ("keine-felder", "Angaben noch nicht erfasst", "b-unver", "recherche",
      "Für dieses Formular sind noch keine Datenfelder modelliert — alle anderen Prüfungen sind blind."),
-    ("divergenz", "Standard-Divergenz angleichen", "b-over", "bereinigung",
+    ("divergenz", "Anders verlangt als auf den übrigen Formularen", "b-over", "bereinigung",
      "Dieselbe Angabe wird auf diesem Formular anders verlangt als auf den übrigen. Pflicht statt optional "
      "oder eine andere Form: das Formular angleichen oder die abweichende Rechtsgrundlage dokumentieren. "
      "Eigene Werte statt der offiziellen Codes: beim Austausch auf die eCH-Codes abbilden — im Formular "
      "darf der Klartext stehen bleiben."),
     ("kein_standard", "Kein geltender eCH-Standard", "b-unver", "entscheid",
-     "Für diese Datenpunkte gibt es keinen eCH-Standard, oder er ist bei eCH erst in Arbeit. Der Kanton "
+     "Für diese Angaben gibt es keinen eCH-Standard, oder er ist bei eCH erst in Arbeit. Der Kanton "
      "entscheidet, ob der kantonale Entwurf eSH gilt oder ob er bei eCH einen Standard beantragt."),
-    ("divergenz_offen", "Pflicht uneinheitlich", "b-unver", "entscheid",
+    ("divergenz_offen", "Mal Pflicht, mal optional", "b-unver", "entscheid",
      "Dieselbe Angabe ist über die Formulare hinweg mal Pflicht, mal optional, ohne erkennbare Praxis — hier "
      "ist nicht ein Formular die Ausnahme, sondern es fehlt eine kantonale Festlegung."),
     ("begriff", "Bezeichnung angleichen oder Feld aufteilen", "b-over", "bereinigung",
-     "Das Feld benennt eine Angabe anders als der einheitliche Begriff (Tab «Begriffe») oder bündelt mehrere "
-     "Daten, die der Standard trennt — im Formular umbenennen bzw. aufteilen."),
-    ("zuordnung", "eCH-Zuordnung korrigieren", "b-unver", "recherche",
+     "Das Feld benennt eine Angabe anders als der einheitliche Begriff (Seite «Bezeichnungen») oder bündelt mehrere "
+     "Angaben, die der Standard trennt — im Formular umbenennen bzw. aufteilen."),
+    ("zuordnung", "eCH-Zuordnung zu korrigieren", "b-unver", "recherche",
      "Die Bezeichnung meint eine andere Angabe als das eCH-Element, dem die Databank das Feld zugeordnet hat "
      "— ein Fehler der Databank, nicht des Formulars."),
     ("rechtsmittel", "Rechtsmittel nicht bestimmt", "b-unver", "recherche",
      "Das Verfahren endet mit einem anfechtbaren Entscheid, aber weder eine Spezialnorm noch die allgemeine "
      "VRG-Regel konnte belegt zugeordnet werden (z. B. Registerverfahren nach Bundesrecht)."),
-    ("rechtsmittel_default", "Rechtsmittel ohne Prüfvermerk", "b-unver", "recherche",
+    ("rechtsmittel_default", "Rechtsmittel noch nicht geprüft", "b-unver", "recherche",
      "Das Formular zeigt die allgemeine Regel des VRG als Rückfall, ohne dass ein Prüfvermerk bestätigt hat, "
      "dass kein Fachgesetz vorgeht. Die Aussage ist die beste belegte, aber noch nicht die geprüfte."),
-    ("entscheid_art", "Verfahrens-Ergebnis nicht belegt", "b-unver", "recherche",
+    ("entscheid_art", "Ergebnis des Verfahrens nicht belegt", "b-unver", "recherche",
      "Was das Verfahren zurückgibt (Bewilligung, Verfügung, Eintrag …), liess sich aus dem DVSH-Ablauftext "
      "nicht belegen — bis das feststeht, ist auch die Rechtsmittelfrage nicht erreicht."),
 ]
 # the badge class of a category follows its tone (who acts next), never a colour of its own
 TODO_CATS = [(c[0], c[1], "st-" + TON_OF_ART[c[3]], c[3], c[4]) for c in TODO_CATS]
 TODO_BY = {c[0]: c for c in TODO_CATS}
+# two kinds of divergence are the same Angaben as a category of open points: they carry its name,
+# so a dossier never names one thing twice
+DIV["pflicht_uneinheitlich"] = TODO_BY["divergenz_offen"][1]
+DIV["standard_alt"] = TODO_BY["echalt"][1]
 # what n counts, per category (singular, plural)
 EINHEIT = {
-    "divergenz": ("Datenpunkt", "Datenpunkte"), "divergenz_offen": ("Datenpunkt", "Datenpunkte"),
-    "kein_standard": ("Datenpunkt", "Datenpunkte"), "echalt": ("Datenpunkt", "Datenpunkte"),
+    "divergenz": ("Angabe", "Angaben"), "divergenz_offen": ("Angabe", "Angaben"),
+    "kein_standard": ("Angabe", "Angaben"), "echalt": ("Angabe", "Angaben"),
     # a naming verdict sits on the atomic unit (a Teilfeld, or a Datenfeld without parts)
-    "begriff": ("Datenpunkt", "Datenpunkte"), "zuordnung": ("Datenpunkt", "Datenpunkte"), "ech": ("Feld", "Felder"),
+    "begriff": ("Angabe", "Angaben"), "zuordnung": ("Angabe", "Angaben"), "ech": ("Feld", "Felder"),
     "ermitteln": ("Feld", "Felder"), "offen": ("Feld", "Felder"), "ohne": ("Feld", "Felder"),
     "sensibel_art5": ("Feld", "Felder"), "dup": ("Formularpaar", "Formularpaare"),
 }   # every other category counts Formulare
@@ -224,8 +225,8 @@ TON = {
     "ok":   {"label": "geklärt", "farbe": "grün",
              "bedeutung": "Erledigt oder belegt — niemand muss etwas tun."},
     "act":  {"label": "Dienststelle handelt", "farbe": "rot",
-             "bedeutung": "Die Dienststelle muss ihr Formular ändern (bereinigen, angleichen, ersetzen)."},
-    "dec":  {"label": "Kanton entscheidet", "farbe": "amber",
+             "bedeutung": "Der Punkt liegt bei der Dienststelle: angleichen, bereinigen oder begründen."},
+    "dec":  {"label": "Kanton entscheidet", "farbe": "orange",
              "bedeutung": "Es braucht einen Entscheid des Kantons (Datenschutz, Standard, Fristen)."},
     "open": {"label": "Databank recherchiert", "farbe": "grau",
              "bedeutung": "Noch nicht recherchiert oder belegt — eine Hausaufgabe der Databank, kein Befund über die Verwaltung."},
@@ -341,7 +342,7 @@ STUFEN = [
         "ausgetauscht werden: Element, Form, Werteliste, Bezeichnung."),
     (2, "Rechtsgrundlage", "Für jedes Datenfeld soll feststehen, worauf es sich stützt — belegte Norm oder "
         "Aufgabe; wo das noch fehlt, ist es eine Lücke."),
-    (3, "Verfahren & Verzeichnis", "Was das Verzeichnis und die betroffene Person brauchen: Zweck, Empfänger, "
+    (3, "Zweck, Empfänger & Verfahren", "Was das Verzeichnis und die betroffene Person brauchen: Zweck, Empfänger, "
         "Rechtsmittel, Verfahrens-Ergebnis, DSFA-Entscheid."),
     (4, "Bestand & Aktualität", "Ist das Formular die geltende Fassung, gibt es Doppelungen, ist es vollständig erfasst?"),
 ]
@@ -389,7 +390,7 @@ DVSH_GRUND = {
     "intern": "Internes Verwaltungsverfahren, kein Angebot an die Öffentlichkeit",
     "service_nicht_im_dvsh": "Sein Service ist nicht im DVSH",
     "dvsh_andere_ausgabe": "Das DVSH verweist auf eine andere Ausgabe, die die Databank nicht als Ausgabe dieses Formulars erfasst hat",
-    "dvsh_nennt_ohne_datei": "Das DVSH nennt oder verlinkt es, führt die Datei aber nicht selbst (keine Bytes, kein Fingerabdruck)",
+    "dvsh_nennt_ohne_datei": "Das DVSH nennt oder verlinkt es, führt die Datei aber nicht selbst",
     "dvsh_kanal_ohne_datei": "Das DVSH modelliert nur einen Kanal (Online, E-Mail, vor Ort), nicht die Papierfassung",
     "zusatzformular": "Zusatzformular, das das DVSH-Modell nicht aufführt",
     "falscher_service": "Steht unter dem falschen Service",
@@ -408,13 +409,13 @@ DEFINITION = {
                "oder der Schaffhauser Polizei), steht ebenfalls darin, mit dem Hinweis «nicht im DVSH». Ein Formular "
                "allein macht keinen Service: Seit der strengen Prüfung vom 30.11.2026 steht ein Formular, das nur ein "
                "Blatt eines grösseren Verfahrens ist, bei diesem Verfahren, und was zu keinem Verfahren des Kantons "
-               "gehört, steht in einer Kategorie, die nicht als Service zählt.",
+               "gehört, steht in einer Sammlung, die nicht als Service zählt.",
     "formular": "Ein Formular ist in der Databank ein Dokument, das eine kantonale Stelle in einem ihrer Verfahren "
                 "entgegennimmt und das dieses Verfahren verlangt — auf Papier, als ausfüllbares PDF oder Word-Dokument "
                 "oder online — und das eine aktuelle Quelle anbietet: das DVSH-Modell, services.sh.ch oder eine Seite "
                 "von sh.ch, svash.ch oder shpol.ch. Eine Datei, die das DVSH im Modell eines Services anbietet, verlinkt "
                 "oder nennt, ist Formular dieses Services (Regel des Inhabers: «Im Zweifel wie das DVSH»). Was nicht zu "
-                "einem Verfahren des Kantons gehört, steht in einer von drei Kategorien: «Dokumente anderer Stellen» "
+                "einem Verfahren des Kantons gehört, steht in einer von drei Sammlungen: «Dokumente anderer Stellen» "
                 "(das Verfahren gehört dem Bund, der EU, einer Gemeinde oder Privaten), «Ohne Verfahren: interne "
                 "Blätter, Bestellungen und Umfragen» und «Vorlagen und Hilfsmittel zu einem Verfahren». Merkblätter, "
                 "Wegleitungen und Rechner sind kein Formular. Von einem Formular gilt nur die neueste Ausgabe.",
@@ -453,7 +454,7 @@ STRENG_URTEIL = {"behalten": "gehört zu diesem Service", "service_wechseln": "g
                  "nicht_in_gebrauch": "nicht mehr angeboten", "entscheid_noetig": "Entscheid nötig"}
 FREMDE_STELLE = {"bund": "Bund", "eu": "EU", "interkantonal": "interkantonale Stelle", "anderer_kanton": "anderer Kanton",
                  "gemeinde": "Gemeinde", "privat": "Private (Vereinbarung oder Bestellung zwischen Privaten)"}
-EINORDNUNG_HINWEIS = {"kategorie": "Diese Kategorie ist kein Service. Strenge Prüfung vom 30.11.2026, beurteilt und zweitgeprüft.",
+EINORDNUNG_HINWEIS = {"kategorie": "Diese Sammlung ist kein Service. Strenge Prüfung vom 30.11.2026, beurteilt und zweitgeprüft.",
                       "dvsh_vorrang": "Die strenge Prüfung vom 30.11.2026 urteilte anders; das Formular bleibt bei diesem "
                                       "Service, weil das DVSH es dort anbietet, verlinkt oder nennt (Regel des Inhabers: «Im "
                                       "Zweifel wie das DVSH»)."}
@@ -484,10 +485,10 @@ AKTION = {
 }
 
 # The contact of a Dienststelle or a service as the DVSH model stores it, written the
-# same way on every surface — dashboard (kontaktHtml), guided forms (kontaktHtml) and
-# dossier (kontakt_html): «Kontakt (laut DVSH): Adresse · Tel. … · E-Mail …». The stored
-# values are never rewritten; only the target of a tel: link is normalised. The three
-# renderers read these words here (as_export -> DATA.labels.kontakt / LABELS.kontakt).
+# same way on every surface — dashboard (kontaktHtml) and dossier (kontakt_html):
+# «Kontakt (laut DVSH): Adresse · Tel. … · E-Mail …». The stored values are never
+# rewritten; only the target of a tel: link is normalised. Both renderers read these
+# words here (as_export -> DATA.labels.kontakt / LABELS.KONTAKT).
 KONTAKT = {
     "label": "Kontakt (laut DVSH)",   # the label, written before the colon
     "tel": "Tel.",                    # before a telephone number
@@ -522,7 +523,7 @@ def as_export():
             "dvsh_status": DVSH_STATUS, "mode": MODE, "div": DIV, "div_cls": DIV_CLS, "check": CHECK,
             "jur": JUR, "aspect": ASPECT, "scope": SCOPE, "kat": KAT, "trigger": TRIGGER,
             "disposition": DISPOSITION, "minmax": MINMAX, "basis_typ": BASIS_TYP, "subjekt": SUBJEKT,
-            "begriff_klasse": BEGRIFF_KLASSE, "esh_status": ESH_STATUS, "ebene": EBENE, "node_typ": NODE_TYP,
+            "begriff_klasse": BEGRIFF_KLASSE, "esh_status": ESH_STATUS, "ebene": EBENE,
             "todo_art": TODO_ART, "ton": TON, "ton_of_art": TON_OF_ART, "ton_map": TON_MAP,
             "stufen": [list(x) for x in STUFEN], "stufe_of_cat": STUFE_OF_CAT, "cat_order": CAT_ORDER, "aktion": AKTION, "einheit": EINHEIT,
             "todo_cats": [list(c) for c in TODO_CATS], "kontakt": KONTAKT,

@@ -294,9 +294,8 @@ CREATE INDEX IF NOT EXISTS ix_ech_el_name ON ech_element(name);
 --                                        by scripts/load_basis_typ.py) + basis_begruendung
 --   data_field.subjekt                  (natuerliche_person | organisation | sache |
 --                                        behoerde | gemischt | NULL: whose datum the field
---                                        is; the once-only mark, the prefill map and the
---                                        Datentresor ledger apply only to natural persons;
---                                        scripts/load_subjekt.py)
+--                                        is; the once-only mark and the prefill map apply
+--                                        only to natural persons; scripts/load_subjekt.py)
 
 CREATE TABLE IF NOT EXISTS format_pattern (        -- canonical Swiss input patterns
     code TEXT PRIMARY KEY, regex TEXT NOT NULL, beispiel TEXT NOT NULL, beschreibung TEXT);
@@ -407,7 +406,7 @@ CREATE TABLE IF NOT EXISTS form_similarity (       -- Duplikat-Radar, verdict cu
 --                                        zuordnung (DVSH-Aufteilung 2026-09-27): <Beleg> |
 --                                        tentativ (Titel-Ähnlichkeit <score>) (link_dvsh_eforms.py)
 --   form.signature_requirement/evidence which signature the form demands, and the quote proving it
---   form.file_hash                      SHA-256 of the source file (change detection, formflow.form_hash)
+--   form.file_hash                      SHA-256 of the source file (change detection)
 --   data_field.no_basis                 1 = the legal pass found no article (superseded by basis_typ;
 --                                        kept for the export's verification level)
 --   data_field.ech_status               assigned | standard_only | kein_standard
@@ -704,14 +703,6 @@ CREATE TABLE IF NOT EXISTS form_check (            -- is the Formular still the 
     checked_at  TEXT DEFAULT (datetime('now')),
     next_check_due TEXT);
 
-CREATE TABLE IF NOT EXISTS formflow (              -- guided questionnaire per Formular (flows.html)
-    form_id      INTEGER PRIMARY KEY REFERENCES form(id) ON DELETE CASCADE,
-    flow         TEXT NOT NULL,                    -- the QuestionFlow JSON (load_flows.py)
-    n_nodes      INTEGER NOT NULL,
-    n_ausgelassen INTEGER NOT NULL DEFAULT 0,
-    generated_at TEXT DEFAULT (datetime('now')),
-    form_hash    TEXT);                            -- form.file_hash the flow was built from
-
 -- ---------------------------------------------------------------------------
 -- Rechtsmittel layer (2026-09): which remedy a person has against a Verfahren's
 -- decision. Rules are quoted verbatim from the law PDF (gated); the general rule
@@ -850,8 +841,8 @@ CREATE TABLE IF NOT EXISTS form_gestaltung (       -- how a Formular looks: meas
 -- ---------------------------------------------------------------------------
 -- Permanent identifiers (2026-10): one identifier per service, Formular,
 -- Datenfeld, Teilfeld, canonical Angabe, law, article and data-handling rule
--- that never changes meaning, so that other systems (the Datentresor, the LLM
--- agent, a peer canton) can store it. Neutral scheme without a web address
+-- that never changes meaning, so that other systems (an LLM agent, a peer
+-- canton) can store it. Neutral scheme without a web address
 -- (the base address for resolvable URIs is an owner decision, the constant
 -- BASIS_URI in scripts/kennungen.py):
 --   sh:service:<slug> · sh:formular:<slug> · sh:formular:<slug>:feld:<n>

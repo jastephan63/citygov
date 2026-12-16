@@ -10,9 +10,8 @@ judged by one reviewer and re-checked by a second.
 
 Scope: the texts the databank writes itself and the website shows —
 begriff_label (grund, pruefart_grund, rolle), begriff_vorschlag (begruendung,
-pruefung), data_field (definition, basis_begruendung), and exact fragments
-of the guided flows (formflow.flow, list «flow_teiltexte»). Quotes from forms,
-laws, eCH, DVSH and SHEP are never touched.
+pruefung), data_field (definition, basis_begruendung). Quotes from forms, laws,
+eCH, DVSH and SHEP are never touched.
 
 Replacement is exact and whole-text: a text changes only when it equals an
 «alt» entry (compared after common.klartext, which is how the website shows
@@ -26,10 +25,10 @@ verdicts through citygov/domain/wortwahl.py (lade, offen).
 
     python3 scripts/apply_wortwahl.py
 """
-import json, os, shutil, sys
+import os, shutil, sys
 from citygov.core.common import DB_PATH, connect, klartext
 from citygov.checks.validate_db import validate
-from citygov.domain.wortwahl import SRC, lade
+from citygov.domain.wortwahl import lade
 
 # (table, text column, shown through klartext?)
 SPALTEN = [
@@ -45,7 +44,6 @@ SPALTEN = [
 
 def main():
     ersetzen, behalten = lade()
-    FLOW = json.load(open(SRC, encoding="utf-8")).get("flow_teiltexte", [])
     st = DB_PATH + ".staging"
     if os.path.exists(st):
         os.remove(st)
@@ -59,18 +57,6 @@ def main():
             if neu is not None and neu != r["v"]:
                 c.execute(f'UPDATE {tab} SET "{col}"=? WHERE rowid=?', [neu, r["k"]])
                 n[f"{tab}.{col}"] = n.get(f"{tab}.{col}", 0) + 1
-    # exact fragments inside a guided flow (formflow.flow is JSON; the fragment sits inside one string value)
-    for e in FLOW:
-        r = c.execute("SELECT rowid AS k, flow FROM formflow WHERE form_id=?", [e["form_id"]]).fetchone()
-        alt, neu = json.dumps(e["alt"], ensure_ascii=False)[1:-1], json.dumps(e["neu"], ensure_ascii=False)[1:-1]
-        if not r:
-            sys.exit(f"ABBRUCH: kein Flow für Formular {e['form_id']}")
-        k = r["flow"].count(alt)
-        if k == 1:
-            c.execute("UPDATE formflow SET flow=? WHERE rowid=?", [r["flow"].replace(alt, neu), r["k"]])
-            n["formflow.flow"] = n.get("formflow.flow", 0) + 1
-        elif not (k == 0 and neu in r["flow"]):
-            sys.exit(f"ABBRUCH: Flow {e['form_id']}: «{e['alt'][:60]}» {k}× gefunden — Flow prüfen")
     c.commit()
     errs = validate(c)
     c.close()

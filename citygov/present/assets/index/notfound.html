@@ -13,5 +13,12 @@ a.s{display:inline-block;margin:10px 10px 0 0;color:var(--link)}</style></head>
 <p>Diese Adresse gibt es auf der Website der Compliance-Databank nicht (mehr) — vielleicht ein veralteter oder
 vertippter Link. Gross- und Kleinschreibung zählen.</p>
 <a class="b" href="%%SITE%%">Zur Startseite</a><a class="b" href="%%SITE%%dashboard.html">Dashboard öffnen</a><br>
-<a class="s" href="%%SITE%%dossiers/index.html">Datenschutz-Dossiers</a> · <a class="s" href="%%REPO%%">Repository auf GitHub</a>
-</main></body></html>
+<a class="s" href="%%SITE%%dossiers/index.html">Dossiers zum Drucken</a> · <a class="s" href="%%REPO%%">Quellcode auf GitHub</a>
+</main>
+<script>
+// GitHub Pages shows this page for the old address flows.html. The guided forms that stood there
+// (a prototype, removed in December 2026) kept a visitor's answers in this browser, and the button that
+// deleted them went with the page: so the two kinds of entries they wrote are removed here.
+try{Object.keys(localStorage).forEach(function(k){if(k==='ff_profil'||k.indexOf('ff_draft_')===0)localStorage.removeItem(k);});}catch(e){}
+</script>
+</body></html>

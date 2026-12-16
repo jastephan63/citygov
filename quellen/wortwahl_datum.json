@@ -1,5 +1,5 @@
 {
- "hinweis": "Leserwortwahl 2026-09-28 (Wunsch des Eigentümers): Im allgemeinen Sprachgebrauch ist «Datum» ein Kalenderdatum. Wo die Databank in ihren eigenen Texten ein einzelnes Stück Information meint, sagt sie «Angabe» (Plural «Angaben») oder «Daten». «ersetzen»: Text, wie die Website ihn zeigt (nach common.klartext) -> geprüfte Umformulierung. «behalten»: Texte, in denen «Datum» wirklich ein Kalenderdatum ist. Jede Zeile von einer Prüfung beurteilt und von einer zweiten, skeptischen Prüfung nachkontrolliert. Angewandt durch scripts/apply_wortwahl.py; export_json.py bricht ab, wenn ein Begriffs- oder Grundlagentext «Datum» sagt und hier fehlt. Zitate aus Formularen, Gesetzen, eCH, DVSH und SHEP werden nie verändert. «flow_teiltexte»: exakte Teiltexte in formflow.flow (die geführten Formulare), je Formular; der alte Text muss genau einmal vorkommen oder die Ersetzung bereits angewandt sein.",
+ "hinweis": "Leserwortwahl 2026-09-28 (Wunsch des Eigentümers): Im allgemeinen Sprachgebrauch ist «Datum» ein Kalenderdatum. Wo die Databank in ihren eigenen Texten ein einzelnes Stück Information meint, sagt sie «Angabe» (Plural «Angaben») oder «Daten». «ersetzen»: Text, wie die Website ihn zeigt (nach common.klartext) -> geprüfte Umformulierung. «behalten»: Texte, in denen «Datum» wirklich ein Kalenderdatum ist. Jede Zeile von einer Prüfung beurteilt und von einer zweiten, skeptischen Prüfung nachkontrolliert. Angewandt durch scripts/apply_wortwahl.py; export_json.py bricht ab, wenn ein Begriffs- oder Grundlagentext «Datum» sagt und hier fehlt. Zitate aus Formularen, Gesetzen, eCH, DVSH und SHEP werden nie verändert.",
  "ersetzen": [
   {
    "alt": "Abkürzung desselben Datums.",
@@ -1897,17 +1897,5 @@
   "Ort und Datum der Unterzeichnung braucht die kantonale Amtsstelle, um die Meldefrist bis zum fünften Tag des Folgemonats (Art. 69 Abs. 1 AVIV) zu beurteilen.",
   "Ort und Datum halten fest, wann und wo die Arbeitnehmerin die Lohn-Forderungseingabe unterzeichnet hat; weder SchKG noch KOV nennen sie.",
   "Ort und Datum halten fest, wann und wo der Gläubiger das Konkursbegehren unterzeichnet hat; Art. 252 Abs. 2 und 130 ZPO verlangen für das Gesuch nur die Unterschrift."
- ],
- "flow_teiltexte": [
-  {
-   "form_id": 102,
-   "alt": "Als besonders schützenswertes Gesundheitsdatum wird er nur",
-   "neu": "Als besonders schützenswerte Angabe über die Gesundheit wird er nur"
-  },
-  {
-   "form_id": 102,
-   "alt": "ist ein besonders schützenswertes Gesundheitsdatum.",
-   "neu": "ist eine besonders schützenswerte Angabe über die Gesundheit."
-  }
  ]
 }

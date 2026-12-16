@@ -33,7 +33,7 @@ class Literals(TestCase):
     def test_no_finding_in_the_generators_and_their_files(self):
         self.assertEqual(theme.problems(), [])
 
-    def test_reads_the_four_generators_and_the_assets(self):
+    def test_reads_the_generators_and_the_assets(self):
         here = os.path.join(theme.ROOT, "citygov", "present")
         for g in theme.GENERATORS:
             self.assertTrue(os.path.isfile(os.path.join(here, g)), g)     # a missing one would be skipped silently

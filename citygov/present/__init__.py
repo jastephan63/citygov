@@ -1,14 +1,14 @@
 """citygov.present — the generated pages: build_dashboard (with its guide,
-leitfaden), build_flows, export_dossiers and build_index, and fill_pdf (flow
-answers written into the official Formular). theme.problems() reads the four
+leitfaden), export_dossiers and build_index, and fill_pdf (given answers
+written into a copy of an official Formular). theme.problems() reads the three
 page generators from this folder, and their files under assets/.
 
 assets/<page>/ holds what a page is made of besides its data, as real files:
-the HTML template page.html, the stylesheet and the scripts (dashboard, flows),
+the HTML template page.html, the stylesheet and the scripts (dashboard),
 the dossiers' stylesheet and the two templates of the start page (index:
 start.html for index.html, notfound.html for 404.html). A template is not named
 like the page it becomes, so the .gitattributes patterns that mark the
-generated pages (dashboard.html, flows.html, index.html, 404.html, at any
+generated pages (dashboard.html, index.html, 404.html, at any
 depth) do not catch these hand-written files. The generators read them at
 build time; a page receives their text unchanged, with every line end read as
 LF (also from a checkout that wrote CRLF), as Python read the literals they

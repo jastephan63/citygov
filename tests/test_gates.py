@@ -178,12 +178,10 @@ class Registry(TestCase):
 
 
 class Export(TestCase):
-    def test_reads_the_vault_and_the_notes_from_the_repository_root(self):
-        """export_json reads datentresor.db and quellen/verlauf_bemerkungen.json from the repository
-        root, also when CITYGOV_DB names a copy in another folder (as here: the tests' copy)."""
+    def test_reads_the_notes_from_the_repository_root(self):
+        """export_json reads quellen/verlauf_bemerkungen.json from the repository root, also when
+        CITYGOV_DB names a copy in another folder (as here: the tests' copy)."""
         _conn, data = export_daten()
-        if os.path.exists(os.path.join(ROOT, "datentresor.db")):
-            self.assertGreater(len(data["buergersicht"]["personen"]), 0)
         with open(os.path.join(ROOT, "quellen", "verlauf_bemerkungen.json"), encoding="utf-8") as fh:
             notes = json.load(fh)
         tage = [e["datum"] for e in data["verlauf"] if e["datum"] in notes]

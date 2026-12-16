@@ -5,10 +5,12 @@
   page banner («GENERATED … do not edit»), which its generator writes;
 - template() inlines every %%FILE:<name>%% of a page in one pass, fill() puts every
   %%NAME%% in one pass and stops on a marker without a value;
+- the one script of the 404 page removes what the former guided forms stored, nothing else;
 - every script file parses (node --check; skipped when Node is missing — the page check of
   the build parses the scripts inlined in the built pages as well), and the check fires on a
   broken one.
 """
+import json
 import os
 import re
 import shutil
@@ -66,15 +68,32 @@ class Files(TestCase):
 
 class Helpers(TestCase):
     def test_template_inlines_every_file_of_the_page(self):
-        for page in ("dashboard", "flows"):
-            with self.subTest(page=page):
-                roh = present.asset(page, "page.html")
-                namen = re.findall(r"%%FILE:([\w.-]+)%%", roh)
-                self.assertGreaterEqual(len(namen), 2)
-                seite = present.template(page, "page.html")
-                self.assertNotIn("%%FILE:", seite)
-                for name in namen:
-                    self.assertIn(present.asset(page, name), seite)
+        roh = present.asset("dashboard", "page.html")
+        namen = re.findall(r"%%FILE:([\w.-]+)%%", roh)
+        self.assertGreaterEqual(len(namen), 2)
+        seite = present.template("dashboard", "page.html")
+        self.assertNotIn("%%FILE:", seite)
+        for name in namen:
+            self.assertIn(present.asset("dashboard", name), seite)
+
+    def test_the_404_page_clears_only_what_the_guided_forms_stored(self):
+        """Visitors' browsers may still hold answers given to the guided forms (flows.html, removed in
+        December 2026): the page GitHub Pages shows for that address removes exactly their two kinds
+        of entries and nothing else, and a browser without storage does not stop it."""
+        skripte = re.findall(r"<script>(.*?)</script>", present.asset("index", "notfound.html"), re.S)
+        self.assertEqual(len(skripte), 1)
+        if not NODE:
+            self.skipTest("Node not found")
+        probe = """
+var weg = [], localStorage = {ff_profil: 1, ff_draft_41: 1, ff_draft_x: 1, ff_andere: 1, anderes: 1};
+Object.defineProperty(localStorage, 'removeItem', {value: function (k) { weg.push(k); delete localStorage[k]; }});
+(function () {%s})();
+(function () { var localStorage = null; %s})();
+console.log(JSON.stringify([weg.sort(), Object.keys(localStorage).sort()]));
+""" % (skripte[0], skripte[0])
+        r = subprocess.run([NODE, "-e", probe], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr[-600:])
+        self.assertEqual(json.loads(r.stdout), [["ff_draft_41", "ff_draft_x", "ff_profil"], ["anderes", "ff_andere"]])
 
     def test_template_one_pass_and_line_ends(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(present, "ASSETS", d):

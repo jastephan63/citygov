@@ -45,7 +45,6 @@ claim has its evidence, and nothing is typed from memory.
   | `../Verwaltung/` | the Formular files as the offices hold them | the offices; `scripts/ingest_new.py` copies new ones into `formulare/` |
   | `../DVSH/` | `dvsh_harvest_<date>.json`, `assets_<date>/` | the DVSH harvest (section 5) |
   | `../SHEP/` | `<date>/` (SHEP pages), `live-<date>/` (services.sh.ch pages, links, `online/` eForm captures, `steuer/` …) | the portal harvests (section 5) |
-  | `../formflows/` | the three hand-built prototypes the guided flows follow | — |
 
 ## 3. Daily work
 
@@ -232,16 +231,17 @@ Traps that each cost a rerun:
 |---|---|---|---|
 | DVSH harvest | section 5 → `load_dvsh_harvest.py` (new DVSH services are matched by our slug, the slug of a live page, a held file's sha256, then the title — check `match_kind`), then `load_portal.py` and `load_online.py` again | 2026-11-26 | monthly |
 | SHEP and live portal | `harvest_portal.py`, `load_shep.py`, `load_portal.py`, `load_online.py` | 2026-10-28 / 2026-11-26 | monthly |
-| Currency of the Formulare | `check_online.py` + `load_currency.py` | 2026-07-31 full, 2026-09-26 partial; as of 2026-11-26 all 393 checked Formulare overdue, 139 never checked (current figure: Datenstand on the dashboard) | every 6 weeks |
+| Currency of the Formulare | `check_online.py` + `load_currency.py` | 2026-07-31 full, 2026-09-26 partial; as of 2026-11-26 all 393 checked Formulare overdue, 139 never checked (current figure: dashboard, «Methode und Quellen») | every 6 weeks |
 | Law editions in force | `check_gesetz_stand.py`, then re-read newer editions | 2026-10-04/05 | quarterly, and before 1 January |
 | eCH catalogue | `sweep_ech_xsd.py` | 2026-09-26 | quarterly |
 | Duplicate radar | `build_similarity.py` | 2026-11-05 | after each intake |
 
-The dashboard's «Datenstand» names the date of each source; when one ages, it says so.
+The dashboard names the date of each source on «Methode und Quellen» (`#methode/all/quellen`).
 
 ## 8. Open work at the handover (2026-11-05)
 
-**Data work (the databank's own homework, «Recherche» in the dashboard):**
+**Data work (the databank's own homework — in the dashboard the Formulare with a grey point,
+`#formulare/all/f-wer-open`):**
 * Formulare 468–541 (73, from the DVSH model): legal bases, purpose, Beilagen, outcome and remedy
   are missing for 66 of them — the largest open block (about 960 fields «zu ermitteln»).
 * Laws not ingested yet: ZPO, SchKG, SVAG, UIDG, BSV/BSO, KLV, KVG Art. 25a (fields of 542+ wait
@@ -255,7 +255,7 @@ The dashboard's «Datenstand» names the date of each source; when one ages, it 
 * Naming (Begriffe) stopped at the 2026-10-28 intake: `run_begriffe.py` needs its review folder,
   which is no longer available — rebuild it before naming the new Formulare.
 * Party (B2) verdicts for Formulare 542–598; 7 remedy items await a second review.
-* 13 online-only eForms without a paper version; 4 guided flows are stale (186, 190, 405, 452).
+* 13 online-only eForms without a paper version.
 * Article rows `§ A…`/`Art. T…` (annexes, transitional provisions) have no quote text yet.
 * The register remark of the Einwohnerregister still says that § 6 of SHR 431.101 is not in the
   databank; it is ingested since 2026-11-05 (headings only, no text yet) — update the remark when
@@ -264,21 +264,20 @@ The dashboard's «Datenstand» names the date of each source; when one ages, it 
   for the Zweckverband's president. Left unchanged on 2026-11-05 because a changed definition can
   move a field's identifier — correct it through a reviewed port.
 
-**Decisions for the canton (#kanton in the dashboard):** data points without a standard in force,
+**Decisions for the canton (in the dashboard the Formulare with an amber point,
+`#formulare/all/f-wer-dec`):** data points without a standard in force,
 fields demanded differently across Formulare, Schutzstufe and DSFA, retention decisions, register
 access, the 26 proposed roles and the concepts, the Gestaltung decisions (font sizes, telephone
-format, Stand, Absender), the 90 pairs of the duplicate radar.
+format, Stand, Absender), the pairs of the duplicate radar (`#formulare/all/f-dup`).
 
 **Decisions for the team (were the former owner's):**
 * the duplicate Formular pairs 154/498 and 410/499 (same file twice under one service);
 * the provenance value `derived_by = 'agent'` (6,325 fields) — keep or rename;
-* the synthetic AHV and telephone numbers of the Datentresor fall in real number ranges;
 * the base address of the permanent identifiers (`citygov/core/kennungen.py`, `BASIS_URI`);
-* the prefill points «until the owner decides» and the moved headline figures of 2026-10-05
-  (README, «Known gaps»).
+* the prefill points «until the owner decides» and the moved headline figures of 2026-10-05.
 
-**Passed on to the offices:** the six corrections for services.sh.ch (dashboard, Abgleich, «Was
-auf services.sh.ch zu korrigieren ist»; state of 2026-11-26: five of 2026-11-05 unchanged, the
+**Passed on to the offices:** the six corrections for services.sh.ch (dashboard, «Abgleich mit
+DVSH, SHEP und Live-Portal», `#abgleich/all/korrekturen`; state of 2026-11-26: five of 2026-11-05 unchanged, the
 Eigentümerbestätigung page gone, new: the page «Bewirtschafterwechsel Rebbau NICHT-DZ-Betrieb»
 offers the Direktzahlungen form) — record in the evidence file when an office has fixed one.
 
@@ -302,6 +301,5 @@ were judged again with it (the earlier, never loaded panel stays as `recht/gehal
 The site address is written in several places; after a transfer to another account
 (`<owner>.github.io/citygov` — GitHub does not redirect Pages addresses) change all of them and
 rebuild: `citygov/present/build_index.py` (`SITE`, `REPO`, docstring), `citygov/present/assets/dashboard/boot.js`
-(three places), `citygov/present/assets/dashboard/dashboard.js` (one fallback), `build.sh` (comment),
-`citygov/cli.py` (comment), `README.md` and `scripts/README.md`. Then `git remote set-url origin …`,
-enable Pages for `main` on the new repository, and check the live site.
+(three places), `build.sh` (comment), `citygov/cli.py` (comment), `README.md` and
+`scripts/README.md`. Then `git remote set-url origin …`, enable Pages for `main` on the new repository, and check the live site.

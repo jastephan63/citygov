@@ -3,68 +3,49 @@
 
 The JSON is inlined into the HTML so the file opens straight from disk via file://
 with no server and no fetch (offline by default). Vanilla JS, no framework.
-The page's HTML, stylesheet and scripts are real files in citygov/present/assets/dashboard/
-(page.html, the template; dashboard.css, dashboard.js and boot.js, the start-up guard),
-inlined into the one page at build time; the functions named below live in dashboard.js.
+The page's HTML, styles and scripts are real files in citygov/present/assets/dashboard/:
+page.html, the template; boot.js, the start-up guard; the shared scripts (kern, rahmen,
+bausteine, erklaerungen, suche, router) and styles (dashboard.css), then one or a few scripts
+and one stylesheet per area. scripts/README.md, «Adding a dashboard page», lists them.
 
-Views (2026-09 redesign; state lives in the URL hash, so links are shareable),
-in the six groups of the sidebar:
-  * Einstieg — Übersicht (#home: the data standard first, three headline cards
-    from DATA.kopfzahlen, further gaps, three doors, the tone key, a compact
-    Verlauf) · Für Dienststellen (#dienststellen, + /all/<slug> per office) ·
-    Für den Kanton (#kanton) · Methode & Quellen (#methode: method, tones and
-    tiers, all key figures, the Verlauf table) · Abgleich DVSH, SHEP & Live (#abgleich:
-    every DVSH service and SHEP page with its service row, every Formular with its state
-    on the live portal services.sh.ch, every file the sources offer with its state against
-    the databank, what the latest harvests changed — DATA.quellenabgleich (+ .portal),
-    services[].dokumente, .aenderungen and .portal, forms[].live from
-    citygov/domain/quelldokumente.py; each service page lists its files, the change line and
-    its live page, each Formular its live badge)
-  * Datenstandard — Datenkatalog (#katalog) · Begriffe (#begriffe) ·
-    eSH-Katalog (#esh, marked «Entwurf»)
-  * Datenmodell & Once-Only — Datenmodell (#datenmodell, + /all/parteien · konzepte ·
-    kennungen · gesetzesstand · wirkung, a concept /all/k-<code>, the change-impact explorer at
-    a law /all/g-<law id> or an article /all/a-<article id>: whose Angabe each data point is and
-    how that was made and checked, one element per Angabe and role, the permanent identifiers
-    and the export contract, the edition of every cited law, what a change of a law or article
-    affects) · Was Register schon wissen (#onceonly, + /all/register · g-<group> · r-<register>
-    · beilagen · zeit · offen: the registers and what they hold according to a cited source, the
-    Beilagen they issue, the model estimate of the time saved, the canton's open decisions).
-    Read from DATA.parteien, konzepte, wirkung, register, vorbefuellung, kennungen and
-    datenmodell (export_json.py) and the export contract (exportvertrag.json, read when the page
-    is built); every law and article elsewhere carries its edition chip and a link «betrifft N
-    Datenpunkte in M Formularen ›» to the explorer
-  * Erscheinungsbild — Gestaltung der Formulare (#gestaltung, + /all/<gruppe> and
-    /all/m-<merkmal>, /all/e-<merkmal>, /all/kanton, /all/dienststellen, /all/grenzen as
-    shareable section addresses: how the Formulare look — Schrift, Farben, Mindestmerkmale
-    der Barrierefreiheit, Kontaktangaben, Aufbau — against the practice of the measured
-    Formulare; DATA.gestaltung and form.gestaltung from scripts/gestaltung_export.py; the
-    texts describe what differs and never ask an office to change its Formular)
-  * Arbeitslisten — Handlungsbedarf (#todo: red and amber only, per
-    Dienststelle, CSV) · Recherche der Databank (#recherche: the databank's own
-    homework) · Datenschutz-Dossiers (link to dossiers/index.html)
-  * Nachschlagewerke — Lebenslagen (#lebenslagen, eCH-0049 Themengruppen) ·
-    Verzeichnis (#register) · Datenhandhabung (#rules) · Leitfaden (#guide) ·
-    Datenfluss (#datenfluss)
-  * Werkstatt · Prototypen — Bürgersicht (#buerger, synthetic Datentresor) ·
-    Geführte Formulare (link to flows.html)
-plus the Service-Seite (#fields/<service id>: the per-Service hub with
-Datenfelder & Handhabung, Gesetze, Beilagen, Digitalisierungs-Hürden,
-Duplikat-Radar, the folded panels «Parteien», «Was Register schon wissen» and «Gestaltung» and
-a Formular-Ansicht per Formular with its permanent identifier (#fields/<id>/form-<id>~part,
-~reg, ~gest open it at that panel)), the sidebar list of
-Formulare & Services, and the header search (#search/all/<query>).
+Views. One table (BEREICHE in rahmen.js) names them: the bar at the top shows the areas, the
+row below it the pages of an area, the footer «Über die Databank». State lives in the URL
+hash (#page/service/part), so every page, filter and opened part is a link to share:
+  * Start (#home): what the dashboard holds — a search field and one card per area with its
+    question, one figure and its pages
+  * Formulare — Alle Formulare (#formulare: every service with its Formulare; the filters are
+    parts of the address: d-<Dienststelle>, t-<Thema of eCH-0049>, f-<what is missing>, w-<a
+    further mark>, q-<text>, joined by «~») · one service (#fields/<service id>) with each of its
+    Formulare (form-<id>, opened at a part with ~part, ~reg, ~gest) · Gestaltung im Vergleich
+    (#gestaltung, + /all/<group>, m-<Merkmal>, e-<Merkmal>, kanton, dienststellen, grenzen: where
+    the Formulare look different, against the practice of the measured Formulare; it describes and
+    never asks an office to change its Formular) · link to the dossiers (dossiers/index.html)
+  * Angaben — Alle Angaben (#katalog) · Bezeichnungen (#begriffe) · Ohne eCH-Standard (#esh, the
+    draft standard) · Was Register schon wissen (#onceonly, + r-<register>, g-<group> …)
+  * Recht — Gesetze und Artikel (#recht, + g-<law id>, a-<article id>: the edition read, the
+    citations and what a change concerns) · Umgang mit Daten (#rules: the rules in plain German
+    from leitfaden.py, or in their wording) · Verzeichnis (#register) · Datenfluss (#datenfluss)
+  * Über die Databank — Methode und Quellen (#methode: how it works, what the colours mean, how it
+    is checked, the headline figures, the Verlauf, the sources with their dates, the Glossar) ·
+    Abgleich mit DVSH, SHEP und Live-Portal (#abgleich: what is missing here, what only the
+    databank holds, what changed, what is to be corrected on services.sh.ch, the full lists —
+    DATA.quellenabgleich from citygov/domain/quelldokumente.py) · Datenmodell (#datenmodell:
+    parties and roles, concepts k-<code>, permanent identifiers, the export contract read from
+    exportvertrag.json when the page is built)
+  * the search (#search/all/<query>), from the header and from Start
+The address of a page that was removed still leads to the page that answers its question now
+(UMLEITUNG in rahmen.js; ALTE_ADRESSEN of scripts/check_pages.mjs checks each of them).
 The page draws, it does not compute: every figure and every classification comes from
 data_export.json (kopfzahlen, dienststellen_uebersicht, the stamped ech_state /
 basis_state of each Datenfeld, form.dienststelle, service.dossier_slug); the build stops
 when the export lacks one of them (REQUIRED). One helper each for what recurs: a contact
 (kontaktHtml — «Kontakt (laut DVSH): Adresse · Tel. … · E-Mail …»), a term of the glossary
-(GLOSSAR / term — explained where a headline card uses it, listed on #methode, found by
-the search), a share (pctTxt, one decimal everywhere). One rule says where a page opens
+(GLOSSAR / term — explained where a page uses it, listed on #methode, found by the search),
+a share (pctTxt, one decimal everywhere). One rule says where a page opens
 (placeAfterRender: a new page at its top, Back/Forward at the place the reader left, a
-redraw of the same page where it is); the sidebar stays in view. A view that fails says
-so under its own address (viewFailed). The places a new page must be registered are
-listed in a comment above drawView() (dashboard.js).
+redraw of the same page where it is); the bar at the top stays in view. A view that fails
+says so under its own address (viewFailed). The places a new page must be registered are
+listed at the top of router.js.
 One status language on every page: a status is drawn in its tone (st-ok / st-act /
 st-dec / st-open from DATA.labels.ton_map — the colour says who acts next; a code
 without a tone is grey, never green); Kennzeichen (level of law, ⛨, DVSH/SHEP,
@@ -76,7 +57,7 @@ its action through its link; a chip with an action of its own (⛨, a rule chip)
 offers it in the box. Rows, toggles and links without an address are reachable by
 keyboard. Open points are gaps, never «risk»; «Over-collection» is said in plain German
 («ohne Grundlage») and explained once on Methode (gap_wording for texts from elsewhere).
-Refuses to build when the Leitfaden cites a rule the databank does not hold.
+Refuses to build when the rules in plain German (leitfaden.py) cite one the databank does not hold.
 The page states its own size (and its transfer size over the network) in the
 start and failure messages; both are measured on the page being written.
 
@@ -92,7 +73,7 @@ from citygov.present import template
 from citygov.core import theme as THEME
 
 # the page itself is a set of real files under citygov/present/assets/dashboard/: page.html,
-# which inlines boot.js (the start-up guard), dashboard.css and dashboard.js; the markers in
+# which inlines boot.js (the start-up guard), the styles and the scripts; the markers in
 # them (%%FAVICON%%, /*THEME*/, /*DATA*/, %%SIZE%% …) are filled below and in main(). The
 # banner the page opens with is written here, not in page.html, which is edited by hand
 TEMPLATE = ("<!-- GENERATED by scripts/build_dashboard.py from citygov.db via data_export.json — "

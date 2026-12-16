@@ -10,7 +10,7 @@ the build. They take about 45 seconds to two minutes, depending on the machine.
 No test writes the shared database. Importing this package copies citygov.db and schema.sql
 (the ones CITYGOV_DB / CITYGOV_SCHEMA name, else the repository's) into a temporary folder,
 makes the copies read-only and points CITYGOV_DB and CITYGOV_SCHEMA at them; the folder is
-removed when the run ends. Every other input (quellen/, datentresor.db, formulare/ …) is read
+removed when the run ends. Every other input (quellen/, formulare/ …) is read
 from the repository root, as the package always reads it. A test reads the copy through
 lesen() (read-only) and tampers only with an in-memory copy (kopie()).
 

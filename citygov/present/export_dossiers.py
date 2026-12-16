@@ -121,9 +121,9 @@ def code_name(s):
 # telephone, then e-mail, each named; without a contact «nicht hinterlegt». The parts
 # are printed as the DVSH stores them — a number or an address is never rewritten;
 # telephone and e-mail are links, and only the TARGET of a tel: link is put into the
-# international form. Tests and order are the dashboard's (assets/dashboard/dashboard.js,
-# kontaktHtml) and the guided forms' (assets/flows/flows.js); the words («Kontakt (laut
-# DVSH)», «Tel.», «E-Mail», «nicht hinterlegt») are labels.KONTAKT, read by all three.
+# international form. Tests and order are the dashboard's (assets/dashboard/bausteine.js,
+# kontaktHtml); the words («Kontakt (laut DVSH)», «Tel.», «E-Mail», «nicht hinterlegt»)
+# are labels.KONTAKT, read by both.
 KONTAKT_LABEL = LABELS.KONTAKT["label"] + ":"
 KONTAKT_LEER = LABELS.KONTAKT["leer"]
 MAIL_RX = re.compile(r"[^\s@]+@[^\s@]+\.[a-z]{2,}$", re.I)
@@ -165,8 +165,8 @@ def kontakt_html(k):
     adr, tel, mail = [], [], []
     for kind, p in kontakt_parts(k):
         if kind == "mail":
-            # the stored address, HTML-escaped — the same target as the dashboard's and the
-            # guided forms' kontaktHtml write (one rule, three renderers)
+            # the stored address, HTML-escaped — the same target as the dashboard's
+            # kontaktHtml writes (one rule, two renderers)
             mail.append(f'{esc(LABELS.KONTAKT["mail"])} <a href="mailto:{esc(p)}">{esc(p)}</a>')
         elif kind == "tel":
             tel.append(f'{esc(LABELS.KONTAKT["tel"])}\u00a0<a class="nw" href="tel:{esc(tel_target(p))}">{esc(p)}</a>')
@@ -231,7 +231,7 @@ UNIT = LABELS.EINHEIT          # shared with the dashboard (labels.py)
 
 
 def count_txt(cat, n):
-    """«: 55 Datenpunkte» after a category label; empty for a per-Formular point."""
+    """«: 55 Angaben» after a category label; empty for a per-Formular point."""
     u = UNIT.get(cat)
     if u is None:                 # counted per Formular: the chip carries no number
         return ""
@@ -586,9 +586,9 @@ def prio_html(forms):
         rows.append(f"<tr><th title='{esc(expl)}'>{esc(name)}</th><td>"
                     + (" · ".join(cell) if cell else "<span class='small muted'>keine offenen Punkte</span>")
                     + "</td></tr>")
-    return ("<h2>Handlungsbedarf nach Priorität</h2>"
+    return ("<h2>Offene Punkte nach Priorität</h2>"
             "<div class='small muted'>Lücken, die noch zu schliessen sind — der Datenstandard zuerst. Die Zahl sagt, "
-            "wie viele Datenpunkte, Felder oder Formularpaare betroffen sind; ein Punkt ohne Zahl betrifft das Formular "
+            "wie viele Angaben, Felder oder Formularpaare betroffen sind; ein Punkt ohne Zahl betrifft das Formular "
             "als Ganzes. Einzelheiten je Formular unten.</div>"
             f"<table class='prio'><tbody>{''.join(rows)}</tbody></table>" + ton_key_html())
 
@@ -596,7 +596,7 @@ def prio_html(forms):
 def ergebnis_html(out, forms, s=None):
     ea = out.get("entscheid_art")
     if (s or {}).get("art") == "sammlung":
-        # a category (service.art 'sammlung') has no Verfahren of its own
+        # a collection (service.art 'sammlung') has no Verfahren of its own
         return ("<div><b>Ergebnis des Verfahrens:</b> <span class='small muted'>entfällt — Sammlung ohne eigenes "
                 "Verfahren; bei jedem Formular unten, wo bekannt</span></div>")
     if not forms:
@@ -747,7 +747,7 @@ def legend_html():
             "Bund / Kanton / interkantonal / EU = Rechtsebene des Erlasses; Ebene offen = die Ebene lässt sich aus dem "
             "DVSH-Eintrag nicht belegen (kein amtlicher Link, keine SR-/SHR-Nummer, kein bekannter Kurztitel).</div>"
             "<div><b>Violett, gestrichelt:</b> eSH = Entwurf eines kantonalen Standards, kein offizieller eCH-Standard.</div>"
-            f"<div><b>Handlungsbedarf nach Priorität:</b> {tiers} — innerhalb einer Stufe in fester Reihenfolge.</div>"
+            f"<div><b>Offene Punkte nach Priorität:</b> {tiers} — innerhalb einer Stufe in fester Reihenfolge.</div>"
             "<div><b>Weitere Zeichen:</b> "
             "⟨Typ⟩ = Datentyp gemäss eCH-XSD · Element offen = Standard zugeordnet, XML-Element noch nicht bestimmt · "
             f"Teilfelder — {esc(TON_SYM['ok'])} … {esc(TON_SYM['dec'])} … = Stand der einzelnen Teilfelder eines zusammengesetzten Feldes (die Teilfelder sind die "
@@ -790,6 +790,64 @@ def foot_html():
             "klären oder noch nicht belegt; grau markierte sind Hausaufgaben der Databank, kein Befund über die Verwaltung. "
             + st(ton_of("schutzstufe", "fehlt"), "Schutzstufen (ISV) nicht festgelegt")
             + f" — für die Felder steht der kantonale Entscheid noch aus.<br>Datenstand: {esc(' · '.join(bits))}.{esc(zit)}</div>")
+
+
+# ---- the channel of a Formular in the words of its page (service.js fpKanal) ----
+# The same rules in the same order, so a printed dossier never contradicts the Formular page: an online
+# form services.sh.ch offers as this Formular first, then what the DVSH names. A Word or Excel file is no
+# PDF form, and an online form the portal is to correct (falsches_ziel) belongs to another Formular.
+def _ist_url(u):
+    return bool(re.match(r"https?://[^/\s]", u or ""))
+
+
+def _ist_datei(u):
+    return bool(re.search(r"/CMS/get/file/|\.(pdf|docx?|xlsx?)(\?|$)", u or "", re.I))
+
+
+def _url_key(u):
+    """One address of an online form written two ways («start.do?&generalid=…», «start.do?generalid=…»)."""
+    return str(u or "").replace("?&", "?", 1)
+
+
+def kanal_text(s, f):
+    """How Formular f of service s is handed in — plain text, the caller escapes it."""
+    c, dv, live, typ = f.get("submission_channel"), s.get("dvsh") or {}, f.get("live") or {}, f.get("file_type")
+    e, ep, online = dv.get("endpoint_typ"), dv.get("submission_endpoint") or {}, s.get("online") or {}
+    datei = "als Word-Formular" if typ == "word" else "als Excel-Formular" if typ == "excel" else "als PDF-Formular"
+    dv_online = c == "online_formular" or ((not c or c == "unbekannt") and e == "eformular")
+    # what the databank found behind «Online erledigen» (services[].online.ziele): only pages, no form
+    ziele = online.get("ziele") or []
+    nur_seite = bool(ziele) and all(z.get("art") in ("info", "portal") for z in ziele)
+    ziel_urls = [u for u in [ep.get("url")] + [z.get("url") for z in ziele] if u]
+    falsch = any(k.get("art") == "falsches_ziel" and any(_url_key(u) == _url_key(k.get("live_url")) for u in ziel_urls)
+                 for k in s.get("portal_korrekturen") or [])
+    # the online forms offered as this Formular (forms[].live.angebot): reached from its own Service
+    # (its live page or its «Online erledigen») or only from the pages of other Services
+    angebot = [x for x in live.get("angebot") or [] if x.get("wie") == "Online-Formular" and _ist_url(x.get("datei"))]
+    seiten = {p.get("slug") for p in s.get("portal") or []}
+    hier = {_url_key(o.get("start_url")) for o in online.get("formulare") or []}
+    eigen = [x for x in angebot if x.get("slug") in seiten or _url_key(x.get("datei")) in hier]
+    fremd = [x for x in angebot if x not in eigen]
+    if eigen:
+        return f"online, über {nf(len(eigen))} Online-Formulare" if len(eigen) > 1 else "online"
+    if fremd:
+        return "online, über Formulare anderer Services" if len(fremd) > 1 else "online, über die Seite eines anderen Service"
+    if dv_online and ep.get("typ") == "eformular" and _ist_datei(ep.get("url")):
+        return "laut DVSH online; hinterlegt ist eine Datei"
+    if dv_online and nur_seite:
+        return "laut DVSH online; hinterlegt ist eine Seite ohne Formular"
+    if typ == "eformular":
+        return "online"
+    if dv_online and falsch:
+        return "laut DVSH online; das hinterlegte Online-Formular gehört zu einem anderen Formular"
+    if dv_online and live.get("stand") == "service_live":
+        return "online, über das Formular des Service"
+    if c and c != "unbekannt":
+        return {"online_formular": "online", "pdf": datei, "schalter": "am Schalter"}.get(c) or render_label(LABELS.CHAN, c)
+    if e:
+        return ({"eformular": "online", "formular_pdf": datei, "email": "per E-Mail", "telefon": "per Telefon",
+                 "externer_link": "über eine andere Website", "vor_ort": "vor Ort"}.get(e) or render_label(LABELS.ENDPOINT, e))
+    return "nicht erfasst"
 
 
 def dossier(s, forms, kontakt):
@@ -846,8 +904,8 @@ def dossier(s, forms, kontakt):
     else:
         rm_html = rechtsmittel_html(out)
     if s.get("art") == "sammlung":
-        # a category (service.art 'sammlung', owner decisions 2026-11-27 and 2026-11-30) is no service: no DVSH state
-        dv_txt = "keiner — Kategorie «" + (s.get("name") or "") + "», kein Service: " + (s.get("description") or "")
+        # a collection (service.art 'sammlung', owner decisions 2026-11-27 and 2026-11-30) is no service: no DVSH state
+        dv_txt = "keiner — Sammlung «" + (s.get("name") or "") + "», kein Service: " + (s.get("description") or "")
     elif s.get("dvsh") is None:
         # the dashboard's wording (assets/dashboard/dashboard.js, nodvbox): no DVSH mark — once
         # linked but removed or never evidenced (marken.dvsh_weg), or never in the DVSH model
@@ -893,7 +951,7 @@ def dossier(s, forms, kontakt):
         bu = f.get("burden") or {}
         h.append(f"<div class='form'><h2>Formular: {esc(f['title'])}</h2>"
                  + (f"<div class='sub'>Dienststelle: {esc(f.get('dienststelle') or '—')}</div>" if s.get("art") == "sammlung" else ""))
-        facts = [esc(render_label(LABELS.CHAN, f.get("submission_channel")) or LABELS.CHAN["unbekannt"])]   # every fact is ready HTML
+        facts = ["Einreichung: " + esc(kanal_text(s, f))]   # every fact is ready HTML
         if f.get("signature_requirement"):
             facts.append("Unterschrift: " + esc(render_label(LABELS.SIG, f["signature_requirement"])))
         if bu:
@@ -930,7 +988,8 @@ def dossier(s, forms, kontakt):
             nfeh = sd.get("n_fehlend", 0)
             parts = []
             if nang: parts.append(f"{nang} anzugleichen")
-            if nunk: parts.append(f"{nunk} {render_label(LABELS.DIV, 'pflicht_uneinheitlich')}")
+            # the label is a phrase of its own («Mal Pflicht, mal optional»): the number follows it
+            if nunk: parts.append(f"{render_label(LABELS.DIV, 'pflicht_uneinheitlich')}: {nunk}")
             if feh and nfeh: parts.append(pl(nfeh, "Punkt", "Punkte") + " ohne Standard")
             h.append(f"<h3>Standard-Divergenzen{esc(' (' + ' · '.join(parts) + ')') if parts else ''}</h3>"
                      + "<div class='small muted'>Was dieses Formular davon trennt, Teil eines einheitlichen "
@@ -968,7 +1027,7 @@ def dossier(s, forms, kontakt):
                 h.append("<div class='small'>" + " ".join(
                     f"<div class='gap2'>{st(ton_of('div', i['art']), esc(render_label(LABELS.DIV, i['art'])))}"
                     + (f" ({esc(i['standard'])})" if i.get("standard") else "")
-                    + f": {esc(pl(i['n'], 'Datenpunkt', 'Datenpunkte'))} — {esc(' · '.join(i['felder']))}"
+                    + f": {esc(pl(i['n'], 'Angabe', 'Angaben'))} — {esc(' · '.join(i['felder']))}"
                     + ("…" if i["n"] > len(i["felder"]) else "")
                     + f"<div class='muted'>→ {esc(i['aktion'])}</div></div>"
                     for i in feh) + "</div>")
@@ -1002,7 +1061,7 @@ def dossier(s, forms, kontakt):
                      + (esc(t["text"]) + (f" <span class='mono'>Belege: {esc(refs)}</span>" if refs else "") if t.get("text")
                         else "keine sektorale Frist erfasst — die Standardregel ist im Export nicht hinterlegt (offen)")
                      + "</div>")
-        h.append("<h3>Handlungsbedarf</h3><div class='small'>" + todo_html(f) + "</div></div>")
+        h.append("<h3>Offene Punkte</h3><div class='small'>" + todo_html(f) + "</div></div>")
     if not forms:
         h.append(formless_html(s, dv))
     h.append(legend_html())
@@ -1069,6 +1128,8 @@ def main():
         # at PDFs the published site does not carry
         pdf_any = pdf and any(os.path.exists(os.path.join(OUT, slug + ".pdf")) for _, slug, _ in index)
         tier1 = first_tier()      # the data standard leads
+        # the collections (service.art 'sammlung') are counted apart, worded as on index.html
+        n_sam = sum(1 for x in index if x[0].get("art") == "sammlung")
 
         def who_cell(sid, first):
             """The service's open points (form.handlungsbedarf plus the data-standard
@@ -1098,7 +1159,7 @@ def main():
         filt = ("<input class='filter' type='search' aria-label='Dossiers filtern' placeholder='Filter: Departement, Service oder Dienststelle …' "
                 "oninput=\"for(const r of document.querySelectorAll('tbody tr'))r.hidden=!r.textContent.toLowerCase().includes(this.value.toLowerCase())\">")
         # marker a locally opened dashboard.html probes for: present = the whole
-        # repository sits next to it (dossier/Formular/flow links work offline);
+        # repository sits next to it (dossier and Formular links work offline);
         # missing = a single saved copy, whose repository links then open online
         open(os.path.join(OUT, "_repo.js"), "w", encoding="utf-8").write(
             "/* GENERATED by scripts/export_dossiers.py - marker: the repository is present */\nwindow.__cgRepo=true;\n")
@@ -1106,18 +1167,18 @@ def main():
             GENERATED + "\n"
             f"<!DOCTYPE html><html lang='de'><head><meta charset='utf-8'>{HEAD}<title>Datenschutz-Dossiers</title><style>{CSS}</style></head><body class='idx'>"
             f"<h1>Datenschutz-Dossiers je Service</h1>"
-            f"<div class='sub'><a href='../dashboard.html'>Dashboard</a> · {esc(sum(1 for x in index if x[0].get('art') != 'sammlung'))} Services"
-            f"{' und die Kategorien ohne Service' if any(x[0].get('art') == 'sammlung' for x in index) else ''}"
+            f"<div class='sub'><a href='../dashboard.html'>Dashboard</a> · {esc(len(index) - n_sam)} Services"
+            f"{f' und {n_sam} ' + ('Sammlung' if n_sam == 1 else 'Sammlungen') + ' ohne Service' if n_sam else ''}"
             f" · Stand {esc(fmt_date(STAND))} · ein bis wenige A4-Seiten je Service, druckbar</div>"
-            "<div class='small gap6'>Jedes Dossier zeigt für einen Service zuerst den Handlungsbedarf nach Priorität "
+            "<div class='small gap6'>Jedes Dossier zeigt für einen Service zuerst die offenen Punkte nach Priorität "
             "(der Datenstandard vorn), dann Dienststelle und Kontakt, DVSH-Status, Rechtsgrundlagen, Ergebnis des Verfahrens "
             "und Rechtsmittel, je Formular die verlangten Daten mit Pflicht, eCH-Element, Rechtsgrundlage und Kennzeichen (⛨, ↺), "
-            "Standard-Divergenzen, Beilagen mit Halter, Empfänger, Aufbewahrung und den Handlungsbedarf. Alle Seiten werden aus "
+            "Standard-Divergenzen, Beilagen mit Halter, Empfänger, Aufbewahrung und die offenen Punkte. Alle Seiten werden aus "
             "citygov.db (über data_export.json) erzeugt. Offene Punkte sind Lücken — noch zu klären oder noch nicht belegt.</div>"
             + ton_key_html() + filt +
             "<table><thead><tr><th>Departement</th><th>Service</th><th>Dienststelle</th><th>Formulare</th>"
-            "<th title='Offene Punkte der Stufe Datenstandard, nach wer als Nächstes handelt — gezählt in Datenpunkten bzw. Feldern, einschliesslich der Datenpunkte ohne eCH-Standard'>Datenstandard</th>"
-            "<th title='Offene Punkte der übrigen Stufen (Rechtsgrundlage, Verfahren &amp; Verzeichnis, Bestand &amp; Aktualität), nach wer als Nächstes handelt — gezählt in Feldern, Formularen bzw. Formularpaaren'>Weitere Lücken</th>"
+            "<th title='Offene Punkte der Stufe Datenstandard, nach wer als Nächstes handelt — gezählt in Angaben bzw. Feldern, einschliesslich der Angaben ohne eCH-Standard'>Datenstandard</th>"
+            f"<th title='Offene Punkte der übrigen Stufen ({esc(' · '.join(x[1] for x in LAB.get('stufen') or [] if x[0] != tier1))}), nach wer als Nächstes handelt — gezählt in Feldern, Formularen bzw. Formularpaaren'>Weitere Lücken</th>"
             f"{'<th>PDF</th>' if pdf_any else ''}</tr></thead><tbody>{rows}</tbody></table>"
             f"<div class='foot'>Datenstand: Export {esc(fmt_date(STAND))}"
             f"{(' · DVSH-Stand ' + esc(fmt_date(DATENSTAND['dvsh_stand']))) if DATENSTAND.get('dvsh_stand') else ''}.</div></body></html>")

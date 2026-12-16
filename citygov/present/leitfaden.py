@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The plain-language guide (Leitfaden) shown on the dashboard's Leitfaden tab.
+"""The rules in plain German, shown on the dashboard's page «Umgang mit Daten».
 
-The Datenhandhabung tab lists the 248 verified rules — complete but dense.
+The same page lists the 248 verified rules in their wording — complete but dense.
 This module answers the practical questions in plain German: how may data be
 collected, what and where may it be stored, may we check a document without
 keeping a copy, how may data be used and passed on, how long is it kept.

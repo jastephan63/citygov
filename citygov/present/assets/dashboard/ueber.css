@@ -1,0 +1,66 @@
+  /* Methode und Quellen, Abgleich, Datenmodell; Gestaltung im Vergleich */
+  /* the sections of a long page as one row of links under its sentence */
+  .inhalt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+  .inhalt a.tcat{background:var(--card);padding:5px 12px;color:var(--link)}
+  .inhalt a.tcat:hover{border-color:var(--gold-deep)}
+  .inhalt a.tcat b{color:var(--ink)}
+  /* running text in a card: one thought per paragraph, a readable line */
+  .absatz p{max-width:880px;margin:0 0 9px;font-size:var(--fs-m);line-height:1.5}
+  .absatz p:last-child{margin-bottom:0}
+  /* one rule per line, its text folded under the question it answers */
+  .regeln{padding-top:4px;padding-bottom:4px}
+  details.regel{border-top:1px dashed var(--line);font-size:var(--fs-s)}
+  details.regel:first-child{border-top:none}
+  details.regel>summary{cursor:pointer;padding:8px 0;font-weight:600;color:var(--ink)}
+  details.regel>div{max-width:880px;padding:0 0 10px 16px;color:var(--ink-soft);line-height:1.5}
+  details.regel>div b{color:var(--ink)}
+  /* small tables of «Methode und Quellen»: a badge or a name, its number, its meaning */
+  table.prueftab td:first-child,table.punkttab td:first-child{width:310px}
+  table.prueftab td.num{width:90px}
+  table.punkttab td.num{width:130px}
+  table.quelltab td:first-child{width:290px}
+  table.quelltab td:last-child{width:330px}
+  a.plink{text-decoration:none}
+  a.plink .tchip{cursor:pointer}
+  a.plink:hover .tchip{border-color:currentColor}
+  a.rstat{color:var(--ink);text-decoration:none}
+  a.rstat:hover{border-color:var(--gold-deep)}
+  /* the headline figures stand in two rows of three */
+  .kzdrei{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+  .vlrow b{white-space:nowrap}
+  .vlrow sup{font-size:var(--fs-xs)}
+  /* Abgleich: four questions side by side; a long list folded, its number on the closed line */
+  .vier{margin-bottom:6px}
+  .paar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0 12px;align-items:start}
+  @media (max-width:900px){.paar{grid-template-columns:minmax(0,1fr)}}
+  .klist{padding:0 14px}
+  details.klapp{border-bottom:1px solid var(--line-soft)}
+  details.klapp:last-child{border-bottom:0}
+  .klist details.dmk{padding:0;margin:0}
+  .klist details.dmk[open]{padding-bottom:12px}
+  details.klapp>summary{padding:10px 2px;cursor:pointer;font-size:var(--fs-s)}
+  details.klapp[open]{padding-bottom:12px}
+  details.klapp[open]>summary{margin-bottom:4px}
+  /* Gestaltung: one line per Merkmal — its name, the practice, the findings; seven doors as four and three */
+  .klist details.gm{padding:0}
+  .klist details.gm[open]{padding-bottom:12px}
+  .gmz{display:inline-grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.4fr);gap:2px 14px;width:calc(100% - 22px);align-items:baseline}
+  .gmz.zwei{grid-template-columns:minmax(0,1fr) minmax(0,2.7fr)}
+  .gmz>b{font-size:var(--fs-m)}
+  @media (min-width:1000px){.sieben{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media (max-width:700px){.gmz,.gmz.zwei{grid-template-columns:minmax(0,1fr)}}
+  /* on a phone a row of these tables stacks: the name with its number, then its meaning */
+  @media (max-width:700px){
+    table.prueftab,table.punkttab,table.quelltab,table.prueftab tbody,table.punkttab tbody,table.quelltab tbody{display:block;min-width:0;width:100%}
+    table.punkttab thead,table.quelltab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    table.prueftab tr,table.punkttab tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+    table.quelltab tr{display:block;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+    table.prueftab tr td,table.punkttab tr td,table.quelltab tr td{display:block;width:auto!important;min-width:0;padding:0 8px;border:0;white-space:normal}
+    table.prueftab tr td.num,table.punkttab tr td.num{margin-left:auto;text-align:right}
+    table.prueftab tr td:last-child,table.punkttab tr td:last-child{flex:1 0 100%}
+    table.stapel,table.stapel tbody,table.stapel tr,table.stapel td{display:block;min-width:0;width:auto}
+    table.stapel thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    table.stapel tr{padding:8px 0;border-bottom:1px solid var(--line-soft)}
+    table.stapel td{padding:1px 0;border:0;overflow-wrap:anywhere}
+    table.stapel td:empty{display:none}
+  }
